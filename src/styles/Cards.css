@@ -147,12 +147,11 @@ button.card-shot:focus-visible {
 }
 
 /* On a wide screen the words stand beside the heading alone, so a short
-   orange dash joins the two and the words are a size larger, read after
-   the heading and before the small line of tools. Sharing the heading's
-   baseline would make them look dropped, so they sit at the middle of its
-   capital letters. A phone keeps the small words on one baseline with no
-   dash, since the See more link is right beside them there and the row
-   has no room for more. */
+   orange dash joins the two and the words are a size larger, read straight
+   after the heading. Sharing the heading's baseline would make them look
+   dropped, so they sit at the middle of its capital letters. A phone keeps
+   the small words on one baseline with no dash, since the See more link is
+   right beside them there and the row has no room for more. */
 @media (min-width: 601px) {
     .section-lead {
         align-items: center;
