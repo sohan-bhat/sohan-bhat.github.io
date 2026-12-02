@@ -66,15 +66,16 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.1rem 0.6rem;
-    font-family: var(--font-body);
+    font-family: var(--font-display);
     font-size: var(--size-title);
     font-weight: 700;
     line-height: 1.2;
 }
 
 .show-note {
+    font-family: var(--font-body);
     font-size: var(--size-small);
-    font-weight: 400;
+    font-weight: var(--weight-body);
     color: var(--ink-soft);
 }
 
@@ -252,7 +253,7 @@
 
 .tile-title {
     margin-top: 0.85rem;
-    font-family: var(--font-body);
+    font-family: var(--font-display);
     font-size: var(--size-title);
     font-weight: 700;
     line-height: 1.2;

@@ -109,7 +109,7 @@ button.card-shot:focus-visible {
 
 .card-title {
     margin-top: 0.85rem;
-    font-family: var(--font-body);
+    font-family: var(--font-display);
     font-size: var(--size-title);
     font-weight: 700;
     line-height: 1.2;
@@ -163,24 +163,38 @@ button.card-shot:focus-visible {
     }
 
     /* The dash is drawn, a bar at the middle of the words' own capital
-       letters, which are 0.66 of their size tall. */
+       letters. */
     .section-role::before {
         content: '';
         display: inline-block;
         width: 1.25rem;
         height: 3px;
         margin-right: 0.7rem;
-        vertical-align: calc(0.33em - 1.5px);
+        vertical-align: calc(1em * var(--cap-body) / 2 - 1.5px);
         background: var(--accent);
     }
 }
 
+/* On a phone the heading, the role and the See more link sit a little
+   closer, so the three share one line on a screen 385px wide or more. */
+@media (max-width: 600px) {
+    .section-lead {
+        column-gap: 0.6rem;
+    }
+
+    .robotics .section-head {
+        column-gap: 0.75rem;
+    }
+}
+
 /* The View all link: accent words with no underline until pointed at, and
-   an arrow that steps 3px to the right then. */
+   an arrow that steps 3px to the right then. It shares a row with a
+   heading and is heavier than regular text, so it is in the headings' face. */
 .more {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+    font-family: var(--font-display);
     font-size: var(--size-body);
     font-weight: 500;
     white-space: nowrap;
@@ -229,6 +243,16 @@ button.card-shot:focus-visible {
 .card-line {
     font-size: var(--size-body);
     line-height: 1.5;
+}
+
+/* Where the tiles are at their narrowest, two across on a small tablet and
+   on the smallest phones, the line is a size smaller, so the longest one
+   still fits inside its picture. */
+@media (min-width: 601px) and (max-width: 720px), (max-width: 340px) {
+    .card-line {
+        font-size: 1rem;
+        line-height: 1.45;
+    }
 }
 
 /* A person a project was built with, as @name. A name never breaks across

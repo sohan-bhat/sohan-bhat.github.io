@@ -170,11 +170,19 @@
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@The_Sohan_Bhat" />
-    <!-- Source Sans 3, the site's one font, self-hosted and preloaded so
-         it starts downloading right away. scripts/fetch-fonts.js puts the
-         file in public/fonts. -->
+    <!-- The site's two fonts, Figtree for regular text and Source Sans 3
+         for the name, headings and titles, self-hosted and preloaded so
+         they start downloading right away. scripts/fetch-fonts.js puts the
+         files in public/fonts. -->
+    <link rel="preload" href="%PUBLIC_URL%/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="%PUBLIC_URL%/fonts/source-sans-3-variable.woff2" as="font" type="font/woff2" crossorigin />
     <style>
+      @font-face {
+        font-family: 'Figtree';
+        font-weight: 300 900;
+        font-display: swap;
+        src: url('%PUBLIC_URL%/fonts/figtree-variable.woff2') format('woff2');
+      }
       @font-face {
         font-family: 'Source Sans 3';
         font-weight: 200 900;

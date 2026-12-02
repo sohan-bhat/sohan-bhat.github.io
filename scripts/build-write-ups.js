@@ -112,8 +112,15 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
     <meta property="og:site_name" content="Sohan Bhat" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@The_Sohan_Bhat" />
+    <link rel="preload" href="/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/source-sans-3-variable.woff2" as="font" type="font/woff2" crossorigin />
     <style>
+      @font-face {
+        font-family: 'Figtree';
+        font-weight: 300 900;
+        font-display: swap;
+        src: url('/fonts/figtree-variable.woff2') format('woff2');
+      }
       @font-face {
         font-family: 'Source Sans 3';
         font-weight: 200 900;
@@ -132,8 +139,9 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         --accent: #a4441c;
         --good: #356a3f;
         --bad: #9c3528;
-        --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-        --font-display: var(--font-body);
+        --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        --font-display: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        --weight-body: 300;
         /* The site's motion tokens, from src/styles/App.css. */
         --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
         --spring: var(--ease-out);
@@ -152,6 +160,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
       }
       body {
         font-family: var(--font-body);
+        font-weight: var(--weight-body);
         background-color: var(--bg);
         color: var(--ink);
         line-height: 1.7;
@@ -351,7 +360,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
       }
       th {
         border-bottom-color: var(--edge);
-        font-weight: 400;
+        font-weight: var(--weight-body);
         color: var(--ink-soft);
       }
       th:not(:first-child),

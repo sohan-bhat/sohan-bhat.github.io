@@ -53,7 +53,7 @@
 
 .award-year {
     margin-bottom: 0.5rem;
-    font-family: var(--font-body);
+    font-family: var(--font-display);
     font-size: var(--size-title);
     font-weight: 700;
     line-height: 1.2;
@@ -76,6 +76,7 @@
 }
 
 .award-name {
+    font-family: var(--font-display);
     font-size: var(--size-body);
     font-weight: 600;
     line-height: 1.35;
@@ -104,8 +105,18 @@
     }
 }
 
-/* Phones: one column, the photo after the seasons, and smaller banners. */
+/* Phones: one column, the photo after the seasons, and smaller banners.
+   The team sits a little closer to the heading, so the two share a line on
+   the wider phones. */
 @media (max-width: 700px) {
+    .awards-head {
+        column-gap: 0.6rem;
+    }
+
+    .awards-team {
+        gap: 0.8rem;
+    }
+
     .awards-body {
         grid-template-columns: minmax(0, 1fr);
         row-gap: 2.5rem;

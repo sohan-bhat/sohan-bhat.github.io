@@ -1,13 +1,19 @@
-// Puts the site's one font into public/fonts before a build, so the site
-// serves it itself. That folder is gitignored.
+// Puts the site's two fonts into public/fonts before a build, so the site
+// serves them itself. That folder is gitignored.
 //
-// Source Sans 3 is under the SIL Open Font License and comes from the
-// @fontsource-variable/source-sans-3 package, so it is copied from there.
+// Both are under the SIL Open Font License and come from their
+// @fontsource-variable packages, so they are copied from there: Figtree for
+// regular text, Source Sans 3 for the name, headings and titles.
 const fs = require('fs');
 const path = require('path');
 
 const dir = path.join(__dirname, '..', 'public', 'fonts');
-const from = require.resolve('@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2');
+const fonts = {
+    'figtree-variable.woff2': '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2',
+    'source-sans-3-variable.woff2': '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2',
+};
 
 fs.mkdirSync(dir, { recursive: true });
-fs.copyFileSync(from, path.join(dir, 'source-sans-3-variable.woff2'));
+for (const [name, from] of Object.entries(fonts)) {
+    fs.copyFileSync(require.resolve(from), path.join(dir, name));
+}

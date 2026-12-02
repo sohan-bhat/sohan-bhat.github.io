@@ -113,6 +113,7 @@
     background: var(--blue);
     box-shadow: var(--push) var(--push) 0 #1c3a7e;
     color: var(--bg);
+    font-family: var(--font-display);
     font-size: var(--size-small);
     font-weight: 600;
     line-height: 1.5;
@@ -224,8 +225,8 @@
 }
 
 /* Where the browser can measure the column the links sit in, their gaps are
-   as wide as that column allows, from 7px up to 32px, so the row keeps to
-   one line on every screen with room for it. The row is 281px wide without
+   as wide as that column allows, from 5px up to 32px, so the row keeps to
+   one line on every screen with room for it. The row is 288px wide without
    its four gaps. The fixed gaps above are for older browsers. */
 @supports (width: 1cqw) {
     .hero-text {
@@ -233,6 +234,6 @@
     }
 
     .social-links {
-        gap: clamp(7px, calc((100cqw - 284px) / 4), 32px);
+        gap: clamp(5px, calc((100cqw - 291px) / 4), 32px);
     }
 }

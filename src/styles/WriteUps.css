@@ -20,7 +20,7 @@
 }
 
 .write-up-title {
-    font-family: var(--font-body);
+    font-family: var(--font-display);
     font-size: var(--size-title);
     font-weight: 700;
     line-height: 1.2;
