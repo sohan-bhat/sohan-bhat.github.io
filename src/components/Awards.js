@@ -61,6 +61,7 @@ const Awards = () => (
                 sizes="(max-width: 700px) calc(100vw - 3rem), 270px"
                 width="1080"
                 height="1020"
+                fetchPriority="high"
                 alt="Team 2714’s 2026 robot on the REBUILT field"
                 decoding="async"
             />
