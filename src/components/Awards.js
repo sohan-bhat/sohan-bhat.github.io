@@ -10,7 +10,7 @@ import '../styles/Awards.css';
 const Awards = () => (
     <section className="page-group awards" id="awards">
         <div className="awards-head">
-            <h2 className="section-title">Awards</h2>
+            <h2 className="section-title">Robotics awards</h2>
             <p className="awards-team">
                 <span>{team.name}</span>
                 <a className="text-link" href={team.href} target="_blank" rel="noreferrer" aria-label={`Verify the awards of ${team.name} on The Blue Alliance`}>
