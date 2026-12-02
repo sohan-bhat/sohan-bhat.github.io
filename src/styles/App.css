@@ -10,10 +10,15 @@
      the same shape, edge and corner, and sits a little dimmed until its
      card is pointed at.
    - Orange (--accent) is for links and the line beside a write-up or a
-     certificate. Nothing else is orange.
-   - Blue (--blue) is only for the CV button in the intro, a retro push
-     button with a hard shadow that presses in on a click. It is the one
-     button on the page, so it stands out as the place to look.
+     certificate. Blue (--blue) is for the CV button in the intro, a retro
+     push button with a hard shadow that presses in on a click. It is the
+     one button on the page, so it stands out as the place to look.
+   - A few arrows, each a thin line that turns a round corner and ends in
+     an open head, in the orange or the blue. Each is in a different kind
+     of place and no two are alike: one runs on from the line beside a
+     write-up to its result, one points at the CV button, and one drops
+     from the awards heading onto the robot's photo. They are drawn, never
+     typed, and nothing reads them out.
    - One shadow, --shadow-hard, for the portrait. No soft shadows anywhere.
      One corner radius, --radius.
    - No all-caps headings, and no italics except in quotes.
@@ -167,6 +172,19 @@ section {
     font-weight: 700;
     letter-spacing: -0.01em;
     margin-bottom: 1.75rem;
+}
+
+/* The arrows: a 2px line with round ends and no fill, in whatever colour
+   the place gives it. Each place sets where its arrow goes. */
+.arrow {
+    position: absolute;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
 }
 
 /* The date a write-up was published: small gray numbers straight after its

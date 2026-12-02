@@ -97,6 +97,23 @@
     font-size: var(--size-small);
 }
 
+/* The CV button's place in the row, which also holds the arrow that points
+   at it. */
+.cv-spot {
+    position: relative;
+    display: inline-flex;
+}
+
+/* The arrow comes down beside the button and turns in to its middle. It is
+   blue like the button, and shown only where the row has room for it (see
+   the end of this file). */
+.cv-arrow {
+    display: none;
+    top: -14px;
+    left: calc(100% + 16px);
+    color: var(--blue);
+}
+
 /* The CV, the one button on the page, small, at the end of the row of
    links. It is the retro push button the site once used for its main links,
    filled blue: a hard shadow gives it depth, and a click presses it in. */
@@ -235,5 +252,12 @@
 
     .social-links {
         gap: clamp(5px, calc((100cqw - 291px) / 4), 32px);
+    }
+
+    /* The row with its widest gaps and the arrow is 490px. */
+    @container (min-width: 500px) {
+        .cv-arrow {
+            display: block;
+        }
     }
 }

@@ -13,6 +13,26 @@
     margin-bottom: 0;
 }
 
+/* The arrow: a blue line that runs on along the heading's row, turns down
+   over the middle of the robot's photo and stops just above it. The line
+   stretches with the page; the corner, the drop and the head are drawn at
+   its end, and the drop is as long as the way from the row's middle to the
+   photo, less a gap of 8px. Not on a phone, where the photo is lower down. */
+.awards-arrow {
+    position: relative;
+    flex: 1;
+    height: 2px;
+    margin: 0 calc(var(--side) / 2 + 19px) 0 0.35rem;
+    border-radius: 1px 0 0 1px;
+    background: currentColor;
+    color: var(--blue);
+}
+
+.awards-arrow .arrow {
+    top: 0;
+    left: 100%;
+}
+
 .awards-team {
     display: flex;
     align-items: baseline;
@@ -111,6 +131,10 @@
 @media (max-width: 700px) {
     .awards-head {
         column-gap: 0.6rem;
+    }
+
+    .awards-arrow {
+        display: none;
     }
 
     .awards-team {

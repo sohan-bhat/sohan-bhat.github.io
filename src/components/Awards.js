@@ -17,6 +17,14 @@ const Awards = () => (
                     Verify
                 </a>
             </p>
+            {/* A line that runs on from the heading's row, turns down and
+                ends in an arrow over the robot's photo. */}
+            <span className="awards-arrow" aria-hidden="true">
+                <svg className="arrow" viewBox="0 0 28 52" width="28" height="52" focusable="false">
+                    <path d="M0 1Q20 1 20 21V50" />
+                    <path d="M14 44.5 20 50l6-5.5" />
+                </svg>
+            </span>
         </div>
 
         <div className="awards-body">

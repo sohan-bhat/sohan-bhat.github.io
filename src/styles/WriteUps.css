@@ -1,5 +1,7 @@
 /* Write-ups in the intro, the twin of Certificates beside it: each entry is
-   marked with the orange line, its title with its date after it. */
+   marked with the orange line, its title with its date after it. Where an
+   entry has a result, the line turns under the title and ends in an arrow
+   that points at the result. */
 .hero-write-ups {
     max-width: 30rem;
 }
@@ -15,20 +17,45 @@
 }
 
 .write-up {
-    border-left: 2px solid var(--accent);
     padding-left: 1.25rem;
 }
 
 .write-up-title {
+    position: relative;
     font-family: var(--font-display);
     font-size: var(--size-title);
     font-weight: 700;
     line-height: 1.2;
-    margin-bottom: 0.3rem;
 }
 
-/* The main result, small and gray so it stays on one line. */
+/* The orange line, as tall as the title and at the entry's left edge. */
+.write-up-title::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1.25rem;
+    width: 2px;
+    background: var(--accent);
+}
+
+/* The main result, small and gray so it stays on one line. Its row starts
+   straight under the title, so the arrow joins the line above with no
+   break, and the words start after the arrow's head. */
 .write-up-result {
+    position: relative;
+    padding: 0.3rem 0 0 1.95rem;
     font-size: var(--size-small);
+    line-height: 1.5rem;
     color: var(--ink-soft);
+}
+
+/* The arrow: down from the line, round the corner, and along to the middle
+   of the result's row. */
+.write-up-arrow {
+    top: 0;
+    left: -1.25rem;
+    width: 2.8125rem;
+    height: 1.8125rem;
+    color: var(--accent);
 }

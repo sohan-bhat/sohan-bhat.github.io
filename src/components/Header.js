@@ -48,9 +48,17 @@ const Header = () => (
                     >
                         <FaInstagram />
                     </a>
-                    <a className="hero-cv" href="/sohan-bhat-cv.pdf" target="_blank" rel="noreferrer">
-                        CV
-                    </a>
+                    <span className="cv-spot">
+                        <a className="hero-cv" href="/sohan-bhat-cv.pdf" target="_blank" rel="noreferrer">
+                            CV
+                        </a>
+                        {/* An arrow that comes down and turns in to point at the
+                            button, where the row has room beside it. */}
+                        <svg className="arrow cv-arrow" viewBox="0 0 58 38" width="58" height="38" aria-hidden="true" focusable="false">
+                            <path d="M57 1V17Q57 31 43 31H2" />
+                            <path d="M8 25 2 31l6 6" />
+                        </svg>
+                    </span>
                 </div>
             </div>
 
