@@ -51,7 +51,7 @@ const projects = [
         kind: 'Simulator',
         title: 'wobbl',
         date: '2026-10-13',
-        line: 'Simulates parts and circuits before you build them',
+        line: 'Simulates parts, circuits, or anything you want through an agentic perspective',
         stack: ['Python', 'SciPy', 'Three.js'],
         links: [
             { label: 'Site', url: 'https://sohanbhat.me/wobbl/' },
@@ -104,7 +104,7 @@ const projects = [
         kind: 'Neural network',
         title: 'signnet',
         date: '2026-06-12',
-        line: 'Neural network in pure math, 90.06% on traffic signs',
+        line: 'GTSRB trained neural network built in pure math. Got 90.06% accuracy on traffic signs',
         stack: ['Python', 'NumPy', 'React'],
         links: [
             { label: 'Site', url: 'https://sohanbhat.me/signnet/' },
