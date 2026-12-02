@@ -642,7 +642,7 @@ const posts = fs
             .replace(/^/gm, '        ');
 
         fs.writeFileSync(path.join(dir, 'index.html'), page({ name, title, author, published, summary, html, tabs }));
-        return { name, title, published, url: `/write-ups/${name}/`, opening: first };
+        return { name, title, published, date: isoOf(published), url: `/write-ups/${name}/`, opening: first };
     })
     // Newest first.
     .sort((a, b) => dateOf(b.published) - dateOf(a.published));

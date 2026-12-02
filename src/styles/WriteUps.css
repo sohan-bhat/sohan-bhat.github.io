@@ -1,5 +1,5 @@
 /* Write-ups in the intro, the twin of Certificates beside it: each entry is
-   marked with the orange line, its title over its date. */
+   marked with the orange line, its title with its date after it. */
 .hero-write-ups {
     max-width: 30rem;
 }
@@ -29,13 +29,6 @@
 
 /* The main result, small and gray so it stays on one line. */
 .write-up-result {
-    font-size: var(--size-small);
-    color: var(--ink-soft);
-    margin-bottom: 0.2rem;
-}
-
-/* When it was published. The title above is the link. */
-.write-up-meta {
     font-size: var(--size-small);
     color: var(--ink-soft);
 }

@@ -1,11 +1,13 @@
 import React from 'react';
 import writeUps from '../data/write-ups.json';
 import results from '../data/write-up-results';
+import PostDate from './PostDate';
 import '../styles/WriteUps.css';
 
 // Write-ups, under the intro's name and links, beside Certificates.
-// Each is its title, which opens it, its main result in a sentence, and
-// when it was published. The heading opens the Write-ups page. The list is built from the Markdown files in
+// Each is its title, which opens it, with the date it was published straight
+// after the title, and its main result in a few words. The heading opens
+// the Write-ups page. The list is built from the Markdown files in
 // write-ups/ by scripts/build-write-ups.js, newest first.
 const WriteUps = () => (
     <div className="hero-write-ups" id="write-ups">
@@ -17,9 +19,9 @@ const WriteUps = () => (
                 <li className="write-up" key={post.name}>
                     <h3 className="write-up-title">
                         <a href={post.url}>{post.title}</a>
+                        <PostDate date={post.date} />
                     </h3>
                     {results[post.name] && <p className="write-up-result">{results[post.name]}</p>}
-                    <p className="write-up-meta">{post.published}</p>
                 </li>
             ))}
         </ul>

@@ -85,8 +85,8 @@
     line-height: 1.6;
 }
 
-/* The small facts: kind, stack and date for a project, the season for a
-   robotics build, the date for a post. */
+/* The small facts: kind and date for a project, the season for a robotics
+   build. */
 .show-facts {
     display: flex;
     flex-wrap: wrap;
@@ -106,6 +106,12 @@
     display: grid;
     row-gap: 2.75rem;
     max-width: 46rem;
+}
+
+/* A post's title is plain text with its date after the last word, so the
+   date stays on the title's line however the title wraps. */
+.post .show-title {
+    display: block;
 }
 
 .post .show-line {

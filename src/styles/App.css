@@ -161,6 +161,20 @@ section {
     margin-bottom: 1.75rem;
 }
 
+/* The date a write-up was published: small gray numbers straight after its
+   title, on the title's own line and not under it. They sit at the middle
+   of the title's capital letters, which are 0.66 of its size tall, as
+   theirs are, so they are raised a third of the difference in size. */
+.post-date {
+    margin-left: 0.4rem;
+    font-size: var(--size-small);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    vertical-align: calc((var(--size-title) - 1em) * 0.33);
+}
+
 /* Titles that open a page: the Write-ups heading on the home page, which
    has no View all link beside it, and a write-up's title. They keep the ink
    and carry a thin straight underline, so they read as links but sit
