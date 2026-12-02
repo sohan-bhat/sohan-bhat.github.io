@@ -104,7 +104,7 @@ const projects = [
         kind: 'Neural network',
         title: 'signnet',
         date: '2026-06-12',
-        line: 'GTSRB trained neural network built in pure math. Got 90.06% accuracy on traffic signs',
+        line: 'GTSRB trained neural network built in pure math with 90.06% accuracy',
         stack: ['Python', 'NumPy', 'React'],
         links: [
             { label: 'Site', url: 'https://sohanbhat.me/signnet/' },
