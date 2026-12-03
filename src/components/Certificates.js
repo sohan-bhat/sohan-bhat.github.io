@@ -56,21 +56,32 @@ const Words = ({ certificate: c, short, Title }) => (
     </>
 );
 
-// A curly brace, drawn. It stretches to the height of whatever holds it
-// and its line keeps one thickness. `side` is left or right.
-const Brace = ({ side }) => (
-    <svg className={`arrow cert-brace cert-brace-${side}`} viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path vectorEffect="non-scaling-stroke" d="M9 1C4 1 5.5 8 5.5 16V40C5.5 46 4.5 49 1 50 4.5 51 5.5 54 5.5 60V84C5.5 92 4 99 9 99" />
-    </svg>
+// A curly brace, drawn, as tall as whatever it stands beside. It is three
+// fixed pieces, the hook at the top, the point in the middle and the hook at
+// the bottom, with two straight lines between them that take up the rest of
+// the height. So the hooks and the point keep their shape at any height,
+// and a longer list only makes the straight lines longer. `side` is left
+// or right; the right one is the left one mirrored.
+export const Brace = ({ side }) => (
+    <span className={`brace brace-${side}`} aria-hidden="true">
+        <svg viewBox="0 0 12 22" width="12" height="22" focusable="false">
+            <path d="M11 1C7 1 6 5 6 15V22" />
+        </svg>
+        <i />
+        <svg viewBox="0 0 12 34" width="12" height="34" focusable="false">
+            <path d="M6 0V5C6 12 5 16 1 17 5 18 6 22 6 29V34" />
+        </svg>
+        <i />
+        <svg viewBox="0 0 12 22" width="12" height="22" focusable="false">
+            <path d="M6 0V7C6 17 7 21 11 21" />
+        </svg>
+    </span>
 );
 
-// One certificate as a compact row, as on the home page, with a curly brace
-// on each side of its words.
+// One certificate as a compact row, as on the home page.
 export const Certificate = ({ certificate, short, Title = 'h3' }) => (
     <li className="cert-entry">
-        <Brace side="left" />
         <Words certificate={certificate} short={short} Title={Title} />
-        <Brace side="right" />
     </li>
 );
 
@@ -109,11 +120,18 @@ const Certificates = () => (
                 View all
             </More>
         </div>
-        <ul className="cert-list">
-            {onHome.map((c) => (
-                <Certificate key={c.id} certificate={c} short />
-            ))}
-        </ul>
+        {/* One brace on each side of the whole list. The braces are as tall
+            as the list, so adding a certificate to the data makes them
+            longer with no other change. */}
+        <div className="cert-braced">
+            <Brace side="left" />
+            <ul className="cert-list">
+                {onHome.map((c) => (
+                    <Certificate key={c.id} certificate={c} short />
+                ))}
+            </ul>
+            <Brace side="right" />
+        </div>
         <More href="/honors/#certificates" place="foot" rest="certificates">
             View all
         </More>

@@ -1,10 +1,51 @@
-/* One under the next, in the column under the photo, each as wide as its
-   own words. */
+/* One under the next, in the column under the photo. */
 .cert-list {
     list-style: none;
     display: grid;
-    justify-items: start;
     gap: 20px;
+}
+
+/* The home page's list with one curly brace on each side of all of it. The
+   three sit in a row that is as wide as the widest certificate's words, so
+   the braces hug the list, and each brace is as tall as the list. */
+.cert-braced {
+    display: grid;
+    grid-template-columns: auto minmax(0, auto) auto;
+    column-gap: 0.3rem;
+    width: fit-content;
+    max-width: 100%;
+}
+
+/* A brace (see Brace in Certificates.js): its three drawn pieces in a
+   column, with the two lines between them sharing whatever height is left.
+   The line is 2px, gray, and its ends are round. */
+.brace {
+    display: flex;
+    flex-direction: column;
+    width: 12px;
+    color: var(--ink-soft);
+}
+
+.brace svg {
+    display: block;
+    flex: none;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.brace i {
+    flex: 1;
+    width: 2px;
+    margin-left: 5px;
+    background: currentColor;
+}
+
+.brace-right {
+    transform: scaleX(-1);
 }
 
 /* A certificate's words with an orange line at their left, as in the Honors
@@ -14,12 +55,9 @@
     padding-left: 1.25rem;
 }
 
-/* On the home page a curly brace stands on each side of the words in place
-   of the line. The braces are as tall as the words and hug them. */
+/* On the home page the braces round the list stand in for the lines. */
 .cert-list .cert-entry {
-    position: relative;
-    max-width: 100%;
-    padding: 0 1.05rem;
+    padding-left: 0;
     border-left: 0;
 }
 
@@ -29,21 +67,6 @@
     font-size: 1.125rem;
 }
 
-.cert-brace {
-    top: 0;
-    width: 10px;
-    height: 100%;
-    color: var(--accent-bright);
-}
-
-.cert-brace-left {
-    left: 0;
-}
-
-.cert-brace-right {
-    right: 0;
-    transform: scaleX(-1);
-}
 
 /* Smaller than a write-up's title, so each fits its column on one line
    where there is room. */
