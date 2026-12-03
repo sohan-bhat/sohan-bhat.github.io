@@ -1,18 +1,52 @@
-/* One under the next, in the column under the photo. */
+/* One under the next, in the column under the photo, each as wide as its
+   own words. */
 .cert-list {
     list-style: none;
     display: grid;
+    justify-items: start;
     gap: 20px;
 }
 
-/* The same marked entry as a write-up. */
+/* A certificate's words with an orange line at their left, as in the Honors
+   page's gallery. */
 .cert-entry {
     border-left: 2px solid var(--accent-bright);
     padding-left: 1.25rem;
 }
 
-/* Smaller than a write-up's title, so each fits the column on one line.
-   19px is the most the longest one on the home page has room for. */
+/* On the home page a curly brace stands on each side of the words in place
+   of the line. The braces are as tall as the words and hug them. */
+.cert-list .cert-entry {
+    position: relative;
+    max-width: 100%;
+    padding: 0 1.05rem;
+    border-left: 0;
+}
+
+/* With a brace on each side, 18px is the most the longest title has room
+   for on one line in the column under the photo. */
+.cert-list .cert-title {
+    font-size: 1.125rem;
+}
+
+.cert-brace {
+    top: 0;
+    width: 10px;
+    height: 100%;
+    color: var(--accent-bright);
+}
+
+.cert-brace-left {
+    left: 0;
+}
+
+.cert-brace-right {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+/* Smaller than a write-up's title, so each fits its column on one line
+   where there is room. */
 .cert-title {
     font-family: var(--font-display);
     font-size: 1.1875rem;

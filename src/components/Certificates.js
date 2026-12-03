@@ -56,10 +56,21 @@ const Words = ({ certificate: c, short, Title }) => (
     </>
 );
 
-// One certificate as a compact row, as on the home page.
+// A curly brace, drawn. It stretches to the height of whatever holds it
+// and its line keeps one thickness. `side` is left or right.
+const Brace = ({ side }) => (
+    <svg className={`arrow cert-brace cert-brace-${side}`} viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path vectorEffect="non-scaling-stroke" d="M9 1C4 1 5.5 8 5.5 16V40C5.5 46 4.5 49 1 50 4.5 51 5.5 54 5.5 60V84C5.5 92 4 99 9 99" />
+    </svg>
+);
+
+// One certificate as a compact row, as on the home page, with a curly brace
+// on each side of its words.
 export const Certificate = ({ certificate, short, Title = 'h3' }) => (
     <li className="cert-entry">
+        <Brace side="left" />
         <Words certificate={certificate} short={short} Title={Title} />
+        <Brace side="right" />
     </li>
 );
 
