@@ -8,8 +8,8 @@ import '../styles/Robotics.css';
 // same tiles Projects uses, a picture and a title each. A tile's link
 // slides up when it is pointed at or tapped. The See more link at the
 // end of the heading's row opens the Robotics page, which has everything.
-// Beside the heading, in gray, is my role on the team, after a short orange
-// dash on a wide screen.
+// Beside the heading, in gray, is my role on the team, after a thin gray
+// slash on a wide screen.
 const top = builds.filter((build) => build.top);
 const idOf = (build) => build.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
