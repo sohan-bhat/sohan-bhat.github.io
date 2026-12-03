@@ -137,7 +137,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         --line: #d2c9b7;
         --edge: #a89c87;
         --accent: #b03c02;
-        --accent-bright: #d4500b;
+        --accent-bright: #c35b1f;
         --good: #356a3f;
         --bad: #9c3528;
         --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;

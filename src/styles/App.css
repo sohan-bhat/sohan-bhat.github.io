@@ -46,12 +46,13 @@
     /* Two oranges of one hue. --accent is for small words, the links: the
        most colourful orange that small text can be on this paper, 4.7:1 on
        --bg. An orange any lighter is hard to read at that size, and any
-       darker turns to brown. --accent-bright is the truer orange, 3.3:1 on
-       --bg, which is enough for large bold words and for anything drawn:
+       darker turns to brown. --accent-bright is a lighter burnt orange,
+       3.4:1 on --bg and kept well short of loud, which is enough for large
+       bold words and for anything drawn:
        a title that is pointed at, an icon that is pointed at, the lines
        beside write-ups and certificates, the arrows and the dash. */
     --accent: #b03c02;
-    --accent-bright: #d4500b;
+    --accent-bright: #c35b1f;
     /* A classic link blue, darkened for the paper; 5.5:1 on --bg. */
     --blue: #2b55ad;
     /* Two faces. Regular text is Figtree, a light geometric face with open
