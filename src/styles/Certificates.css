@@ -7,7 +7,7 @@
 
 /* The same marked entry as a write-up. */
 .cert-entry {
-    border-left: 2px solid var(--accent);
+    border-left: 2px solid var(--accent-bright);
     padding-left: 1.25rem;
 }
 
@@ -127,5 +127,5 @@
 
 .cert-pdf:hover,
 .cert-pdf:focus-visible {
-    color: var(--accent);
+    color: var(--accent-bright);
 }

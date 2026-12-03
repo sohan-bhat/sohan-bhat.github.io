@@ -136,7 +136,8 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         --ink-soft: #62594d;
         --line: #d2c9b7;
         --edge: #a89c87;
-        --accent: #a4441c;
+        --accent: #b03c02;
+        --accent-bright: #d4500b;
         --good: #356a3f;
         --bad: #9c3528;
         --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -167,7 +168,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         overflow-wrap: break-word;
       }
       ::selection {
-        background: rgb(164 68 28 / 0.18);
+        background: rgb(176 60 2 / 0.18);
       }
       /* The site's scrollbar, from src/styles/App.css: a square thumb with a
          hairline edge on a finely hatched track. Firefox, which has no such
@@ -317,7 +318,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
       article a {
         color: var(--accent);
         text-decoration: underline wavy;
-        text-decoration-color: rgb(164 68 28 / 0.5);
+        text-decoration-color: rgb(176 60 2 / 0.5);
         text-decoration-thickness: 1px;
         text-underline-offset: 5px;
         transition: text-decoration-color 150ms ease;
@@ -436,7 +437,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         color: var(--ink);
       }
       .demo-tabs button[aria-selected='true'] {
-        box-shadow: inset 0 -2px 0 var(--accent);
+        box-shadow: inset 0 -2px 0 var(--accent-bright);
         color: var(--ink);
       }
       .demo-tabs button:focus-visible {
@@ -476,7 +477,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
       }
       .demo .run {
         fill: none;
-        stroke: var(--accent);
+        stroke: var(--accent-bright);
         stroke-width: 2;
         stroke-linejoin: round;
         stroke-linecap: round;

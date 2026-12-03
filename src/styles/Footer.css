@@ -52,7 +52,7 @@
 
 .footer-icon:hover,
 .footer-icon:focus-visible {
-    color: var(--accent);
+    color: var(--accent-bright);
 }
 
 /* Closer together on phones, so the email, the CV and the icons stay on

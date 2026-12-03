@@ -90,7 +90,7 @@
 
 .social-link:hover,
 .social-link:focus-visible {
-    color: var(--accent);
+    color: var(--accent-bright);
 }
 
 .social-email {

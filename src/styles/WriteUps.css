@@ -36,7 +36,7 @@
     bottom: 0;
     left: -1.25rem;
     width: 2px;
-    background: var(--accent);
+    background: var(--accent-bright);
 }
 
 /* The main result, small and gray so it stays on one line. Its row starts
@@ -57,5 +57,5 @@
     left: -1.25rem;
     width: 2.8125rem;
     height: 1.8125rem;
-    color: var(--accent);
+    color: var(--accent-bright);
 }
