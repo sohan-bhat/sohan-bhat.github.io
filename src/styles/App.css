@@ -24,8 +24,8 @@
    - No all-caps headings, and no italics except in quotes.
    - Three kinds of link, loudest first. The CV button. Text links, orange
      with the wavy underline. Titles that open a page, which keep the ink
-     and carry a thin straight underline, and take the orange wave when
-     pointed at. Icons get a hover and a focus state instead.
+     and carry a thin soft underline, and turn orange when pointed at.
+     Icons get a hover and a focus state instead.
    - Motion is small and calm (see MOTION below): colours fade, whatever is
      pressed gives a little and springs back a hair past where it rests,
      and pages cross-fade.
@@ -203,65 +203,36 @@ section {
 
 /* Titles that open a page: the Write-ups heading on the home page, which
    has no View all link beside it, and a write-up's title. They keep the ink
-   and carry a thin straight underline, so they read as links but sit
-   below the orange text links. Pointed at, the orange wave draws in from
-   the left as the straight line draws back to the right, so the line turns
-   into the wave along its length.
-
-   The lines are three backgrounds under the words, top one first: the
-   straight line, a strip of paper, and the wave. The first two start at
-   full width and shrink toward the right, which uncovers the wave. A title
-   on two lines is one strip, so the wave runs along the first line and
-   then the second. --line-up and --wave-up lift them from the bottom of the
-   words' box to 5px under the baseline, where an underline sits. */
+   and carry a thin, soft underline that steps round the tails of letters,
+   so they read as links but sit below the orange text links. Pointed at,
+   the words and the line turn orange, and nothing moves. */
 .section-title a,
 .write-up-title a,
 .show-title a {
-    --line-up: 3px;
-    --wave-up: 1px;
     color: inherit;
-    text-decoration: none;
-    background-image:
-        linear-gradient(rgb(38 33 27 / 0.3), rgb(38 33 27 / 0.3)),
-        linear-gradient(var(--bg), var(--bg)),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M0 2.5 Q2 0 4 2.5 T8 2.5' fill='none' stroke='%23a4441c' stroke-width='1'/%3E%3C/svg%3E");
-    background-repeat: no-repeat, no-repeat, repeat-x;
-    background-position:
-        100% calc(100% - var(--line-up)),
-        100% calc(100% - var(--wave-up)),
-        0 calc(100% - var(--wave-up));
-    background-size: 100% 1px, 100% 5px, 8px 5px;
-    transition: opacity var(--fade) ease;
-}
-
-.section-title a {
-    --line-up: 4px;
-    --wave-up: 2px;
+    text-decoration: underline;
+    text-decoration-color: rgb(38 33 27 / 0.3);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition:
+        color var(--fade) ease,
+        text-decoration-color var(--fade) ease,
+        opacity var(--fade) ease;
 }
 
 .section-title a:focus-visible,
 .write-up-title a:focus-visible,
 .show-title a:focus-visible {
-    background-size: 0% 1px, 0% 5px, 8px 5px;
+    color: var(--accent);
+    text-decoration-color: currentColor;
 }
 
 @media (hover: hover) and (pointer: fine) {
     .section-title a:hover,
     .write-up-title a:hover,
     .show-title a:hover {
-        background-size: 0% 1px, 0% 5px, 8px 5px;
-    }
-}
-
-/* The wave takes a little over half a second to draw, at an even pace that
-   eases at both ends. */
-@media (prefers-reduced-motion: no-preference) {
-    .section-title a,
-    .write-up-title a,
-    .show-title a {
-        transition:
-            background-size 0.55s cubic-bezier(0.4, 0, 0.2, 1),
-            opacity var(--fade) ease;
+        color: var(--accent);
+        text-decoration-color: currentColor;
     }
 }
 
@@ -271,9 +242,8 @@ section {
    Transitions explainer), with the one thing the site adds: a tiny bounce.
 
    - Pointing at a thing changes its colour and nothing else, over --fade.
-     Nothing lifts or grows under the pointer. Two small things move: the
-     arrow inside View all, and the wave that draws in under a title that
-     is a link (see above).
+     Nothing lifts or grows under the pointer. One small thing moves: the
+     arrow inside View all.
    - Pressing a button, an icon or a tile pushes it in by about 2px over
      --press: a tenth of an icon's size, 1.5% of a tile's, 3px for the CV
      button. Let go, it comes back on --spring, a hair past where it rests,
@@ -286,8 +256,8 @@ section {
      is about to open are loaded ahead (see the speculation rules in
      public/index.html), so the fade starts at once.
 
-   Colour fades are for everyone. The size changes, the drawing wave and the
-   page fade are only for visitors who have not asked for reduced motion. */
+   Colour fades are for everyone. The size changes and the page fade are
+   only for visitors who have not asked for reduced motion. */
 .toolbar-home,
 .social-link,
 .footer-icon,
