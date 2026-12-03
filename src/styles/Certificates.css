@@ -7,13 +7,37 @@
 
 /* The home page's list with one curly brace on each side of all of it. The
    three sit in a row that is as wide as the widest certificate's words, so
-   the braces hug the list, and each brace is as tall as the list. */
+   the braces follow the list, and each brace is as tall as the list.
+   --brace-gap is the space between a brace and the words, about half the
+   size of a title. */
 .cert-braced {
+    --brace-gap: 0.7rem;
+    --brace-wide: 12px;
     display: grid;
     grid-template-columns: auto minmax(0, auto) auto;
-    column-gap: 0.3rem;
+    column-gap: var(--brace-gap);
     width: fit-content;
     max-width: 100%;
+}
+
+/* In the column under the photo the left brace hangs outside the column,
+   in the space between the page's two columns. That leaves the column's
+   whole width to the words, which then start under the heading's first
+   letter, and the right brace still ends inside the column. On a phone the
+   list has the full width, so both braces stay inside. */
+@media (min-width: 601px) {
+    .cert-braced {
+        margin-left: calc(0px - var(--brace-wide) - var(--brace-gap));
+        max-width: calc(100% + var(--brace-wide) + var(--brace-gap));
+    }
+}
+
+/* The smallest phones have just enough width for the longest title on one
+   line if the braces stand a little closer. */
+@media (max-width: 330px) {
+    .cert-braced {
+        --brace-gap: 0.35rem;
+    }
 }
 
 /* A brace (see Brace in Certificates.js): its three drawn pieces in a
@@ -22,7 +46,7 @@
 .brace {
     display: flex;
     flex-direction: column;
-    width: 12px;
+    width: var(--brace-wide, 12px);
     color: var(--ink-soft);
 }
 
