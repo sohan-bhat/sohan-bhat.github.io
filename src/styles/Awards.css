@@ -117,10 +117,23 @@
     background: var(--sand);
 }
 
-/* On a wide screen the certificates start a little closer under the
-   awards than two parts of a page usually sit. */
+/* A contest outside robotics: its heading row, then its awards' rows, as
+   wide as the robotics awards' column. */
+.contest .awards-head {
+    margin-bottom: 0.9rem;
+}
+
 @media (min-width: 701px) {
-    .page .awards + .page-group {
+    .contest .award-list {
+        max-width: calc(100% - var(--side) - 3rem);
+    }
+}
+
+/* On a wide screen the part after the awards, and the part after a
+   contest, start a little closer than two parts of a page usually sit. */
+@media (min-width: 701px) {
+    .page .awards + .page-group,
+    .page .contest + .page-group {
         margin-top: 1.5rem;
     }
 }

@@ -31,4 +31,17 @@ const seasons = [
     },
 ];
 
+// Contests outside robotics, newest first. Each is the contest's name, the
+// year, a link to what was entered, and one row for each award: its name,
+// then a few words on how far that went. The count of teams is the
+// contest's own: 2,128 teams were named Global Nominees in 2026.
+export const contests = [
+    {
+        name: 'NASA Space Apps',
+        year: 2026,
+        entry: { name: 'hullo', href: 'https://sayhullo.netlify.app/' },
+        awards: [{ name: 'Global Nominee', reach: 'Top 9% of 22,000+ teams' }],
+    },
+];
+
 export default seasons;

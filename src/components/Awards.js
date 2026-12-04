@@ -1,5 +1,5 @@
 import React from 'react';
-import seasons, { team } from '../data/awards';
+import seasons, { team, contests } from '../data/awards';
 import '../styles/Awards.css';
 
 // Awards on the Honors page: the team's awards season by season, newest
@@ -68,5 +68,32 @@ const Awards = () => (
         </div>
     </section>
 );
+
+// Contests outside robotics, each under its own heading: the year and a
+// link to what was entered beside the heading, then one row for each award
+// in the same form as a robotics award's row. The list is `contests` in
+// src/data/awards.js.
+export const Contests = () =>
+    contests.map((contest) => (
+        <section className="page-group contest" key={`${contest.name} ${contest.year}`}>
+            <div className="awards-head">
+                <h2 className="section-title">{contest.name}</h2>
+                <p className="awards-team">
+                    <span>{contest.year}</span>
+                    <a className="text-link" href={contest.entry.href} target="_blank" rel="noreferrer" aria-label={`${contest.entry.name}, the project entered in ${contest.name}`}>
+                        {contest.entry.name}
+                    </a>
+                </p>
+            </div>
+            <ul className="award-list">
+                {contest.awards.map((award) => (
+                    <li key={award.name}>
+                        <span className="award-name">{award.name}</span>
+                        <span className="award-event">{award.reach}</span>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    ));
 
 export default Awards;
