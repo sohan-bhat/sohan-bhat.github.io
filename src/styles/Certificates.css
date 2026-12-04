@@ -5,73 +5,6 @@
     gap: 20px;
 }
 
-/* The home page's list with one curly brace on each side of all of it. The
-   three sit in a row that is as wide as the widest certificate's words, so
-   the braces follow the list, and each brace is as tall as the list.
-   --brace-gap is the space between a brace and the words, about half the
-   size of a title. */
-.cert-braced {
-    --brace-gap: 0.7rem;
-    --brace-wide: 12px;
-    display: grid;
-    grid-template-columns: auto minmax(0, auto) auto;
-    column-gap: var(--brace-gap);
-    width: fit-content;
-    max-width: 100%;
-}
-
-/* In the column under the photo the left brace hangs outside the column,
-   in the space between the page's two columns. That leaves the column's
-   whole width to the words, which then start under the heading's first
-   letter, and the right brace still ends inside the column. On a phone the
-   list has the full width, so both braces stay inside. */
-@media (min-width: 601px) {
-    .cert-braced {
-        margin-left: calc(0px - var(--brace-wide) - var(--brace-gap));
-        max-width: calc(100% + var(--brace-wide) + var(--brace-gap));
-    }
-}
-
-/* The smallest phones have just enough width for the longest title on one
-   line if the braces stand a little closer. */
-@media (max-width: 330px) {
-    .cert-braced {
-        --brace-gap: 0.35rem;
-    }
-}
-
-/* A brace (see Brace in Certificates.js): its three drawn pieces in a
-   column, with the two lines between them sharing whatever height is left.
-   The line is 2px, gray, and its ends are round. */
-.brace {
-    display: flex;
-    flex-direction: column;
-    width: var(--brace-wide, 12px);
-    color: var(--ink-soft);
-}
-
-.brace svg {
-    display: block;
-    flex: none;
-    overflow: visible;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.brace i {
-    flex: 1;
-    width: 2px;
-    margin-left: 5px;
-    background: currentColor;
-}
-
-.brace-right {
-    transform: scaleX(-1);
-}
-
 /* A certificate's words with an orange line at their left, as in the Honors
    page's gallery. */
 .cert-entry {
@@ -79,14 +12,14 @@
     padding-left: 1.25rem;
 }
 
-/* On the home page the braces round the list stand in for the lines. */
+/* On the home page the list has nothing at its sides, no line and no
+   brace, so each certificate's words start under the heading. */
 .cert-list .cert-entry {
     padding-left: 0;
     border-left: 0;
 }
 
-/* With a brace on each side, 18px is the most the longest title has room
-   for on one line in the column under the photo. */
+/* The home page's titles are 18px, a little under the gallery's. */
 .cert-list .cert-title {
     font-size: 1.125rem;
 }
