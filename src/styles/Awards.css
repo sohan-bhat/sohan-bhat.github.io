@@ -117,16 +117,59 @@
     background: var(--sand);
 }
 
-/* A contest outside robotics: its heading row, then its awards' rows, as
-   wide as the robotics awards' column. */
+/* A contest outside robotics: its heading row, then a row for each award.
+   The award's name is on a raised blue tag, the CV button's blue face and
+   dark edge, a little larger. A tag is not pressed, so nothing about it
+   changes when pointed at. How far the award went is beside the tag at a
+   title's size, its first words bold and dark and the rest gray. Where the
+   two do not fit on one line, the words go under the tag. */
 .contest .awards-head {
-    margin-bottom: 0.9rem;
+    margin-bottom: 1.15rem;
 }
 
-@media (min-width: 701px) {
-    .contest .award-list {
-        max-width: calc(100% - var(--side) - 3rem);
-    }
+.contest-awards {
+    list-style: none;
+    display: grid;
+    row-gap: 1.25rem;
+}
+
+.contest-awards li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.1rem 1.5rem;
+}
+
+.contest-tag {
+    --push: 4px;
+    display: inline-flex;
+    align-items: center;
+    /* 42px tall, with its blue face centred on the row's line; the edge
+       hangs below and to the right without moving it. */
+    height: 42px;
+    padding: 0 1rem;
+    border: 1px solid #1c3a7e;
+    border-radius: var(--radius);
+    background: var(--blue);
+    box-shadow: var(--push) var(--push) 0 #1c3a7e;
+    color: var(--bg);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.contest-reach {
+    font-size: var(--size-title);
+    line-height: 1.3;
+    color: var(--ink-soft);
+}
+
+.contest-reach strong {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--ink);
 }
 
 /* On a wide screen the part after the awards, and the part after a

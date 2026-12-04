@@ -70,9 +70,10 @@ const Awards = () => (
 );
 
 // Contests outside robotics, each under its own heading: the year and a
-// link to what was entered beside the heading, then one row for each award
-// in the same form as a robotics award's row. The list is `contests` in
-// src/data/awards.js.
+// link to what was entered beside the heading, then one row for each
+// award. The award's name is on a raised blue tag, the look of the CV
+// button in the intro, and how far that went is beside it, its first words
+// bold. The list is `contests` in src/data/awards.js.
 export const Contests = () =>
     contests.map((contest) => (
         <section className="page-group contest" key={`${contest.name} ${contest.year}`}>
@@ -85,11 +86,13 @@ export const Contests = () =>
                     </a>
                 </p>
             </div>
-            <ul className="award-list">
+            <ul className="contest-awards">
                 {contest.awards.map((award) => (
                     <li key={award.name}>
-                        <span className="award-name">{award.name}</span>
-                        <span className="award-event">{award.reach}</span>
+                        <span className="contest-tag">{award.name}</span>
+                        <span className="contest-reach">
+                            <strong>{award.top}</strong> {award.of}
+                        </span>
                     </li>
                 ))}
             </ul>
