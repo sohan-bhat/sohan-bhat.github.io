@@ -32,16 +32,25 @@ const seasons = [
 ];
 
 // Contests outside robotics, newest first. Each is the contest's name, the
-// year, a link to what was entered, and one row for each award: its name,
-// then how far that went, as the few words to show in bold (`top`) and
-// the words after them (`of`). The count of teams is the contest's own:
-// 2,128 teams were named Global Nominees in 2026.
+// year, a link to what was entered, the challenge entered, and how far the
+// entry went, as the few words to show in bold (`top`) and the words after
+// them (`of`). The count of teams is the contest's own: 2,128 teams were
+// named Global Nominees in 2026. `certificate` is the picture of my
+// certificate, public/imgs/<image>-540.webp and -1056.webp.
 export const contests = [
     {
         name: 'NASA Space Apps',
         year: 2026,
         entry: { name: 'hullo', href: 'https://sayhullo.netlify.app/' },
-        awards: [{ name: 'Global Nominee', top: 'Top 9%', of: 'of 22,000+ teams' }],
+        top: 'Top 9%',
+        of: 'of 22,000+ teams',
+        challenge: 'Abandoned but not Forgotten',
+        certificate: {
+            image: 'nasa-space-apps-2026',
+            width: 1056,
+            height: 816,
+            alt: 'Certificate from the 2026 NASA Space Apps Challenge, made out to Sohan Bhat',
+        },
     },
 ];
 

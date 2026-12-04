@@ -117,47 +117,35 @@
     background: var(--sand);
 }
 
-/* A contest outside robotics: its heading row, then a row for each award.
-   The award's name is on a raised blue tag, the CV button's blue face and
-   dark edge, a little larger. A tag is not pressed, so nothing about it
-   changes when pointed at. How far the award went is beside the tag at a
-   title's size, its first words bold and dark and the rest gray. Where the
-   two do not fit on one line, the words go under the tag. */
+/* A contest outside robotics, in the page's two columns: its words on the
+   left and my certificate in the right column, the two starting level.
+   The words are the heading row, then the contest's own tag with how far
+   the entry went beside it at a title's size, its first words bold and
+   dark and the rest gray, then a row in the form of a robotics award's.
+   Where the tag and its words do not fit on one line, the words go under
+   the tag. */
+.contest {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--side);
+    column-gap: 3rem;
+    align-items: start;
+}
+
 .contest .awards-head {
     margin-bottom: 1.15rem;
 }
 
-.contest-awards {
-    list-style: none;
-    display: grid;
-    row-gap: 1.25rem;
-}
-
-.contest-awards li {
+.contest-award {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1.1rem 1.5rem;
+    gap: 0.8rem 1.4rem;
+    margin-bottom: 1.5rem;
 }
 
-.contest-tag {
-    --push: 4px;
-    display: inline-flex;
-    align-items: center;
-    /* 42px tall, with its blue face centred on the row's line; the edge
-       hangs below and to the right without moving it. */
-    height: 42px;
-    padding: 0 1rem;
-    border: 1px solid #1c3a7e;
-    border-radius: var(--radius);
-    background: var(--blue);
-    box-shadow: var(--push) var(--push) 0 #1c3a7e;
-    color: var(--bg);
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.5;
-    white-space: nowrap;
+.nominee-tag,
+.nominee-tag svg {
+    display: block;
 }
 
 .contest-reach {
@@ -172,11 +160,39 @@
     color: var(--ink);
 }
 
-/* On a wide screen the part after the awards, and the part after a
-   contest, start a little closer than two parts of a page usually sit. */
+/* The certificate, with the tiles' edge and corner. Beside the words, its
+   top edge is level with the top of the heading's capital letters. */
+.contest-certificate {
+    display: block;
+}
+
 @media (min-width: 701px) {
-    .page .awards + .page-group,
-    .page .contest + .page-group {
+    .contest-certificate {
+        margin-top: calc(var(--size-heading) * (1.6 - var(--cap-display)) / 2);
+    }
+}
+
+.contest-certificate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--sand);
+}
+
+@media (max-width: 700px) {
+    .contest {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 2.5rem;
+    }
+}
+
+/* On a wide screen the part after a contest, and the part after the
+   awards, start a little closer than two parts of a page usually sit. */
+@media (min-width: 701px) {
+    .page .contest + .page-group,
+    .page .awards + .page-group {
         margin-top: 1.5rem;
     }
 }

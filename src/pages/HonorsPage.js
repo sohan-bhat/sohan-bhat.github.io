@@ -6,8 +6,8 @@ import { CertificateShot } from '../components/Certificates';
 import certificates from '../data/certificates';
 import '../styles/Pages.css';
 
-// The Honors page: the team's awards, then other contests, then every
-// certificate, newest first, as a compact gallery of pictures with each
+// The Honors page: contests outside robotics, then the team's awards, then
+// every certificate, newest first, as a compact gallery of pictures with each
 // one's words under it.
 // The page's own heading is read out and indexed but not shown, since the
 // toolbar already says Honors.
@@ -17,8 +17,8 @@ const HonorsPage = () => (
         <main className="page">
             <div className="container">
                 <h1 className="visually-hidden">Honors</h1>
-                <Awards />
                 <Contests />
+                <Awards />
                 <section className="page-group" id="certificates">
                     <h2 className="section-title">Certificates</h2>
                     <ul className="cert-gallery">

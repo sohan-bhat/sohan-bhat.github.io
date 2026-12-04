@@ -1,5 +1,6 @@
 import React from 'react';
 import seasons, { team, contests } from '../data/awards';
+import NomineeTag from './NomineeTag';
 import '../styles/Awards.css';
 
 // Awards on the Honors page: the team's awards season by season, newest
@@ -61,7 +62,6 @@ const Awards = () => (
                 sizes="(max-width: 700px) calc(100vw - 3rem), 270px"
                 width="1080"
                 height="1020"
-                fetchPriority="high"
                 alt="Team 2714’s 2026 robot on the REBUILT field"
                 decoding="async"
             />
@@ -69,33 +69,50 @@ const Awards = () => (
     </section>
 );
 
-// Contests outside robotics, each under its own heading: the year and a
-// link to what was entered beside the heading, then one row for each
-// award. The award's name is on a raised blue tag, the look of the CV
-// button in the intro, and how far that went is beside it, its first words
-// bold. The list is `contests` in src/data/awards.js.
+// Contests outside robotics, at the top of the Honors page. On the left,
+// the contest's name with the year and a link to what was entered beside
+// it, then the contest's own Global Nominee tag with how far the entry went
+// beside it, its first words bold, then a row for the challenge entered. In
+// the right column, my certificate, which opens at full size. The list is
+// `contests` in src/data/awards.js.
 export const Contests = () =>
     contests.map((contest) => (
         <section className="page-group contest" key={`${contest.name} ${contest.year}`}>
-            <div className="awards-head">
-                <h2 className="section-title">{contest.name}</h2>
-                <p className="awards-team">
-                    <span>{contest.year}</span>
-                    <a className="text-link" href={contest.entry.href} target="_blank" rel="noreferrer" aria-label={`${contest.entry.name}, the project entered in ${contest.name}`}>
-                        {contest.entry.name}
-                    </a>
+            <div>
+                <div className="awards-head">
+                    <h2 className="section-title">{contest.name}</h2>
+                    <p className="awards-team">
+                        <span>{contest.year}</span>
+                        <a className="text-link" href={contest.entry.href} target="_blank" rel="noreferrer" aria-label={`${contest.entry.name}, the project entered in ${contest.name}`}>
+                            {contest.entry.name}
+                        </a>
+                    </p>
+                </div>
+                <p className="contest-award">
+                    <NomineeTag />
+                    <span className="contest-reach">
+                        <strong>{contest.top}</strong> {contest.of}
+                    </span>
                 </p>
-            </div>
-            <ul className="contest-awards">
-                {contest.awards.map((award) => (
-                    <li key={award.name}>
-                        <span className="contest-tag">{award.name}</span>
-                        <span className="contest-reach">
-                            <strong>{award.top}</strong> {award.of}
-                        </span>
+                <ul className="award-list">
+                    <li>
+                        <span className="award-name">{contest.challenge}</span>
+                        <span className="award-event">Challenge</span>
                     </li>
-                ))}
-            </ul>
+                </ul>
+            </div>
+            <a className="contest-certificate" href={`/imgs/${contest.certificate.image}-1056.webp`} target="_blank" rel="noreferrer" aria-label={`Open my ${contest.year} ${contest.name} certificate at full size`}>
+                <img
+                    src={`/imgs/${contest.certificate.image}-540.webp`}
+                    srcSet={`/imgs/${contest.certificate.image}-540.webp 540w, /imgs/${contest.certificate.image}-1056.webp 1056w`}
+                    sizes="(max-width: 700px) calc(100vw - 3rem), 270px"
+                    width={contest.certificate.width}
+                    height={contest.certificate.height}
+                    fetchPriority="high"
+                    alt={contest.certificate.alt}
+                    decoding="async"
+                />
+            </a>
         </section>
     ));
 
