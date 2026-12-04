@@ -63,6 +63,40 @@
     margin-bottom: 1.75rem;
 }
 
+/* My top honor, between the line about me and the links: the contest's own
+   tag, 30px tall, with the contest and year beside it in small gray words.
+   The two are one link to the Honors page, and the words turn orange when
+   the link is pointed at. */
+.hero-honor {
+    margin: -0.35rem 0 1.75rem;
+}
+
+.hero-honor a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.85rem;
+    font-size: var(--size-small);
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color var(--fade) ease;
+}
+
+.hero-honor .nominee-tag svg {
+    width: auto;
+    height: 30px;
+}
+
+.hero-honor a:focus-visible {
+    color: var(--accent-bright);
+}
+
+@media (hover: hover) {
+    .hero-honor a:hover {
+        color: var(--accent-bright);
+    }
+}
+
 /* The email, the three icons and the CV button: everything centred on one
    line, with the same 32px between each. */
 .social-links {
@@ -218,6 +252,17 @@
 
     .header ~ .footer {
         order: 5;
+    }
+
+    /* The honor's tag and words a little smaller, so the two share a line
+       on all but the narrowest phones. */
+    .hero-honor a {
+        gap: 0.35rem 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .hero-honor .nominee-tag svg {
+        height: 26px;
     }
 
     /* Tighter, and still equal, so the email, the icons and the CV button

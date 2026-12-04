@@ -1,8 +1,11 @@
 import React from 'react';
 import { FaGithub, FaXTwitter, FaInstagram } from 'react-icons/fa6';
+import NomineeTag from './NomineeTag';
 import '../styles/Header.css';
 
-// The intro: the name, a line about me and the links, beside my photo.
+// The intro: the name, a line about me, my top honor and the links, beside
+// my photo. The honor is one link to the Honors page: NASA Space Apps' own
+// Global Nominee tag with the contest and year beside it.
 // Write-ups and Certificates follow it in src/pages/Home.js.
 const Header = () => (
     <header className="header" id="intro">
@@ -12,6 +15,13 @@ const Header = () => (
                 <p className="subtitle">
                     I'm 15 and a sophomore in Frisco, Texas. I build neural networks,
                     web apps, and robots.
+                </p>
+
+                <p className="hero-honor">
+                    <a href="/honors/">
+                        <NomineeTag />{' '}
+                        <span>NASA Space Apps 2026</span>
+                    </a>
                 </p>
 
                 <div className="social-links">
