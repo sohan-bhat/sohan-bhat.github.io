@@ -19,6 +19,10 @@ export const picture = (p, sizes) => ({
     alt: p.alt,
 });
 
+// A project's video, for the player in Video.js: the file in public/videos,
+// its length, and the colour of the bars above and under it.
+export const clip = (p) => p.video && { src: `/videos/${p.video.file}.mp4`, seconds: p.video.seconds, bars: p.video.bars };
+
 // The one line about a project, then who it was built with, each as @name.
 export const ProjectLine = ({ project, className }) => (
     <p className={className}>
