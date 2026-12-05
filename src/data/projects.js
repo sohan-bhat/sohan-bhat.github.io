@@ -5,11 +5,34 @@
 // hardware. A project can be in more than one.
 // `image` names the card-<image>-560 and -1120 screenshots in public/imgs: an
 // overview of the project's site, 16:10.
+// `video` is a project's demo, played in place of its picture when the
+// picture is clicked: `file` names public/videos/<file>.mp4, `seconds` is its
+// length, and `bars` is the colour above and under it where its own edges
+// are one colour (dark by default). Its `Video` link still opens YouTube.
 // `team` lists the people a project was built with; each is credited as
 // @name, linked to their profile.
 // `retired` marks a project that is no longer kept up. `icon` is its site's
 // logo, not shown on the page at the moment.
 const projects = [
+    {
+        id: 'agent-ctx',
+        best: 4,
+        groups: ['tools'],
+        kind: 'Developer tool',
+        title: 'agent-ctx',
+        date: '2026-11-24',
+        line: 'Universal memory shared by agents locally',
+        stack: ['TypeScript', 'MCP', 'SQLite'],
+        links: [
+            { label: 'Site', url: 'https://sohanbhat.me/agent-ctx/' },
+            { label: 'Code', url: 'https://github.com/sohan-bhat/agent-ctx' },
+            { label: 'Video', url: 'https://youtu.be/SrJ5jcL_8jI' },
+        ],
+        video: { file: 'agent-ctx', seconds: 93, bars: '#121212' },
+        image: 'agent-ctx',
+        icon: '/imgs/icons/agent-ctx.svg',
+        alt: 'agent-ctx’s site, its name above a one-line setup command and a drawing of three agents sharing one memory.',
+    },
     {
         id: 'hullo',
         groups: ['apps'],
@@ -58,13 +81,13 @@ const projects = [
             { label: 'Code', url: 'https://github.com/sohan-bhat/wobbl' },
             { label: 'Video', url: 'https://www.youtube.com/watch?v=RtCNKbhABqE' },
         ],
+        video: { file: 'wobbl', seconds: 54, bars: '#0b0d10' },
         image: 'wobbl',
         icon: '/imgs/icons/wobbl.svg',
         alt: 'Wobbl’s site, with a 3D bracket colored by stress beside the headline.',
     },
     {
         id: 'oopsy',
-        best: 4,
         groups: ['tools'],
         kind: 'CLI tool',
         title: 'oopsy',
@@ -76,6 +99,7 @@ const projects = [
             { label: 'Code', url: 'https://github.com/sohan-bhat/oopsy' },
             { label: 'Video', url: 'https://youtu.be/Krh9cU08rIg' },
         ],
+        video: { file: 'oopsy', seconds: 36 },
         image: 'oopsy',
         icon: '/imgs/icons/oopsy.svg',
         alt: 'Oopsy’s site, “Undo for rm -rf,” beside a terminal you can try in the browser.',
@@ -93,6 +117,7 @@ const projects = [
             { label: 'Code', url: 'https://github.com/sohan-bhat/taro' },
             { label: 'Video', url: 'https://youtu.be/8_FzNl4uwyY' },
         ],
+        video: { file: 'taro', seconds: 46 },
         image: 'taro',
         icon: '/imgs/icons/taro.svg',
         alt: 'Taro’s site, which says “Meeting follow-ups get lost. Taro does them before you hang up.”',
