@@ -28,9 +28,12 @@
     opacity: 1;
 }
 
-/* The play mark: a paper circle with an ink edge, in the middle of what
-   the strip leaves of the picture. It shows when the picture is pointed
-   at, while the video loads, and while it is paused. */
+/* The play mark: a paper circle with an ink edge. It shows when the picture
+   is pointed at, while the video loads, and while it is paused. It never
+   moves: it only fades, quickly. Before the video has shown a frame it
+   stands in the middle of what the strip leaves of the picture when the
+   strip is up, and after that in the middle of the picture. The change
+   between the two happens while the video plays and the mark is unseen. */
 .video-play {
     position: absolute;
     inset: 0;
@@ -38,9 +41,19 @@
     place-items: center;
     opacity: 0;
     pointer-events: none;
+    transition: opacity 120ms ease-out;
+}
+
+.video-frame:not(.is-shown) .video-play {
+    bottom: var(--bar, 0px);
+}
+
+/* When the video shows, the mark fades out where it is and only then takes
+   its new place. */
+.video-frame.is-shown .video-play {
     transition:
-        opacity var(--fade) ease,
-        bottom var(--slide, 0.3s) var(--glide, ease-out);
+        opacity 120ms ease-out,
+        bottom 0s linear 120ms;
 }
 
 .video-mark {
@@ -60,23 +73,19 @@
     opacity: 1;
 }
 
-.video-frame:not(.is-started):has(.video-bar):has(:focus-visible) .video-play,
-.card.is-open .video-frame:not(.is-started) .video-play,
-.video-frame.is-started.is-awake .video-play {
-    bottom: var(--bar, 0px);
-}
-
 @media (hover: hover) {
     .video-frame:hover .video-play {
         opacity: 1;
     }
-
-    .video-frame:not(.is-started):has(.video-bar):hover .video-play {
-        bottom: var(--bar, 0px);
-    }
 }
 
 .video-frame.is-playing.is-shown .video-play {
+    opacity: 0;
+}
+
+/* Where the strip leaves less of the picture than the mark needs, as on
+   the narrowest tiles two across, there is no mark until the video shows. */
+.video-frame[data-tight='true']:not(.is-shown) .video-play {
     opacity: 0;
 }
 
