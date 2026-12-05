@@ -1,0 +1,416 @@
+/* A project's picture that plays the project's video in place (see
+   src/components/Video.js). The frame, the picture and the strip keep the
+   look their page gives them: a tile on the home page, a small tile on the
+   Projects page. This file adds the video, the play mark, and the controls
+   in the strip. */
+.video-frame {
+    /* The colour above and under a video that is wider than the frame. */
+    --bars: #14110e;
+}
+
+.video-shot {
+    position: relative;
+}
+
+/* The video lies over the picture and shows once it has a frame to show. */
+.video-shot video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--bars);
+    opacity: 0;
+    transition: opacity 0.25s ease-out;
+}
+
+.video-frame.is-shown video {
+    opacity: 1;
+}
+
+/* The play mark: a paper circle with an ink edge, in the middle of what
+   the strip leaves of the picture. It shows when the picture is pointed
+   at, while the video loads, and while it is paused. */
+.video-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        opacity var(--fade) ease,
+        bottom var(--slide, 0.3s) var(--glide, ease-out);
+}
+
+.video-mark {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.video-frame:has(:focus-visible) .video-play,
+.card.is-open .video-play,
+.video-frame.is-started .video-play {
+    opacity: 1;
+}
+
+.video-frame:not(.is-started):has(.video-bar):has(:focus-visible) .video-play,
+.card.is-open .video-frame:not(.is-started) .video-play,
+.video-frame.is-started.is-awake .video-play {
+    bottom: var(--bar, 0px);
+}
+
+@media (hover: hover) {
+    .video-frame:hover .video-play {
+        opacity: 1;
+    }
+
+    .video-frame:not(.is-started):has(.video-bar):hover .video-play {
+        bottom: var(--bar, 0px);
+    }
+}
+
+.video-frame.is-playing.is-shown .video-play {
+    opacity: 0;
+}
+
+.video-spin {
+    transform-origin: 8px 8px;
+    animation: video-spin 0.9s linear infinite;
+}
+
+@keyframes video-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Once the video has started, the strip no longer follows the pointer's
+   hover alone: it is up while the pointer moves or the video is paused,
+   and down while the video plays with the pointer still. */
+.video-frame.is-started:not(.is-awake) .video-bar {
+    transform: translate3d(0, calc(100% + 6px), 0);
+    visibility: hidden;
+    transition:
+        transform var(--slide, 0.3s) var(--glide, ease-out),
+        visibility 0s linear var(--slide, 0.3s);
+}
+
+.video-frame.is-started.is-awake .video-bar {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    transition:
+        transform var(--slide, 0.3s) var(--glide, ease-out),
+        visibility 0s;
+}
+
+/* A started tile is a player, so it no longer gives when pressed, and its
+   plus goes. */
+.video-frame.is-started,
+.video-frame.is-started:active {
+    transform: none;
+}
+
+.video-frame.is-started .card-hint,
+.card.is-open .video-frame .card-hint {
+    display: none;
+}
+
+/* The seek line lies along the strip's top edge: the part played is ink,
+   the rest is the colour of a tile's edge. It is easier to hit than it
+   looks, 16px tall to the pointer. */
+.video-scrub {
+    position: absolute;
+    top: -10px;
+    right: 0;
+    left: 0;
+    height: 16px;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.video-scrub:focus-visible {
+    outline-offset: 0;
+}
+
+.video-track {
+    position: absolute;
+    top: 6px;
+    right: 0;
+    left: 0;
+    height: 4px;
+    overflow: hidden;
+    background: var(--edge);
+}
+
+.video-played {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform: scaleX(var(--at, 0));
+    transform-origin: left;
+}
+
+.video-thumb {
+    position: absolute;
+    top: 2px;
+    left: calc(var(--at, 0) * 100%);
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background: var(--ink);
+    transform: scale(0);
+    transition: transform var(--fade) ease;
+}
+
+.video-scrub:hover .video-thumb,
+.video-scrub:focus-visible .video-thumb,
+.video-scrub:active .video-thumb {
+    transform: scale(1);
+}
+
+/* The time, the sound and full screen. */
+.video-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--ink-soft);
+}
+
+.video-time {
+    margin-right: 0.35rem;
+}
+
+.video-button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    font-family: inherit;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: color var(--fade) ease;
+}
+
+.video-button:focus-visible {
+    outline-offset: -2px;
+    color: var(--ink);
+}
+
+@media (hover: hover) {
+    .video-button:hover {
+        color: var(--accent-bright);
+    }
+}
+
+/* On the home page the controls stand at the end of the links' row, and
+   the links leave them room. */
+.card-about .video-controls {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.85rem;
+}
+
+.video-frame.is-started .card-links {
+    padding-right: 8.5rem;
+}
+
+/* A narrow tile has no room for a strip that tall over a playing video, so
+   there the line goes once the video has started, and the strip is one row:
+   the links and the controls. On the narrowest, the time shows without the
+   video's length. */
+.card-frame.video-frame {
+    container-type: inline-size;
+}
+
+@container (max-width: 420px) {
+    .video-frame.is-started .card-line {
+        display: none;
+    }
+
+    .video-frame.is-started .card-line + .card-links {
+        margin-top: 0;
+    }
+}
+
+@container (max-width: 300px) {
+    .card-about .video-total {
+        display: none;
+    }
+
+    .video-frame.is-started .card-links {
+        padding-right: 5.8rem;
+    }
+}
+
+/* On the Projects page the picture is small and the line and links are
+   beside it, so the strip holds the controls alone. */
+.tile-frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--sand);
+    container-type: inline-size;
+}
+
+.tile-frame .video-shot {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.tile-frame .video-shot:focus-visible {
+    outline-offset: -2px;
+}
+
+.tile-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    opacity: 0.9;
+    transition: opacity 0.2s ease-out;
+}
+
+.tile:hover .tile-frame img,
+.tile:focus-within .tile-frame img {
+    opacity: 1;
+}
+
+.tile-frame .video-mark {
+    width: 40px;
+    height: 40px;
+}
+
+.tile-bar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.15rem 0.3rem;
+    border-top: 2px solid var(--ink);
+    background: var(--bg);
+}
+
+/* Where the picture is at its smallest, the time shows without the
+   video's length, and the play mark is smaller. */
+@container (max-width: 210px) {
+    .video-total {
+        display: none;
+    }
+
+    .tile-frame .video-mark {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* On a touch screen nothing hovers, so a small play mark in the corner of
+   a Projects page picture says it plays. */
+.video-hint {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.35rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--ink);
+}
+
+@media (hover: none) {
+    .video-hint {
+        display: flex;
+    }
+
+    .video-frame.is-started .video-hint {
+        display: none;
+    }
+}
+
+/* Full screen: the frame fills the screen, black around the video, and
+   the strip stays at the foot. The pointer goes away with the strip. */
+.video-frame:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    border: 0;
+    border-radius: 0;
+    background: #000;
+    transition: none;
+}
+
+.video-frame:fullscreen .video-shot {
+    height: 100%;
+}
+
+.video-frame:fullscreen img {
+    display: none;
+}
+
+.video-frame:fullscreen video {
+    background: #000;
+}
+
+.video-frame:fullscreen.is-playing:not(.is-awake),
+.video-frame:fullscreen.is-playing:not(.is-awake) .video-shot {
+    cursor: none;
+}
+
+.video-frame:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+    border: 0;
+    border-radius: 0;
+    background: #000;
+    transition: none;
+}
+
+.video-frame:-webkit-full-screen .video-shot {
+    height: 100%;
+}
+
+.video-frame:-webkit-full-screen img {
+    display: none;
+}
+
+.video-frame:-webkit-full-screen video {
+    background: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .video-shot video,
+    .video-play,
+    .video-thumb,
+    .video-frame.is-started .video-bar {
+        transition: none;
+    }
+
+    .video-spin {
+        animation-duration: 2s;
+    }
+}
