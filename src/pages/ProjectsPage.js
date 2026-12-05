@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
-import { picture, ProjectLine } from '../components/ProjectParts';
+import VideoFrame from '../components/Video';
+import { picture, clip, ProjectLine } from '../components/ProjectParts';
 import projects from '../data/projects';
 import '../styles/Cards.css';
 import '../styles/Pages.css';
 
 // The Projects page: every project on a timeline, newest first, each year
 // down a line on the left with its projects beside it. A project is its
-// picture, its name, its one line and its links. The sorter beside the
+// picture, its name, its one line and its links. A project with a video
+// plays it in place of the picture when the picture is clicked. The sorter beside the
 // heading lists one kind of project at a time.
 const sorted = [...projects].sort((a, b) => b.date.localeCompare(a.date));
 
@@ -50,18 +52,31 @@ const ProjectsPage = () => {
                                             const image = picture(p, '(max-width: 600px) 38vw, (max-width: 960px) 40vw, 268px');
                                             return (
                                                 <li className="tile" key={p.id}>
-                                                    <img
-                                                        className="tile-shot"
-                                                        src={image.src}
-                                                        srcSet={image.srcSet}
-                                                        sizes={image.sizes}
-                                                        width="560"
-                                                        height="350"
-                                                        alt={image.alt}
-                                                        loading={first ? 'eager' : 'lazy'}
-                                                        fetchPriority={first ? 'high' : undefined}
-                                                        decoding="async"
-                                                    />
+                                                    {p.video ? (
+                                                        <VideoFrame
+                                                            id={p.id}
+                                                            title={p.title}
+                                                            image={image}
+                                                            clip={clip(p)}
+                                                            frameClass="tile-frame"
+                                                            shotClass="tile-play"
+                                                            barClass="tile-bar"
+                                                            eager={first}
+                                                        />
+                                                    ) : (
+                                                        <img
+                                                            className="tile-shot"
+                                                            src={image.src}
+                                                            srcSet={image.srcSet}
+                                                            sizes={image.sizes}
+                                                            width="560"
+                                                            height="350"
+                                                            alt={image.alt}
+                                                            loading={first ? 'eager' : 'lazy'}
+                                                            fetchPriority={first ? 'high' : undefined}
+                                                            decoding="async"
+                                                        />
+                                                    )}
                                                     <div className="tile-body">
                                                         <h3 className="tile-title">{p.title}</h3>
                                                         <ProjectLine project={p} className="show-line" />
