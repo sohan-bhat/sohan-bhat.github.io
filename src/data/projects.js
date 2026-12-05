@@ -16,12 +16,12 @@
 const projects = [
     {
         id: 'agent-ctx',
-        best: 4,
+        best: 1,
         groups: ['tools'],
         kind: 'Developer tool',
         title: 'agent-ctx',
         date: '2026-11-24',
-        line: 'Universal memory shared by agents locally',
+        line: 'Universal memory shared by your coding agents',
         stack: ['TypeScript', 'MCP', 'SQLite'],
         links: [
             { label: 'Site', url: 'https://sohanbhat.me/agent-ctx/' },
@@ -52,7 +52,7 @@ const projects = [
     },
     {
         id: 'openhal',
-        best: 2,
+        best: 3,
         groups: ['tools', 'hardware'],
         kind: 'Protocol',
         title: 'OpenHAL',
@@ -69,7 +69,7 @@ const projects = [
     },
     {
         id: 'wobbl',
-        best: 3,
+        best: 4,
         groups: ['tools'],
         kind: 'Simulator',
         title: 'wobbl',
@@ -124,7 +124,7 @@ const projects = [
     },
     {
         id: 'signnet',
-        best: 1,
+        best: 2,
         groups: ['ml'],
         kind: 'Neural network',
         title: 'signnet',
