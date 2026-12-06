@@ -8,10 +8,12 @@ import '../styles/Cards.css';
 // keyboard's focus, and on a touch screen a tap on the picture opens and
 // closes it.
 //
+// `note` is a small line under the title that always shows.
+//
 // A tile with a `video` plays it in place of the picture when the picture
 // is clicked (see Video.js). Its strip slides up the same way and holds the
 // same line and links, with the video's controls beside them once it plays.
-const Card = ({ id, image, title, about, open, onToggle, onClose, video }) =>
+const Card = ({ id, image, title, about, note, open, onToggle, onClose, video }) =>
     video ? (
         <li className={`card${open ? ' is-open' : ''}`}>
             <VideoFrame
@@ -29,6 +31,7 @@ const Card = ({ id, image, title, about, open, onToggle, onClose, video }) =>
                 {about}
             </VideoFrame>
             <h3 className="card-title">{title}</h3>
+            {note}
         </li>
     ) : (
         <li className={`card${open ? ' is-open' : ''}`}>
@@ -68,6 +71,7 @@ const Card = ({ id, image, title, about, open, onToggle, onClose, video }) =>
                 </div>
             </div>
             <h3 className="card-title">{title}</h3>
+            {note}
         </li>
     );
 

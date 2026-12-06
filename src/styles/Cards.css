@@ -115,6 +115,36 @@ button.card-shot:focus-visible {
     line-height: 1.2;
 }
 
+/* Where other people list a project: small and gray under the title, the
+   names underlined in the colour of a hairline, orange when pointed at. A
+   name never breaks across two lines. */
+.proof {
+    margin-top: 0.3rem;
+    font-size: var(--size-small);
+    line-height: 1.45;
+    color: var(--ink-soft);
+}
+
+.proof a {
+    color: inherit;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color var(--fade) ease;
+}
+
+.proof a:focus-visible {
+    color: var(--accent-bright);
+}
+
+@media (hover: hover) {
+    .proof a:hover {
+        color: var(--accent-bright);
+    }
+}
+
 /* A section's heading with its View all link at the far end of the same
    row, on the heading's baseline and in line with the right edge of the
    tiles. */

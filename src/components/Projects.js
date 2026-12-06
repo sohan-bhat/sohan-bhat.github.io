@@ -1,7 +1,7 @@
 import React from 'react';
 import Card, { useOpenCard } from './Card';
 import More from './More';
-import { split, picture, clip, ProjectLine, ProjectLinks } from './ProjectParts';
+import { split, picture, clip, ProjectLine, ProjectLinks, ProjectProof } from './ProjectParts';
 import projects from '../data/projects';
 import '../styles/Projects.css';
 
@@ -33,6 +33,7 @@ const Projects = () => {
                             image={picture(p, '(max-width: 600px) calc(100vw - 3rem), (max-width: 1000px) 48vw, 462px')}
                             title={p.title}
                             video={clip(p)}
+                            note={<ProjectProof project={p} />}
                             about={
                                 <>
                                     <ProjectLine project={p} className="card-line" />

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
 import VideoFrame from '../components/Video';
-import { picture, clip, ProjectLine } from '../components/ProjectParts';
+import { picture, clip, ProjectLine, ProjectProof } from '../components/ProjectParts';
 import projects from '../data/projects';
 import '../styles/Cards.css';
 import '../styles/Pages.css';
@@ -96,6 +96,7 @@ const ProjectsPage = () => {
                                                             ))}
                                                             {p.retired && <span className="tile-note">Retired</span>}
                                                         </p>
+                                                        <ProjectProof project={p} />
                                                     </div>
                                                 </li>
                                             );

@@ -11,6 +11,10 @@
 // are one colour (dark by default). Its `Video` link still opens YouTube.
 // `team` lists the people a project was built with; each is credited as
 // @name, linked to their profile.
+// `listed` names the registries and lists, kept by other people, that a
+// project is in, each linked to the page that shows it (`the` puts "the"
+// before a name). `honor` is what a contest named a project. Both show
+// under the project's title without pointing at it.
 // `retired` marks a project that is no longer kept up. `icon` is its site's
 // logo, not shown on the page at the moment.
 const projects = [
@@ -29,6 +33,11 @@ const projects = [
             { label: 'Video', url: 'https://youtu.be/hxlom5Wj15U' },
         ],
         video: { file: 'agent-ctx', seconds: 113, bars: '#121212' },
+        listed: [
+            { name: 'MCP Registry', the: true, url: 'https://registry.modelcontextprotocol.io/?q=io.github.sohan-bhat%2Fagent-ctx' },
+            { name: 'awesome-mcp-servers', url: 'https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/knowledge-management--memory.md' },
+            { name: 'Awesome-Agent-Memory', url: 'https://github.com/TeleAI-UAGI/Awesome-Agent-Memory' },
+        ],
         image: 'agent-ctx',
         icon: '/imgs/icons/agent-ctx.svg',
         alt: 'agent-ctx’s site, its name above a one-line setup command and a drawing of three agents sharing one memory.',
@@ -46,6 +55,7 @@ const projects = [
         ],
         stack: ['Astro', 'React', 'Python'],
         links: [{ label: 'Site', url: 'https://sayhullo.netlify.app/' }],
+        honor: { name: 'NASA Space Apps 2026 Global Nominee', url: '/honors/' },
         image: 'hullo',
         icon: '/imgs/icons/hullo.svg',
         alt: 'Hullo’s site, “NASA left hardware across the solar system,” beside the Earth rising over the Moon.',
@@ -62,6 +72,10 @@ const projects = [
         links: [
             { label: 'Site', url: 'https://sohanbhat.me/OpenHAL/' },
             { label: 'Code', url: 'https://github.com/sohan-bhat/OpenHAL' },
+        ],
+        listed: [
+            { name: 'Glama', url: 'https://glama.ai/mcp/servers/sohan-bhat/OpenHAL' },
+            { name: 'awesome-mcp-servers', url: 'https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/hardware--iot.md' },
         ],
         image: 'openhal',
         icon: '/imgs/icons/openhal.svg',
@@ -82,6 +96,7 @@ const projects = [
             { label: 'Video', url: 'https://www.youtube.com/watch?v=RtCNKbhABqE' },
         ],
         video: { file: 'wobbl', seconds: 54, bars: '#0b0d10' },
+        listed: [{ name: 'awesome-mcp-servers', url: 'https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/science--research.md' }],
         image: 'wobbl',
         icon: '/imgs/icons/wobbl.svg',
         alt: 'Wobbl’s site, with a 3D bracket colored by stress beside the headline.',

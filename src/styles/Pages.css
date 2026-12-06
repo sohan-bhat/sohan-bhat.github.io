@@ -278,6 +278,19 @@
     color: var(--ink-soft);
 }
 
+.tile .proof {
+    margin-top: 0.45rem;
+}
+
+/* Two across and on phones a tile's text is narrow, so a long name may
+   break. */
+@media (max-width: 960px) {
+    .tile .proof a {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
 /* Tablets: two across. */
 @media (max-width: 960px) {
     .year {

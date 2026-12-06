@@ -57,3 +57,31 @@ export const ProjectLinks = ({ project }) => (
         ))}
     </p>
 );
+
+// Where other people list a project, or what a contest named it: one small
+// gray line under the title, which shows without pointing at the project.
+export const ProjectProof = ({ project }) => {
+    const { listed, honor } = project;
+    if (honor) {
+        return (
+            <p className="proof">
+                <a href={honor.url}>{honor.name}</a>
+            </p>
+        );
+    }
+    if (!listed) return null;
+    return (
+        <p className="proof">
+            Listed in{' '}
+            {listed.map((place, i) => (
+                <React.Fragment key={place.name}>
+                    {i > 0 && (i === listed.length - 1 ? ' and ' : ', ')}
+                    {place.the && 'the '}
+                    <a href={place.url} target="_blank" rel="noreferrer">
+                        {place.name}
+                    </a>
+                </React.Fragment>
+            ))}
+        </p>
+    );
+};
