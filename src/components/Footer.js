@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { FaGithub, FaXTwitter, FaInstagram } from 'react-icons/fa6';
+import Badge from './Badge';
 import '../styles/Footer.css';
 
 // The copyright mark, drawn: a C in a ring.
@@ -74,15 +75,9 @@ const Footer = () => (
                     </a>
                 </div>
             </div>
-            <p className="footer-listed">
-                Listed on{' '}
-                <a href="https://personalsit.es/" target="_blank" rel="noreferrer">
-                    personalsit.es
-                </a>{' '}
-                and{' '}
-                <a href="https://github.com/emmabostian/developer-portfolios" target="_blank" rel="noreferrer">
-                    developer-portfolios
-                </a>
+            <p className="footer-listed badges">
+                <Badge mark="personalsites" name="personalsit.es" url="https://personalsit.es/" words="Listed on personalsit.es" />
+                <Badge mark="github" name="developer-portfolios" url="https://github.com/emmabostian/developer-portfolios" words="Listed in developer-portfolios" />
             </p>
         </div>
     </footer>
