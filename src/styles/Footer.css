@@ -55,6 +55,28 @@
     color: var(--accent-bright);
 }
 
+/* The directories that list this site: a row of its own under the rest,
+   small and gray, the names underlined in the colour of a hairline. */
+.footer-listed {
+    flex-basis: 100%;
+    font-size: var(--size-small);
+    color: var(--ink-soft);
+}
+
+.footer-listed a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color var(--fade) ease;
+}
+
+.footer-listed a:hover,
+.footer-listed a:focus-visible {
+    color: var(--accent-bright);
+}
+
 /* Closer together on phones, so the email, the CV and the icons stay on
    one line. */
 @media (max-width: 600px) {
