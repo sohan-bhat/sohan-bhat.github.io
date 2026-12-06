@@ -26,9 +26,9 @@ const projects = [
         links: [
             { label: 'Site', url: 'https://sohanbhat.me/agent-ctx/' },
             { label: 'Code', url: 'https://github.com/sohan-bhat/agent-ctx' },
-            { label: 'Video', url: 'https://youtu.be/SrJ5jcL_8jI' },
+            { label: 'Video', url: 'https://youtu.be/hxlom5Wj15U' },
         ],
-        video: { file: 'agent-ctx', seconds: 93, bars: '#121212' },
+        video: { file: 'agent-ctx', seconds: 113, bars: '#121212' },
         image: 'agent-ctx',
         icon: '/imgs/icons/agent-ctx.svg',
         alt: 'agent-ctx’s site, its name above a one-line setup command and a drawing of three agents sharing one memory.',
