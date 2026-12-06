@@ -1,4 +1,6 @@
 import React from 'react';
+import Badge from './Badge';
+import NomineeTag from './NomineeTag';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -58,29 +60,26 @@ export const ProjectLinks = ({ project }) => (
     </p>
 );
 
-// Where other people list a project, or what a contest named it: one small
-// gray line under the title, which shows without pointing at the project.
+// Where other people list a project, or what a contest named it, under the
+// title, shown without pointing at the project. A place that lists the
+// project is a badge with the place's own mark, and the contest's honor is
+// the contest's own tag with the contest's name beside it.
 export const ProjectProof = ({ project }) => {
     const { listed, honor } = project;
     if (honor) {
         return (
-            <p className="proof">
-                <a href={honor.url}>{honor.name}</a>
+            <p className="proof proof-honor">
+                <a href={honor.url}>
+                    <NomineeTag /> <span>{honor.name}</span>
+                </a>
             </p>
         );
     }
     if (!listed) return null;
     return (
-        <p className="proof">
-            Listed in{' '}
-            {listed.map((place, i) => (
-                <React.Fragment key={place.name}>
-                    {i > 0 && (i === listed.length - 1 ? ' and ' : ', ')}
-                    {place.the && 'the '}
-                    <a href={place.url} target="_blank" rel="noreferrer">
-                        {place.name}
-                    </a>
-                </React.Fragment>
+        <p className="proof badges">
+            {listed.map((place) => (
+                <Badge key={place.name} mark={place.mark} name={place.name} url={place.url} words={`Listed in ${place.the ? 'the ' : ''}${place.name}`} />
             ))}
         </p>
     );

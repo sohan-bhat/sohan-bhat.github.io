@@ -115,32 +115,36 @@ button.card-shot:focus-visible {
     line-height: 1.2;
 }
 
-/* Where other people list a project: small and gray under the title, the
-   names underlined in the colour of a hairline, orange when pointed at. A
-   name never breaks across two lines. */
+/* Where other people list a project: a row of badges under the title (see
+   Badge.css). A contest's honor is the contest's tag at the badges' height
+   with the contest's name beside it, small and gray, orange when pointed
+   at. */
 .proof {
-    margin-top: 0.3rem;
-    font-size: var(--size-small);
-    line-height: 1.45;
-    color: var(--ink-soft);
+    margin-top: 0.55rem;
 }
 
-.proof a {
-    color: inherit;
-    white-space: nowrap;
-    text-decoration: underline;
-    text-decoration-color: var(--line);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+.proof-honor a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.6rem;
+    font-size: var(--size-small);
+    color: var(--ink-soft);
+    text-decoration: none;
     transition: color var(--fade) ease;
 }
 
-.proof a:focus-visible {
+.proof-honor .nominee-tag svg {
+    width: auto;
+    height: 1.625rem;
+}
+
+.proof-honor a:focus-visible {
     color: var(--accent-bright);
 }
 
 @media (hover: hover) {
-    .proof a:hover {
+    .proof-honor a:hover {
         color: var(--accent-bright);
     }
 }
