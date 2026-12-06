@@ -1,0 +1,77 @@
+/* A badge for a place that lists a project or this site: the place's mark
+   in an ink square, then the place's name on raised paper, with the tiles'
+   corner. A row of badges wraps, and a name too long for a narrow tile
+   breaks inside its badge. */
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.badge {
+    display: inline-flex;
+    max-width: 100%;
+    min-height: 1.625rem;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--raised);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+        border-color var(--fade) ease,
+        color var(--fade) ease;
+}
+
+.badge-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.625rem;
+    background: var(--ink);
+    color: var(--bg);
+    transition: background-color var(--fade) ease;
+}
+
+.badge-mark svg {
+    display: block;
+}
+
+.badge-name {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 0.2rem 0.55rem;
+    overflow-wrap: anywhere;
+}
+
+.badge:focus-visible {
+    border-color: var(--accent-bright);
+    color: var(--accent-bright);
+}
+
+.badge:focus-visible .badge-mark {
+    background: var(--accent-bright);
+}
+
+@media (hover: hover) {
+    .badge:hover {
+        border-color: var(--accent-bright);
+        color: var(--accent-bright);
+    }
+
+    .badge:hover .badge-mark {
+        background: var(--accent-bright);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge,
+    .badge-mark {
+        transition: none;
+    }
+}
