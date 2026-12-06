@@ -261,19 +261,27 @@ const VideoFrame = ({ id, title, image, clip, frameClass, shotClass, barClass, e
         };
     }, [started]);
 
-    // Before the video shows, the play mark stands in the middle of what
-    // the strip leaves of the picture, so the frame is told how tall the
-    // strip is. Once the video has started the height is left as it was, so
-    // the mark stays where it is while the video loads.
+    // The play mark stands in the middle of what the strip leaves of the
+    // picture, so the frame is told how tall the strip is. Before the video
+    // has started the height goes in --bar, and --bar is then left as it
+    // was, so the mark stays where it is while the video loads. After that
+    // the height goes in --lift, which the mark takes only once it has
+    // faded out.
     useEffect(() => {
         const f = frame.current;
         const b = bar.current;
-        if (started || !b || !('ResizeObserver' in window)) return undefined;
+        if (!b || !('ResizeObserver' in window)) return undefined;
         const watch = new ResizeObserver(() => {
-            f.style.setProperty('--bar', `${b.offsetHeight}px`);
-            f.dataset.tight = String(f.offsetHeight - b.offsetHeight < 64);
+            const tight = f.offsetHeight - b.offsetHeight < 64;
+            if (started) {
+                f.style.setProperty('--lift', tight ? '0px' : `${b.offsetHeight}px`);
+            } else {
+                f.style.setProperty('--bar', `${b.offsetHeight}px`);
+                f.dataset.tight = String(tight);
+            }
         });
         watch.observe(b);
+        watch.observe(f);
         return () => watch.disconnect();
     }, [started]);
 

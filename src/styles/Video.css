@@ -30,13 +30,14 @@
 
 /* The play mark: a paper circle with an ink edge. It shows when the picture
    is pointed at, while the video loads, and while it is paused. It never
-   moves: it only fades, quickly. Before the video has shown a frame it
-   stands in the middle of what the strip leaves of the picture when the
-   strip is up, and after that in the middle of the picture. The change
-   between the two happens while the video plays and the mark is unseen. */
+   moves while seen: it only fades, quickly. It stands in the middle of what
+   the strip leaves of the picture, and the strip is up whenever the mark
+   shows, so the mark is at the same height before and after the video
+   starts. */
 .video-play {
     position: absolute;
     inset: 0;
+    bottom: var(--bar, 0px);
     display: grid;
     place-items: center;
     opacity: 0;
@@ -44,13 +45,11 @@
     transition: opacity 120ms ease-out;
 }
 
-.video-frame:not(.is-shown) .video-play {
-    bottom: var(--bar, 0px);
-}
-
-/* When the video shows, the mark fades out where it is and only then takes
-   its new place. */
+/* Once the video shows, the strip can be a different height (a narrow tile
+   drops the line), so the mark takes the new height, but only after it has
+   faded out. */
 .video-frame.is-shown .video-play {
+    bottom: var(--lift, var(--bar, 0px));
     transition:
         opacity 120ms ease-out,
         bottom 0s linear 120ms;
@@ -303,6 +302,13 @@
 .tile:hover .tile-frame img,
 .tile:focus-within .tile-frame img {
     opacity: 1;
+}
+
+/* No strip shows here before the video starts, so the mark keeps to the
+   middle of the picture throughout. */
+.tile-frame .video-play,
+.tile-frame.is-shown .video-play {
+    bottom: 0;
 }
 
 .tile-frame .video-mark {
