@@ -12,6 +12,18 @@
 // in public/index.html.
 const certificates = [
     {
+        // Hack Club gives this for a Congressional App Challenge project
+        // that is open source, deployed and in Hack Club's gallery. The
+        // project is taro. Hack Club has no page for one certificate.
+        id: 'congressional-app-challenge',
+        title: 'Congressional App Challenge certificate',
+        short: 'Congressional App Challenge',
+        issuer: 'Hack Club',
+        earned: '2026-12-07',
+        file: '/certificates/congressional-app-challenge.pdf',
+        picture: [1120, 865],
+    },
+    {
         id: 'neo4j-certified-professional',
         title: 'Neo4j Certified Professional',
         issuer: 'Neo4j',
