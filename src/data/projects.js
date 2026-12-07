@@ -135,6 +135,14 @@ const projects = [
             { label: 'Video', url: 'https://youtu.be/8_FzNl4uwyY' },
         ],
         video: { file: 'taro', seconds: 46 },
+        listed: [
+            {
+                name: 'Hack Club gallery',
+                the: true,
+                mark: 'hackclub',
+                url: 'https://github.com/hackclub/capitol/blob/31152a9dbe3461670c0f48e84318a7a549053321/src/app/gallery/projects.json#L1691-L1698',
+            },
+        ],
         image: 'taro',
         icon: '/imgs/icons/taro.svg',
         alt: 'Taro’s site, which says “Meeting follow-ups get lost. Taro does them before you hang up.”',
