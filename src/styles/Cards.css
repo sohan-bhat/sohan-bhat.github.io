@@ -115,7 +115,14 @@ button.card-shot:focus-visible {
     line-height: 1.2;
 }
 
-/* Where other people list a project: a row of badges under the title (see
+/* What a project is, in one line under its title. */
+.card-what {
+    margin-top: 0.25rem;
+    font-size: var(--size-body);
+    line-height: 1.5;
+}
+
+/* Where other people list a project: a row of badges under the line (see
    Badge.css). A contest's honor is the contest's tag at the badges' height
    with the contest's name beside it, small and gray, orange when pointed
    at. */
