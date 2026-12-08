@@ -17,8 +17,7 @@
 // where the badge is read aloud). `honor` is the contest that named a
 // project a Global Nominee, drawn as the contest's tag. Both show under the
 // project's title without pointing at it.
-// `retired` marks a project that is no longer kept up. `icon` is its site's
-// logo, not shown on the page at the moment.
+// `icon` is its site's logo, not shown on the page at the moment.
 const projects = [
     {
         id: 'agent-ctx',
@@ -196,39 +195,6 @@ const projects = [
         image: 'vacantcourt',
         icon: '/imgs/icons/vacantcourt.png',
         alt: 'VacantCourt’s site, “Skip the drive to a full court,” beside a court camera that boxes each player.',
-    },
-    {
-        id: 'mochi',
-        groups: ['apps'],
-        kind: 'Web app',
-        title: 'mochi',
-        date: '2024-07-25',
-        line: 'Recipes from the ingredients you have',
-        stack: ['React', 'Node.js', 'Groq'],
-        links: [
-            { label: 'Site', url: 'https://trymochi.netlify.app' },
-            { label: 'Code', url: 'https://github.com/sohan-bhat/mochi' },
-        ],
-        image: 'mochi',
-        icon: '/imgs/icons/mochi.png',
-        alt: 'Mochi’s site, which says “Turn what you have into what you’ll cook tonight.”',
-    },
-    {
-        id: 'career-ai',
-        groups: ['apps'],
-        kind: 'Web app',
-        title: 'careerai',
-        date: '2024-06-21',
-        retired: true,
-        line: 'Career ideas from your interests',
-        stack: ['React', 'Node.js', 'Groq'],
-        links: [
-            { label: 'Site', url: 'https://careerai.netlify.app' },
-            { label: 'Code', url: 'https://github.com/sohan-bhat/careerai' },
-        ],
-        image: 'careerai',
-        icon: '/imgs/icons/career-ai.png',
-        alt: 'CareerAI suggesting careers from a list of interests.',
     },
 ];
 

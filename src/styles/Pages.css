@@ -274,10 +274,6 @@
     font-size: var(--size-small);
 }
 
-.tile-note {
-    color: var(--ink-soft);
-}
-
 .tile .proof {
     margin-top: 0.6rem;
 }

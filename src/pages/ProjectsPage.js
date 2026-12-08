@@ -94,7 +94,6 @@ const ProjectsPage = () => {
                                                                     {link.label}
                                                                 </a>
                                                             ))}
-                                                            {p.retired && <span className="tile-note">Retired</span>}
                                                         </p>
                                                         <ProjectProof project={p} />
                                                     </div>
