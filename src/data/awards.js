@@ -34,16 +34,18 @@ const seasons = [
 // Contests outside robotics, newest first. Each is the contest's name, the
 // year, a link to what was entered, the challenge entered, and how far the
 // entry went, as the few words to show in bold (`top`) and the words after
-// them (`of`). The count of teams is the contest's own: 2,128 teams were
-// named Global Nominees in 2026. `certificate` is the picture of my
-// certificate, public/imgs/<image>-540.webp and -1056.webp.
+// them (`of`). The counts are the contest's own, read on 2026-12-07: 2,128
+// teams on spaceappschallenge.org/2026/awards/global-nominees/ of 33,741
+// teams on spaceappschallenge.org/2026/find-a-team/, which is 6.3%.
+// `certificate` is the picture of my certificate,
+// public/imgs/<image>-540.webp and -1056.webp.
 export const contests = [
     {
         name: 'NASA Space Apps',
         year: 2026,
         entry: { name: 'hullo', href: 'https://sayhullo.netlify.app/' },
-        top: 'Top 9%',
-        of: 'of 22,000+ teams',
+        top: 'Top 7%',
+        of: 'of 33,000+ teams',
         challenge: 'Abandoned but not Forgotten',
         certificate: {
             image: 'nasa-space-apps-2026',
