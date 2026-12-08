@@ -55,12 +55,6 @@
     color: var(--accent-bright);
 }
 
-/* The directories that list this site: a row of its own under the rest,
-   one badge each (see Badge.css). */
-.footer-listed {
-    flex-basis: 100%;
-}
-
 /* Closer together on phones, so the email, the CV and the icons stay on
    one line. */
 @media (max-width: 600px) {

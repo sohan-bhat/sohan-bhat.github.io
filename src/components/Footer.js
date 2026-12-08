@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import { FaGithub, FaXTwitter, FaInstagram } from 'react-icons/fa6';
-import Badge from './Badge';
 import '../styles/Footer.css';
 
 // The copyright mark, drawn: a C in a ring.
@@ -27,7 +26,6 @@ const Year = () => {
 
 // The copyright line, then the ways to reach me: the email, the CV as a
 // plain link (its button is at the top of the home page) and the icons.
-// Under them, the directories of personal sites that list this one.
 const Footer = () => (
     <footer className="footer">
         <div className="container footer-inner">
@@ -75,10 +73,6 @@ const Footer = () => (
                     </a>
                 </div>
             </div>
-            <p className="footer-listed badges">
-                <Badge mark="personalsites" name="personalsit.es" url="https://personalsit.es/" words="Listed on personalsit.es" />
-                <Badge mark="github" name="developer-portfolios" url="https://github.com/emmabostian/developer-portfolios" words="Listed in developer-portfolios" />
-            </p>
         </div>
     </footer>
 );
