@@ -17,7 +17,7 @@ const certificates = [
         // project is taro. Hack Club has no page for one certificate.
         id: 'congressional-app-challenge',
         title: 'Congressional App Challenge certificate',
-        short: 'Congressional App Challenge',
+        home: false,
         issuer: 'Hack Club',
         earned: '2026-12-07',
         file: '/certificates/congressional-app-challenge.pdf',
