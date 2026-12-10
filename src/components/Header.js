@@ -14,7 +14,8 @@ const Header = () => (
                 <h1 className="title">Sohan Bhat</h1>
                 <p className="subtitle">
                     I'm 15 and a sophomore in Frisco, Texas. I build software from
-                    first principles.
+                    first principles, including tools for AI agents, neural
+                    networks, and robots.
                 </p>
 
                 <p className="hero-honor">
