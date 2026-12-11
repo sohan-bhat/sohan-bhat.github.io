@@ -2,8 +2,8 @@
     padding: 3.5rem 0 0;
 }
 
-/* The name and links beside the photo, which has the sentence about me
-   under it, then, in a second block with the same two columns, Write-ups
+/* The name and links beside the photo, which has my town and age in a row
+   above it, then, in a second block with the same two columns, Write-ups
    beside Certificates.
    The photo fills the right column, so its right edge, the certificates'
    and the toolbar's all line up with the right edge of the page, as the
@@ -18,9 +18,10 @@
 
 .hero-layout {
     grid-template-areas:
-        'text photo'
-        'text bio';
-    row-gap: 1rem;
+        'text facts'
+        'text photo';
+    grid-template-rows: auto 1fr;
+    row-gap: 0.6rem;
 }
 
 /* The block is a part of the page in .App's column, where a centred box
@@ -51,12 +52,26 @@
     grid-area: photo;
 }
 
-/* The sentence about me, under the photo and as wide as it, in the small
-   gray style. */
-.hero-bio {
-    grid-area: bio;
+/* My town, with a pin, and my age: one small gray row above the photo,
+   the town at the photo's left edge and the age at its right. */
+.hero-facts {
+    grid-area: facts;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
     font-size: var(--size-small);
     color: var(--ink-soft);
+}
+
+.hero-place {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.hero-place svg {
+    font-size: 0.85em;
 }
 
 .title {
@@ -224,16 +239,18 @@
     .hero-layout {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
+            'facts'
             'photo'
-            'bio'
             'text';
         row-gap: 1.75rem;
     }
 
-    /* Under the small photo, close to it, at the width the old line had. */
-    .hero-bio {
-        max-width: 34rem;
-        margin-top: -0.75rem;
+    /* Above the small photo and close to it, the age straight after the
+       town. */
+    .hero-facts {
+        justify-content: flex-start;
+        gap: 1.25rem;
+        margin-bottom: -1rem;
     }
 
     /* A phone shows one column, and a visitor should not have to scroll
