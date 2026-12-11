@@ -4,7 +4,8 @@ import NomineeTag from './NomineeTag';
 import '../styles/Header.css';
 
 // The intro: the name, one line, my top honor and the links, beside my
-// photo, which has my town and my age in one small row above it. The honor
+// photo, which has my town and my age in one small row above it and one
+// sentence about what I build under it. The honor
 // is one link to the Honors page: NASA Space Apps' own Global Nominee tag
 // with the contest and year beside it.
 // Write-ups and Certificates follow it in src/pages/Home.js.
@@ -88,6 +89,11 @@ const Header = () => (
                 fetchPriority="high"
                 alt="Sohan Bhat in the Rocky Mountains"
             />
+
+            <p className="hero-bio">
+                I build software from first principles, including tools for AI
+                agents, neural networks, and robots.
+            </p>
 
         </div>
     </header>

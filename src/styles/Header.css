@@ -3,7 +3,7 @@
 }
 
 /* The name and links beside the photo, which has my town and age in a row
-   above it, then, in a second block with the same two columns, Write-ups
+   above it and a sentence under it, then, in a second block with the same two columns, Write-ups
    beside Certificates.
    The photo fills the right column, so its right edge, the certificates'
    and the toolbar's all line up with the right edge of the page, as the
@@ -19,8 +19,9 @@
 .hero-layout {
     grid-template-areas:
         'text facts'
-        'text photo';
-    grid-template-rows: auto 1fr;
+        'text photo'
+        'text bio';
+    grid-template-rows: auto auto 1fr;
     row-gap: 0.6rem;
 }
 
@@ -60,6 +61,15 @@
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
+    font-size: var(--size-small);
+    color: var(--ink-soft);
+}
+
+/* What I build, under the photo and as wide as it, in the same small gray
+   style as the row above. */
+.hero-bio {
+    grid-area: bio;
+    margin-top: 0.4rem;
     font-size: var(--size-small);
     color: var(--ink-soft);
 }
@@ -241,8 +251,15 @@
         grid-template-areas:
             'facts'
             'photo'
+            'bio'
             'text';
         row-gap: 1.75rem;
+    }
+
+    /* Under the small photo and close to it. */
+    .hero-bio {
+        max-width: 34rem;
+        margin-top: -0.75rem;
     }
 
     /* Above the small photo and close to it, the age straight after the
