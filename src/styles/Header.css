@@ -2,8 +2,9 @@
     padding: 3.5rem 0 0;
 }
 
-/* The name and links beside the photo, then, in a second block
-   with the same two columns, Write-ups beside Certificates.
+/* The name and links beside the photo, which has the sentence about me
+   under it, then, in a second block with the same two columns, Write-ups
+   beside Certificates.
    The photo fills the right column, so its right edge, the certificates'
    and the toolbar's all line up with the right edge of the page, as the
    left edges line up with the name. */
@@ -16,7 +17,10 @@
 }
 
 .hero-layout {
-    grid-template-areas: 'text photo';
+    grid-template-areas:
+        'text photo'
+        'text bio';
+    row-gap: 1rem;
 }
 
 /* The block is a part of the page in .App's column, where a centred box
@@ -45,6 +49,14 @@
     border: 1px solid var(--edge);
     box-shadow: var(--shadow-hard);
     grid-area: photo;
+}
+
+/* The sentence about me, under the photo and as wide as it, in the small
+   gray style. */
+.hero-bio {
+    grid-area: bio;
+    font-size: var(--size-small);
+    color: var(--ink-soft);
 }
 
 .title {
@@ -213,8 +225,15 @@
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
             'photo'
+            'bio'
             'text';
         row-gap: 1.75rem;
+    }
+
+    /* Under the small photo, close to it, at the width the old line had. */
+    .hero-bio {
+        max-width: 34rem;
+        margin-top: -0.75rem;
     }
 
     /* A phone shows one column, and a visitor should not have to scroll

@@ -3,20 +3,17 @@ import { FaGithub, FaXTwitter, FaInstagram } from 'react-icons/fa6';
 import NomineeTag from './NomineeTag';
 import '../styles/Header.css';
 
-// The intro: the name, a line about me, my top honor and the links, beside
-// my photo. The honor is one link to the Honors page: NASA Space Apps' own
-// Global Nominee tag with the contest and year beside it.
+// The intro: the name, one line, my top honor and the links, beside my
+// photo with the sentence about me under it. The honor is one link to the
+// Honors page: NASA Space Apps' own Global Nominee tag with the contest and
+// year beside it.
 // Write-ups and Certificates follow it in src/pages/Home.js.
 const Header = () => (
     <header className="header" id="intro">
         <div className="container hero-layout">
             <div className="hero-text">
                 <h1 className="title">Sohan Bhat</h1>
-                <p className="subtitle">
-                    I'm 15 and a sophomore in Frisco, Texas. I build software from
-                    first principles, including tools for AI agents, neural
-                    networks, and robots.
-                </p>
+                <p className="subtitle">Passionate about teaching sand to think</p>
 
                 <p className="hero-honor">
                     <a href="/honors/">
@@ -83,6 +80,12 @@ const Header = () => (
                 fetchPriority="high"
                 alt="Sohan Bhat in the Rocky Mountains"
             />
+
+            <p className="hero-bio">
+                I'm 15 and a sophomore in Frisco, Texas. I build software from
+                first principles, including tools for AI agents, neural
+                networks, and robots.
+            </p>
 
         </div>
     </header>
