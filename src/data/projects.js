@@ -55,6 +55,7 @@ const projects = [
         links: [
             { label: 'Site', url: 'https://sohanbhat.me/OpenHAL/' },
             { label: 'Code', url: 'https://github.com/sohan-bhat/OpenHAL' },
+            { label: 'Video', url: 'https://www.youtube.com/watch?v=rFyMxf1tjHs' },
         ],
         listed: [
             { name: 'Glama', mark: 'glama', url: 'https://glama.ai/mcp/servers/sohan-bhat/OpenHAL' },
