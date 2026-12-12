@@ -299,11 +299,11 @@ html:has(.photo-dialog[open]) {
 }
 
 /* The wide screen's arrow starts beside my photo, 13px short of it, with a
-   small curl, runs across the gap between the two columns, loops once and
-   ends in an open head 14px from the button, at the middle of the button's
-   face. It is drawn as if by hand, in three pieces set end to end: the
-   head with its loop and the curl keep their shape, and the stroke between
-   them stretches. The arrow takes whatever room the row has left and none
+   short straight stroke, runs across the gap between the two columns,
+   loops once and ends in an open head 14px from the button, at the middle
+   of the button's face. It is drawn as if by hand, in three pieces set end
+   to end: the head with its loop and the straight start keep their shape,
+   and the wavy stroke between them stretches. The arrow takes whatever room the row has left and none
    of its own, so the row wraps exactly as it would without it. Shown only
    where the row has room (see the end of this file). */
 .cv-from-photo {

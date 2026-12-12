@@ -83,7 +83,7 @@ const Header = () => {
                                     <path vectorEffect="non-scaling-stroke" d="M100 28C85 28 82 33 68 32S45 22 30 23.5S12 28 0 28" />
                                 </svg>
                                 <svg viewBox="0 0 40 44" width="40" height="44" focusable="false">
-                                    <path d="M20 19C16 15 23 9 29 13C36 17.5 35 27 24 28.5C17 29.5 8 28 0 28" />
+                                    <path d="M35 28H0" />
                                 </svg>
                             </span>
                         </span>
