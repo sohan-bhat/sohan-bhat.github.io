@@ -58,11 +58,18 @@ const Header = () => (
                         <FaInstagram />
                     </a>
                     <span className="cv-spot">
-                        <a className="hero-cv" href="/sohan-bhat-cv.pdf" target="_blank" rel="noreferrer">
+                        <a className="hero-cv push" href="/sohan-bhat-cv.pdf" target="_blank" rel="noreferrer">
                             CV
                         </a>
-                        {/* An arrow that comes down and turns in to point at the
-                            button, where the row has room beside it. */}
+                        {/* On a wide screen a straight arrow runs from the edge of
+                            my photo to the button. */}
+                        <span className="cv-from-photo" aria-hidden="true">
+                            <svg className="arrow" viewBox="0 0 8 14" width="8" height="14" focusable="false">
+                                <path d="M7 1 1 7l6 6" />
+                            </svg>
+                        </span>
+                        {/* On a phone the photo is far above the button, so a
+                            short arrow comes down and turns in to point at it. */}
                         <svg className="arrow cv-arrow" viewBox="0 0 58 38" width="58" height="38" aria-hidden="true" focusable="false">
                             <path d="M57 1V17Q57 31 43 31H2" />
                             <path d="M8 25 2 31l6 6" />

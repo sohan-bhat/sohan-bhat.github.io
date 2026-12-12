@@ -167,16 +167,17 @@
     font-size: var(--size-small);
 }
 
-/* The CV button's place in the row, which also holds the arrow that points
-   at it. */
+/* The CV button's place in the row, which also holds the arrows that
+   point at it. */
 .cv-spot {
     position: relative;
     display: inline-flex;
+    align-items: center;
 }
 
-/* The arrow comes down beside the button and turns in to its middle. It is
-   blue like the button, and shown only where the row has room for it (see
-   the end of this file). */
+/* The phone's arrow comes down beside the button and turns in to its
+   middle. It is blue like the button, and shown only on a phone (see
+   below). */
 .cv-arrow {
     display: none;
     top: -14px;
@@ -184,60 +185,36 @@
     color: var(--blue);
 }
 
-/* The CV, the one button on the page, small, at the end of the row of
-   links. It is the retro push button the site once used for its main links,
-   filled blue: a hard shadow gives it depth, and a click presses it in. */
-.hero-cv {
-    --push: 3px;
-    display: inline-flex;
-    align-items: center;
-    /* 34px tall, with its blue face centred on the row's line; the shadow
-       hangs below without moving it. */
-    height: 34px;
-    padding: 0 0.8rem;
-    border: 1px solid #00357a;
-    border-radius: var(--radius);
-    background: var(--blue);
-    box-shadow: var(--push) var(--push) 0 #00357a;
-    color: var(--bg);
-    font-family: var(--font-display);
-    font-size: var(--size-small);
-    font-weight: 600;
-    line-height: 1.5;
-    text-decoration: none;
+/* The wide screen's arrow comes out of my photo: a straight blue line from
+   the photo's left edge, across the gap between the two columns, to an
+   open head 16px from the button, at the middle of the button's face. It
+   takes whatever room the row has left and none of its own, so the row
+   wraps exactly as it would without it. Shown only where the row has room
+   (see the end of this file). */
+.cv-from-photo {
+    display: none;
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 14px;
+    margin-left: 16px;
+    color: var(--blue);
 }
 
-.hero-cv:hover {
-    background: #003f92;
+.cv-from-photo::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    right: -3rem;
+    left: 1px;
+    height: 2px;
+    border-radius: 1px 0 0 1px;
+    background: currentColor;
 }
 
-.hero-cv:active {
-    box-shadow: none;
-    transform: translate(var(--push), var(--push));
-}
-
-.hero-cv {
-    transition: background-color var(--fade) ease;
-}
-
-/* The button moves on the spring both ways. Pressed, it is down within a
-   tenth of a second, sinks about half a pixel past the bottom and comes
-   back to it. Let go, it comes up a little slower, about half a pixel past
-   where it rests, with its shadow. */
-@media (prefers-reduced-motion: no-preference) {
-    .hero-cv {
-        transition:
-            background-color var(--fade) ease,
-            transform var(--settle) var(--spring),
-            box-shadow var(--settle) var(--spring);
-    }
-
-    .hero-cv:active {
-        transition:
-            background-color var(--fade) ease,
-            transform calc(var(--settle) * 0.67) var(--spring),
-            box-shadow var(--press) var(--ease-out);
-    }
+.cv-from-photo svg {
+    top: 0;
+    left: 0;
 }
 
 @media (max-width: 600px) {
@@ -286,14 +263,20 @@
         align-self: start;
     }
 
+    /* The line about me and the sentence about what I build are one size
+       here, 17px, since two sizes of the same gray words one under the
+       other read as two different faces. */
     .subtitle {
         grid-area: sub;
         margin: 1.5rem 0 0;
+        font-size: 1.0625rem;
+        text-wrap: wrap;
     }
 
     .hero-bio {
         max-width: 34rem;
-        margin-top: 0.5rem;
+        margin-top: 0.45rem;
+        font-size: 1.0625rem;
     }
 
     .hero-honor {
@@ -315,6 +298,12 @@
 
     .social-link::after {
         inset: -11px;
+    }
+
+    /* The row has room past the CV button, so the arrow points at it here
+       too. */
+    .cv-arrow {
+        display: block;
     }
 
     /* A phone shows one column, and a visitor should not have to scroll
@@ -381,9 +370,14 @@
             gap: clamp(5px, calc((100cqw - 291px) / 4), 32px);
         }
 
-        /* The row with its widest gaps and the arrow is 490px. */
+        /* Where the column is 500px wide or more, the row has room past
+           the button for the arrow from the photo. */
         @container (min-width: 500px) {
-            .cv-arrow {
+            .cv-spot {
+                flex: 1;
+            }
+
+            .cv-from-photo {
                 display: block;
             }
         }
