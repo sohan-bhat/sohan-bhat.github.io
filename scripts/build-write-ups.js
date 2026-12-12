@@ -115,6 +115,17 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
     <link rel="preload" href="/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/source-sans-3-variable.woff2" as="font" type="font/woff2" crossorigin />
     <style>
+      /* The site's cursors (see THE CURSOR in src/styles/App.css). */
+      :root {
+        --cursor: url('/cursors/arrow.png') 4 2, auto;
+        --cursor-point: url('/cursors/point.png') 4 2, pointer;
+      }
+      @supports (cursor: image-set(url('/cursors/arrow.png') 1x) 4 2, auto) {
+        :root {
+          --cursor: image-set(url('/cursors/arrow.png') 1x, url('/cursors/arrow@2x.png') 2x) 4 2, auto;
+          --cursor-point: image-set(url('/cursors/point.png') 1x, url('/cursors/point@2x.png') 2x) 4 2, pointer;
+        }
+      }
       @font-face {
         font-family: 'Figtree';
         font-weight: 300 900;
@@ -158,6 +169,15 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         margin: 0;
         padding: 0;
         box-sizing: border-box;
+      }
+      html {
+        cursor: var(--cursor, auto);
+      }
+      a,
+      button,
+      summary,
+      label {
+        cursor: var(--cursor-point, pointer);
       }
       body {
         font-family: var(--font-body);
@@ -413,7 +433,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         font: inherit;
         font-size: 1rem;
         white-space: nowrap;
-        cursor: pointer;
+        cursor: var(--cursor-point, pointer);
         transition:
           color 150ms ease,
           box-shadow 150ms ease;
