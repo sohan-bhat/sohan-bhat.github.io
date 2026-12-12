@@ -160,8 +160,9 @@
     color: var(--ink);
 }
 
-/* The certificate, with the tiles' edge and corner. Beside the words, its
-   top edge is level with the top of the heading's capital letters. */
+/* The certificate, with the tiles' corner and the dark gray line the
+   other certificates have. Beside the words, its top edge is level with
+   the top of the heading's capital letters. */
 .contest-certificate {
     display: block;
 }
@@ -176,7 +177,7 @@
     display: block;
     width: 100%;
     height: auto;
-    border: 1px solid var(--edge);
+    border: 1px solid var(--ink-soft);
     border-radius: var(--radius);
     background: var(--sand);
 }

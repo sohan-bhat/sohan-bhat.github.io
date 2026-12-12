@@ -106,14 +106,16 @@
     }
 }
 
-/* Every picture sits whole in a frame of one shape, with the tiles' edge
-   and corner. Certificates are printed on white, so the frame is white and
-   one that is wider than the frame shows no bars. */
+/* Every picture sits whole in a frame of one shape, with the tiles'
+   corner. Certificates are printed on white, so the frame is white and
+   one that is wider than the frame shows no bars. The line around a
+   certificate is the dark gray of the small words, because the tiles' tan
+   edge is too pale to show where a white sheet ends on the page. */
 .cert-frame {
     aspect-ratio: 13 / 10;
     margin-bottom: 0.9rem;
     overflow: hidden;
-    border: 1px solid var(--edge);
+    border: 1px solid var(--ink-soft);
     border-radius: var(--radius);
     background: #fff;
 }
