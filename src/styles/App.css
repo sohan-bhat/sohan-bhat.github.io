@@ -31,18 +31,18 @@
      pressed gives a little and springs back a hair past where it rests,
      and pages cross-fade.
 
-   A cream theme: a page of pale cream, #f6f0d7 from Color Hunt's light
+   A cream theme: a page of pale cream, #f4f0e2 from Color Hunt's light
    palettes, which is warm without leaning orange, black ink, the link
    blue of junwon.me, and orange when a link is pointed at. */
 :root {
     color-scheme: light;
-    --bg: #f6f0d7;
-    --raised: #ede6cb;
-    --sand: #e6dec2;
+    --bg: #f4f0e2;
+    --raised: #ebe6d6;
+    --sand: #e4decd;
     --ink: #000000;
     /* 5.7:1 on --bg. */
-    --ink-soft: #625d4d;
-    --line: #ddd5b8;
+    --ink-soft: #615d52;
+    --line: #dbd5c3;
     /* --accent is the link blue, 7.4:1 on --bg. --accent-bright is a burnt
        orange, 3.7:1 on --bg, which is enough for large bold words and for
        anything drawn: a title that is pointed at, an icon that is pointed
@@ -66,7 +66,7 @@
     --cap-display: 0.66;
     /* A crisp hairline edge, and a hard offset shadow instead of a soft
        blur. */
-    --edge: #b1a98a;
+    --edge: #afa995;
     --shadow-offset: 4px;
     --shadow-hard: var(--shadow-offset) var(--shadow-offset) 0 rgb(0 0 0 / 0.2);
     --radius: 3px;
