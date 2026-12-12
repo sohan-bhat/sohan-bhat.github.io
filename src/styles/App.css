@@ -31,20 +31,20 @@
      pressed gives a little and springs back a hair past where it rests,
      and pages cross-fade.
 
-   A warm white theme: a page of warm white that does not glare, black
-   ink, the link blue of junwon.me, and orange when a link is pointed
-   at. */
+   A cream theme: a page of pale cream, #f6f0d7 from Color Hunt's light
+   palettes, which is warm without leaning orange, black ink, the link
+   blue of junwon.me, and orange when a link is pointed at. */
 :root {
     color-scheme: light;
-    --bg: #f5eddc;
-    --raised: #ece3d0;
-    --sand: #e5dbc7;
+    --bg: #f6f0d7;
+    --raised: #ede6cb;
+    --sand: #e6dec2;
     --ink: #000000;
-    /* 5.6:1 on --bg. */
-    --ink-soft: #635c50;
-    --line: #dcd2bd;
-    /* --accent is the link blue, 7.3:1 on --bg. --accent-bright is a burnt
-       orange, 3.6:1 on --bg, which is enough for large bold words and for
+    /* 5.7:1 on --bg. */
+    --ink-soft: #625d4d;
+    --line: #ddd5b8;
+    /* --accent is the link blue, 7.4:1 on --bg. --accent-bright is a burnt
+       orange, 3.7:1 on --bg, which is enough for large bold words and for
        anything drawn: a title that is pointed at, an icon that is pointed
        at, the lines beside write-ups and certificates, and the orange
        arrow. */
@@ -66,7 +66,7 @@
     --cap-display: 0.66;
     /* A crisp hairline edge, and a hard offset shadow instead of a soft
        blur. */
-    --edge: #b0a58e;
+    --edge: #b1a98a;
     --shadow-offset: 4px;
     --shadow-hard: var(--shadow-offset) var(--shadow-offset) 0 rgb(0 0 0 / 0.2);
     --radius: 3px;
@@ -178,6 +178,19 @@ section {
     font-weight: 700;
     letter-spacing: -0.01em;
     margin-bottom: 1.75rem;
+}
+
+/* Phones: section headings are 24px and the parts of a page stand 88px
+   apart, close to the middle of ten portfolios whose code I read (24px
+   headings, 24px at the sides, one column for every list). */
+@media (max-width: 600px) {
+    :root {
+        --size-heading: 1.5rem;
+    }
+
+    section {
+        padding: 2.75rem 0;
+    }
 }
 
 /* The arrows: a 2px line with round ends and no fill, in whatever colour
