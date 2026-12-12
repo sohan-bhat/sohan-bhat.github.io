@@ -219,15 +219,33 @@ button.card-shot:focus-visible {
     }
 }
 
-/* On a phone the heading, the role and the See more link sit a little
-   closer, so the three share one line on a screen 385px wide or more. */
+/* On a phone a row holds two things at most. The role goes under its
+   heading, so the heading shares its line with the See more link alone.
+   A tile's line and badges are a size smaller than its title and stand a
+   little off it, and the tiles stand further apart than the parts of one
+   tile, so each tile reads as one thing. */
 @media (max-width: 600px) {
     .section-lead {
-        column-gap: 0.6rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.1rem;
     }
 
-    .robotics .section-head {
-        column-gap: 0.75rem;
+    .section-head {
+        margin-bottom: 1.5rem;
+    }
+
+    .cards {
+        row-gap: 3.25rem;
+    }
+
+    .card-what {
+        margin-top: 0.3rem;
+        font-size: 1rem;
+    }
+
+    .proof {
+        margin-top: 0.75rem;
     }
 }
 

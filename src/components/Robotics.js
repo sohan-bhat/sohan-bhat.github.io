@@ -5,7 +5,7 @@ import builds from '../data/robotics';
 import '../styles/Robotics.css';
 
 // Robotics on the home page: the four builds marked `top`, in a row of the
-// same tiles Projects uses, a picture and a title each. A tile's link
+// same tiles Projects uses (one under the next on a phone), a picture and a title each. A tile's link
 // slides up when it is pointed at or tapped. The See more link at the
 // end of the heading's row opens the Robotics page, which has everything.
 // Beside the heading, in gray, is my role on the team, after a thin gray
@@ -34,7 +34,7 @@ const Robotics = () => {
                         <Card
                             key={build.title}
                             id={idOf(build)}
-                            image={{ src: build.src, srcSet: build.srcSet, sizes: '(max-width: 960px) 46vw, 217px', focus: build.focus, alt: build.alt }}
+                            image={{ src: build.src, srcSet: build.srcSet, sizes: '(max-width: 600px) calc(100vw - 3rem), (max-width: 960px) 46vw, 217px', focus: build.focus, alt: build.alt }}
                             title={build.title}
                             about={
                                 <p className="card-links">

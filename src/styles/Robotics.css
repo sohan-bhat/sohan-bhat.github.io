@@ -4,10 +4,18 @@
     gap: 2.25rem 1.75rem;
 }
 
-/* Tablets and phones: two across. */
+/* Tablets: two across. */
 @media (max-width: 960px) {
     .robotics-cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 2rem 1.1rem;
+    }
+}
+
+/* Phones: one tile under the next, like the projects. Ten portfolios whose
+   code I read all show one column on a phone. */
+@media (max-width: 600px) {
+    .robotics-cards {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
