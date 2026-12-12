@@ -43,6 +43,7 @@
 }
 
 .hero-photo {
+    display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 1;
@@ -50,7 +51,116 @@
     border-radius: var(--radius);
     border: 1px solid var(--edge);
     box-shadow: var(--shadow-hard);
+}
+
+/* The photo is a button that opens it larger (see .photo-dialog below). It
+   looks as it did, and a press pushes it down onto its shadow, as the CV
+   button goes down. */
+.hero-photo-button {
     grid-area: photo;
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    cursor: zoom-in;
+}
+
+.hero-photo-button:active .hero-photo {
+    box-shadow: none;
+    transform: translate(var(--shadow-offset), var(--shadow-offset));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-photo {
+        transition:
+            transform var(--settle) var(--spring),
+            box-shadow var(--settle) var(--spring);
+    }
+
+    .hero-photo-button:active .hero-photo {
+        transition:
+            transform calc(var(--settle) * 0.67) var(--spring),
+            box-shadow var(--press) var(--ease-out);
+    }
+}
+
+/* The photo, larger, in a dialog over the page: the photo with the tiles'
+   edge and a hard shadow on a dark veil, and a cross in its corner. It is
+   as wide as a phone allows, 560px at most, and never taller than the
+   window. It fades in and grows a little, in a fifth of a second. */
+.photo-dialog {
+    width: fit-content;
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: visible;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: 6px 6px 0 rgb(0 0 0 / 0.35);
+}
+
+.photo-dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+}
+
+.photo-dialog img {
+    display: block;
+    width: min(92vw, 560px, 80vh);
+    width: min(92vw, 560px, 80dvh);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.photo-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+/* A touch screen has no scrollbar to lose, so the page behind stays still
+   while the photo is open. */
+@media (hover: none) {
+    html:has(.photo-dialog[open]) {
+        overflow: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .photo-dialog[open] {
+        animation: photo-in 0.2s var(--ease-out);
+    }
+
+    .photo-dialog[open]::backdrop {
+        animation: veil-in 0.2s ease-out;
+    }
+}
+
+@keyframes photo-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+
+@keyframes veil-in {
+    from {
+        opacity: 0;
+    }
 }
 
 /* My town, with a pin: one small gray row above the photo, at its left
@@ -175,46 +285,58 @@
     align-items: center;
 }
 
-/* The phone's arrow comes down beside the button and turns in to its
-   middle. It is blue like the button, and shown only on a phone (see
-   below). */
+/* The phone's arrow is drawn as if by hand: it comes down beside the
+   button, loops once and runs in to the middle of the button's face. It is
+   blue like the button, and shown only on a phone (see below). */
 .cv-arrow {
     display: none;
-    top: -14px;
-    left: calc(100% + 16px);
+    top: -12px;
+    left: calc(100% + 14px);
     color: var(--blue);
 }
 
-/* The wide screen's arrow comes out of my photo: a straight blue line from
-   the photo's left edge, across the gap between the two columns, to an
-   open head 16px from the button, at the middle of the button's face. It
-   takes whatever room the row has left and none of its own, so the row
-   wraps exactly as it would without it. Shown only where the row has room
-   (see the end of this file). */
+/* The wide screen's arrow starts beside my photo, 13px short of it, with a
+   small curl, runs across the gap between the two columns, loops once and
+   ends in an open head 14px from the button, at the middle of the button's
+   face. It is drawn as if by hand, in three pieces set end to end: the
+   head with its loop and the curl keep their shape, and the stroke between
+   them stretches. The arrow takes whatever room the row has left and none
+   of its own, so the row wraps exactly as it would without it. Shown only
+   where the row has room (see the end of this file). */
 .cv-from-photo {
     display: none;
     position: relative;
     flex: 1 1 0;
     min-width: 0;
-    height: 14px;
-    margin-left: 16px;
+    height: 0;
+    margin-left: 14px;
     color: var(--blue);
 }
 
-.cv-from-photo::before {
-    content: '';
+.cv-from-photo-parts {
     position: absolute;
-    top: 6px;
-    right: -3rem;
-    left: 1px;
-    height: 2px;
-    border-radius: 1px 0 0 1px;
-    background: currentColor;
+    top: -28px;
+    right: calc(8px - 3rem);
+    left: 0;
+    display: flex;
+    height: 44px;
 }
 
 .cv-from-photo svg {
-    top: 0;
-    left: 0;
+    display: block;
+    flex: none;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cv-from-photo .cv-from-photo-mid {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
 }
 
 @media (max-width: 600px) {
@@ -245,6 +367,10 @@
         grid-template-rows: auto;
         column-gap: 1rem;
         row-gap: 0;
+    }
+
+    .hero-photo-button {
+        align-self: center;
     }
 
     .hero-photo {
@@ -370,9 +496,10 @@
             gap: clamp(5px, calc((100cqw - 291px) / 4), 32px);
         }
 
-        /* Where the column is 500px wide or more, the row has room past
-           the button for the arrow from the photo. */
-        @container (min-width: 500px) {
+        /* Where the column is 565px wide or more, the row has room past
+           the button for the arrow from the photo, whose two fixed pieces
+           are 150px together. */
+        @container (min-width: 565px) {
             .cv-spot {
                 flex: 1;
             }
