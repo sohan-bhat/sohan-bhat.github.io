@@ -32,24 +32,24 @@
      pressed gives a little and springs back a hair past where it rests,
      and pages cross-fade.
 
-   A light theme that does not glare: the paper is a very light oat, a
-   tint of the colour published as Oat Milk (#dedacd), the ink a warm
+   A light theme that does not glare: the paper is a light oat, the
+   lighter of the two colours published as Oat Milk (#e2dfd3), the ink a warm
    near-black, and blue is the one colour that marks what can be pressed or
    is pointed at. */
 :root {
     color-scheme: light;
-    --bg: #ebe8df;
-    --raised: #e2dfd3;
-    --sand: #dedacd;
+    --bg: #e2dfd3;
+    --raised: #d9d5c8;
+    --sand: #d3cfc1;
     --ink: #1d1b18;
-    /* 5.7:1 on --bg. */
-    --ink-soft: #5d5953;
-    --line: #d6d2c5;
+    /* 5.9:1 on --bg. */
+    --ink-soft: #55514b;
+    --line: #cdc9ba;
     /* Links are the ink, told apart by the wavy underline. Whatever is
-       drawn or pointed at takes the blue of the CV button, 5.7:1 on --bg. */
+       drawn or pointed at takes the blue of the CV button, 5.2:1 on --bg. */
     --accent: #1d1b18;
     --accent-bright: #2b55ad;
-    /* A classic link blue, darkened for the paper; 5.7:1 on --bg. */
+    /* A classic link blue, darkened for the paper; 5.2:1 on --bg. */
     --blue: #2b55ad;
     /* Two faces. Regular text is Figtree, a light geometric face with open
        round letters, at --weight-body. Whatever is bold, the name, the
@@ -65,7 +65,7 @@
     --cap-display: 0.66;
     /* A crisp hairline edge, and a hard offset shadow instead of a soft
        blur. */
-    --edge: #aaa594;
+    --edge: #a19c8a;
     --shadow-offset: 4px;
     --shadow-hard: var(--shadow-offset) var(--shadow-offset) 0 rgb(29 27 24 / 0.18);
     --radius: 3px;

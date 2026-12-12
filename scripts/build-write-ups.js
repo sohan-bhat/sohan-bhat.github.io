@@ -85,7 +85,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ebe8df" />
+    <meta name="theme-color" content="#e2dfd3" />
     <meta name="color-scheme" content="light" />
     <title>${escape(title)}</title>
     <meta name="description" content="${escape(summary)}" />
@@ -130,12 +130,12 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
       /* The home page's tokens and toolbar, from src/styles/App.css. */
       :root {
         color-scheme: light;
-        --bg: #ebe8df;
-        --raised: #e2dfd3;
+        --bg: #e2dfd3;
+        --raised: #d9d5c8;
         --ink: #1d1b18;
-        --ink-soft: #5d5953;
-        --line: #d6d2c5;
-        --edge: #aaa594;
+        --ink-soft: #55514b;
+        --line: #cdc9ba;
+        --edge: #a19c8a;
         --accent: #1d1b18;
         --accent-bright: #2b55ad;
         --good: #356a3f;
