@@ -124,7 +124,7 @@ button.card-shot:focus-visible {
 
 /* Where other people list a project: a row of badges under the line (see
    Badge.css). A contest's honor is the contest's tag at the badges' height
-   with the contest's name beside it, small and gray, orange when pointed
+   with the contest's name beside it, small and gray, blue when pointed
    at. */
 .proof {
     margin-top: 0.55rem;

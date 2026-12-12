@@ -5,7 +5,7 @@
     gap: 20px;
 }
 
-/* A certificate's words with an orange line at their left, as in the Honors
+/* A certificate's words with a blue line at their left, as in the Honors
    page's gallery. */
 .cert-entry {
     border-left: 2px solid var(--accent-bright);
@@ -126,7 +126,7 @@
 }
 
 /* The PDF, an icon link like the ones under the name: gray at
-   rest, orange on hover and focus. It is 24px square to be easy to tap, and
+   rest, blue on hover and focus. It is 24px square to be easy to tap, and
    the negative margins keep it out of the line's height and gap. */
 .cert-pdf {
     align-self: center;

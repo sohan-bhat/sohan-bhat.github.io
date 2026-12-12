@@ -42,7 +42,7 @@
     gap: 1.1rem;
 }
 
-/* Icon links: gray at rest, orange on hover and focus, no underline. */
+/* Icon links: gray at rest, blue on hover and focus, no underline. */
 .footer-icon {
     display: inline-flex;
     padding: 4px;
