@@ -3,7 +3,7 @@ import { FaGithub, FaXTwitter, FaInstagram, FaLocationDot } from 'react-icons/fa
 import NomineeTag from './NomineeTag';
 import '../styles/Header.css';
 
-// The intro: the name, my top honor and the links, beside my
+// The intro: the name, one line, my top honor and the links, beside my
 // photo, which has my town and my age in one small row above it and one
 // sentence about what I build under it. The honor
 // is one link to the Honors page: NASA Space Apps' own Global Nominee tag
@@ -14,6 +14,7 @@ const Header = () => (
         <div className="container hero-layout">
             <div className="hero-text">
                 <h1 className="title">Sohan Bhat</h1>
+                <p className="subtitle">Passionate about teaching machines to think</p>
 
                 <p className="hero-honor">
                     <a href="/honors/">
