@@ -9,14 +9,13 @@
    - Projects and Robotics share one card (Cards.css), so every picture has
      the same shape, edge and corner, and sits a little dimmed until its
      card is pointed at.
-   - Links are the ink (--accent) with the wavy underline. Blue
-     (--accent-bright) is for the line beside a write-up or a certificate
-     and for whatever changes colour when pointed at. The same blue (--blue)
-     is for the CV button in the intro, a retro push button with a hard
-     shadow that presses in on a click. It is the one button on the page,
-     so it stands out as the place to look.
+   - Orange is for links (--accent) and, in its brighter form
+     (--accent-bright), for the line beside a write-up or a certificate and
+     for whatever turns orange when pointed at. Blue (--blue) is for the CV button in the intro, a retro
+     push button with a hard shadow that presses in on a click. It is the
+     one button on the page, so it stands out as the place to look.
    - A few arrows, each a thin line that turns a round corner and ends in
-     an open head, in the blue. Each is in a different kind
+     an open head, in the orange or the blue. Each is in a different kind
      of place and no two are alike: one runs on from the line beside a
      write-up to its result, one points at the CV button, and one drops
      from the awards heading onto the robot's photo. They are drawn, never
@@ -24,32 +23,37 @@
    - One shadow, --shadow-hard, for the portrait. No soft shadows anywhere.
      One corner radius, --radius.
    - No all-caps headings, and no italics except in quotes.
-   - Three kinds of link, loudest first. The CV button. Text links, the ink
+   - Three kinds of link, loudest first. The CV button. Text links, orange
      with the wavy underline. Titles that open a page, which keep the ink
-     and carry a thin soft underline, and turn blue when pointed at.
+     and carry a thin soft underline, and turn orange when pointed at.
      Icons get a hover and a focus state instead.
    - Motion is small and calm (see MOTION below): colours fade, whatever is
      pressed gives a little and springs back a hair past where it rests,
      and pages cross-fade.
 
-   A light theme that does not glare: the paper is a very light warm
-   oat, close to the published light oat #f2e5d1, the ink a warm
-   near-black, and blue is the one colour that marks what can be pressed or
-   is pointed at. */
+   A light mint theme that does not glare: the page is a pale mint with
+   clear colour, well short of white, the ink a green near-black, and the
+   accent the logo's terracotta, darkened so links read on the mint. */
 :root {
     color-scheme: light;
-    --bg: #f1e7d3;
-    --raised: #e8ddc7;
-    --sand: #e1d5bd;
-    --ink: #1d1b18;
-    /* 6:1 on --bg. */
-    --ink-soft: #5c5547;
-    --line: #d9cdb6;
-    /* Links are the ink, told apart by the wavy underline. Whatever is
-       drawn or pointed at takes the blue of the CV button, 5.6:1 on --bg. */
-    --accent: #1d1b18;
-    --accent-bright: #2b55ad;
-    /* A classic link blue, darkened for the paper; 5.6:1 on --bg. */
+    --bg: #ddf3e6;
+    --raised: #cfeada;
+    --sand: #c4e2d1;
+    --ink: #14211b;
+    /* 6.6:1 on --bg. */
+    --ink-soft: #44574d;
+    --line: #bcd9c8;
+    /* Two oranges of one hue. --accent is for small words, the links: the
+       most colourful orange that small text can be on this mint, 5.2:1 on
+       --bg. An orange any lighter is hard to read at that size, and any
+       darker turns to brown. --accent-bright is a lighter burnt orange,
+       3.7:1 on --bg and kept well short of loud, which is enough for large
+       bold words and for anything drawn:
+       a title that is pointed at, an icon that is pointed at, the lines
+       beside write-ups and certificates, and the orange arrow. */
+    --accent: #b03c02;
+    --accent-bright: #c35b1f;
+    /* A classic link blue, darkened for the page; 6:1 on --bg. */
     --blue: #2b55ad;
     /* Two faces. Regular text is Figtree, a light geometric face with open
        round letters, at --weight-body. Whatever is bold, the name, the
@@ -65,9 +69,9 @@
     --cap-display: 0.66;
     /* A crisp hairline edge, and a hard offset shadow instead of a soft
        blur. */
-    --edge: #ae9f84;
+    --edge: #8aa898;
     --shadow-offset: 4px;
-    --shadow-hard: var(--shadow-offset) var(--shadow-offset) 0 rgb(29 27 24 / 0.18);
+    --shadow-hard: var(--shadow-offset) var(--shadow-offset) 0 rgb(20 33 27 / 0.2);
     --radius: 3px;
     /* Motion: how long a colour takes to change (--fade) and a press takes
        to show (--press), a curve that starts fast and eases to a stop, and
@@ -127,7 +131,7 @@ body {
 }
 
 ::selection {
-    background: rgb(43 85 173 / 0.18);
+    background: rgb(176 60 2 / 0.18);
 }
 
 /* One visible focus ring for every link and button. */
@@ -136,11 +140,11 @@ body {
     outline-offset: 3px;
 }
 
-/* Text links: the ink, with the wavy underline. */
+/* Text links: orange, with the wavy underline. */
 .text-link {
     color: var(--accent);
     text-decoration: underline wavy;
-    text-decoration-color: rgb(29 27 24 / 0.5);
+    text-decoration-color: rgb(176 60 2 / 0.5);
     text-decoration-thickness: 1px;
     text-underline-offset: 5px;
     transition: text-decoration-color var(--fade) ease;
@@ -209,14 +213,14 @@ section {
 /* Titles that open a page: the Write-ups heading on the home page, which
    has no View all link beside it, and a write-up's title. They keep the ink
    and carry a thin, soft underline that steps round the tails of letters,
-   so they read as links but sit below the text links. Pointed at,
-   the words and the line turn blue, and nothing moves. */
+   so they read as links but sit below the orange text links. Pointed at,
+   the words and the line turn orange, and nothing moves. */
 .section-title a,
 .write-up-title a,
 .show-title a {
     color: inherit;
     text-decoration: underline;
-    text-decoration-color: rgb(29 27 24 / 0.3);
+    text-decoration-color: rgb(20 33 27 / 0.3);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
     transition:
@@ -337,7 +341,7 @@ section {
 
 ::-webkit-scrollbar-track {
     border-left: 1px solid var(--line);
-    background: var(--bg) repeating-linear-gradient(45deg, rgb(29 27 24 / 0.04) 0 2px, transparent 2px 4px);
+    background: var(--bg) repeating-linear-gradient(45deg, rgb(20 33 27 / 0.04) 0 2px, transparent 2px 4px);
 }
 
 ::-webkit-scrollbar-thumb {

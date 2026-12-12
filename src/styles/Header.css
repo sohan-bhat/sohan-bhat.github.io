@@ -97,13 +97,12 @@
     font-size: var(--size-body);
     color: var(--ink-soft);
     max-width: 34rem;
-    text-wrap: balance;
     margin-bottom: 1.75rem;
 }
 
 /* My top honor, between the line about me and the links: the contest's own
    tag, 30px tall, with the contest and year beside it in small gray words.
-   The two are one link to the Honors page, and the words turn blue when
+   The two are one link to the Honors page, and the words turn orange when
    the link is pointed at. */
 .hero-honor {
     margin: -0.35rem 0 1.75rem;
@@ -144,7 +143,7 @@
     flex-wrap: wrap;
 }
 
-/* Icon links, 22px: gray at rest, blue on hover and focus, no underline.
+/* Icon links, 22px: gray at rest, orange on hover and focus, no underline.
    Each takes exactly its icon's space, so the gaps stay equal; an unseen
    margin around it keeps it easy to tap. */
 .social-link {

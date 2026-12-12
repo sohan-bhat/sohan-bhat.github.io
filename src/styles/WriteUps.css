@@ -1,5 +1,5 @@
 /* Write-ups in the intro, the twin of Certificates beside it: each entry is
-   marked with the blue line, its title with its date after it. Where an
+   marked with the orange line, its title with its date after it. Where an
    entry has a result, the line turns under the title and ends in an arrow
    that points at the result. */
 .hero-write-ups {
@@ -28,7 +28,7 @@
     line-height: 1.2;
 }
 
-/* The blue line, as tall as the title and at the entry's left edge. */
+/* The orange line, as tall as the title and at the entry's left edge. */
 .write-up-title::before {
     content: '';
     position: absolute;

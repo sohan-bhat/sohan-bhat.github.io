@@ -132,7 +132,7 @@
 
 /* The Projects page. The heading with the sorter at the end of its line:
    one tab for every project, then one for each kind. The open tab is cream
-   over a blue line. */
+   over an orange line. */
 .page-head {
     display: flex;
     flex-wrap: wrap;
