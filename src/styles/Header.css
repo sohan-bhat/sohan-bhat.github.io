@@ -63,7 +63,7 @@
     border: 0;
     border-radius: var(--radius);
     background: none;
-    cursor: zoom-in;
+    cursor: var(--cursor-zoom, zoom-in);
 }
 
 .hero-photo-button:active .hero-photo {
