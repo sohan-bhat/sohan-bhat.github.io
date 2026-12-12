@@ -9,9 +9,9 @@
    - Projects and Robotics share one card (Cards.css), so every picture has
      the same shape, edge and corner, and sits a little dimmed until its
      card is pointed at.
-   - Orange is for links (--accent) and, in its brighter form
-     (--accent-bright), for the line beside a write-up or a certificate and
-     for whatever turns orange when pointed at. Blue (--blue) is for the CV button in the intro, a retro
+   - Blue is for links (--accent). Orange (--accent-bright) is for the line
+     beside a write-up or a certificate and for whatever turns orange when
+     pointed at. The same blue (--blue) is for the CV button in the intro, a retro
      push button with a hard shadow that presses in on a click. It is the
      one button on the page, so it stands out as the place to look.
    - A few arrows, each a thin line that turns a round corner and ends in
@@ -23,7 +23,7 @@
    - One shadow, --shadow-hard, for the portrait. No soft shadows anywhere.
      One corner radius, --radius.
    - No all-caps headings, and no italics except in quotes.
-   - Three kinds of link, loudest first. The CV button. Text links, orange
+   - Three kinds of link, loudest first. The CV button. Text links, blue
      with the wavy underline. Titles that open a page, which keep the ink
      and carry a thin soft underline, and turn orange when pointed at.
      Icons get a hover and a focus state instead.
@@ -31,30 +31,26 @@
      pressed gives a little and springs back a hair past where it rests,
      and pages cross-fade.
 
-   A light mint theme that does not glare: the page is a pale mint with
-   clear colour, well short of white, the ink a green near-black, and the
-   accent the logo's terracotta, darkened so links read on the mint. */
+   A plain white theme taken from junwon.me: a white page, black ink, that
+   site's link blue, and orange when a link is pointed at. */
 :root {
     color-scheme: light;
-    --bg: #ddf3e6;
-    --raised: #cfeada;
-    --sand: #c4e2d1;
-    --ink: #14211b;
-    /* 6.6:1 on --bg. */
-    --ink-soft: #44574d;
-    --line: #bcd9c8;
-    /* Two oranges of one hue. --accent is for small words, the links: the
-       most colourful orange that small text can be on this mint, 5.2:1 on
-       --bg. An orange any lighter is hard to read at that size, and any
-       darker turns to brown. --accent-bright is a lighter burnt orange,
-       3.7:1 on --bg and kept well short of loud, which is enough for large
-       bold words and for anything drawn:
-       a title that is pointed at, an icon that is pointed at, the lines
-       beside write-ups and certificates, and the orange arrow. */
-    --accent: #b03c02;
-    --accent-bright: #c35b1f;
-    /* A classic link blue, darkened for the page; 6:1 on --bg. */
-    --blue: #2b55ad;
+    --bg: #ffffff;
+    --raised: #f5f5f5;
+    --sand: #ececec;
+    --ink: #000000;
+    /* 5.3:1 on --bg. */
+    --ink-soft: #6b6b6b;
+    --line: #e2e2e2;
+    /* --accent is the link blue, 8.5:1 on --bg. --accent-bright is a burnt
+       orange, 4.2:1 on --bg, which is enough for large bold words and for
+       anything drawn: a title that is pointed at, an icon that is pointed
+       at, the lines beside write-ups and certificates, and the orange
+       arrow. */
+    --accent: #0048a6;
+    --accent-bright: #d4500b;
+    /* The link blue again, for the CV button. */
+    --blue: #0048a6;
     /* Two faces. Regular text is Figtree, a light geometric face with open
        round letters, at --weight-body. Whatever is bold, the name, the
        section headings and the item titles, is Source Sans 3. No serif and
@@ -69,9 +65,9 @@
     --cap-display: 0.66;
     /* A crisp hairline edge, and a hard offset shadow instead of a soft
        blur. */
-    --edge: #8aa898;
+    --edge: #b5b5b5;
     --shadow-offset: 4px;
-    --shadow-hard: var(--shadow-offset) var(--shadow-offset) 0 rgb(20 33 27 / 0.2);
+    --shadow-hard: var(--shadow-offset) var(--shadow-offset) 0 rgb(0 0 0 / 0.2);
     --radius: 3px;
     /* Motion: how long a colour takes to change (--fade) and a press takes
        to show (--press), a curve that starts fast and eases to a stop, and
@@ -131,7 +127,7 @@ body {
 }
 
 ::selection {
-    background: rgb(176 60 2 / 0.18);
+    background: rgb(0 72 166 / 0.18);
 }
 
 /* One visible focus ring for every link and button. */
@@ -140,11 +136,11 @@ body {
     outline-offset: 3px;
 }
 
-/* Text links: orange, with the wavy underline. */
+/* Text links: blue, with the wavy underline. */
 .text-link {
     color: var(--accent);
     text-decoration: underline wavy;
-    text-decoration-color: rgb(176 60 2 / 0.5);
+    text-decoration-color: rgb(0 72 166 / 0.5);
     text-decoration-thickness: 1px;
     text-underline-offset: 5px;
     transition: text-decoration-color var(--fade) ease;
@@ -213,14 +209,14 @@ section {
 /* Titles that open a page: the Write-ups heading on the home page, which
    has no View all link beside it, and a write-up's title. They keep the ink
    and carry a thin, soft underline that steps round the tails of letters,
-   so they read as links but sit below the orange text links. Pointed at,
+   so they read as links but sit below the blue text links. Pointed at,
    the words and the line turn orange, and nothing moves. */
 .section-title a,
 .write-up-title a,
 .show-title a {
     color: inherit;
     text-decoration: underline;
-    text-decoration-color: rgb(20 33 27 / 0.3);
+    text-decoration-color: rgb(0 0 0 / 0.3);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
     transition:
@@ -341,7 +337,7 @@ section {
 
 ::-webkit-scrollbar-track {
     border-left: 1px solid var(--line);
-    background: var(--bg) repeating-linear-gradient(45deg, rgb(20 33 27 / 0.04) 0 2px, transparent 2px 4px);
+    background: var(--bg) repeating-linear-gradient(45deg, rgb(0 0 0 / 0.04) 0 2px, transparent 2px 4px);
 }
 
 ::-webkit-scrollbar-thumb {
