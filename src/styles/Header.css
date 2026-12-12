@@ -97,6 +97,7 @@
     font-size: var(--size-body);
     color: var(--ink-soft);
     max-width: 34rem;
+    text-wrap: balance;
     margin-bottom: 1.75rem;
 }
 
