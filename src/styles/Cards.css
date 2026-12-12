@@ -34,7 +34,7 @@
 }
 
 button.card-shot {
-    cursor: pointer;
+    cursor: var(--cursor-point, pointer);
 }
 
 button.card-shot:focus-visible {

@@ -129,15 +129,18 @@
     border-radius: var(--radius);
     background: var(--bg);
     color: var(--ink);
-    cursor: pointer;
+    cursor: var(--cursor-point, pointer);
 }
 
-/* A touch screen has no scrollbar to lose, so the page behind stays still
-   while the photo is open. */
-@media (hover: none) {
-    html:has(.photo-dialog[open]) {
-        overflow: hidden;
-    }
+/* The page behind stays still while the photo is open. The room the
+   scrollbar had is kept, so nothing moves sideways when it goes. */
+html:has(.photo-dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+}
+
+.photo-dialog {
+    overscroll-behavior: contain;
 }
 
 @media (prefers-reduced-motion: no-preference) {

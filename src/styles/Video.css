@@ -139,7 +139,7 @@
     right: 0;
     left: 0;
     height: 16px;
-    cursor: pointer;
+    cursor: var(--cursor-point, pointer);
     touch-action: none;
 }
 
@@ -210,7 +210,7 @@
     background: none;
     font-family: inherit;
     color: var(--ink-soft);
-    cursor: pointer;
+    cursor: var(--cursor-point, pointer);
     transition: color var(--fade) ease;
 }
 
@@ -282,7 +282,7 @@
     padding: 0;
     border: 0;
     background: none;
-    cursor: pointer;
+    cursor: var(--cursor-point, pointer);
 }
 
 .tile-frame .video-shot:focus-visible {

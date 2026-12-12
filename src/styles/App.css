@@ -99,6 +99,26 @@
     --size-small: 0.9375rem;
 }
 
+/* THE CURSOR, drawn for the site where a mouse is used: an arrow in the
+   ink with an edge in the page's colour and a small hard shadow, 32px with
+   its tip as the point that clicks. Over anything that can be clicked it is
+   the same arrow in the orange, as words turn orange when pointed at. The
+   pictures are in public/cursors, each at two sizes, and a screen with
+   finer dots gets the larger one. public/index.html names them as --cursor
+   and --cursor-point, as it names the fonts, since styles in src cannot
+   point at files in public. The browser's own cursor stands in while they
+   load and wherever they cannot be shown. */
+html {
+    cursor: var(--cursor, auto);
+}
+
+a,
+button,
+summary,
+label {
+    cursor: var(--cursor-point, pointer);
+}
+
 /* The spring: a thing let go passes its resting place by a fifth of the way
    it was pushed, which is a pixel at most on anything here, swings back by
    a twentieth, and is still within --settle. Its points are a spring with a
@@ -211,10 +231,12 @@ section {
     gap: 0.4rem;
     height: 34px;
     padding: 0 0.8rem;
-    border: 1px solid var(--blue-deep);
+    /* The edge and the side of the button, one colour. */
+    --side: var(--blue-deep);
+    border: 1px solid var(--side);
     border-radius: var(--radius);
     background: var(--blue);
-    box-shadow: var(--push) var(--push) 0 var(--blue-deep);
+    box-shadow: var(--push) var(--push) 0 var(--side);
     color: var(--bg);
     font-family: var(--font-display);
     font-size: var(--size-small);
@@ -236,13 +258,15 @@ section {
 
 /* The quiet push button, for everything but the CV in the intro, so that
    one stays the place to look: the same shape with no fill, as portfolios
-   and design systems draw a second button. It is made like my photo, with
-   the page's colour for a face, the tiles' edge and a gray hard shadow, and
-   its words are the link blue. */
+   and design systems draw a second button. It is built exactly as the
+   blue one is, a face with an edge and a solid hard shadow in the edge's
+   colour, so the shadow reads as the side of the button and a press sinks
+   the face onto it. The face is the page's colour, the edge and side are
+   the tiles' edge, and the words are the link blue. Only colours are set
+   here, so a press does to it exactly what it does to the blue one. */
 .push.quiet {
-    border-color: var(--edge);
+    --side: var(--edge);
     background: var(--bg);
-    box-shadow: var(--push) var(--push) 0 rgb(0 0 0 / 0.2);
     color: var(--accent);
 }
 
