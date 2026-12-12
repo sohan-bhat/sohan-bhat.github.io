@@ -11,19 +11,22 @@
      card is pointed at.
    - Blue is for links (--accent). Orange (--accent-bright) is for the line
      beside a write-up or a certificate and for whatever turns orange when
-     pointed at. The same blue (--blue) is for the CV button in the intro, a retro
-     push button with a hard shadow that presses in on a click. It is the
-     one button on the page, so it stands out as the place to look.
-   - A few arrows, each a thin line that turns a round corner and ends in
-     an open head, in the orange or the blue. Each is in a different kind
-     of place and no two are alike: one runs on from the line beside a
-     write-up to its result, one points at the CV button, and one drops
-     from the awards heading onto the robot's photo. They are drawn, never
-     typed, and nothing reads them out.
+     pointed at. The same blue (--blue) fills the push button (.push), a
+     retro button with a hard shadow that presses in on a click. Whatever
+     opens more of my work is a push button: the CV in the intro and in
+     the footer, and the link from each part of the home page to its own
+     page.
+   - A few arrows, each a thin line with an open head, in the orange or
+     the blue. Each is in a different kind of place and no two are alike:
+     one runs on from the line beside a write-up to its result, one comes
+     straight out of my photo to the CV button (on a phone a short one
+     turns a corner to it), and one drops from the awards heading onto the
+     robot's photo. They are drawn, never typed, and nothing reads them
+     out.
    - One shadow, --shadow-hard, for the portrait. No soft shadows anywhere.
      One corner radius, --radius.
    - No all-caps headings, and no italics except in quotes.
-   - Three kinds of link, loudest first. The CV button. Text links, blue
+   - Three kinds of link, loudest first. Push buttons. Text links, blue
      with the wavy underline. Titles that open a page, which keep the ink
      and carry a thin soft underline, and turn orange when pointed at.
      Icons get a hover and a focus state instead.
@@ -50,8 +53,10 @@
        arrow. */
     --accent: #0048a6;
     --accent-bright: #d4500b;
-    /* The link blue again, for the CV button. */
+    /* The link blue again, for the push buttons, and a darker blue for
+       their edge and shadow. */
     --blue: #0048a6;
+    --blue-deep: #00357a;
     /* Two faces. Regular text is Figtree, a light geometric face with open
        round letters, at --weight-body. Whatever is bold, the name, the
        section headings and the item titles, is Source Sans 3. No serif and
@@ -193,6 +198,60 @@ section {
     }
 }
 
+/* The push button, the retro button the site once used for its main
+   links, filled blue and 34px tall: a hard shadow gives it depth, and a
+   click presses it in. Its words are white in the headings' face, and an
+   arrow after them follows 6px on. */
+.push {
+    --push: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 34px;
+    padding: 0 0.8rem;
+    border: 1px solid var(--blue-deep);
+    border-radius: var(--radius);
+    background: var(--blue);
+    box-shadow: var(--push) var(--push) 0 var(--blue-deep);
+    color: var(--bg);
+    font-family: var(--font-display);
+    font-size: var(--size-small);
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color var(--fade) ease;
+}
+
+.push:hover {
+    background: #003f92;
+}
+
+.push:active {
+    box-shadow: none;
+    transform: translate(var(--push), var(--push));
+}
+
+/* The button moves on the spring both ways. Pressed, it is down within a
+   tenth of a second, sinks about half a pixel past the bottom and comes
+   back to it. Let go, it comes up a little slower, about half a pixel past
+   where it rests, with its shadow. */
+@media (prefers-reduced-motion: no-preference) {
+    .push {
+        transition:
+            background-color var(--fade) ease,
+            transform var(--settle) var(--spring),
+            box-shadow var(--settle) var(--spring);
+    }
+
+    .push:active {
+        transition:
+            background-color var(--fade) ease,
+            transform calc(var(--settle) * 0.67) var(--spring),
+            box-shadow var(--press) var(--ease-out);
+    }
+}
+
 /* The arrows: a 2px line with round ends and no fill, in whatever colour
    the place gives it. Each place sets where its arrow goes. */
 .arrow {
@@ -291,14 +350,7 @@ section {
         opacity var(--fade) ease;
 }
 
-.more {
-    transition:
-        text-decoration-color var(--fade) ease,
-        opacity var(--fade) ease;
-}
-
 .toolbar-links a:active,
-.more:active,
 .section-title a:active,
 .write-up-title a:active,
 .show-title a:active {

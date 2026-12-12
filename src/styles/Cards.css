@@ -156,12 +156,12 @@ button.card-shot:focus-visible {
     }
 }
 
-/* A section's heading with its View all link at the far end of the same
-   row, on the heading's baseline and in line with the right edge of the
-   tiles. */
+/* A section's heading with its button at the far end of the same row, the
+   two centred on one line, and the button in line with the right edge of
+   the tiles. */
 .section-head {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 1rem;
     margin-bottom: 1.75rem;
@@ -249,27 +249,12 @@ button.card-shot:focus-visible {
     }
 }
 
-/* The View all link: accent words with no underline until pointed at, and
-   an arrow that steps 3px to the right then. It shares a row with a
-   heading and is heavier than regular text, so it is in the headings' face. */
-.more {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-family: var(--font-display);
-    font-size: var(--size-body);
-    font-weight: 500;
-    white-space: nowrap;
-    color: var(--accent);
-    /* The underline is always there and clear, so it can fade in. */
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-}
-
-.more:hover {
-    text-decoration-color: currentColor;
+/* The link from a part of the home page to its own page: a push button
+   (see App.css) at the end of the heading's row, with an arrow that steps
+   3px to the right when the button is pointed at. */
+/* The button's shadow, not its face, ends at the right edge of the tiles. */
+.more-head {
+    margin-right: 3px;
 }
 
 .more-arrow {
@@ -284,19 +269,19 @@ button.card-shot:focus-visible {
 }
 
 /* The longer of the two rows, Robotics, needs 275px, which a screen 323px
-   wide just gives it. On anything narrower the link goes under the tiles,
-   at the left. */
-.more-foot {
+   wide just gives it. On anything narrower the button goes under the
+   tiles, at the left. */
+.more.more-foot {
     display: none;
     margin-top: 1.75rem;
 }
 
 @media (max-width: 322px) {
-    .more-head {
+    .more.more-head {
         display: none;
     }
 
-    .more-foot {
+    .more.more-foot {
         display: inline-flex;
     }
 }

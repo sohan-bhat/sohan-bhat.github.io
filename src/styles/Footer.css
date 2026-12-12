@@ -31,8 +31,7 @@
     flex-wrap: wrap;
 }
 
-.footer-email,
-.footer-cv {
+.footer-email {
     font-size: var(--size-small);
 }
 

@@ -25,7 +25,7 @@ const Year = () => {
 };
 
 // The copyright line, then the ways to reach me: the email, the CV as a
-// plain link (its button is at the top of the home page) and the icons.
+// push button like the one in the intro, and the icons.
 const Footer = () => (
     <footer className="footer">
         <div className="container footer-inner">
@@ -40,7 +40,7 @@ const Footer = () => (
                 <a href="mailto:sohanrambhat@gmail.com" className="footer-email text-link">
                     sohanrambhat@gmail.com
                 </a>
-                <a href="/sohan-bhat-cv.pdf" className="footer-cv text-link">
+                <a href="/sohan-bhat-cv.pdf" className="footer-cv push">
                     CV
                 </a>
                 <div className="footer-icons">
