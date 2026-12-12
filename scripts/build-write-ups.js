@@ -85,7 +85,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#e9e3d6" />
+    <meta name="theme-color" content="#f2efe8" />
     <meta name="color-scheme" content="light" />
     <title>${escape(title)}</title>
     <meta name="description" content="${escape(summary)}" />
@@ -130,14 +130,14 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
       /* The home page's tokens and toolbar, from src/styles/App.css. */
       :root {
         color-scheme: light;
-        --bg: #e9e3d6;
-        --raised: #dfd8c9;
-        --ink: #26211b;
-        --ink-soft: #62594d;
-        --line: #d2c9b7;
-        --edge: #a89c87;
-        --accent: #b03c02;
-        --accent-bright: #c35b1f;
+        --bg: #f2efe8;
+        --raised: #e8e5dc;
+        --ink: #1d1b18;
+        --ink-soft: #5d5953;
+        --line: #dad6cb;
+        --edge: #b1ab9e;
+        --accent: #1d1b18;
+        --accent-bright: #2b55ad;
         --good: #356a3f;
         --bad: #9c3528;
         --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -168,7 +168,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         overflow-wrap: break-word;
       }
       ::selection {
-        background: rgb(176 60 2 / 0.18);
+        background: rgb(43 85 173 / 0.18);
       }
       /* The site's scrollbar, from src/styles/App.css: a square thumb with a
          hairline edge on a finely hatched track. Firefox, which has no such
@@ -179,7 +179,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
       }
       ::-webkit-scrollbar-track {
         border-left: 1px solid var(--line);
-        background: var(--bg) repeating-linear-gradient(45deg, rgb(38 33 27 / 0.04) 0 2px, transparent 2px 4px);
+        background: var(--bg) repeating-linear-gradient(45deg, rgb(29 27 24 / 0.04) 0 2px, transparent 2px 4px);
       }
       ::-webkit-scrollbar-thumb {
         border: 1px solid var(--edge);
@@ -318,7 +318,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
       article a {
         color: var(--accent);
         text-decoration: underline wavy;
-        text-decoration-color: rgb(176 60 2 / 0.5);
+        text-decoration-color: rgb(29 27 24 / 0.5);
         text-decoration-thickness: 1px;
         text-underline-offset: 5px;
         transition: text-decoration-color 150ms ease;
