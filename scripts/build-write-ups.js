@@ -85,7 +85,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#e9e3d6" />
+    <meta name="theme-color" content="#ddf3e6" />
     <meta name="color-scheme" content="light" />
     <title>${escape(title)}</title>
     <meta name="description" content="${escape(summary)}" />
@@ -130,12 +130,12 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
       /* The home page's tokens and toolbar, from src/styles/App.css. */
       :root {
         color-scheme: light;
-        --bg: #e9e3d6;
-        --raised: #dfd8c9;
-        --ink: #26211b;
-        --ink-soft: #62594d;
-        --line: #d2c9b7;
-        --edge: #a89c87;
+        --bg: #ddf3e6;
+        --raised: #cfeada;
+        --ink: #14211b;
+        --ink-soft: #44574d;
+        --line: #bcd9c8;
+        --edge: #8aa898;
         --accent: #b03c02;
         --accent-bright: #c35b1f;
         --good: #356a3f;
@@ -179,7 +179,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
       }
       ::-webkit-scrollbar-track {
         border-left: 1px solid var(--line);
-        background: var(--bg) repeating-linear-gradient(45deg, rgb(38 33 27 / 0.04) 0 2px, transparent 2px 4px);
+        background: var(--bg) repeating-linear-gradient(45deg, rgb(20 33 27 / 0.04) 0 2px, transparent 2px 4px);
       }
       ::-webkit-scrollbar-thumb {
         border: 1px solid var(--edge);
