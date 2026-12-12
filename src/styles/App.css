@@ -21,7 +21,7 @@
    - A few arrows, each a thin line with an open head, in the orange or
      the blue. Each is in a different kind of place and no two are alike:
      one runs on from the line beside a write-up to its result, one is
-     drawn as if by hand, with a curl and a loop, from beside my photo to
+     drawn as if by hand, with a wave and a loop, from beside my photo to
      the CV button (on a phone a short one loops down to it), and one
      drops from the awards heading onto the robot's photo. They are drawn,
      never typed, and nothing reads them out.
@@ -99,12 +99,13 @@
     --size-small: 0.9375rem;
 }
 
-/* THE CURSOR, drawn for the site where a mouse is used: an arrow in the
-   ink with an edge in the page's colour and a small hard shadow, 32px with
-   its tip as the point that clicks. Over anything that can be clicked it is
-   the same arrow in the orange, as words turn orange when pointed at. The
+/* THE CURSOR, drawn for the site where a mouse is used: a pixel arrow in
+   the ink, 16 by 26px, where each square of the drawing is 2px and a one
+   square edge in the page's colour keeps it seen on dark pictures. The tip
+   is the point that clicks. Over anything that can be clicked it is a pixel
+   hand with one finger up, in the same ink, and its fingertip clicks. The
    pictures are in public/cursors, each at two sizes, and a screen with
-   finer dots gets the larger one. public/index.html names them as --cursor
+   finer dots gets the larger one, so the squares stay sharp. public/index.html names them as --cursor
    and --cursor-point, as it names the fonts, since styles in src cannot
    point at files in public. The browser's own cursor stands in while they
    load and wherever they cannot be shown. */

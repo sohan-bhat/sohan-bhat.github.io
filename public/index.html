@@ -202,13 +202,13 @@
       }
       /* The site's cursors (see THE CURSOR in src/styles/App.css). */
       :root {
-        --cursor: url('%PUBLIC_URL%/cursors/arrow.png') 4 2, auto;
-        --cursor-point: url('%PUBLIC_URL%/cursors/point.png') 4 2, pointer;
+        --cursor: url('%PUBLIC_URL%/cursors/arrow.png') 1 1, auto;
+        --cursor-point: url('%PUBLIC_URL%/cursors/point.png') 8 1, pointer;
       }
-      @supports (cursor: image-set(url('%PUBLIC_URL%/cursors/arrow.png') 1x) 4 2, auto) {
+      @supports (cursor: image-set(url('%PUBLIC_URL%/cursors/arrow.png') 1x) 1 1, auto) {
         :root {
-          --cursor: image-set(url('%PUBLIC_URL%/cursors/arrow.png') 1x, url('%PUBLIC_URL%/cursors/arrow@2x.png') 2x) 4 2, auto;
-          --cursor-point: image-set(url('%PUBLIC_URL%/cursors/point.png') 1x, url('%PUBLIC_URL%/cursors/point@2x.png') 2x) 4 2, pointer;
+          --cursor: image-set(url('%PUBLIC_URL%/cursors/arrow.png') 1x, url('%PUBLIC_URL%/cursors/arrow@2x.png') 2x) 1 1, auto;
+          --cursor-point: image-set(url('%PUBLIC_URL%/cursors/point.png') 1x, url('%PUBLIC_URL%/cursors/point@2x.png') 2x) 8 1, pointer;
         }
       }
     </style>
