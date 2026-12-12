@@ -4,8 +4,8 @@ import NomineeTag from './NomineeTag';
 import '../styles/Header.css';
 
 // The intro: the name, one line, my top honor and the links, beside my
-// photo, which has my town and my age in one small row above it and one
-// sentence about what I build under it. The honor
+// photo, which has my town in one small row above it and one sentence about
+// what I build under it. The honor
 // is one link to the Honors page: NASA Space Apps' own Global Nominee tag
 // with the contest and year beside it.
 // Write-ups and Certificates follow it in src/pages/Home.js.
@@ -76,14 +76,13 @@ const Header = () => (
                     <FaLocationDot aria-hidden="true" />
                     Frisco, Texas
                 </span>
-                <span>15 years old</span>
             </p>
 
             <img
                 className="hero-photo"
                 src="/imgs/sohan-320.webp"
                 srcSet="/imgs/sohan-320.webp 320w, /imgs/sohan-600.webp 600w, /imgs/sohan-1200.webp 1200w"
-                sizes="(max-width: 600px) 112px, 270px"
+                sizes="(max-width: 600px) 76px, 270px"
                 width="230"
                 height="230"
                 fetchPriority="high"

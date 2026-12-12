@@ -2,9 +2,9 @@
     padding: 3.5rem 0 0;
 }
 
-/* The name and links beside the photo, which has my town and age in a row
-   above it and a sentence under it, then, in a second block with the same two columns, Write-ups
-   beside Certificates.
+/* The name and links beside the photo, which has my town in a row above it
+   and a sentence under it, then, in a second block with the same two
+   columns, Write-ups beside Certificates.
    The photo fills the right column, so its right edge, the certificates'
    and the toolbar's all line up with the right edge of the page, as the
    left edges line up with the name. */
@@ -53,14 +53,12 @@
     grid-area: photo;
 }
 
-/* My town, with a pin, and my age: one small gray row above the photo,
-   the town at the photo's left edge and the age at its right. */
+/* My town, with a pin: one small gray row above the photo, at its left
+   edge. */
 .hero-facts {
     grid-area: facts;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 1rem;
     font-size: var(--size-small);
     color: var(--ink-soft);
 }
@@ -244,31 +242,79 @@
 
 @media (max-width: 600px) {
     .header {
-        padding-top: 2.5rem;
+        padding-top: 2rem;
+    }
+
+    /* A phone shows the intro as one column with one thing on each row and
+       the same 24px between the rows, so nothing is squeezed beside
+       anything else. The photo, small, stands beside the name and the
+       town. Under them come the line about me and the sentence about what
+       I build, read together, then the honor, then the links. The pieces
+       of .hero-text are placed one by one, so the photo can stand beside
+       the first of them. */
+    .hero-text {
+        display: contents;
     }
 
     .hero-layout {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: 76px minmax(0, 1fr);
         grid-template-areas:
-            'facts'
-            'photo'
-            'bio'
-            'text';
-        row-gap: 1.75rem;
+            'photo title'
+            'photo facts'
+            'sub sub'
+            'bio bio'
+            'honor honor'
+            'links links';
+        grid-template-rows: auto;
+        column-gap: 1rem;
+        row-gap: 0;
     }
 
-    /* Under the small photo and close to it. */
+    .hero-photo {
+        width: 76px;
+        height: 76px;
+    }
+
+    .title {
+        grid-area: title;
+        align-self: end;
+        margin-bottom: 0.2rem;
+        font-size: clamp(2rem, 9.5vw, 2.5rem);
+    }
+
+    .hero-facts {
+        align-self: start;
+    }
+
+    .subtitle {
+        grid-area: sub;
+        margin: 1.5rem 0 0;
+    }
+
     .hero-bio {
         max-width: 34rem;
-        margin-top: -0.75rem;
+        margin-top: 0.5rem;
     }
 
-    /* Above the small photo and close to it, the age straight after the
-       town. */
-    .hero-facts {
-        justify-content: flex-start;
-        gap: 1.25rem;
-        margin-bottom: -1rem;
+    .hero-honor {
+        grid-area: honor;
+        margin: 1.5rem 0 0;
+    }
+
+    /* The email has a row to itself, and the icons and the CV button share
+       the next, 26px apart, each icon with 44px to tap. */
+    .social-links {
+        grid-area: links;
+        gap: 1.1rem 1.625rem;
+        margin-top: 1.5rem;
+    }
+
+    .social-email {
+        flex-basis: 100%;
+    }
+
+    .social-link::after {
+        inset: -11px;
     }
 
     /* A phone shows one column, and a visitor should not have to scroll
@@ -285,7 +331,7 @@
     .hero-write-ups,
     .hero-certs {
         max-width: none;
-        padding: 3.25rem 1.5rem;
+        padding: 2.75rem 1.5rem;
     }
 
     .header ~ .projects {
@@ -318,45 +364,28 @@
     .hero-honor .nominee-tag svg {
         height: 26px;
     }
-
-    /* Tighter, and still equal, so the email, the icons and the CV button
-       fit on one line. */
-    .social-links {
-        gap: 9px;
-    }
-
-    /* The row needs 281px without its gaps, so on the narrowest phones
-       the gaps close up a little more to keep it on one line. */
-    @media (max-width: 380px) {
-        .social-links {
-            gap: 7px;
-        }
-    }
-
-    /* Above the name, and smaller. */
-    .hero-photo {
-        width: 112px;
-        height: 112px;
-    }
 }
 
-/* Where the browser can measure the column the links sit in, their gaps are
-   as wide as that column allows, from 5px up to 32px, so the row keeps to
-   one line on every screen with room for it. The row is 288px wide without
-   its four gaps. The fixed gaps above are for older browsers. */
+/* Wider than a phone, where the browser can measure the column the links
+   sit in, their gaps are as wide as that column allows, from 5px up to
+   32px, so the row keeps to one line with room for it. The row is 288px
+   wide without its four gaps. The fixed 32px above is for older
+   browsers. */
 @supports (width: 1cqw) {
-    .hero-text {
-        container-type: inline-size;
-    }
+    @media (min-width: 601px) {
+        .hero-text {
+            container-type: inline-size;
+        }
 
-    .social-links {
-        gap: clamp(5px, calc((100cqw - 291px) / 4), 32px);
-    }
+        .social-links {
+            gap: clamp(5px, calc((100cqw - 291px) / 4), 32px);
+        }
 
-    /* The row with its widest gaps and the arrow is 490px. */
-    @container (min-width: 500px) {
-        .cv-arrow {
-            display: block;
+        /* The row with its widest gaps and the arrow is 490px. */
+        @container (min-width: 500px) {
+            .cv-arrow {
+                display: block;
+            }
         }
     }
 }
