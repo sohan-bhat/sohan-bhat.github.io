@@ -93,19 +93,12 @@
     margin-bottom: 1rem;
 }
 
-.subtitle {
-    font-size: var(--size-body);
-    color: var(--ink-soft);
-    max-width: 34rem;
-    margin-bottom: 1.75rem;
-}
-
-/* My top honor, between the line about me and the links: the contest's own
+/* My top honor, between the name and the links: the contest's own
    tag, 30px tall, with the contest and year beside it in small gray words.
    The two are one link to the Honors page, and the words turn orange when
    the link is pointed at. */
 .hero-honor {
-    margin: -0.35rem 0 1.75rem;
+    margin: 0.5rem 0 1.75rem;
 }
 
 .hero-honor a {
