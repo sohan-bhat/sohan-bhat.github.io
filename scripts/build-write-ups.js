@@ -114,6 +114,18 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
     <meta name="twitter:creator" content="@The_Sohan_Bhat" />
     <link rel="preload" href="/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/source-sans-3-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (function () {
+        var d = document;
+        function shown(e) {
+          var t = e.target;
+          if (t && t.tagName === 'IMG') t.setAttribute('data-loaded', '');
+        }
+        d.documentElement.setAttribute('data-skeleton', '');
+        d.addEventListener('load', shown, true);
+        d.addEventListener('error', shown, true);
+      })();
+    </script>
     <style>
       /* The site's cursors (see THE CURSOR in src/styles/App.css). */
       :root {
@@ -351,6 +363,26 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         width: 100%;
         height: auto;
         margin-top: 1.75rem;
+      }
+      /* A skeleton where a picture is still loading (see SKELETONS in
+         src/styles/App.css). */
+      html[data-skeleton] img:not([data-loaded]):not([src*='favicon']) {
+        background-color: #e4decd;
+        background-image: linear-gradient(100deg, transparent 35%, var(--bg) 50%, transparent 65%);
+        background-size: 250% 100%;
+        background-repeat: no-repeat;
+        background-position: 180% 0;
+        color: transparent;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html[data-skeleton] img:not([data-loaded]):not([src*='favicon']) {
+          animation: skeleton 1.5s linear infinite;
+        }
+      }
+      @keyframes skeleton {
+        to {
+          background-position: -80% 0;
+        }
       }
       /* A chart drawn on a white page: its white is let through, so it
          sits on the site's own paper. */

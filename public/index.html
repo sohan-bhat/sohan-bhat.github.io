@@ -204,14 +204,32 @@
       :root {
         --cursor: url('%PUBLIC_URL%/cursors/arrow.png') 1 1, auto;
         --cursor-point: url('%PUBLIC_URL%/cursors/point.png') 8 1, pointer;
+        --cursor-zoom: url('%PUBLIC_URL%/cursors/zoom.png') 11 11, zoom-in;
       }
       @supports (cursor: image-set(url('%PUBLIC_URL%/cursors/arrow.png') 1x) 1 1, auto) {
         :root {
           --cursor: image-set(url('%PUBLIC_URL%/cursors/arrow.png') 1x, url('%PUBLIC_URL%/cursors/arrow@2x.png') 2x) 1 1, auto;
           --cursor-point: image-set(url('%PUBLIC_URL%/cursors/point.png') 1x, url('%PUBLIC_URL%/cursors/point@2x.png') 2x) 8 1, pointer;
+          --cursor-zoom: image-set(url('%PUBLIC_URL%/cursors/zoom.png') 1x, url('%PUBLIC_URL%/cursors/zoom@2x.png') 2x) 11 11, zoom-in;
         }
       }
     </style>
+    <!-- Marks each picture once it has loaded, or failed to, so the styles
+         can show a skeleton in its place until then (see SKELETONS in
+         src/styles/App.css). It runs before any picture is read, and
+         without it no skeleton is drawn. -->
+    <script>
+      (function () {
+        var d = document;
+        function shown(e) {
+          var t = e.target;
+          if (t && t.tagName === 'IMG') t.setAttribute('data-loaded', '');
+        }
+        d.documentElement.setAttribute('data-skeleton', '');
+        d.addEventListener('load', shown, true);
+        d.addEventListener('error', shown, true);
+      })();
+    </script>
     <!-- Loads one of the site's own pages ahead when a link to it is about
          to be followed (pointed at for a moment, or pressed), so the page
          is there at once and the cross-fade starts without a wait. A

@@ -104,12 +104,14 @@
    square edge in the page's colour keeps it seen on dark pictures. The tip
    is the point that clicks. Over anything that can be clicked it is a pixel
    hand in the same ink with one finger up, three folded and a thumb, and
-   its fingertip clicks. The
-   pictures are in public/cursors, each at two sizes, and a screen with
-   finer dots gets the larger one, so the squares stay sharp. public/index.html names them as --cursor
-   and --cursor-point, as it names the fonts, since styles in src cannot
-   point at files in public. The browser's own cursor stands in while they
-   load and wherever they cannot be shown. */
+   its fingertip clicks. Over my photo, which opens larger, it is a pixel
+   magnifier with a plus in its glass, and the middle of the glass clicks.
+   The pictures are in public/cursors, each at two sizes, and a screen with
+   finer dots gets the larger one, so the squares stay sharp.
+   public/index.html names them as --cursor, --cursor-point and
+   --cursor-zoom, as it names the fonts, since styles in src cannot point
+   at files in public. The browser's own cursor stands in while they load
+   and wherever they cannot be shown. */
 html {
     cursor: var(--cursor, auto);
 }
@@ -119,6 +121,35 @@ button,
 summary,
 label {
     cursor: var(--cursor-point, pointer);
+}
+
+/* SKELETONS. The words of every page arrive with the page, so pictures are
+   the only things that load late. Until a picture has loaded, its own box,
+   already the picture's size, is a block in the sand colour with a band of
+   the page's colour passing across it. A script in public/index.html marks
+   each picture as it loads or fails and marks the page itself, so a
+   browser that does not run the script draws no skeleton. The band holds
+   still where motion is turned down, and the logo is left out because it
+   is 26px and there at once. */
+html[data-skeleton] img:not([data-loaded]):not([src*='favicon']) {
+    background-color: var(--sand);
+    background-image: linear-gradient(100deg, transparent 35%, var(--bg) 50%, transparent 65%);
+    background-size: 250% 100%;
+    background-repeat: no-repeat;
+    background-position: 180% 0;
+    color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html[data-skeleton] img:not([data-loaded]):not([src*='favicon']) {
+        animation: skeleton 1.5s linear infinite;
+    }
+}
+
+@keyframes skeleton {
+    to {
+        background-position: -80% 0;
+    }
 }
 
 /* The spring: a thing let go passes its resting place by a fifth of the way
