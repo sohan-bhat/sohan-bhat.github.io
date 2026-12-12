@@ -12,17 +12,19 @@
    - Blue is for links (--accent). Orange (--accent-bright) is for the line
      beside a write-up or a certificate and for whatever turns orange when
      pointed at. The same blue (--blue) fills the push button (.push), a
-     retro button with a hard shadow that presses in on a click. Whatever
-     opens more of my work is a push button: the CV in the intro and in
-     the footer, and the link from each part of the home page to its own
-     page.
+     retro button with a hard shadow that presses in on a click. One is
+     filled: the CV in the intro, the place to look. Whatever else opens
+     more of my work is the quiet one (.push.quiet), paper with a gray
+     shadow and blue words: the CV in the footer and the link from each
+     part of the home page to its own page. My photo is made the same way
+     and presses in too; it opens larger.
    - A few arrows, each a thin line with an open head, in the orange or
      the blue. Each is in a different kind of place and no two are alike:
-     one runs on from the line beside a write-up to its result, one comes
-     straight out of my photo to the CV button (on a phone a short one
-     turns a corner to it), and one drops from the awards heading onto the
-     robot's photo. They are drawn, never typed, and nothing reads them
-     out.
+     one runs on from the line beside a write-up to its result, one is
+     drawn as if by hand, with a curl and a loop, from beside my photo to
+     the CV button (on a phone a short one loops down to it), and one
+     drops from the awards heading onto the robot's photo. They are drawn,
+     never typed, and nothing reads them out.
    - One shadow, --shadow-hard, for the portrait. No soft shadows anywhere.
      One corner radius, --radius.
    - No all-caps headings, and no italics except in quotes.
@@ -230,6 +232,22 @@ section {
 .push:active {
     box-shadow: none;
     transform: translate(var(--push), var(--push));
+}
+
+/* The quiet push button, for everything but the CV in the intro, so that
+   one stays the place to look: the same shape with no fill, as portfolios
+   and design systems draw a second button. It is made like my photo, with
+   the page's colour for a face, the tiles' edge and a gray hard shadow, and
+   its words are the link blue. */
+.push.quiet {
+    border-color: var(--edge);
+    background: var(--bg);
+    box-shadow: var(--push) var(--push) 0 rgb(0 0 0 / 0.2);
+    color: var(--accent);
+}
+
+.push.quiet:hover {
+    background: var(--raised);
 }
 
 /* The button moves on the spring both ways. Pressed, it is down within a
