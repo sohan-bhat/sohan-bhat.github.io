@@ -103,7 +103,8 @@
    the ink, 16 by 26px, where each square of the drawing is 2px and a one
    square edge in the page's colour keeps it seen on dark pictures. The tip
    is the point that clicks. Over anything that can be clicked it is a pixel
-   hand with one finger up, in the same ink, and its fingertip clicks. The
+   hand in the same ink with one finger up, three folded and a thumb, and
+   its fingertip clicks. The
    pictures are in public/cursors, each at two sizes, and a screen with
    finer dots gets the larger one, so the squares stay sharp. public/index.html names them as --cursor
    and --cursor-point, as it names the fonts, since styles in src cannot
