@@ -29,7 +29,10 @@ const ProjectsPage = () => {
             <main className="page">
                 <div className="container">
                     <div className="page-head">
-                        <h1 className="section-title">Projects</h1>
+                        <h1 className="section-title">
+                            Projects
+                            <PageRule start={2} />
+                        </h1>
                         <div className="sorter" role="group" aria-label="Show one kind of project">
                             {TABS.map((name) => (
                                 <button key={name} type="button" className="sorter-tab" aria-pressed={name === tab} onClick={() => setTab(name)}>
@@ -38,7 +41,6 @@ const ProjectsPage = () => {
                             ))}
                         </div>
                     </div>
-                    <PageRule start={2} />
 
                     {/* A timeline: each year down a line on the left, with its
                         projects beside it, newest first. */}

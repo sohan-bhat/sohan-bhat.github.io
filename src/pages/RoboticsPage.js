@@ -54,14 +54,16 @@ const RoboticsPage = () => (
         <main className="page">
             <div className="container">
                 <div className="awards-head">
-                    <h1 className="section-title">Robotics</h1>
+                    <h1 className="section-title">
+                        Robotics
+                        <PageRule start={3} />
+                    </h1>
                     <p className="awards-team">
                         <a className="text-link" href="/contributions/#merged">
                             {teamMerged} merged pull requests
                         </a>
                     </p>
                 </div>
-                <PageRule start={3} />
 
                 {teams.map((team) => (
                     <section className="page-group" key={team}>

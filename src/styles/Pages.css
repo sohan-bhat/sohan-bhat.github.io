@@ -14,13 +14,14 @@
     margin-top: 4.5rem;
 }
 
-/* A page's own heading is larger than the headings of its parts, and a
-   line drawn as if by hand runs under its row from one side of the page to
-   the other in the orange of the site's other drawn lines, so it reads as
-   the top of the page. The row is the heading alone, or the heading with
-   what stands beside it. Which of the five lines shows is set at random on
-   each visit (src/components/PageRule.js). */
+/* A page's own heading is larger than the headings of its parts, and one
+   short stroke drawn as if by hand underlines its word, thin and in the
+   orange of the site's other drawn lines, so it reads as the top of the
+   page without a rule across it. Which of the five strokes shows is set at
+   random on each visit (src/components/PageRule.js). */
 .page h1.section-title {
+    position: relative;
+    width: fit-content;
     font-size: 2.25rem;
     line-height: 1.15;
 }
@@ -28,20 +29,23 @@
 .page .container > h1.section-title,
 .page .container > .page-head,
 .page .container > .awards-head:first-child {
-    margin-bottom: 0.6rem;
+    margin-bottom: 2.75rem;
 }
 
 .page-rule {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
     display: block;
     width: 100%;
-    height: 24px;
-    margin-bottom: 2.2rem;
-    overflow: hidden;
+    height: 11px;
+    overflow: visible;
     fill: none;
     stroke: var(--accent-bright);
-    stroke-width: 2;
+    stroke-width: 1.75;
     stroke-linecap: round;
     stroke-linejoin: round;
+    pointer-events: none;
 }
 
 .page-rule path {
@@ -65,11 +69,7 @@ html[data-rule='4'] .page-rule path:nth-child(5) {
     .page .container > h1.section-title,
     .page .container > .page-head,
     .page .container > .awards-head:first-child {
-        margin-bottom: 0.5rem;
-    }
-
-    .page-rule {
-        margin-bottom: 1.8rem;
+        margin-bottom: 2.25rem;
     }
 }
 

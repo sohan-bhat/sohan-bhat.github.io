@@ -1,29 +1,29 @@
 import React from 'react';
 
-// The line under a page's heading, drawn as if by hand. There are five
-// lines, and a script in public/index.html sets data-rule on the page to a
-// number from 0 to 4 at random on each visit, so the line changes from
-// visit to visit. Each page lists the five in its own order, starting at
-// `start`, so two pages seen on one visit show two different lines. The
-// lines are drawn 1000 wide and cut at the right edge, so a phone shows
-// the left part of a line at its true shape.
+// The underline of a page's heading: one short, thin stroke under the word
+// itself, drawn as if by hand. There are five strokes, and a script in
+// public/index.html sets data-rule on the page to a number from 0 to 4 at
+// random on each visit, so the stroke changes from visit to visit. Each
+// page lists the five in its own order, starting at `start`, so two pages
+// seen on one visit show two different strokes. A stroke is as wide as the
+// heading's word and keeps the one thickness at any width.
 const LINES = [
-    // A loop near the start, then a long, slightly uneven stroke.
-    'M2 15 C 50 14, 100 16, 132 14 C 162 12, 172 1, 156 3 C 140 5, 142 21, 178 17 C 300 11, 520 16, 760 12 S 920 14, 998 12',
-    // Small waves that grow, then settle into a long stroke.
-    'M2 12 q 9 -6 18 0 t 18 0 t 18 0 q 11 -9 22 0 t 22 0 t 22 0 q 13 -11 26 0 t 26 0 C 230 12, 420 15, 600 12 S 900 10, 998 13',
-    // Two strokes laid over each other, like a line drawn twice.
-    'M2 11 C 260 8, 560 14, 998 10 M 8 15 C 300 16, 640 11, 996 15',
-    // A slow wave the whole way across.
-    'M2 12 C 60 4, 120 4, 180 12 S 300 20, 360 12 S 480 4, 540 12 S 660 20, 720 12 S 840 4, 900 12 S 980 16, 998 13',
-    // A sharp zigzag at the start, then a straight stroke.
-    'M2 12 L 16 5 L 30 18 L 44 5 L 58 18 L 72 5 L 86 18 L 100 8 C 220 13, 520 11, 998 12',
+    // One stroke that dips in the middle.
+    'M2 4 C 50 9, 140 9, 198 3',
+    // A slow wave.
+    'M2 6 C 28 1, 52 1, 78 5 S 128 10, 154 5 S 186 2, 198 4',
+    // A stroke that turns and comes halfway back under itself.
+    'M3 3 C 60 2, 140 2, 197 3 C 160 6, 120 7, 78 8',
+    // A stroke that climbs a little from left to right.
+    'M2 8 C 60 7, 130 5, 198 2',
+    // Small waves, like a pen that could not keep still.
+    'M2 5 q 10 -5 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 q 8 -3 16 -2',
 ];
 
 const PageRule = ({ start = 0 }) => (
-    <svg className="page-rule" viewBox="0 0 1000 24" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
+    <svg className="page-rule" viewBox="0 0 200 11" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         {LINES.map((_, i) => (
-            <path key={i} d={LINES[(start + i) % LINES.length]} />
+            <path key={i} d={LINES[(start + i) % LINES.length]} vectorEffect="non-scaling-stroke" />
         ))}
     </svg>
 );

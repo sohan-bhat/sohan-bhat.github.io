@@ -16,8 +16,10 @@ const WriteUpsPage = () => (
         <Toolbar current="write-ups" />
         <main className="page">
             <div className="container">
-                <h1 className="section-title">Write-ups</h1>
-                <PageRule start={1} />
+                <h1 className="section-title">
+                    Write-ups
+                    <PageRule start={1} />
+                </h1>
                 <ul className="posts">
                     {writeUps.map((post) => (
                         <li className="post" key={post.name}>

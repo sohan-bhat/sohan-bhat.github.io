@@ -17,8 +17,10 @@ const ContributionsPage = () => (
         <Toolbar current="contributions" />
         <main className="page">
             <div className="container">
-                <h1 className="section-title">Contributions</h1>
-                <PageRule start={0} />
+                <h1 className="section-title">
+                    Contributions
+                    <PageRule start={0} />
+                </h1>
                 <section className="page-group" id="merged">
                     <h2 className="section-title">Merged</h2>
                     <p className="page-note">
