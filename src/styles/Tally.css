@@ -1,0 +1,93 @@
+/* The numbers under the intro: four across between two hairlines, two
+   across on a phone. A number is in the headings' face at 40px, and the
+   words under it are small and gray. Pointed at, the number turns orange
+   and nothing moves. */
+.tally {
+    padding: 2.25rem 0 0.25rem;
+}
+
+.tally-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+}
+
+.tally-list li {
+    padding: 1.1rem 0 1.2rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.tally-list a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.tally-list strong {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    transition: color var(--fade) ease;
+}
+
+.tally-list a > span {
+    display: block;
+    margin-top: 0.45rem;
+    font-size: var(--size-small);
+    line-height: 1.35;
+    color: var(--ink-soft);
+}
+
+.tally-list a:focus-visible strong {
+    color: var(--accent-bright);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tally-list a:hover strong {
+        color: var(--accent-bright);
+    }
+}
+
+.tally-list a:active {
+    opacity: 0.6;
+}
+
+/* The owners' pictures, each over the edge of the one before. */
+.tally-owners {
+    display: flex;
+}
+
+.tally-owners img {
+    display: block;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--edge);
+    border-radius: 50%;
+    background-color: var(--sand);
+}
+
+.tally-owners img + img {
+    margin-left: -8px;
+}
+
+@media (max-width: 760px) {
+    .tally-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 1.5rem;
+    }
+
+    .tally-list li:nth-child(n + 3) {
+        border-top: 0;
+    }
+
+    .tally-list strong {
+        font-size: 2.125rem;
+    }
+}
