@@ -20,15 +20,22 @@ const wins = seasons
     .sort();
 const years = wins.length > 1 ? `${wins.slice(0, -1).join(', ')} and ${wins[wins.length - 1]}` : `${wins[0]}`;
 
-// A picture and a name. With an address the pair is a link of its own.
+// A picture and a name. With an address the pair is a link of its own,
+// and the name is in a span so the underline that draws in on hover runs
+// under the word and not under the picture.
 const Mark = ({ src, href, children }) => {
-    const inside = (
-        <>
-            {src && <img src={src} width="18" height="18" alt="" loading="lazy" decoding="async" />}
+    const picture = src && <img src={src} width="18" height="18" alt="" loading="lazy" decoding="async" />;
+    return href ? (
+        <a href={href}>
+            {picture}
+            <span>{children}</span>
+        </a>
+    ) : (
+        <span>
+            {picture}
             {children}
-        </>
+        </span>
     );
-    return href ? <a href={href}>{inside}</a> : <span>{inside}</span>;
 };
 
 const Tally = () => (
