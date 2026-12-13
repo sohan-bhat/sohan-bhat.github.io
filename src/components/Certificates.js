@@ -83,6 +83,7 @@ export const CertificateShot = ({ certificate: c, eager }) => (
         </div>
         <div className="cert-entry">
             <Words certificate={c} Title="h3" />
+            {c.about && <p className="cert-about">{c.about}</p>}
         </div>
     </li>
 );

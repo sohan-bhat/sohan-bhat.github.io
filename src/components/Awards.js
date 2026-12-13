@@ -1,5 +1,5 @@
 import React from 'react';
-import seasons, { team, contests } from '../data/awards';
+import seasons, { team, contests, placements } from '../data/awards';
 import NomineeTag from './NomineeTag';
 import '../styles/Awards.css';
 
@@ -47,6 +47,7 @@ const Awards = () => (
                                     <li key={`${award.name} ${award.event}`}>
                                         <span className="award-name">{award.name}</span>
                                         <span className="award-event">{award.event}</span>
+                                        {award.about && <span className="award-about">{award.about}</span>}
                                     </li>
                                 ))}
                             </ul>
@@ -113,6 +114,29 @@ export const Contests = () =>
                     decoding="async"
                 />
             </a>
+        </section>
+    ));
+
+// Contests placed in by rank: the contest with when beside it, then one
+// row for each thing won, with the division at the row's end. The list is
+// `placements` in src/data/awards.js.
+export const Placements = () =>
+    placements.map((placement) => (
+        <section className="page-group" key={placement.name}>
+            <div className="awards-head">
+                <h2 className="section-title">{placement.name}</h2>
+                <p className="awards-team">
+                    <span>{placement.when}</span>
+                </p>
+            </div>
+            <ul className="award-list">
+                {placement.won.map((won) => (
+                    <li key={won}>
+                        <span className="award-name">{won}</span>
+                        <span className="award-event">{placement.division}</span>
+                    </li>
+                ))}
+            </ul>
         </section>
     ));
 

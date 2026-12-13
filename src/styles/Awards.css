@@ -224,3 +224,10 @@
         column-gap: 1.1rem;
     }
 }
+
+/* One line on what an award was for, under its name. */
+.award-about {
+    flex-basis: 100%;
+    font-size: var(--size-small);
+    color: var(--ink-soft);
+}

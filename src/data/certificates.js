@@ -4,7 +4,8 @@
 // any marked `home: false`.
 // `verify` is the issuer's own page for a certificate, the Verify link.
 // `file` is a copy of the PDF in public/certificates, opened by the icon.
-// One with no issuer page has only the icon. `short` is the title the home
+// `about` is one line on what a certificate is for, shown on the Honors
+// page. One with no issuer page has only the icon. `short` is the title the home
 // page uses where the full one does not fit its column on one line.
 // `picture` is the width and height of the PDF's first page as a picture,
 // which is public/imgs/cert-<id>-1120.webp with a 560 wide copy beside it.
@@ -17,6 +18,7 @@ const certificates = [
         // project is taro. Hack Club has no page for one certificate.
         id: 'congressional-app-challenge',
         title: 'Congressional App Challenge certificate',
+        about: 'For taro, my entry, as an open source and deployed project',
         home: false,
         issuer: 'Hack Club',
         earned: '2026-12-07',

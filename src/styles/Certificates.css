@@ -145,3 +145,11 @@
 .cert-pdf:focus-visible {
     color: var(--accent-bright);
 }
+
+/* One line on what a certificate is for, on the Honors page. */
+.cert-about {
+    margin-top: 0.3rem;
+    font-size: var(--size-small);
+    line-height: 1.4;
+    color: var(--ink-soft);
+}

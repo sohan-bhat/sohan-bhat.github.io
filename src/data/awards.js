@@ -1,6 +1,7 @@
 // The awards FRC Team 2714 won in my seasons on the team, newest season
 // first, as The Blue Alliance lists them at `team.href`. They are the
-// team's awards. An award given to one team member by name (Dean's List,
+// team's awards. `about` is one line on what an award was for, where I
+// know it. An award given to one team member by name (Dean's List,
 // FIRST Leadership) is that person's and is not listed.
 // `banner` names the picture of the season's blue winner banner,
 // public/imgs/banner-<banner>-560.webp, drawn from The Blue Alliance's own
@@ -24,7 +25,7 @@ const seasons = [
         banner: 'fort-worth-2025',
         awards: [
             { name: 'District Event Winner', event: 'Fort Worth District' },
-            { name: 'Innovation in Control Award', event: 'Texas District Championship' },
+            { name: 'Innovation in Control Award', event: 'Texas District Championship', about: 'For the driver heads-up display' },
             { name: 'Autonomous Award', event: 'Fort Worth District' },
             { name: 'Excellence in Engineering Award', event: 'Waco District' },
         ],
@@ -53,6 +54,17 @@ export const contests = [
             height: 816,
             alt: 'Certificate from the 2026 NASA Space Apps Challenge, made out to Sohan Bhat',
         },
+    },
+];
+
+// Contests placed in by rank, newest first: the contest, when, the
+// division, and what was won.
+export const placements = [
+    {
+        name: 'Frisco Cup',
+        when: 'February 2026',
+        division: 'Novice division',
+        won: ['First place, individual testing', 'First place, team coding challenge'],
     },
 ];
 
