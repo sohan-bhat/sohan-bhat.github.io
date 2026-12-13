@@ -14,7 +14,9 @@ import '../styles/Tally.css';
 // runs in under them from the left: a project's name, or the contest's
 // name.
 const contest = contests[0];
-const NASA = 848102;
+// The contest's own mark, cut from the Space Apps logo: the ring with the
+// small craft on it.
+const SPACE_APPS = '/imgs/space-apps-mark.png';
 
 // The years the team won a district event, oldest first: 2025 and 2026.
 const wins = seasons
@@ -78,7 +80,7 @@ const Tally = () => (
                         <NomineeTag />
                     </strong>
                     <span className="tally-proof">
-                        <Mark src={ownerPicture(NASA)} line>
+                        <Mark src={SPACE_APPS} line>
                             {contest.name} Challenge {contest.year}
                         </Mark>
                     </span>
