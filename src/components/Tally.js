@@ -9,7 +9,8 @@ import '../styles/Tally.css';
 // that project's row on Contributions. Each leads with what happened in
 // plain words, with no number: the heading, then who it was with, as a
 // picture and a name, then one gray line that says how far it went. The contest's
-// heading is the contest's own tag. Pointed at, a heading turns orange.
+// heading is the contest's own tag. A heading of words has a gray wavy
+// line under it, and pointed at, a heading turns orange.
 // The small names keep their colour and get a straight black line that
 // runs in under them from the left: a project's name, or the contest's
 // name.

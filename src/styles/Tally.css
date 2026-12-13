@@ -16,33 +16,26 @@
 
 .tally-list li {
     position: relative;
-    padding: 0.2rem 0 0.3rem 2.5rem;
+    padding: 0.2rem 0 0.3rem 3.5rem;
 }
 
 .tally-list li:first-child {
     padding-left: 0;
 }
 
-/* The slash between two of them: a thick black stroke that leans to the
-   right, as tall as what stands beside it. Its two ends are cut on a
-   steep slant, so the top comes to a point on the right and the foot to a
-   point on the left, the way a broad pen leaves a slash. */
+/* The slash between two of them: a plain black bar that leans to the
+   right, 3px wide with square ends, as tall as what stands beside it and
+   with room on both sides. */
 .tally-list li + li::before {
-    --thick: 6px;
-    --cut: 10px;
     content: '';
     position: absolute;
-    top: 0.1rem;
-    bottom: 0.2rem;
-    left: 0.2rem;
-    width: 30px;
+    top: 0.25rem;
+    bottom: 0.35rem;
+    left: calc(1.75rem - 1.5px);
+    width: 3px;
+    border-radius: 1px;
     background-color: var(--ink);
-    clip-path: polygon(
-        100% 0,
-        var(--thick) calc(100% - var(--cut)),
-        0 100%,
-        calc(100% - var(--thick)) var(--cut)
-    );
+    transform: skewX(-14deg);
 }
 
 .tally-list a {
@@ -61,6 +54,11 @@
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.2;
+    /* The gray wavy line of the page headings, a shade darker because
+       these words are smaller. */
+    text-decoration: underline wavy #948e79;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
     transition: color var(--fade) ease;
 }
 
@@ -75,7 +73,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem 0.85rem;
-    margin-top: 0.7rem;
+    margin-top: 0.9rem;
 }
 
 .tally-proof > span,
