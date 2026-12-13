@@ -72,7 +72,7 @@ const projects = [
         kind: 'Simulator',
         title: 'wobbl',
         date: '2026-10-13',
-        line: 'Simulates parts, circuits, or anything you want through an agentic perspective',
+        line: 'Lets AI coding agents run stress, heat, and circuit simulations and check the results',
         stack: ['Python', 'SciPy', 'Three.js'],
         links: [
             { label: 'Site', url: 'https://sohanbhat.me/wobbl/' },
