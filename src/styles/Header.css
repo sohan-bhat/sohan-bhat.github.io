@@ -430,14 +430,14 @@ html:has(.photo-dialog[open]) {
         margin: 1.5rem 0 0;
         font-size: 1.0625rem;
         text-wrap: wrap;
-        /* A phone leaves the line out, and the sentence about what I
-           build is the one line under the name. */
-        display: none;
     }
 
+    /* A phone has one line under the name, the facts, and leaves out the
+       sentence about what I build. */
     .hero-bio {
+        display: none;
         max-width: 34rem;
-        margin-top: 1.5rem;
+        margin-top: 0.45rem;
         font-size: 1.0625rem;
     }
 
