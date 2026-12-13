@@ -109,13 +109,7 @@
     }
 }
 
-/* A phone shows two numbers, both about merged pull requests, with their
-   round pictures: the fixes merged by other projects, and every merged
-   pull request counted together. The second is shown on a phone only. */
-.tally-list .tally-phone {
-    display: none;
-}
-
+/* A phone shows the first two numbers only. */
 @media (max-width: 600px) {
     .tally {
         padding-top: 2rem;
@@ -123,11 +117,5 @@
 
     .tally-list .tally-wide {
         display: none;
-    }
-
-    .tally-list li.tally-phone {
-        display: block;
-        padding: 0.1rem 0 0.2rem 1.1rem;
-        border-left: 1px solid var(--edge);
     }
 }
