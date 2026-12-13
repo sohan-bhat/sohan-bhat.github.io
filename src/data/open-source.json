@@ -2,13 +2,23 @@
     "read": "2026-12-13",
     "review": [
         {
+            "repo": "pypa/pipenv",
+            "number": 6866,
+            "title": "Fix section names missing from `pipenv lock`, `sync` and `upgrade` output",
+            "url": "https://github.com/pypa/pipenv/pull/6866",
+            "opened": "2026-12-13",
+            "owner": 647025,
+            "approved": true,
+            "stars": 25015
+        },
+        {
             "repo": "zed-industries/zed",
             "number": 68179,
             "title": "editor: Fix uncommenting after multibyte characters",
             "url": "https://github.com/zed-industries/zed/pull/68179",
             "opened": "2026-12-12",
             "owner": 79345384,
-            "stars": 96713
+            "stars": 96715
         },
         {
             "repo": "sveltejs/svelte",
@@ -74,6 +84,15 @@
             "owner": 283442,
             "person": true,
             "stars": 23532
+        },
+        {
+            "repo": "go-chi/chi",
+            "number": 1291,
+            "title": "middleware: keep trailing slash in CleanPath",
+            "url": "https://github.com/go-chi/chi/pull/1291",
+            "opened": "2026-12-13",
+            "owner": 29575368,
+            "stars": 23350
         },
         {
             "repo": "spotify/luigi",
