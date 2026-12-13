@@ -19,9 +19,8 @@
 .hero-layout {
     grid-template-areas:
         'text facts'
-        'text photo'
-        'text bio';
-    grid-template-rows: auto auto 1fr;
+        'text photo';
+    grid-template-rows: auto 1fr;
     row-gap: 0.6rem;
 }
 
@@ -176,12 +175,13 @@ html:has(.photo-dialog[open]) {
     color: var(--ink-soft);
 }
 
-/* What I build, under the photo and as wide as it, in the same small gray
-   style as the row above. */
+/* What I build, under the line about me and in the same gray words, so
+   the two read as one short paragraph and the intro's left side is about
+   as tall as the photo. */
 .hero-bio {
-    grid-area: bio;
-    margin-top: 0.4rem;
-    font-size: var(--size-small);
+    max-width: 34rem;
+    margin: -1.15rem 0 1.75rem;
+    font-size: var(--size-body);
     color: var(--ink-soft);
 }
 
@@ -371,8 +371,9 @@ html:has(.photo-dialog[open]) {
     }
 
     .hero-bio {
+        grid-area: bio;
         max-width: 34rem;
-        margin-top: 1.5rem;
+        margin: 1.5rem 0 0;
         font-size: 1.0625rem;
     }
 
