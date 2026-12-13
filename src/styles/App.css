@@ -209,6 +209,8 @@ body {
     text-decoration-color: rgb(0 72 166 / 0.5);
     text-decoration-thickness: 1px;
     text-underline-offset: 5px;
+    /* The wave runs on under a g or a p, with no gap. */
+    text-decoration-skip-ink: none;
     transition: text-decoration-color var(--fade) ease;
 }
 
