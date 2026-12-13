@@ -83,8 +83,8 @@ const Picture = ({ src }) => (src ? <img className="work-picture" src={src} widt
 
 // One row of the Contributions page: what the row is about on the left,
 // with a picture where there is one, and its lines on the right.
-const Work = ({ src, head, children }) => (
-    <li className={`work${src ? '' : ' bare'}`}>
+const Work = ({ id, src, head, children }) => (
+    <li id={id} className={`work${src ? '' : ' bare'}`}>
         <div className="work-head">
             <Picture src={src} />
             <div className="work-names">{head}</div>
@@ -95,9 +95,12 @@ const Work = ({ src, head, children }) => (
 
 // One project: its picture, its name, which opens the repo, and its stars,
 // then each pull request's title, which opens the pull request, with the
-// number after it. An open one that a maintainer approved says so.
-export const Project = ({ project }) => (
+// number after it. An open one that a maintainer approved says so. A
+// merged project's row carries the project's name as its id, so the home
+// page links straight to the row.
+export const Project = ({ project, id }) => (
     <Work
+        id={id}
         src={project.picture}
         head={
             <>

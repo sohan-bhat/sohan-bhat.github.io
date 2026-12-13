@@ -126,6 +126,11 @@
     margin-top: -0.75rem;
 }
 
+/* A row opened from the home page stops a little under the top edge. */
+.work[id] {
+    scroll-margin-top: 1.5rem;
+}
+
 /* The line under Merged that says how many. */
 .page .section-title + .page-note {
     margin: -1.5rem 0 1.5rem;

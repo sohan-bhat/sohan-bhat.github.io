@@ -58,7 +58,8 @@
     margin-top: 0.7rem;
 }
 
-.tally-proof > span {
+.tally-proof > span,
+.tally-list .tally-proof > a {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -90,6 +91,22 @@
 
 @media (hover: hover) and (pointer: fine) {
     .tally-list a:hover strong {
+        color: var(--accent-bright);
+    }
+}
+
+/* A project's name is a link of its own, and pointed at, the name turns
+   orange like the headings do. */
+.tally-list .tally-proof > a {
+    transition: color var(--fade) ease;
+}
+
+.tally-list .tally-proof > a:focus-visible {
+    color: var(--accent-bright);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tally-list .tally-proof > a:hover {
         color: var(--accent-bright);
     }
 }

@@ -5,9 +5,10 @@ import NomineeTag from './NomineeTag';
 import '../styles/Tally.css';
 
 // What I have done, under the intro on the home page, each a link to the
-// page that shows how much. Each leads with what happened in plain words,
-// with no number: the heading, then who it was with, as a picture and a
-// name, then one gray line that says how far it went. The contest's
+// page that shows how much, and each open source project's name opens
+// that project's row on Contributions. Each leads with what happened in
+// plain words, with no number: the heading, then who it was with, as a
+// picture and a name, then one gray line that says how far it went. The contest's
 // heading is the contest's own tag.
 const contest = contests[0];
 const NASA = 848102;
@@ -19,12 +20,16 @@ const wins = seasons
     .sort();
 const years = wins.length > 1 ? `${wins.slice(0, -1).join(', ')} and ${wins[wins.length - 1]}` : `${wins[0]}`;
 
-const Mark = ({ src, children }) => (
-    <span>
-        {src && <img src={src} width="18" height="18" alt="" loading="lazy" decoding="async" />}
-        {children}
-    </span>
-);
+// A picture and a name. With an address the pair is a link of its own.
+const Mark = ({ src, href, children }) => {
+    const inside = (
+        <>
+            {src && <img src={src} width="18" height="18" alt="" loading="lazy" decoding="async" />}
+            {children}
+        </>
+    );
+    return href ? <a href={href}>{inside}</a> : <span>{inside}</span>;
+};
 
 const Tally = () => (
     <section className="tally" aria-label="Highlights">
@@ -33,14 +38,14 @@ const Tally = () => (
                 <li>
                     <a href="/contributions/#merged">
                         <strong>Open-source contributor</strong>
-                        <span className="tally-proof">
-                            {projects.map((project) => (
-                                <Mark key={project.repo} src={project.picture}>
-                                    {project.name}
-                                </Mark>
-                            ))}
-                        </span>
                     </a>
+                    <span className="tally-proof">
+                        {projects.map((project) => (
+                            <Mark key={project.repo} src={project.picture} href={`/contributions/#${project.name}`}>
+                                {project.name}
+                            </Mark>
+                        ))}
+                    </span>
                 </li>
             )}
             <li>
