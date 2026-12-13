@@ -10,8 +10,9 @@ import '../styles/Tally.css';
 // plain words, with no number: the heading, then who it was with, as a
 // picture and a name, then one gray line that says how far it went. The contest's
 // heading is the contest's own tag. Pointed at, nothing changes colour:
-// a thin line draws in under the heading's words, under a project's name,
-// or under the contest's name, whose heading is a picture.
+// the orange stroke of the page headings draws in under the heading's
+// words, under a project's name, or under the contest's name, whose
+// heading is a picture.
 const contest = contests[0];
 const NASA = 848102;
 
