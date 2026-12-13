@@ -2,16 +2,6 @@
     "read": "2026-12-13",
     "review": [
         {
-            "repo": "rollup/rollup",
-            "number": 6739,
-            "title": "Keep the previous left value of logical assignments",
-            "url": "https://github.com/rollup/rollup/pull/6739",
-            "opened": "2026-12-11",
-            "owner": 12554859,
-            "approved": true,
-            "stars": 26312
-        },
-        {
             "repo": "pypa/pipenv",
             "number": 6863,
             "title": "Fix `pipenv uninstall` traceback in a project without a virtualenv",
@@ -37,7 +27,7 @@
             "url": "https://github.com/sveltejs/svelte/pull/19664",
             "opened": "2026-12-12",
             "owner": 23617963,
-            "stars": 90216
+            "stars": 90217
         },
         {
             "repo": "psf/black",
@@ -75,6 +65,15 @@
             "owner": 776747,
             "person": true,
             "stars": 34105
+        },
+        {
+            "repo": "rollup/rollup",
+            "number": 6742,
+            "title": "Deconflict unused anonymous default classes",
+            "url": "https://github.com/rollup/rollup/pull/6742",
+            "opened": "2026-12-13",
+            "owner": 12554859,
+            "stars": 26312
         },
         {
             "repo": "valyala/fasthttp",
@@ -218,6 +217,15 @@
     ],
     "merged": [
         {
+            "repo": "rollup/rollup",
+            "number": 6739,
+            "title": "Keep the previous left value of logical assignments",
+            "url": "https://github.com/rollup/rollup/pull/6739",
+            "opened": "2026-12-11",
+            "owner": 12554859,
+            "stars": 26312
+        },
+        {
             "repo": "pypa/pipenv",
             "number": 6861,
             "title": "Normalize underscores in package names that contain git, hg, svn or bzr",
@@ -309,7 +317,7 @@
         },
         {
             "repo": "FRC2714/bbq-hud",
-            "merged": 5,
+            "merged": 4,
             "latest": "2025-02-15",
             "owner": 45082790
         }
