@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { FaGithub, FaXTwitter, FaInstagram, FaLocationDot } from 'react-icons/fa6';
 import NomineeTag from './NomineeTag';
+import EmailLink from './EmailLink';
 import { first, ownerPicture } from './Pulls';
 import '../styles/Header.css';
 
@@ -42,12 +43,7 @@ const Header = () => {
                 </p>
 
                 <div className="social-links">
-                    <a
-                        href="mailto:sohanrambhat@gmail.com"
-                        className="social-email text-link"
-                    >
-                        sohanrambhat@gmail.com
-                    </a>
+                    <EmailLink address="sohanrambhat@gmail.com" className="social-email text-link" />
                     <a
                         href="https://github.com/sohan-bhat"
                         target="_blank"

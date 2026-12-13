@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { FaGithub, FaXTwitter, FaInstagram } from 'react-icons/fa6';
+import EmailLink from './EmailLink';
 import '../styles/Footer.css';
 
 // The copyright mark, drawn: a C in a ring.
@@ -37,9 +38,7 @@ const Footer = () => (
                 </span>
             </p>
             <div className="footer-links">
-                <a href="mailto:sohanrambhat@gmail.com" className="footer-email text-link">
-                    sohanrambhat@gmail.com
-                </a>
+                <EmailLink address="sohanrambhat@gmail.com" className="footer-email text-link" />
                 <a href="/sohan-bhat-cv.pdf" className="footer-cv push quiet">
                     CV
                 </a>
