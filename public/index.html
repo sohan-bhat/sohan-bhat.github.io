@@ -259,14 +259,17 @@
         }
       })();
     </script>
-    <!-- Loads one of the site's own pages ahead when a link to it is about
-         to be followed (pointed at for a moment, or pressed), so the page
-         is there at once and the cross-fade starts without a wait. A
-         browser without speculation rules skips this. The project sites
-         and the PDFs are left out. -->
+    <!-- Gets one of the site's own pages ahead of a click. Pointed at for a
+         moment, a link's page is only fetched, which costs the page being
+         looked at nothing, so the hover animations stay smooth. Pressed,
+         the page is built in the background, so the cross-fade starts
+         without a wait. Building on hover made the browser draw a whole
+         second page while the hover animation was still playing. A browser
+         without speculation rules skips this. The project sites and the
+         PDFs are left out. -->
     <script type="speculationrules">
       {
-        "prerender": [
+        "prefetch": [
           {
             "where": {
               "or": [
@@ -279,6 +282,21 @@
               ]
             },
             "eagerness": "moderate"
+          }
+        ],
+        "prerender": [
+          {
+            "where": {
+              "or": [
+                { "href_matches": "/" },
+                { "href_matches": "/projects/" },
+                { "href_matches": "/write-ups/*" },
+                { "href_matches": "/robotics/" },
+                { "href_matches": "/honors/" },
+                { "href_matches": "/contributions/" }
+              ]
+            },
+            "eagerness": "conservative"
           }
         ]
       }
