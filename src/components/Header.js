@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { FaGithub, FaXTwitter, FaInstagram, FaLocationDot } from 'react-icons/fa6';
 import NomineeTag from './NomineeTag';
 import EmailLink from './EmailLink';
-import { projects, ownerPicture } from './Pulls';
+import { projects } from './Pulls';
 import '../styles/Header.css';
 
 // The intro: the name, one line, my top honor, a tag for my first merged
@@ -31,22 +31,21 @@ const Header = () => {
                         <NomineeTag />{' '}
                         <span>NASA Space Apps 2026</span>
                     </a>
-                    {/* One tag in the first one's form for each project
-                        that merged code of mine: the project's picture,
-                        left out where the picture is one person's face,
-                        the project as the one I contributed to, then
-                        each merged pull request's number as a link. */}
-                    {projects.map((project) => (
-                        <span className={`merged-tag${project.person ? ' plain' : ''}`} key={project.name}>
-                            {!project.person && <img className="merged-tag-mark" src={ownerPicture(project.owner)} width="20" height="20" alt="" decoding="async" />}
-                            <span>{project.name} contributor</span>
-                            {project.pulls.map((pull) => (
-                                <a key={pull.number} href={pull.url} target="_blank" rel="noreferrer" aria-label={`${project.name} pull request ${pull.number}`}>
-                                    #{pull.number}
-                                </a>
+                    {/* Under the honor, in the same small words: the
+                        projects that merged code of mine, each as its
+                        picture and its name. The row is one link to the
+                        Contributions page. */}
+                    {projects.length > 0 && (
+                        <a className="hero-merged" href="/contributions/#merged">
+                            Contributor to
+                            {projects.map((project) => (
+                                <span key={project.repo}>
+                                    {project.picture && <img src={project.picture} width="18" height="18" alt="" decoding="async" />}
+                                    {project.name}
+                                </span>
                             ))}
-                        </span>
-                    ))}
+                        </a>
+                    )}
                 </p>
 
                 <div className="social-links">

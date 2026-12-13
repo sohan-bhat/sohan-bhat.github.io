@@ -224,55 +224,40 @@ html:has(.photo-dialog[open]) {
     margin: -0.35rem 0 1.75rem;
 }
 
-/* The second tag, in the form of NASA's: as tall, with the same corner
-   and the same 1px ink line, on white, since the logo in it is on white.
-   The logo is the owner's picture on GitHub, which is square with the mark
-   across its middle, so only that band of it shows. */
-.hero-honor .merged-tag {
+/* The projects that merged code of mine: small gray words, then each
+   project's picture and name in the ink. */
+.hero-honor .hero-merged {
+    flex-basis: 100%;
+    gap: 0.35rem 0.9rem;
+}
+
+.hero-merged span {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    height: 30px;
-    padding: 0 0.6rem 0 0.3rem;
-    border: 1px solid #1b1b1b;
-    border-radius: 4px;
-    background: #ffffff;
+    gap: 0.35rem;
     font-family: var(--font-display);
-    font-size: 1.125rem;
-    color: #1b1b1b;
-    white-space: nowrap;
+    font-size: 1.0625rem;
+    color: var(--ink);
+    transition: color var(--fade) ease;
 }
 
-.merged-tag img {
+.hero-merged img {
     display: block;
-    width: 58px;
-    height: 22px;
-    object-fit: cover;
-    object-position: 50% 57%;
-    background-color: #ffffff;
-}
-
-/* With several projects each has a small square picture, close together. */
-.merged-tag img.merged-tag-mark {
-    width: 20px;
-    height: 20px;
-    object-position: 50% 50%;
+    width: 18px;
+    height: 18px;
     border-radius: 3px;
+    background-color: #ffffff;
+    object-fit: contain;
 }
 
-/* A tag with no picture starts as far in as the tag ends. */
-.hero-honor .merged-tag.plain {
-    padding-left: 0.6rem;
+.hero-merged:focus-visible span {
+    color: var(--accent-bright);
 }
 
-/* The pull request numbers in a tag: smaller, gray, underlined. */
-.hero-honor .merged-tag a {
-    gap: 0;
-    font-family: var(--font-body);
-    font-size: 0.8125rem;
-    color: #55554f;
-    text-decoration: underline;
-    text-underline-offset: 2px;
+@media (hover: hover) {
+    .hero-merged:hover span {
+        color: var(--accent-bright);
+    }
 }
 
 .hero-honor a {
@@ -539,30 +524,6 @@ html:has(.photo-dialog[open]) {
 
     .hero-honor .nominee-tag svg {
         height: 26px;
-    }
-
-    /* A tag wider than the narrowest phones puts its last numbers on a
-       second row inside the tag. */
-    .hero-honor .merged-tag {
-        flex-wrap: wrap;
-        max-width: 100%;
-        row-gap: 0;
-        height: auto;
-        min-height: 26px;
-        padding-top: 2px;
-        padding-bottom: 2px;
-        line-height: 1.4;
-        font-size: clamp(0.875rem, 4.1vw, 1rem);
-    }
-
-    .merged-tag img.merged-tag-mark {
-        width: 18px;
-        height: 18px;
-    }
-
-    .merged-tag img {
-        width: 50px;
-        height: 19px;
     }
 }
 
