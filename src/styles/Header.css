@@ -166,12 +166,16 @@ html:has(.photo-dialog[open]) {
     }
 }
 
-/* My town, with a pin: one small gray row above the photo, at its left
-   edge. */
+/* Where I am based and my school year: one small gray row above the
+   photo, the town at its left edge and the year at its right edge. No pin
+   stands before the town, since a pin over a photo says where the photo
+   was taken. */
 .hero-facts {
     grid-area: facts;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
     font-size: var(--size-small);
     color: var(--ink-soft);
 }
@@ -185,16 +189,6 @@ html:has(.photo-dialog[open]) {
     max-width: 34rem;
     font-size: var(--size-body);
     color: var(--ink-soft);
-}
-
-.hero-place {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-}
-
-.hero-place svg {
-    font-size: 0.85em;
 }
 
 .title {
@@ -355,8 +349,17 @@ html:has(.photo-dialog[open]) {
         font-size: clamp(2rem, 9.5vw, 2.5rem);
     }
 
+    /* Beside the small photo the two facts stand one after the other, and
+       the year drops to a line of its own on the narrowest phones. */
     .hero-facts {
         align-self: start;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 0 1rem;
+    }
+
+    .hero-facts span {
+        white-space: nowrap;
     }
 
     /* The line about me and the sentence about what I build are one size

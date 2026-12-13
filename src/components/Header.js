@@ -1,11 +1,11 @@
 import React, { useRef } from 'react';
-import { FaGithub, FaXTwitter, FaInstagram, FaLocationDot } from 'react-icons/fa6';
+import { FaGithub, FaXTwitter, FaInstagram } from 'react-icons/fa6';
 import EmailLink from './EmailLink';
 import '../styles/Header.css';
 
 // The intro: the name, one line, my top honor, a tag for my first merged
 // fix in another project, and the links, beside my
-// photo, which has my town in one small row above it and one sentence about
+// photo, which has my town and my school year in one small row above it and one sentence about
 // what I build under it. The honor
 // is one link to the Honors page: NASA Space Apps' own Global Nominee tag
 // with the contest and year beside it.
@@ -88,10 +88,8 @@ const Header = () => {
             </div>
 
             <p className="hero-facts">
-                <span className="hero-place">
-                    <FaLocationDot aria-hidden="true" />
-                    Frisco, Texas
-                </span>
+                <span>Based in Frisco, Texas</span>
+                <span>Sophomore</span>
             </p>
 
             <button
