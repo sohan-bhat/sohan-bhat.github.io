@@ -23,18 +23,26 @@
     padding-left: 0;
 }
 
-/* The slash between two of them: a thick black bar that leans to the
-   right, as tall as what stands beside it. */
+/* The slash between two of them: a thick black stroke that leans to the
+   right, as tall as what stands beside it. Its two ends are cut on a
+   steep slant, so the top comes to a point on the right and the foot to a
+   point on the left, the way a broad pen leaves a slash. */
 .tally-list li + li::before {
+    --thick: 6px;
+    --cut: 10px;
     content: '';
     position: absolute;
-    top: 0.25rem;
-    bottom: 0.35rem;
-    left: 1rem;
-    width: 4px;
-    border-radius: 1px;
+    top: 0.1rem;
+    bottom: 0.2rem;
+    left: 0.2rem;
+    width: 30px;
     background-color: var(--ink);
-    transform: skewX(-14deg);
+    clip-path: polygon(
+        100% 0,
+        var(--thick) calc(100% - var(--cut)),
+        0 100%,
+        calc(100% - var(--thick)) var(--cut)
+    );
 }
 
 .tally-list a {
@@ -48,19 +56,12 @@
 .tally-list strong {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
     min-height: 34px;
     font-family: var(--font-display);
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.2;
     transition: color var(--fade) ease;
-}
-
-/* The arrow after a heading shows that the heading is a link. */
-.tally-arrow {
-    flex: none;
-    transition: transform var(--fade) ease;
 }
 
 .tally-list .nominee-tag svg {
@@ -104,22 +105,14 @@
     color: var(--ink-soft);
 }
 
-/* Pointed at, a heading turns orange and its arrow steps to the right. */
+/* Pointed at, a heading turns orange. */
 .tally-list a:focus-visible strong {
     color: var(--accent-bright);
-}
-
-.tally-list a:focus-visible .tally-arrow {
-    transform: translateX(3px);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .tally-list a:hover strong {
         color: var(--accent-bright);
-    }
-
-    .tally-list a:hover .tally-arrow {
-        transform: translateX(3px);
     }
 }
 
@@ -158,8 +151,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .tally-line::after,
-    .tally-arrow {
+    .tally-line::after {
         transition: none;
     }
 }
