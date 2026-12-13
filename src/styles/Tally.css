@@ -1,8 +1,9 @@
-/* The numbers under the intro: side by side, each set off from the one
-   before by a thin upright rule, and two across on a phone, with one rule
-   between the two columns. A number is in the headings' face at 40px with a
-   row of round pictures beside it, and the words under it are small and
-   gray. Pointed at, the number turns orange and nothing moves. */
+/* The numbers under the intro: side by side, the second set off from the
+   first by a thin upright rule, and one under the other on a phone. A
+   number is in the headings' face at 40px, the words under it are small
+   and gray, and under the words is the proof, the projects' pictures and
+   names or the contest's tag. Pointed at, the number turns orange and
+   nothing moves. */
 .tally {
     padding: 2.5rem 0 0.75rem;
 }
@@ -68,56 +69,61 @@
     opacity: 0.6;
 }
 
-/* The round pictures beside a number, each over the edge of the one
-   before. */
-.tally-pictures {
+/* The proof under the words: each project's picture and name in the ink,
+   or the contest's tag, 30px tall. */
+.tally-list a > .tally-proof {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 1rem;
+    margin-top: 0.9rem;
 }
 
-.tally-pictures img {
+.tally-proof > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    color: var(--ink);
+}
+
+.tally-proof img {
     display: block;
-    width: 26px;
-    height: 26px;
-    object-fit: cover;
-    border: 1px solid var(--edge);
-    border-radius: 50%;
-    background-color: var(--sand);
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    background-color: #ffffff;
+    object-fit: contain;
 }
 
-.tally-pictures img + img {
-    margin-left: -8px;
+.tally-proof .nominee-tag svg {
+    display: block;
+    width: auto;
+    height: 30px;
 }
 
-@media (max-width: 760px) {
-    .tally-list {
-        grid-auto-flow: row;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        row-gap: 1.75rem;
-    }
-
-    .tally-list li {
-        padding: 0.1rem 0 0.2rem 1.1rem;
-    }
-
-    .tally-list li:nth-child(odd) {
-        padding-left: 0;
-        padding-right: 0.75rem;
-        border-left: 0;
-    }
-
-    .tally-list strong {
-        column-gap: 0.5rem;
-        font-size: 2rem;
-    }
-}
-
-/* A phone shows the first two numbers only. */
+/* A phone shows one number under the other, with no rule. */
 @media (max-width: 600px) {
     .tally {
         padding-top: 2rem;
     }
 
-    .tally-list .tally-wide {
-        display: none;
+    .tally-list {
+        grid-auto-flow: row;
+        row-gap: 2rem;
+    }
+
+    .tally-list li {
+        padding: 0;
+        border-left: 0;
+    }
+
+    .tally-list strong {
+        font-size: 2rem;
+    }
+
+    .tally-proof .nominee-tag svg {
+        height: 26px;
     }
 }

@@ -7,7 +7,7 @@ import Projects from '../components/Projects';
 import Robotics from '../components/Robotics';
 import Footer from '../components/Footer';
 
-// The home page: the intro, three numbers, a short look at the projects, the
+// The home page: the intro, two numbers, a short look at the projects, the
 // write-ups, then the robotics. The certificates are on the Honors page only. Each part has its own page
 // that shows it in full.
 //

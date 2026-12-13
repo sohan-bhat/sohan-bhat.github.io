@@ -1,74 +1,48 @@
 import React from 'react';
 import { contests } from '../data/awards';
-import { outside, projects, ownerPicture, stars } from './Pulls';
+import { outside, projects } from './Pulls';
+import NomineeTag from './NomineeTag';
 import '../styles/Tally.css';
 
-// The numbers under the intro on the home page, each large with a few gray
-// words under it, and each a link to what was counted. Every number is
-// counted from the site's own lists, so none is typed here. Beside each
-// number is a short row of round pictures of what was counted. The words
-// under a number say what was counted to someone who knows nothing else
-// about me, and a number that needs more than a line to explain is left
-// off. The numbers that are my own work lead: the fixes merged by other
-// projects and the autonomous routines I wrote, then the contest. A phone
-// shows the first two.
+// The numbers under the intro on the home page, each a link to what was
+// counted. A number is large, with a few gray words under it that say what
+// was counted to someone who knows nothing else about me, and under the
+// words is the proof: the projects that merged my fixes, each as its
+// picture and its name, and the contest's own tag. Each number is counted
+// from the site's own lists, so none is typed here. A number that needs
+// more than a line to explain is left off.
 const contest = contests[0];
-
-// NASA's picture on GitHub, then the project's own icon.
-const NASA = 848102;
-const contestPictures = [ownerPicture(NASA), '/imgs/icons/hullo.svg'];
-// The fact under Autonomous routines in src/data/robotics.js, and TACO, the
-// robot the routines run on, cut from its photo to 78px square.
-const AUTOS = { number: '11 of 12', words: 'autonomous routines on my robotics team’s competition robot, written by me', pictures: ['/imgs/tally-taco-78.webp'] };
-
-// Code merged by projects other than the team's. With one it is named with
-// its stars and the number opens the pull request. With more the number
-// opens the list, and the words name the first two projects and count the
-// others.
-const fixes = outside.length === 1 ? 'bug fix' : 'bug fixes';
-const others = projects.length - 2;
-const outsideWords =
-    projects.length === 1
-        ? `${fixes} merged into ${projects[0].name}, an open source project with ${stars(outside[0].stars)} stars`
-        : projects.length === 2
-          ? `${fixes} merged into ${projects[0].name} and ${projects[1].name}, two open source projects`
-          : `${fixes} merged into ${projects[0].name}, ${projects[1].name} and ${others} other open source ${others === 1 ? 'project' : 'projects'}`;
-// Projects and teams only: a repo kept by one person has that person's
-// face as its picture, and no stranger's face goes on the home page.
-// `on: 'wide'` keeps a number off a phone.
-const NUMBERS = [
-    outside.length > 0 && {
-        href: outside.length === 1 ? outside[0].url : '/contributions/#merged',
-        number: outside.length,
-        words: outsideWords,
-        pictures: projects.map((project) => project.picture).filter(Boolean).slice(0, 5),
-    },
-    { href: '/robotics/', ...AUTOS },
-    { on: 'wide', href: '/honors/', number: contest.top, words: `${contest.of} in the ${contest.year} ${contest.name} Challenge`, pictures: contestPictures },
-].filter(Boolean);
-
-const Pictures = ({ pictures: list }) => (
-    <span className="tally-pictures" aria-hidden="true">
-        {list.map((src) => (
-            <img key={src} src={src} width="26" height="26" alt="" loading="lazy" decoding="async" />
-        ))}
-    </span>
-);
 
 const Tally = () => (
     <section className="tally" aria-label="In numbers">
         <ul className="container tally-list">
-            {NUMBERS.map(({ on, href, number, words, pictures: list }) => (
-                <li key={words} className={on && `tally-${on}`}>
-                    <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>
-                        <strong>
-                            {number}
-                            {list.length > 0 && <Pictures pictures={list} />}
-                        </strong>
-                        <span>{words}</span>
+            {outside.length > 0 && (
+                <li>
+                    <a href="/contributions/#merged">
+                        <strong>{outside.length}</strong>
+                        <span>{outside.length === 1 ? 'bug fix' : 'bug fixes'} merged into open source projects</span>
+                        <span className="tally-proof">
+                            {projects.map((project) => (
+                                <span key={project.repo}>
+                                    {project.picture && <img src={project.picture} width="18" height="18" alt="" loading="lazy" decoding="async" />}
+                                    {project.name}
+                                </span>
+                            ))}
+                        </span>
                     </a>
                 </li>
-            ))}
+            )}
+            <li>
+                <a href="/honors/">
+                    <strong>{contest.top}</strong>
+                    <span>
+                        {contest.of} in the {contest.year} {contest.name} Challenge
+                    </span>
+                    <span className="tally-proof">
+                        <NomineeTag />
+                    </span>
+                </a>
+            </li>
         </ul>
     </section>
 );
