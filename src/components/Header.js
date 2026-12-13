@@ -23,10 +23,6 @@ const Header = () => {
             <div className="hero-text">
                 <h1 className="title">Sohan Bhat</h1>
                 <p className="subtitle">Passionate about teaching machines to think.</p>
-                <p className="hero-bio">
-                    I build software from first principles, including tools for AI
-                    agents, neural networks, and robots.
-                </p>
 
                 <div className="social-links">
                     <EmailLink address="sohanrambhat@gmail.com" className="social-email text-link" />
@@ -117,6 +113,10 @@ const Header = () => {
                 />
             </button>
 
+            <p className="hero-bio">
+                I build software from first principles, including tools for AI
+                agents, neural networks, and robots.
+            </p>
 
             {/* The photo, larger. A click on the dark around it lands on
                 the dialog itself and closes it. */}
