@@ -21,16 +21,28 @@ export const mergedCount = merged.length + teamMerged;
 
 // The pull request the site puts first (src/data/featured-pull.js), with
 // its words, once GitHub shows it merged.
-// `count` is how many of mine the same project has merged, and with more
-// than one the home page's tag says the count.
+// `projects` is every project that merged code of mine, the one with the
+// most merges first, each with its name, its owner and its count.
+const tally = {};
+for (const pull of outside) {
+    tally[pull.repo] = tally[pull.repo] || { name: pull.repo.split('/')[1], owner: pull.owner, count: 0 };
+    tally[pull.repo].count += 1;
+}
+export const projects = Object.values(tally).sort((a, b) => b.count - a.count);
+
+// The home page's tag: the words in src/data/featured-pull.js while there
+// is one merge, the count once one project has merged several, and the
+// names of two projects, or how many, once more than one has merged code.
 const featuredPull = outside.find((pull) => pull.url === featured.url);
-const featuredCount = featuredPull ? outside.filter((pull) => pull.repo === featuredPull.repo).length : 0;
-export const first = featuredPull && {
-    ...featuredPull,
-    ...featured,
-    count: featuredCount,
-    tag: featuredCount > 1 ? `${featuredCount} merged fixes in ${featuredPull.repo.split('/')[1]}` : featured.tag,
-};
+const tagWords =
+    outside.length === 1
+        ? featured.tag
+        : projects.length === 1
+          ? `${outside.length} merged fixes in ${projects[0].name}`
+          : projects.length === 2
+            ? `Fixes merged in ${projects[0].name} and ${projects[1].name}`
+            : `Fixes merged in ${projects.length} projects`;
+export const first = featuredPull && { ...featuredPull, ...featured, count: outside.length, tag: tagWords };
 
 // A repo owner's picture, as GitHub serves it.
 export const ownerPicture = (owner) => `https://avatars.githubusercontent.com/u/${owner}?s=72&v=4`;

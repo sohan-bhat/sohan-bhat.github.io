@@ -1,6 +1,6 @@
 import React from 'react';
 import { contests } from '../data/awards';
-import { outside, ownerPicture, stars, short } from './Pulls';
+import { outside, projects, ownerPicture, stars } from './Pulls';
 import '../styles/Tally.css';
 
 // The numbers under the intro on the home page, each large with a few gray
@@ -26,14 +26,13 @@ const LHD = { number: '459 of 470', words: 'broken training runs detected by LHD
 // Code merged by projects other than the team's. With one it is named with
 // its stars and the number opens the pull request. With more the number
 // opens the list, and the words name the projects, or count them past two.
-const repos = [...new Set(outside.map((pull) => pull.repo))];
 const fixes = outside.length === 1 ? 'fix' : 'fixes';
 const outsideWords =
-    repos.length === 1
-        ? `${fixes} merged into ${short(repos[0])}, ${stars(outside[0].stars)} stars`
-        : repos.length === 2
-          ? `${fixes} merged into ${short(repos[0])} and ${short(repos[1])}`
-          : `${fixes} merged into ${repos.length} projects`;
+    projects.length === 1
+        ? `${fixes} merged into ${projects[0].name}, ${stars(outside[0].stars)} stars`
+        : projects.length === 2
+          ? `${fixes} merged into ${projects[0].name} and ${projects[1].name}`
+          : `${fixes} merged into ${projects.length} projects`;
 // Projects and teams only: a repo kept by one person has that person's
 // face as its picture, and no stranger's face goes on the home page.
 // `on: 'wide'` keeps a number off a phone.
@@ -42,7 +41,7 @@ const NUMBERS = [
         href: outside.length === 1 ? outside[0].url : '/contributions/#merged',
         number: outside.length,
         words: outsideWords,
-        pictures: pictures(outside.map((pull) => pull.owner)),
+        pictures: pictures(projects.map((project) => project.owner)),
     },
     { href: '/robotics/', ...AUTOS },
     { on: 'wide', href: '/write-ups/lhd/', ...LHD },

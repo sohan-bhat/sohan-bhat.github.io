@@ -250,6 +250,18 @@ html:has(.photo-dialog[open]) {
     background-color: #ffffff;
 }
 
+/* With several projects each has a small square picture, close together. */
+.merged-tag img.merged-tag-mark {
+    width: 20px;
+    height: 20px;
+    object-position: 50% 50%;
+    border-radius: 3px;
+}
+
+.merged-tag-mark + .merged-tag-mark {
+    margin-left: -0.2rem;
+}
+
 .hero-honor a {
     display: inline-flex;
     flex-wrap: wrap;
@@ -518,7 +530,12 @@ html:has(.photo-dialog[open]) {
 
     .hero-honor .merged-tag {
         height: 26px;
-        font-size: 1rem;
+        font-size: clamp(0.875rem, 4.1vw, 1rem);
+    }
+
+    .merged-tag img.merged-tag-mark {
+        width: 18px;
+        height: 18px;
     }
 
     .merged-tag img {

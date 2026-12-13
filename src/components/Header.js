@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { FaGithub, FaXTwitter, FaInstagram, FaLocationDot } from 'react-icons/fa6';
 import NomineeTag from './NomineeTag';
 import EmailLink from './EmailLink';
-import { first, ownerPicture } from './Pulls';
+import { first, projects, ownerPicture } from './Pulls';
 import '../styles/Header.css';
 
 // The intro: the name, one line, my top honor, a tag for my first merged
@@ -24,19 +24,24 @@ const Header = () => {
         <div className="container hero-layout">
             <div className="hero-text">
                 <h1 className="title">Sohan Bhat</h1>
-                <p className="subtitle">I’m a high school sophomore with fixes merged in pipenv, and I lead programming on a two-time district winning robotics team.</p>
+                <p className="subtitle">I’m a high school sophomore with fixes merged in pipenv and rollup, and I lead programming on a two-time district winning robotics team.</p>
 
                 <p className="hero-honor">
                     <a href="/honors/">
                         <NomineeTag />{' '}
                         <span>NASA Space Apps 2026</span>
                     </a>
-                    {/* A second tag in the first one's form, for the pull
-                        request the site puts first: the owner's own logo
-                        on its white, then the words. */}
+                    {/* A second tag in the first one's form, for the code
+                        other projects merged: one project's logo on its
+                        white, or a small square picture for each project
+                        once there are several, then the words. */}
                     {first && (
                         <a className="merged-tag" {...(first.count > 1 ? { href: '/contributions/#merged' } : { href: first.url, target: '_blank', rel: 'noreferrer' })}>
-                            <img src={ownerPicture(first.owner)} width="58" height="22" alt="" decoding="async" />
+                            {projects.length === 1 ? (
+                                <img src={ownerPicture(first.owner)} width="58" height="22" alt="" decoding="async" />
+                            ) : (
+                                projects.slice(0, 3).map((project) => <img key={project.name} className="merged-tag-mark" src={ownerPicture(project.owner)} width="20" height="20" alt="" decoding="async" />)
+                            )}
                             {first.tag}
                         </a>
                     )}
