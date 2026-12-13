@@ -131,8 +131,8 @@ label {
    the page's colour passing across it. A script in public/index.html marks
    each picture as it loads or fails and marks the page itself, so a
    browser that does not run the script draws no skeleton. The band holds
-   still where motion is turned down, and the logo is left out because it
-   is 26px and there at once. */
+   still where motion is turned down and in a picture that is off the
+   screen, and the logo is left out because it is 26px and there at once. */
 html[data-skeleton] img:not([data-loaded]):not([src*='favicon']) {
     background-color: var(--sand);
     background-image: linear-gradient(100deg, transparent 35%, var(--bg) 50%, transparent 65%);
@@ -142,8 +142,11 @@ html[data-skeleton] img:not([data-loaded]):not([src*='favicon']) {
     color: transparent;
 }
 
+/* The band moves only in a picture that is on the screen. A picture
+   further down has not started to load, and a band moving in it would be
+   redrawn on every frame without being seen. */
 @media (prefers-reduced-motion: no-preference) {
-    html[data-skeleton] img:not([data-loaded]):not([src*='favicon']) {
+    html[data-skeleton] img[data-onscreen]:not([data-loaded]):not([src*='favicon']) {
         animation: skeleton 1.5s linear infinite;
     }
 }
