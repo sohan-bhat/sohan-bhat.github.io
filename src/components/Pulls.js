@@ -22,12 +22,15 @@ export const mergedCount = merged.length + teamMerged;
 // The pull request the site puts first (src/data/featured-pull.js), with
 // its words, once GitHub shows it merged.
 // `projects` is every project that merged code of mine, the one with the
-// most merges first, each with its name, its owner and its count.
+// most merges first, each with its name, its owner, its count and its
+// merged pull requests, lowest number first.
 const tally = {};
 for (const pull of outside) {
-    tally[pull.repo] = tally[pull.repo] || { name: pull.repo.split('/')[1], owner: pull.owner, count: 0 };
+    tally[pull.repo] = tally[pull.repo] || { name: pull.repo.split('/')[1], owner: pull.owner, count: 0, pulls: [] };
     tally[pull.repo].count += 1;
+    tally[pull.repo].pulls.push({ number: pull.number, url: pull.url });
 }
+for (const project of Object.values(tally)) project.pulls.sort((a, b) => a.number - b.number);
 export const projects = Object.values(tally).sort((a, b) => b.count - a.count);
 
 // The home page's tag: the words in src/data/featured-pull.js while there

@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { FaGithub, FaXTwitter, FaInstagram, FaLocationDot } from 'react-icons/fa6';
 import NomineeTag from './NomineeTag';
 import EmailLink from './EmailLink';
-import { first, projects, ownerPicture } from './Pulls';
+import { projects, ownerPicture } from './Pulls';
 import '../styles/Header.css';
 
 // The intro: the name, one line, my top honor, a tag for my first merged
@@ -31,20 +31,21 @@ const Header = () => {
                         <NomineeTag />{' '}
                         <span>NASA Space Apps 2026</span>
                     </a>
-                    {/* A second tag in the first one's form, for the code
-                        other projects merged: one project's logo on its
-                        white, or a small square picture for each project
-                        once there are several, then the words. */}
-                    {first && (
-                        <a className="merged-tag" {...(first.count > 1 ? { href: '/contributions/#merged' } : { href: first.url, target: '_blank', rel: 'noreferrer' })}>
-                            {projects.length === 1 ? (
-                                <img src={ownerPicture(first.owner)} width="58" height="22" alt="" decoding="async" />
-                            ) : (
-                                projects.slice(0, 3).map((project) => <img key={project.name} className="merged-tag-mark" src={ownerPicture(project.owner)} width="20" height="20" alt="" decoding="async" />)
-                            )}
-                            {first.tag}
-                        </a>
-                    )}
+                    {/* One tag in the first one's form for each project
+                        that merged code of mine: the project's picture,
+                        the project as the one I contributed to, then
+                        each merged pull request's number as a link. */}
+                    {projects.map((project) => (
+                        <span className="merged-tag" key={project.name}>
+                            <img className="merged-tag-mark" src={ownerPicture(project.owner)} width="20" height="20" alt="" decoding="async" />
+                            <span>{project.name} contributor</span>
+                            {project.pulls.map((pull) => (
+                                <a key={pull.number} href={pull.url} target="_blank" rel="noreferrer" aria-label={`${project.name} pull request ${pull.number}`}>
+                                    #{pull.number}
+                                </a>
+                            ))}
+                        </span>
+                    ))}
                 </p>
 
                 <div className="social-links">
