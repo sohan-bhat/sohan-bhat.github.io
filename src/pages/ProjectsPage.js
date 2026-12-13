@@ -6,7 +6,6 @@ import { picture, clip, ProjectLine, ProjectProof } from '../components/ProjectP
 import projects from '../data/projects';
 import '../styles/Cards.css';
 import '../styles/Pages.css';
-import PageRule from '../components/PageRule';
 
 // The Projects page: every project on a timeline, newest first, each year
 // down a line on the left with its projects beside it. A project is its
@@ -29,10 +28,7 @@ const ProjectsPage = () => {
             <main className="page">
                 <div className="container">
                     <div className="page-head">
-                        <h1 className="section-title">
-                            Projects
-                            <PageRule />
-                        </h1>
+                        <h1 className="section-title">Projects</h1>
                         <div className="sorter" role="group" aria-label="Show one kind of project">
                             {TABS.map((name) => (
                                 <button key={name} type="button" className="sorter-tab" aria-pressed={name === tab} onClick={() => setTab(name)}>

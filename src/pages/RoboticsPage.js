@@ -6,7 +6,6 @@ import { teamMerged } from '../components/Pulls';
 import '../styles/Cards.css';
 import '../styles/Pages.css';
 import '../styles/Awards.css';
-import PageRule from '../components/PageRule';
 
 // The Robotics page: everything I built and the robots, team by team, so a
 // team is named once and not under every picture. Each is its picture, its
@@ -54,10 +53,7 @@ const RoboticsPage = () => (
         <main className="page">
             <div className="container">
                 <div className="awards-head">
-                    <h1 className="section-title">
-                        Robotics
-                        <PageRule />
-                    </h1>
+                    <h1 className="section-title">Robotics</h1>
                     <p className="awards-team">
                         <a className="text-link" href="/contributions/#merged">
                             {teamMerged} merged pull requests
