@@ -32,11 +32,23 @@
     display: none;
 }
 
+/* The row and its two chevrons. Wider than a phone the row is only its
+   links, and the chevrons are not shown. */
+.toolbar-row {
+    display: contents;
+}
+
+.toolbar-more {
+    display: none;
+}
+
 /* A phone has no S, and the links are the whole bar: one row at 16px with
    24px between links, which is wider than the screen, so the row slides
-   sideways with no scrollbar, reaches the screen's right edge, and fades
-   out over its last 48px to show that more links follow. Room after the
-   last link lets that link slide clear of the fade. */
+   sideways with no scrollbar and reaches the screen's right edge. While
+   links are off the screen to one side, the row fades into the page at
+   that side and a chevron sits over the fade, which says that the row
+   goes on and slides the row when tapped. Room after the last link lets
+   that link slide clear of the chevron. */
 @media (max-width: 600px) {
     .toolbar-home {
         display: none;
@@ -46,22 +58,59 @@
         display: block;
     }
 
-    .toolbar-links {
+    .toolbar-row {
+        position: relative;
+        display: block;
         flex: 1;
         min-width: 0;
-        gap: 1.5rem;
         margin-right: -1.5rem;
+    }
+
+    .toolbar-links {
+        gap: 1.5rem;
         padding-right: 3.5rem;
         overflow-x: auto;
         scrollbar-width: none;
         white-space: nowrap;
         font-size: 1rem;
-        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
-        mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
     }
 
     .toolbar-links::-webkit-scrollbar {
         display: none;
+    }
+
+    .toolbar-more {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        align-items: center;
+        width: 4rem;
+        border: 0;
+        color: var(--ink);
+        font-family: inherit;
+    }
+
+    .toolbar-more.right {
+        right: 0;
+        justify-content: flex-end;
+        padding: 0 1rem 0 0;
+        background: linear-gradient(to right, transparent, var(--bg) 55%);
+    }
+
+    .toolbar-more.left {
+        left: -0.25rem;
+        justify-content: flex-start;
+        padding: 0;
+        background: linear-gradient(to left, transparent, var(--bg) 55%);
+    }
+
+    .more-right .toolbar-more.right,
+    .more-left .toolbar-more.left {
+        display: flex;
+    }
+
+    .toolbar-more:active svg {
+        opacity: 0.6;
     }
 }
 

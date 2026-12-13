@@ -253,8 +253,12 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         display: flex;
         font-size: 0.9375rem;
       }
-      .toolbar-phone-home {
+      .toolbar-phone-home,
+      .toolbar-more {
         display: none;
+      }
+      .toolbar-row {
+        display: contents;
       }
       @media (max-width: 600px) {
         .toolbar {
@@ -266,20 +270,48 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         .toolbar-phone-home {
           display: block;
         }
-        .toolbar-links {
+        .toolbar-row {
+          position: relative;
+          display: block;
           flex: 1;
           min-width: 0;
+        }
+        .toolbar-links {
           gap: 1.5rem;
           padding-right: 3.5rem;
           overflow-x: auto;
           scrollbar-width: none;
           white-space: nowrap;
           font-size: 1rem;
-          -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
-          mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
         }
         .toolbar-links::-webkit-scrollbar {
           display: none;
+        }
+        .toolbar-more {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          align-items: center;
+          width: 4rem;
+          border: 0;
+          color: var(--ink);
+          font-family: inherit;
+        }
+        .toolbar-more.right {
+          right: 0;
+          justify-content: flex-end;
+          padding: 0 1rem 0 0;
+          background: linear-gradient(to right, transparent, var(--bg) 55%);
+        }
+        .toolbar-more.left {
+          left: -0.25rem;
+          justify-content: flex-start;
+          padding: 0;
+          background: linear-gradient(to left, transparent, var(--bg) 55%);
+        }
+        .more-right .toolbar-more.right,
+        .more-left .toolbar-more.left {
+          display: flex;
         }
       }
       @media (min-width: 601px) {
@@ -645,6 +677,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
       <a class="toolbar-home" href="/" aria-label="Sohan Bhat, home">
         <img src="/favicon.svg?v=2" alt="" width="26" height="26" />
       </a>
+      <div class="toolbar-row more-right">
       <div class="toolbar-links">
         <a class="toolbar-phone-home" href="/">Home</a>
         <a href="/projects/">Projects</a>
@@ -653,7 +686,34 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         <a href="/honors/">Honors</a>
         <a href="/contributions/">Contributions</a>
       </div>
+      <button type="button" class="toolbar-more left" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5" /></svg></button>
+      <button type="button" class="toolbar-more right" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5" /></svg></button>
+      </div>
     </nav>
+    <script>
+      // The phone's row of links: a chevron shows at a side while links
+      // are off the screen there, and a tap on one slides the row.
+      (function () {
+        var row = document.querySelector('.toolbar-row');
+        var links = row.querySelector('.toolbar-links');
+        function read() {
+          var end = links.scrollWidth - links.clientWidth;
+          row.classList.toggle('more-left', links.scrollLeft > 8);
+          row.classList.toggle('more-right', links.scrollLeft < end - 8);
+        }
+        function slide(direction) {
+          return function () {
+            var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            links.scrollBy({ left: direction * links.clientWidth * 0.6, behavior: smooth ? 'smooth' : 'auto' });
+          };
+        }
+        row.querySelector('.toolbar-more.left').addEventListener('click', slide(-1));
+        row.querySelector('.toolbar-more.right').addEventListener('click', slide(1));
+        links.addEventListener('scroll', read, { passive: true });
+        window.addEventListener('resize', read);
+        read();
+      })();
+    </script>
     <main>
       <article>
         <h1>${escape(title)}</h1>
