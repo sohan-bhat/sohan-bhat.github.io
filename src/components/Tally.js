@@ -19,7 +19,8 @@ const NASA = 848102;
 const contestPictures = [ownerPicture(NASA), '/imgs/icons/hullo.svg'];
 // Cut from the pictures on the Honors and Robotics pages, 78px square.
 const awardPictures = ['/imgs/tally-banner-78.webp', '/imgs/tally-robot-2026-78.webp', '/imgs/tally-robot-2025-78.webp'];
-const mergedPictures = distinct([...team, ...merged].map((pull) => pull.owner)).slice(0, 5);
+// Code merged by other projects first, then the team, then the lists.
+const mergedPictures = distinct([...merged.filter((pull) => !pull.list), ...team, ...merged].map((pull) => pull.owner)).slice(0, 5);
 const reviewPictures = distinct(review.filter((pull) => !pull.list).map((pull) => pull.owner)).slice(0, 5);
 
 const Pictures = ({ pictures }) => (

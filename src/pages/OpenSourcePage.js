@@ -7,8 +7,9 @@ import '../styles/Awards.css';
 
 // The Open source page: every pull request of mine to someone else's repo.
 // The ones in review come first, the repos with the most stars at the top,
-// then the merged ones: the robotics team's repos, each with its count,
-// then the rest. A count sits beside each heading.
+// then the merged ones: code merged by other projects, the robotics team's
+// repos, each with its count, then the additions to lists. A count sits
+// beside each heading.
 const Group = ({ id, title, count, children }) => (
     <section className="page-group" id={id}>
         <div className="awards-head">
@@ -36,10 +37,13 @@ const OpenSourcePage = () => (
                     ))}
                 </Group>
                 <Group id="merged" title="Merged" count={mergedCount}>
+                    {merged.filter((pull) => !pull.list).map((pull) => (
+                        <Pull key={pull.url} pull={pull} />
+                    ))}
                     {team.map((repo) => (
                         <TeamRepo key={repo.repo} repo={repo} />
                     ))}
-                    {merged.map((pull) => (
+                    {merged.filter((pull) => pull.list).map((pull) => (
                         <Pull key={pull.url} pull={pull} />
                     ))}
                 </Group>
