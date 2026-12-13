@@ -109,27 +109,25 @@
     }
 }
 
-/* A phone shows the intro's two tags right above, so the two numbers that
-   repeat a tag and all the round pictures are left out, and the two
-   numbers left share one row. */
+/* A phone shows two numbers, both about merged pull requests, with their
+   round pictures: the fixes merged by other projects, and every merged
+   pull request counted together. The second is shown on a phone only. */
+.tally-list .tally-phone {
+    display: none;
+}
+
 @media (max-width: 600px) {
     .tally {
         padding-top: 2rem;
     }
 
-    .tally-list .tally-repeat,
-    .tally-pictures {
+    .tally-list .tally-wide {
         display: none;
     }
 
-    .tally-list li:nth-child(n) {
+    .tally-list li.tally-phone {
+        display: block;
         padding: 0.1rem 0 0.2rem 1.1rem;
         border-left: 1px solid var(--edge);
-    }
-
-    .tally-list li.tally-lead {
-        padding-left: 0;
-        padding-right: 0.75rem;
-        border-left: 0;
     }
 }

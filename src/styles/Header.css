@@ -220,7 +220,7 @@ html:has(.photo-dialog[open]) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem 1.5rem;
+    gap: 0.6rem 1.1rem;
     margin: -0.35rem 0 1.75rem;
 }
 
@@ -231,7 +231,7 @@ html:has(.photo-dialog[open]) {
 .hero-honor .merged-tag {
     gap: 0.45rem;
     height: 30px;
-    padding: 0 0.7rem 0 0.35rem;
+    padding: 0 0.6rem 0 0.3rem;
     border: 1px solid #1b1b1b;
     border-radius: 4px;
     background: #ffffff;
@@ -430,11 +430,14 @@ html:has(.photo-dialog[open]) {
         margin: 1.5rem 0 0;
         font-size: 1.0625rem;
         text-wrap: wrap;
+        /* A phone leaves the line out, and the sentence about what I
+           build is the one line under the name. */
+        display: none;
     }
 
     .hero-bio {
         max-width: 34rem;
-        margin-top: 0.45rem;
+        margin-top: 1.5rem;
         font-size: 1.0625rem;
     }
 
