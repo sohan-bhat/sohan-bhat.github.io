@@ -6,6 +6,7 @@ import { teamMerged } from '../components/Pulls';
 import '../styles/Cards.css';
 import '../styles/Pages.css';
 import '../styles/Awards.css';
+import PageRule from '../components/PageRule';
 
 // The Robotics page: everything I built and the robots, team by team, so a
 // team is named once and not under every picture. Each is its picture, its
@@ -60,6 +61,7 @@ const RoboticsPage = () => (
                         </a>
                     </p>
                 </div>
+                <PageRule start={3} />
 
                 {teams.map((team) => (
                     <section className="page-group" key={team}>

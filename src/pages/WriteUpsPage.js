@@ -5,6 +5,7 @@ import PostDate from '../components/PostDate';
 import writeUps from '../data/write-ups.json';
 import '../styles/Cards.css';
 import '../styles/Pages.css';
+import PageRule from '../components/PageRule';
 
 // The Write-ups page: every write-up, newest first, with its title, the
 // date it was published straight after the title, and its opening
@@ -16,6 +17,7 @@ const WriteUpsPage = () => (
         <main className="page">
             <div className="container">
                 <h1 className="section-title">Write-ups</h1>
+                <PageRule start={1} />
                 <ul className="posts">
                     {writeUps.map((post) => (
                         <li className="post" key={post.name}>

@@ -226,6 +226,9 @@
           if (t && t.tagName === 'IMG') t.setAttribute('data-loaded', '');
         }
         d.documentElement.setAttribute('data-skeleton', '');
+        // Picks which hand-drawn line shows under a page's heading on this
+        // visit (src/components/PageRule.js).
+        d.documentElement.setAttribute('data-rule', String(Math.floor(Math.random() * 5)));
         d.addEventListener('load', shown, true);
         d.addEventListener('error', shown, true);
       })();

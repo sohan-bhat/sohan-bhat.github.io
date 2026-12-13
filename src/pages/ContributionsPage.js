@@ -3,6 +3,7 @@ import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
 import { Project, Team, projects, waiting, team, outside } from '../components/Pulls';
 import '../styles/Pages.css';
+import PageRule from '../components/PageRule';
 
 // The Contributions page: every pull request of mine to someone else's
 // repo, the way GitHub lists a person's work, by project. Merged comes
@@ -17,6 +18,7 @@ const ContributionsPage = () => (
         <main className="page">
             <div className="container">
                 <h1 className="section-title">Contributions</h1>
+                <PageRule start={0} />
                 <section className="page-group" id="merged">
                     <h2 className="section-title">Merged</h2>
                     <p className="page-note">
@@ -24,7 +26,7 @@ const ContributionsPage = () => (
                     </p>
                     <ul className="works">
                         {projects.map((project) => (
-                            <Project key={project.repo} project={project} />
+                            <Project key={project.repo} project={project} id={project.name} />
                         ))}
                         {team.length > 0 && <Team />}
                     </ul>

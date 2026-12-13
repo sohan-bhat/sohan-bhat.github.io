@@ -6,6 +6,7 @@ import { picture, clip, ProjectLine, ProjectProof } from '../components/ProjectP
 import projects from '../data/projects';
 import '../styles/Cards.css';
 import '../styles/Pages.css';
+import PageRule from '../components/PageRule';
 
 // The Projects page: every project on a timeline, newest first, each year
 // down a line on the left with its projects beside it. A project is its
@@ -37,6 +38,7 @@ const ProjectsPage = () => {
                             ))}
                         </div>
                     </div>
+                    <PageRule start={2} />
 
                     {/* A timeline: each year down a line on the left, with its
                         projects beside it, newest first. */}
