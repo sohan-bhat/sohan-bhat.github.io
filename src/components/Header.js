@@ -24,7 +24,7 @@ const Header = () => {
         <div className="container hero-layout">
             <div className="hero-text">
                 <h1 className="title">Sohan Bhat</h1>
-                <p className="subtitle">I’m a high school sophomore with fixes merged in pipenv and rollup, and I lead programming on a two-time district winning robotics team.</p>
+                <p className="subtitle">Passionate about teaching machines to think.</p>
 
                 <p className="hero-honor">
                     <a href="/honors/">
