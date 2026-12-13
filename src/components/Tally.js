@@ -1,6 +1,6 @@
 import React from 'react';
 import seasons, { team as frc, contests } from '../data/awards';
-import { outside, projects, team, ownerPicture } from './Pulls';
+import { projects, team, ownerPicture } from './Pulls';
 import NomineeTag from './NomineeTag';
 import '../styles/Tally.css';
 
@@ -39,9 +39,6 @@ const Tally = () => (
                                     {project.name}
                                 </Mark>
                             ))}
-                        </span>
-                        <span className="tally-note">
-                            {outside.length} {outside.length === 1 ? 'fix' : 'fixes'} merged
                         </span>
                     </a>
                 </li>
