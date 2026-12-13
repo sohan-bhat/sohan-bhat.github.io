@@ -1,5 +1,5 @@
 /* The bar across the top, as plain as it can be: the S, and five quiet
-   links that brighten when pointed at. */
+   links that brighten when pointed at. A phone has the links only. */
 .toolbar {
     padding: 1.1rem 0;
 }
@@ -27,20 +27,41 @@
     font-size: var(--size-small);
 }
 
-/* On a phone the five links need the page's whole width, so they are a
-   row of their own under the S, spread from edge to edge, and their words
-   shrink a little on the narrowest phones. */
+/* Home is in the row on a phone only, where there is no S. */
+.toolbar-phone-home {
+    display: none;
+}
+
+/* A phone has no S, and the links are the whole bar: one row at 16px with
+   24px between links, which is wider than the screen, so the row slides
+   sideways with no scrollbar, reaches the screen's right edge, and fades
+   out over its last 48px to show that more links follow. Room after the
+   last link lets that link slide clear of the fade. */
 @media (max-width: 600px) {
-    .toolbar-inner {
-        flex-wrap: wrap;
-        gap: 0;
+    .toolbar-home {
+        display: none;
+    }
+
+    .toolbar-phone-home {
+        display: block;
     }
 
     .toolbar-links {
-        width: 100%;
-        justify-content: space-between;
-        gap: 0.1rem;
-        font-size: clamp(0.78rem, 3.7vw, 0.9375rem);
+        flex: 1;
+        min-width: 0;
+        gap: 1.5rem;
+        margin-right: -1.5rem;
+        padding-right: 3.5rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+        white-space: nowrap;
+        font-size: 1rem;
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+        mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+    }
+
+    .toolbar-links::-webkit-scrollbar {
+        display: none;
     }
 }
 
@@ -68,10 +89,11 @@
 /* Phones: each link is 44px tall to tap. */
 @media (max-width: 600px) {
     .toolbar {
-        padding: 0.6rem 0;
+        padding: 0.25rem 0 0;
     }
 
     .toolbar-links a {
+        flex: none;
         padding: 0.7rem 0;
     }
 }

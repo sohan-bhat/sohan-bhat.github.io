@@ -253,16 +253,33 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         display: flex;
         font-size: 0.9375rem;
       }
+      .toolbar-phone-home {
+        display: none;
+      }
       @media (max-width: 600px) {
         .toolbar {
-          flex-wrap: wrap;
-          gap: 0;
+          padding: 0.25rem 0 0 1.5rem;
+        }
+        .toolbar-home {
+          display: none;
+        }
+        .toolbar-phone-home {
+          display: block;
         }
         .toolbar-links {
-          width: 100%;
-          justify-content: space-between;
-          gap: 0.1rem;
-          font-size: clamp(0.78rem, 3.7vw, 0.9375rem);
+          flex: 1;
+          min-width: 0;
+          gap: 1.5rem;
+          padding-right: 3.5rem;
+          overflow-x: auto;
+          scrollbar-width: none;
+          white-space: nowrap;
+          font-size: 1rem;
+          -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+          mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+        }
+        .toolbar-links::-webkit-scrollbar {
+          display: none;
         }
       }
       @media (min-width: 601px) {
@@ -271,6 +288,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         }
       }
       .toolbar-links a {
+        flex: none;
         padding: 0.45rem 0;
         color: var(--ink-soft);
         text-decoration: none;
@@ -278,6 +296,11 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
       .toolbar-links a:hover,
       .toolbar-links a[aria-current] {
         color: var(--ink);
+      }
+      @media (max-width: 600px) {
+        .toolbar-links a {
+          padding: 0.7rem 0;
+        }
       }
       /* The site's motion, from MOTION in src/styles/App.css: colours fade,
          whatever is pressed gives a little and springs back a hair past
@@ -623,6 +646,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         <img src="/favicon.svg?v=2" alt="" width="26" height="26" />
       </a>
       <div class="toolbar-links">
+        <a class="toolbar-phone-home" href="/">Home</a>
         <a href="/projects/">Projects</a>
         <a href="/write-ups/" aria-current="true">Write-ups</a>
         <a href="/robotics/">Robotics</a>
