@@ -14,24 +14,33 @@ import '../styles/Pulls.css';
 export const review = data.review;
 export const merged = data.merged;
 export const team = data.team;
-export const outside = merged.filter((pull) => !pull.list);
+
+// The order projects are shown in, everywhere projects are listed. A
+// project that is not named here goes after these, most merges first.
+const ORDER = ['zed-industries/zed', 'rollup/rollup', 'pypa/pipenv', 'gofiber/fiber', 'nicolargo/glances'];
+const code = merged.filter((pull) => !pull.list);
+const merges = (repo) => code.filter((pull) => pull.repo === repo).length;
+const place = (repo) => (ORDER.includes(repo) ? ORDER.indexOf(repo) : ORDER.length);
+const byProject = (a, b) => place(a) - place(b) || merges(b) - merges(a) || a.localeCompare(b);
+
+export const outside = [...code].sort((a, b) => byProject(a.repo, b.repo) || a.number - b.number);
 export const lists = merged.filter((pull) => pull.list);
 export const teamMerged = team.reduce((count, repo) => count + repo.merged, 0);
 export const mergedCount = merged.length + teamMerged;
 
 // The pull request the site puts first (src/data/featured-pull.js), with
 // its words, once GitHub shows it merged.
-// `projects` is every project that merged code of mine, the one with the
-// most merges first, each with its name, its owner, its count and its
-// merged pull requests, lowest number first.
+// `projects` is every project that merged code of mine, in the order
+// above, each with its name, its owner, its count and its merged pull
+// requests, lowest number first. `person` is true where one person keeps
+// the repo, since that owner's picture is a face.
 const tally = {};
 for (const pull of outside) {
-    tally[pull.repo] = tally[pull.repo] || { name: pull.repo.split('/')[1], owner: pull.owner, count: 0, pulls: [] };
+    tally[pull.repo] = tally[pull.repo] || { name: pull.repo.split('/')[1], owner: pull.owner, person: Boolean(pull.person), count: 0, pulls: [] };
     tally[pull.repo].count += 1;
     tally[pull.repo].pulls.push({ number: pull.number, url: pull.url });
 }
-for (const project of Object.values(tally)) project.pulls.sort((a, b) => a.number - b.number);
-export const projects = Object.values(tally).sort((a, b) => b.count - a.count);
+export const projects = Object.values(tally);
 
 // The home page's tag: the words in src/data/featured-pull.js while there
 // is one merge, the count once one project has merged several, and the

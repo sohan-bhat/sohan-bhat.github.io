@@ -41,7 +41,7 @@ const NUMBERS = [
         href: outside.length === 1 ? outside[0].url : '/contributions/#merged',
         number: outside.length,
         words: outsideWords,
-        pictures: pictures(projects.map((project) => project.owner)),
+        pictures: pictures(projects.filter((project) => !project.person).map((project) => project.owner)),
     },
     { href: '/robotics/', ...AUTOS },
     { on: 'wide', href: '/write-ups/lhd/', ...LHD },
