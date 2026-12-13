@@ -2,8 +2,7 @@
    the one before by a thin upright rule, and one under the other on a
    phone. Each is a heading in the headings' face at 24px, and under it who
    it was with, a small picture and a name in the ink, then a few gray
-   words. Pointed at, the heading turns
-   orange and nothing moves. */
+   words. */
 .tally {
     padding: 2.5rem 0 0.75rem;
 }
@@ -41,7 +40,6 @@
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.2;
-    transition: color var(--fade) ease;
 }
 
 .tally-list .nominee-tag svg {
@@ -85,23 +83,14 @@
     color: var(--ink-soft);
 }
 
-.tally-list a:focus-visible strong {
-    color: var(--accent-bright);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .tally-list a:hover strong {
-        color: var(--accent-bright);
-    }
-}
-
-/* A project's name is a link of its own. Pointed at, the name keeps its
-   colour and a thin line draws in under it from the left in 160ms. */
-.tally-proof > a > span {
+/* Pointed at, a link keeps its colour and a thin line draws in under its
+   words from the left in 160ms: under a heading, under a project's name,
+   or under the contest's name, whose heading is a picture. */
+.tally-line {
     position: relative;
 }
 
-.tally-proof > a > span::after {
+.tally-line::after {
     content: '';
     position: absolute;
     right: 0;
@@ -114,18 +103,22 @@
     transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.tally-proof > a:focus-visible > span::after {
+.tally-list strong .tally-line::after {
+    height: 2px;
+}
+
+.tally-list a:focus-visible .tally-line::after {
     transform: scaleX(1);
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .tally-proof > a:hover > span::after {
+    .tally-list a:hover .tally-line::after {
         transform: scaleX(1);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .tally-proof > a > span::after {
+    .tally-line::after {
         transition: none;
     }
 }

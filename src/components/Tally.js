@@ -9,7 +9,9 @@ import '../styles/Tally.css';
 // that project's row on Contributions. Each leads with what happened in
 // plain words, with no number: the heading, then who it was with, as a
 // picture and a name, then one gray line that says how far it went. The contest's
-// heading is the contest's own tag.
+// heading is the contest's own tag. Pointed at, nothing changes colour:
+// a thin line draws in under the heading's words, under a project's name,
+// or under the contest's name, whose heading is a picture.
 const contest = contests[0];
 const NASA = 848102;
 
@@ -20,20 +22,21 @@ const wins = seasons
     .sort();
 const years = wins.length > 1 ? `${wins.slice(0, -1).join(', ')} and ${wins[wins.length - 1]}` : `${wins[0]}`;
 
-// A picture and a name. With an address the pair is a link of its own,
-// and the name is in a span so the underline that draws in on hover runs
-// under the word and not under the picture.
-const Mark = ({ src, href, children }) => {
+// A picture and a name. With an address the pair is a link of its own.
+// A name marked `line` is in a span of its own, so the underline that
+// draws in on hover runs under the words and not under the picture.
+const Mark = ({ src, href, line, children }) => {
     const picture = src && <img src={src} width="18" height="18" alt="" loading="lazy" decoding="async" />;
+    const name = line || href ? <span className="tally-line">{children}</span> : children;
     return href ? (
         <a href={href}>
             {picture}
-            <span>{children}</span>
+            {name}
         </a>
     ) : (
         <span>
             {picture}
-            {children}
+            {name}
         </span>
     );
 };
@@ -44,7 +47,9 @@ const Tally = () => (
             {projects.length > 0 && (
                 <li>
                     <a href="/contributions/#merged">
-                        <strong>Open-source contributor</strong>
+                        <strong>
+                            <span className="tally-line">Open-source contributor</span>
+                        </strong>
                     </a>
                     <span className="tally-proof">
                         {projects.map((project) => (
@@ -57,7 +62,9 @@ const Tally = () => (
             )}
             <li>
                 <a href="/robotics/">
-                    <strong>Lead robotics programmer</strong>
+                    <strong>
+                        <span className="tally-line">Lead robotics programmer</span>
+                    </strong>
                     <span className="tally-proof">
                         <Mark src={team.length > 0 ? ownerPicture(team[0].owner) : null}>{frc.name}</Mark>
                     </span>
@@ -70,7 +77,7 @@ const Tally = () => (
                         <NomineeTag />
                     </strong>
                     <span className="tally-proof">
-                        <Mark src={ownerPicture(NASA)}>
+                        <Mark src={ownerPicture(NASA)} line>
                             {contest.name} Challenge {contest.year}
                         </Mark>
                     </span>
