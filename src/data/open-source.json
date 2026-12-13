@@ -2,32 +2,13 @@
     "read": "2026-12-13",
     "review": [
         {
-            "repo": "pypa/pipenv",
-            "number": 6866,
-            "title": "Fix section names missing from `pipenv lock`, `sync` and `upgrade` output",
-            "url": "https://github.com/pypa/pipenv/pull/6866",
-            "opened": "2026-12-13",
-            "owner": 647025,
-            "approved": true,
-            "stars": 25015
-        },
-        {
-            "repo": "zed-industries/zed",
-            "number": 68179,
-            "title": "editor: Fix uncommenting after multibyte characters",
-            "url": "https://github.com/zed-industries/zed/pull/68179",
-            "opened": "2026-12-12",
-            "owner": 79345384,
-            "stars": 96715
-        },
-        {
             "repo": "sveltejs/svelte",
             "number": 19664,
             "title": "fix: order the keys of `$state` proxies like those of plain objects",
             "url": "https://github.com/sveltejs/svelte/pull/19664",
             "opened": "2026-12-12",
             "owner": 23617963,
-            "stars": 90217
+            "stars": 90218
         },
         {
             "repo": "psf/black",
@@ -48,23 +29,22 @@
             "stars": 42291
         },
         {
-            "repo": "gofiber/fiber",
-            "number": 5024,
-            "title": "🐛 bug: drop Content-Disposition when Download fails",
-            "url": "https://github.com/gofiber/fiber/pull/5024",
+            "repo": "markedjs/marked",
+            "number": 4392,
+            "title": "fix: keep trailing space or tab in token raw",
+            "url": "https://github.com/markedjs/marked/pull/4392",
             "opened": "2026-12-13",
-            "owner": 59947262,
-            "stars": 40477
+            "owner": 19886934,
+            "stars": 37360
         },
         {
-            "repo": "nicolargo/glances",
-            "number": 3924,
-            "title": "fix(sort): keep the user name sort when a process has no user name",
-            "url": "https://github.com/nicolargo/glances/pull/3924",
+            "repo": "mobxjs/mobx",
+            "number": 4804,
+            "title": "fix(mobx): clear when timeout on dispose",
+            "url": "https://github.com/mobxjs/mobx/pull/4804",
             "opened": "2026-12-13",
-            "owner": 776747,
-            "person": true,
-            "stars": 34105
+            "owner": 17475736,
+            "stars": 28204
         },
         {
             "repo": "rollup/rollup",
@@ -131,6 +111,15 @@
             "stars": 13710
         },
         {
+            "repo": "rubocop/rubocop",
+            "number": 16638,
+            "title": "[Fix #15086] Fix a false negative for `Style/SafeNavigation` with `!foo.nil? && !foo.bar.nil?`",
+            "url": "https://github.com/rubocop/rubocop/pull/16638",
+            "opened": "2026-12-13",
+            "owner": 10871348,
+            "stars": 12931
+        },
+        {
             "repo": "go-co-op/gocron",
             "number": 1029,
             "title": "fix(executor): release limiter block on stop",
@@ -138,6 +127,15 @@
             "opened": "2026-12-13",
             "owner": 62412798,
             "stars": 7204
+        },
+        {
+            "repo": "pry/pry",
+            "number": 2377,
+            "title": "Fix aliases splitting quoted arguments twice",
+            "url": "https://github.com/pry/pry/pull/2377",
+            "opened": "2026-12-13",
+            "owner": 845682,
+            "stars": 6835
         },
         {
             "repo": "rhaiscript/rhai",
@@ -226,6 +224,34 @@
     ],
     "merged": [
         {
+            "repo": "zed-industries/zed",
+            "number": 68179,
+            "title": "editor: Fix uncommenting after multibyte characters",
+            "url": "https://github.com/zed-industries/zed/pull/68179",
+            "opened": "2026-12-12",
+            "owner": 79345384,
+            "stars": 96717
+        },
+        {
+            "repo": "gofiber/fiber",
+            "number": 5024,
+            "title": "🐛 bug: drop Content-Disposition when Download fails",
+            "url": "https://github.com/gofiber/fiber/pull/5024",
+            "opened": "2026-12-13",
+            "owner": 59947262,
+            "stars": 40479
+        },
+        {
+            "repo": "nicolargo/glances",
+            "number": 3924,
+            "title": "fix(sort): keep the user name sort when a process has no user name",
+            "url": "https://github.com/nicolargo/glances/pull/3924",
+            "opened": "2026-12-13",
+            "owner": 776747,
+            "person": true,
+            "stars": 34105
+        },
+        {
             "repo": "rollup/rollup",
             "number": 6739,
             "title": "Keep the previous left value of logical assignments",
@@ -233,6 +259,15 @@
             "opened": "2026-12-11",
             "owner": 12554859,
             "stars": 26312
+        },
+        {
+            "repo": "pypa/pipenv",
+            "number": 6866,
+            "title": "Fix section names missing from `pipenv lock`, `sync` and `upgrade` output",
+            "url": "https://github.com/pypa/pipenv/pull/6866",
+            "opened": "2026-12-13",
+            "owner": 647025,
+            "stars": 25015
         },
         {
             "repo": "pypa/pipenv",
