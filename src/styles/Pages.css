@@ -14,17 +14,25 @@
     margin-top: 4.5rem;
 }
 
-/* A page's own heading is larger than the headings of its parts, and a
-   thin gray wavy line runs under its word, close to the letters, the same
-   wave the text links have. The wave steps around a letter that hangs
-   below the line. */
+/* A page's own heading is larger than the headings of its parts, and one
+   thick straight gray line runs under its word, close below the letters
+   that hang under the line, so no letter breaks it. */
 .page h1.section-title {
+    position: relative;
     width: fit-content;
     font-size: 2.25rem;
     line-height: 1.15;
-    text-decoration: underline wavy var(--edge);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 6px;
+}
+
+.page h1.section-title::after {
+    content: '';
+    position: absolute;
+    top: calc(100% + 2px);
+    right: 0;
+    left: 0;
+    height: 3px;
+    border-radius: 1.5px;
+    background-color: var(--edge);
 }
 
 .page .container > h1.section-title,
