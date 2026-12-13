@@ -1,4 +1,4 @@
-/* The bar across the top, as plain as it can be: the S, and four quiet
+/* The bar across the top, as plain as it can be: the S, and five quiet
    links that brighten when pointed at. */
 .toolbar {
     padding: 1.1rem 0;
@@ -22,23 +22,30 @@
     border-radius: 5px;
 }
 
-/* The gap shrinks with a phone's width, so the four links fit beside the
-   S on the narrowest ones. */
 .toolbar-links {
     display: flex;
-    gap: clamp(0.7rem, 3.2vw, 1.5rem);
     font-size: var(--size-small);
 }
 
-@media (max-width: 350px) {
+/* On a phone the five links need the page's whole width, so they are a
+   row of their own under the S, spread from edge to edge, and their words
+   shrink a little on the narrowest phones. */
+@media (max-width: 600px) {
+    .toolbar-inner {
+        flex-wrap: wrap;
+        gap: 0;
+    }
+
     .toolbar-links {
-        gap: 0.55rem;
-        font-size: 0.8125rem;
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.25rem;
+        font-size: clamp(0.8125rem, 3.7vw, 0.9375rem);
     }
 }
 
 /* Wider than a phone, the links end where the home page's photo ends, on
-   every page. Four of them need more room than the photo's column has, so
+   every page. Five of them need more room than the photo's column has, so
    they start a little to its left. */
 @media (min-width: 601px) {
     .toolbar-links {

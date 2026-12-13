@@ -2,7 +2,8 @@ import React from 'react';
 import '../styles/Toolbar.css';
 
 // The bar across the top of every page: the S on the left, back to the home
-// page, and on the right one link to each of the four pages. `current`
+// page, and one link to each of the five pages, on the right or, on a
+// phone, in a row of their own under the S. `current`
 // names the page being shown. Each write-up carries the same bar (see
 // scripts/build-write-ups.js).
 const LINKS = [
@@ -10,6 +11,7 @@ const LINKS = [
     ['write-ups', 'Write-ups', '/write-ups/'],
     ['robotics', 'Robotics', '/robotics/'],
     ['honors', 'Honors', '/honors/'],
+    ['open-source', 'Open source', '/open-source/'],
 ];
 
 const Toolbar = ({ current }) => (
