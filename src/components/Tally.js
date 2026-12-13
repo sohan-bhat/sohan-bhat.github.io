@@ -1,45 +1,65 @@
 import React from 'react';
-import { contests } from '../data/awards';
-import { outside, projects } from './Pulls';
+import seasons, { team as frc, contests } from '../data/awards';
+import { projects, team, ownerPicture } from './Pulls';
 import NomineeTag from './NomineeTag';
 import '../styles/Tally.css';
 
-// The numbers under the intro on the home page, each a link to what was
-// counted. A number is large, with a few gray words under it that say what
-// was counted to someone who knows nothing else about me, and under the
-// words is the proof: the projects that merged my fixes, each as its
-// picture and its name, and the contest's own tag. Each number is counted
-// from the site's own lists, so none is typed here. A number that needs
-// more than a line to explain is left off.
+// What I have done, under the intro on the home page, each a link to the
+// page that shows how much. Each leads with what happened in plain words,
+// with no number: the heading, then who it was with, as a picture and a
+// name. The contest's heading is the contest's own tag.
 const contest = contests[0];
+const NASA = 848102;
+
+// The years the team won a district event, oldest first: 2025 and 2026.
+const wins = seasons
+    .filter((season) => season.awards.some((award) => award.name === 'District Event Winner'))
+    .map((season) => season.year)
+    .sort();
+const years = wins.length > 1 ? `${wins.slice(0, -1).join(', ')} and ${wins[wins.length - 1]}` : `${wins[0]}`;
+
+const Mark = ({ src, children }) => (
+    <span>
+        {src && <img src={src} width="18" height="18" alt="" loading="lazy" decoding="async" />}
+        {children}
+    </span>
+);
 
 const Tally = () => (
-    <section className="tally" aria-label="In numbers">
+    <section className="tally" aria-label="Highlights">
         <ul className="container tally-list">
-            {outside.length > 0 && (
+            {projects.length > 0 && (
                 <li>
                     <a href="/contributions/#merged">
-                        <strong>{outside.length}</strong>
-                        <span>{outside.length === 1 ? 'bug fix' : 'bug fixes'} merged into open source projects</span>
+                        <strong>Open-source contributor</strong>
                         <span className="tally-proof">
                             {projects.map((project) => (
-                                <span key={project.repo}>
-                                    {project.picture && <img src={project.picture} width="18" height="18" alt="" loading="lazy" decoding="async" />}
+                                <Mark key={project.repo} src={project.picture}>
                                     {project.name}
-                                </span>
+                                </Mark>
                             ))}
                         </span>
                     </a>
                 </li>
             )}
             <li>
-                <a href="/honors/">
-                    <strong>{contest.top}</strong>
-                    <span>
-                        {contest.of} in the {contest.year} {contest.name} Challenge
-                    </span>
+                <a href="/robotics/">
+                    <strong>Lead robotics programmer</strong>
                     <span className="tally-proof">
+                        <Mark src={team.length > 0 ? ownerPicture(team[0].owner) : null}>{frc.name}</Mark>
+                        {wins.length > 0 && <em>District winners in {years}</em>}
+                    </span>
+                </a>
+            </li>
+            <li>
+                <a href="/honors/">
+                    <strong>
                         <NomineeTag />
+                    </strong>
+                    <span className="tally-proof">
+                        <Mark src={ownerPicture(NASA)}>
+                            {contest.name} Challenge {contest.year}
+                        </Mark>
                     </span>
                 </a>
             </li>
