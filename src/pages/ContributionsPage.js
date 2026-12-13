@@ -1,7 +1,7 @@
 import React from 'react';
 import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
-import { Project, Team, projects, waiting, team, outside, teamMerged } from '../components/Pulls';
+import { Project, Team, projects, waiting, team, outside } from '../components/Pulls';
 import '../styles/Pages.css';
 
 // The Contributions page: every pull request of mine to someone else's
@@ -20,7 +20,7 @@ const ContributionsPage = () => (
                 <section className="page-group" id="merged">
                     <h2 className="section-title">Merged</h2>
                     <p className="page-note">
-                        {outside.length} pull requests merged by {projects.length} open source projects, and {teamMerged} by my robotics team
+                        {outside.length} pull requests merged by {projects.length} open source projects
                     </p>
                     <ul className="works">
                         {projects.map((project) => (
