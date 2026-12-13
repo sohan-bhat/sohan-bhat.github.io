@@ -99,19 +99,21 @@
     --size-small: 0.9375rem;
 }
 
-/* THE CURSOR, drawn for the site where a mouse is used: a small smooth
-   arrow in the ink, 13 by 18px, with rounded corners and a 1px edge in the
-   page's colour that keeps it seen on dark pictures. The tip is the point
-   that clicks. Over anything that can be clicked it is a hand in the same
-   ink with one finger up, three folded and a thumb, 19 by 21px, and its
-   fingertip clicks. Over my photo, which opens larger, it is a magnifier
-   with a plus in its glass, 18px square, and the middle of the glass
-   clicks. The pictures are in public/cursors, each at two sizes, and a
-   screen with finer dots gets the larger one, so the curves stay sharp.
-   public/index.html names them as --cursor, --cursor-point and
-   --cursor-zoom, as it names the fonts, since styles in src cannot point
-   at files in public. The browser's own cursor stands in while they load
-   and wherever they cannot be shown. */
+/* THE CURSOR, drawn for the site where a mouse is used. All three are
+   paper shapes with a pen line, in the page's colour and the ink, like the
+   push buttons and the drawn arrows, so none looks like the computer's
+   own. The arrow is a dart with no tail and sides that bow a little, 16px
+   square, and its tip is the point that clicks. Over anything that can be
+   clicked it is a hand with one finger up, three folded and a thumb, 20 by
+   21px, and its fingertip clicks. Over my photo, which opens larger, it is
+   a magnifier with a plus in its glass, 18px square, and the middle of the
+   glass clicks. A thin edge in the page's colour outside the pen line
+   keeps each seen on dark pictures. The pictures are in public/cursors,
+   each at two sizes, and a screen with finer dots gets the larger one, so
+   the curves stay sharp. public/index.html names them as --cursor,
+   --cursor-point and --cursor-zoom, as it names the fonts, since styles in
+   src cannot point at files in public. The browser's own cursor stands in
+   while they load and wherever they cannot be shown. */
 html {
     cursor: var(--cursor, auto);
 }

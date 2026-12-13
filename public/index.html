@@ -202,13 +202,13 @@
       }
       /* The site's cursors (see THE CURSOR in src/styles/App.css). */
       :root {
-        --cursor: url('%PUBLIC_URL%/cursors/arrow.png') 1 1, auto;
+        --cursor: url('%PUBLIC_URL%/cursors/arrow.png') 2 2, auto;
         --cursor-point: url('%PUBLIC_URL%/cursors/point.png') 8 1, pointer;
         --cursor-zoom: url('%PUBLIC_URL%/cursors/zoom.png') 7 7, zoom-in;
       }
-      @supports (cursor: image-set(url('%PUBLIC_URL%/cursors/arrow.png') 1x) 1 1, auto) {
+      @supports (cursor: image-set(url('%PUBLIC_URL%/cursors/arrow.png') 1x) 2 2, auto) {
         :root {
-          --cursor: image-set(url('%PUBLIC_URL%/cursors/arrow.png') 1x, url('%PUBLIC_URL%/cursors/arrow@2x.png') 2x) 1 1, auto;
+          --cursor: image-set(url('%PUBLIC_URL%/cursors/arrow.png') 1x, url('%PUBLIC_URL%/cursors/arrow@2x.png') 2x) 2 2, auto;
           --cursor-point: image-set(url('%PUBLIC_URL%/cursors/point.png') 1x, url('%PUBLIC_URL%/cursors/point@2x.png') 2x) 8 1, pointer;
           --cursor-zoom: image-set(url('%PUBLIC_URL%/cursors/zoom.png') 1x, url('%PUBLIC_URL%/cursors/zoom@2x.png') 2x) 7 7, zoom-in;
         }

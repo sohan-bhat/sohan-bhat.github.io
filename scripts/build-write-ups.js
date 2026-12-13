@@ -129,12 +129,12 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
     <style>
       /* The site's cursors (see THE CURSOR in src/styles/App.css). */
       :root {
-        --cursor: url('/cursors/arrow.png') 1 1, auto;
+        --cursor: url('/cursors/arrow.png') 2 2, auto;
         --cursor-point: url('/cursors/point.png') 8 1, pointer;
       }
-      @supports (cursor: image-set(url('/cursors/arrow.png') 1x) 1 1, auto) {
+      @supports (cursor: image-set(url('/cursors/arrow.png') 1x) 2 2, auto) {
         :root {
-          --cursor: image-set(url('/cursors/arrow.png') 1x, url('/cursors/arrow@2x.png') 2x) 1 1, auto;
+          --cursor: image-set(url('/cursors/arrow.png') 1x, url('/cursors/arrow@2x.png') 2x) 2 2, auto;
           --cursor-point: image-set(url('/cursors/point.png') 1x, url('/cursors/point@2x.png') 2x) 8 1, pointer;
         }
       }
