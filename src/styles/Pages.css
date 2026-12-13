@@ -17,8 +17,8 @@
 /* A page's own heading is larger than the headings of its parts, and one
    short stroke drawn as if by hand underlines its word, thin and in the
    orange of the site's other drawn lines, so it reads as the top of the
-   page without a rule across it. Which of the five strokes shows is set at
-   random on each visit (src/components/PageRule.js). */
+   page without a rule across it. Every page has the same stroke
+   (src/components/PageRule.js). */
 .page h1.section-title {
     position: relative;
     width: fit-content;
@@ -46,19 +46,6 @@
     stroke-linecap: round;
     stroke-linejoin: round;
     pointer-events: none;
-}
-
-.page-rule path {
-    display: none;
-}
-
-html:not([data-rule]) .page-rule path:nth-child(1),
-html[data-rule='0'] .page-rule path:nth-child(1),
-html[data-rule='1'] .page-rule path:nth-child(2),
-html[data-rule='2'] .page-rule path:nth-child(3),
-html[data-rule='3'] .page-rule path:nth-child(4),
-html[data-rule='4'] .page-rule path:nth-child(5) {
-    display: inline;
 }
 
 @media (max-width: 600px) {

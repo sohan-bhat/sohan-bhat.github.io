@@ -56,7 +56,7 @@ const RoboticsPage = () => (
                 <div className="awards-head">
                     <h1 className="section-title">
                         Robotics
-                        <PageRule start={3} />
+                        <PageRule />
                     </h1>
                     <p className="awards-team">
                         <a className="text-link" href="/contributions/#merged">

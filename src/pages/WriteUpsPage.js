@@ -18,7 +18,7 @@ const WriteUpsPage = () => (
             <div className="container">
                 <h1 className="section-title">
                     Write-ups
-                    <PageRule start={1} />
+                    <PageRule />
                 </h1>
                 <ul className="posts">
                     {writeUps.map((post) => (

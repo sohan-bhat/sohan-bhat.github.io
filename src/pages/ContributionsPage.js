@@ -19,7 +19,7 @@ const ContributionsPage = () => (
             <div className="container">
                 <h1 className="section-title">
                     Contributions
-                    <PageRule start={0} />
+                    <PageRule />
                 </h1>
                 <section className="page-group" id="merged">
                     <h2 className="section-title">Merged</h2>

@@ -31,7 +31,7 @@ const ProjectsPage = () => {
                     <div className="page-head">
                         <h1 className="section-title">
                             Projects
-                            <PageRule start={2} />
+                            <PageRule />
                         </h1>
                         <div className="sorter" role="group" aria-label="Show one kind of project">
                             {TABS.map((name) => (
