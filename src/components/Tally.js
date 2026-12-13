@@ -1,52 +1,65 @@
 import React from 'react';
 import seasons, { contests } from '../data/awards';
-import { review, merged, team, mergedCount, ownerPicture } from './Pulls';
+import { outside, team, teamMerged, ownerPicture, stars, short } from './Pulls';
 import '../styles/Tally.css';
 
 // The numbers under the intro on the home page: four of them, each large
-// with a few gray words under it, and each a link to the page that shows
-// what was counted. Every number is counted from the site's own lists, so
-// none is typed here. Beside each number is a short row of round pictures
-// of what was counted: NASA and the project entered, the winner's banner
-// and the two robots, the owners of the repos that merged my pull requests,
-// and the five largest projects with one in review.
+// with a few gray words under it, and each a link to what was counted.
+// Every number is counted from the site's own lists, so none is typed here.
+// Beside each number is a short row of round pictures of what was counted:
+// NASA and the project entered, the winner's banner and the two robots, the
+// projects that merged my code, and the robotics team.
 const contest = contests[0];
 const awards = seasons.reduce((count, season) => count + season.awards.length, 0);
-const distinct = (owners) => [...new Set(owners)].map(ownerPicture);
+const pictures = (owners) => [...new Set(owners)].map(ownerPicture).slice(0, 5);
 
 // NASA's picture on GitHub, then the project's own icon.
 const NASA = 848102;
 const contestPictures = [ownerPicture(NASA), '/imgs/icons/hullo.svg'];
 // Cut from the pictures on the Honors and Robotics pages, 78px square.
 const awardPictures = ['/imgs/tally-banner-78.webp', '/imgs/tally-robot-2026-78.webp', '/imgs/tally-robot-2025-78.webp'];
-// Code merged by other projects first, then the team, then the lists.
-const mergedPictures = distinct([...merged.filter((pull) => !pull.list), ...team, ...merged].map((pull) => pull.owner)).slice(0, 5);
-const reviewPictures = distinct(review.filter((pull) => !pull.list).map((pull) => pull.owner)).slice(0, 5);
 
-const Pictures = ({ pictures }) => (
+// Code merged by projects other than the team's. With one it is named with
+// its stars and the number opens the pull request. With more the number
+// opens the list, and the words name the projects, or count them past two.
+const repos = [...new Set(outside.map((pull) => pull.repo))];
+const fixes = outside.length === 1 ? 'fix' : 'fixes';
+const outsideWords =
+    repos.length === 1
+        ? `${fixes} merged into ${short(repos[0])}, ${stars(outside[0].stars)} stars`
+        : repos.length === 2
+          ? `${fixes} merged into ${short(repos[0])} and ${short(repos[1])}`
+          : `${fixes} merged into ${repos.length} projects`;
+
+const NUMBERS = [
+    { href: '/honors/', number: contest.top, words: `${contest.name}, ${contest.of.replace(/^of /, '')}`, pictures: contestPictures },
+    { href: '/honors/#awards', number: awards, words: 'awards with FRC Team 2714', pictures: awardPictures },
+    outside.length > 0 && {
+        href: outside.length === 1 ? outside[0].url : '/contributions/#merged',
+        number: outside.length,
+        words: outsideWords,
+        pictures: pictures(outside.map((pull) => pull.owner)),
+    },
+    { href: '/contributions/#merged', number: teamMerged, words: 'merged pull requests on FRC 2714 robot code', pictures: pictures(team.map((repo) => repo.owner)) },
+].filter(Boolean);
+
+const Pictures = ({ pictures: list }) => (
     <span className="tally-pictures" aria-hidden="true">
-        {pictures.map((src) => (
+        {list.map((src) => (
             <img key={src} src={src} width="26" height="26" alt="" loading="lazy" decoding="async" />
         ))}
     </span>
 );
 
-const NUMBERS = [
-    { href: '/honors/', number: contest.top, words: `${contest.name}, ${contest.of.replace(/^of /, '')}`, pictures: contestPictures },
-    { href: '/honors/#awards', number: awards, words: 'awards with FRC Team 2714', pictures: awardPictures },
-    { href: '/open-source/#merged', number: mergedCount, words: 'merged pull requests', pictures: mergedPictures },
-    { href: '/open-source/', number: review.length, words: 'pull requests in review', pictures: reviewPictures },
-];
-
 const Tally = () => (
     <section className="tally" aria-label="In numbers">
         <ul className="container tally-list">
-            {NUMBERS.map(({ href, number, words, pictures }) => (
-                <li key={href}>
-                    <a href={href}>
+            {NUMBERS.map(({ href, number, words, pictures: list }) => (
+                <li key={words}>
+                    <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>
                         <strong>
                             {number}
-                            <Pictures pictures={pictures} />
+                            <Pictures pictures={list} />
                         </strong>
                         <span>{words}</span>
                     </a>
