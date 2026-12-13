@@ -1,23 +1,26 @@
-/* The numbers under the intro: four across between two hairlines, two
-   across on a phone. A number is in the headings' face at 40px with a
+/* The numbers under the intro: four across, each set off from the one
+   before by a thin upright rule, and two across on a phone, with one rule
+   between the two columns. A number is in the headings' face at 40px with a
    row of round pictures beside it, and the words under it are small and
-   gray. Pointed at, the number turns orange
-   and nothing moves. */
+   gray. Pointed at, the number turns orange and nothing moves. */
 .tally {
-    padding: 2.25rem 0 0.25rem;
+    padding: 2.5rem 0 0.75rem;
 }
 
 .tally-list {
     list-style: none;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.5rem 2rem;
 }
 
 .tally-list li {
-    padding: 1.1rem 0 1.2rem;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    padding: 0.2rem 1rem 0.3rem 1.75rem;
+    border-left: 1px solid var(--edge);
+}
+
+.tally-list li:first-child {
+    padding-left: 0;
+    border-left: 0;
 }
 
 .tally-list a {
@@ -87,11 +90,17 @@
 @media (max-width: 760px) {
     .tally-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0 1.5rem;
+        row-gap: 1.75rem;
     }
 
-    .tally-list li:nth-child(n + 3) {
-        border-top: 0;
+    .tally-list li {
+        padding: 0.1rem 0 0.2rem 1.1rem;
+    }
+
+    .tally-list li:nth-child(odd) {
+        padding-left: 0;
+        padding-right: 0.75rem;
+        border-left: 0;
     }
 
     .tally-list strong {
