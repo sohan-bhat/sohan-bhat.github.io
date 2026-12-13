@@ -1,13 +1,14 @@
 import React from 'react';
 import seasons, { team as frc, contests } from '../data/awards';
-import { projects, team, ownerPicture } from './Pulls';
+import { outside, projects, team, ownerPicture } from './Pulls';
 import NomineeTag from './NomineeTag';
 import '../styles/Tally.css';
 
 // What I have done, under the intro on the home page, each a link to the
 // page that shows how much. Each leads with what happened in plain words,
 // with no number: the heading, then who it was with, as a picture and a
-// name. The contest's heading is the contest's own tag.
+// name, then one gray line that says how far it went. The contest's
+// heading is the contest's own tag.
 const contest = contests[0];
 const NASA = 848102;
 
@@ -39,6 +40,9 @@ const Tally = () => (
                                 </Mark>
                             ))}
                         </span>
+                        <span className="tally-note">
+                            {outside.length} {outside.length === 1 ? 'fix' : 'fixes'} merged
+                        </span>
                     </a>
                 </li>
             )}
@@ -47,8 +51,8 @@ const Tally = () => (
                     <strong>Lead robotics programmer</strong>
                     <span className="tally-proof">
                         <Mark src={team.length > 0 ? ownerPicture(team[0].owner) : null}>{frc.name}</Mark>
-                        {wins.length > 0 && <em>District winners in {years}</em>}
                     </span>
+                    {wins.length > 0 && <span className="tally-note">District winners in {years}</span>}
                 </a>
             </li>
             <li>
@@ -60,6 +64,9 @@ const Tally = () => (
                         <Mark src={ownerPicture(NASA)}>
                             {contest.name} Challenge {contest.year}
                         </Mark>
+                    </span>
+                    <span className="tally-note">
+                        {contest.top} {contest.of}
                     </span>
                 </a>
             </li>

@@ -1,8 +1,8 @@
 /* What I have done, under the intro: three side by side, each set off from
    the one before by a thin upright rule, and one under the other on a
-   phone. Each is a heading in the headings' face at the titles' size, and
-   under it who it was with, a small picture and a name in the ink, with a
-   few gray words after where there are any. Pointed at, the heading turns
+   phone. Each is a heading in the headings' face at 24px, and under it who
+   it was with, a small picture and a name in the ink, then a few gray
+   words. Pointed at, the heading turns
    orange and nothing moves. */
 .tally {
     padding: 2.5rem 0 0.75rem;
@@ -36,9 +36,9 @@
 .tally-list strong {
     display: flex;
     align-items: center;
-    min-height: 32px;
+    min-height: 34px;
     font-family: var(--font-display);
-    font-size: var(--size-title);
+    font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.2;
     transition: color var(--fade) ease;
@@ -47,7 +47,7 @@
 .tally-list .nominee-tag svg {
     display: block;
     width: auto;
-    height: 32px;
+    height: 34px;
 }
 
 .tally-proof {
@@ -76,10 +76,10 @@
     object-fit: contain;
 }
 
-.tally-proof em {
-    flex-basis: 100%;
+.tally-note {
+    display: block;
+    margin-top: 0.4rem;
     font-size: var(--size-small);
-    font-style: normal;
     line-height: 1.35;
     color: var(--ink-soft);
 }
@@ -98,8 +98,21 @@
     opacity: 0.6;
 }
 
-/* A phone shows one under the other, with no rule. */
-@media (max-width: 600px) {
+/* On a laptop the first takes the room that is left and the other two are
+   as wide as their words, so no heading breaks onto a second line. */
+@media (min-width: 1000px) {
+    .tally-list {
+        grid-auto-flow: row;
+        grid-template-columns: minmax(0, 1fr) max-content max-content;
+    }
+
+    .tally-list li:last-child {
+        padding-right: 0;
+    }
+}
+
+/* A phone or a narrow window shows one under the other, with no rule. */
+@media (max-width: 760px) {
     .tally {
         padding-top: 2rem;
     }
