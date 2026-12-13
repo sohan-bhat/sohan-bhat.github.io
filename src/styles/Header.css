@@ -212,80 +212,6 @@ html:has(.photo-dialog[open]) {
     margin-bottom: 1.75rem;
 }
 
-/* My top honor, between the line about me and the links: the contest's own
-   tag, 30px tall, with the contest and year beside it in small gray words.
-   The two are one link to the Honors page, and the words turn orange when
-   the link is pointed at. */
-.hero-honor {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.6rem 1.1rem;
-    margin: -0.35rem 0 1.75rem;
-}
-
-/* The projects that merged code of mine: small gray words, then each
-   project's picture and name in the ink. */
-.hero-honor .hero-merged {
-    flex-basis: 100%;
-    gap: 0.35rem 0.9rem;
-}
-
-.hero-merged span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-family: var(--font-display);
-    font-size: 1.0625rem;
-    color: var(--ink);
-    transition: color var(--fade) ease;
-}
-
-.hero-merged img {
-    display: block;
-    width: 18px;
-    height: 18px;
-    border-radius: 3px;
-    background-color: #ffffff;
-    object-fit: contain;
-}
-
-.hero-merged:focus-visible span {
-    color: var(--accent-bright);
-}
-
-@media (hover: hover) {
-    .hero-merged:hover span {
-        color: var(--accent-bright);
-    }
-}
-
-.hero-honor a {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem 0.85rem;
-    font-size: var(--size-small);
-    color: var(--ink-soft);
-    text-decoration: none;
-    transition: color var(--fade) ease;
-}
-
-.hero-honor .nominee-tag svg {
-    width: auto;
-    height: 30px;
-}
-
-.hero-honor a:focus-visible {
-    color: var(--accent-bright);
-}
-
-@media (hover: hover) {
-    .hero-honor a:hover {
-        color: var(--accent-bright);
-    }
-}
-
 /* The email, the three icons and the CV button: everything centred on one
    line, with the same 32px between each. */
 .social-links {
@@ -391,7 +317,7 @@ html:has(.photo-dialog[open]) {
        the same 24px between the rows, so nothing is squeezed beside
        anything else. The photo, small, stands beside the name and the
        town. Under them come the line about me and the sentence about what
-       I build, read together, then the honor, then the links. The pieces
+       I build, read together, then the links. The pieces
        of .hero-text are placed one by one, so the photo can stand beside
        the first of them. */
     .hero-text {
@@ -405,7 +331,6 @@ html:has(.photo-dialog[open]) {
             'photo facts'
             'sub sub'
             'bio bio'
-            'honor honor'
             'links links';
         grid-template-rows: auto;
         column-gap: 1rem;
@@ -449,11 +374,6 @@ html:has(.photo-dialog[open]) {
         max-width: 34rem;
         margin-top: 1.5rem;
         font-size: 1.0625rem;
-    }
-
-    .hero-honor {
-        grid-area: honor;
-        margin: 1.5rem 0 0;
     }
 
     /* The email has a row to itself, and the icons and the CV button share
@@ -513,17 +433,6 @@ html:has(.photo-dialog[open]) {
 
     .header ~ .footer {
         order: 5;
-    }
-
-    /* The honor's tag and words a little smaller, so the two share a line
-       on all but the narrowest phones. */
-    .hero-honor a {
-        gap: 0.35rem 0.5rem;
-        font-size: 0.875rem;
-    }
-
-    .hero-honor .nominee-tag svg {
-        height: 26px;
     }
 }
 

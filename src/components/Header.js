@@ -1,8 +1,6 @@
 import React, { useRef } from 'react';
 import { FaGithub, FaXTwitter, FaInstagram, FaLocationDot } from 'react-icons/fa6';
-import NomineeTag from './NomineeTag';
 import EmailLink from './EmailLink';
-import { projects } from './Pulls';
 import '../styles/Header.css';
 
 // The intro: the name, one line, my top honor, a tag for my first merged
@@ -25,28 +23,6 @@ const Header = () => {
             <div className="hero-text">
                 <h1 className="title">Sohan Bhat</h1>
                 <p className="subtitle">Passionate about teaching machines to think.</p>
-
-                <p className="hero-honor">
-                    <a href="/honors/">
-                        <NomineeTag />{' '}
-                        <span>NASA Space Apps 2026</span>
-                    </a>
-                    {/* Under the honor, in the same small words: the
-                        projects that merged code of mine, each as its
-                        picture and its name. The row is one link to the
-                        Contributions page. */}
-                    {projects.length > 0 && (
-                        <a className="hero-merged" href="/contributions/#merged">
-                            Contributor to
-                            {projects.map((project) => (
-                                <span key={project.repo}>
-                                    {project.picture && <img src={project.picture} width="18" height="18" alt="" decoding="async" />}
-                                    {project.name}
-                                </span>
-                            ))}
-                        </a>
-                    )}
-                </p>
 
                 <div className="social-links">
                     <EmailLink address="sohanrambhat@gmail.com" className="social-email text-link" />
