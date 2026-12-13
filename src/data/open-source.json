@@ -2,23 +2,13 @@
     "read": "2026-12-13",
     "review": [
         {
-            "repo": "pypa/pipenv",
-            "number": 6863,
-            "title": "Fix `pipenv uninstall` traceback in a project without a virtualenv",
-            "url": "https://github.com/pypa/pipenv/pull/6863",
-            "opened": "2026-12-13",
-            "owner": 647025,
-            "approved": true,
-            "stars": 25015
-        },
-        {
             "repo": "zed-industries/zed",
             "number": 68179,
             "title": "editor: Fix uncommenting after multibyte characters",
             "url": "https://github.com/zed-industries/zed/pull/68179",
             "opened": "2026-12-12",
             "owner": 79345384,
-            "stars": 96709
+            "stars": 96713
         },
         {
             "repo": "sveltejs/svelte",
@@ -83,7 +73,7 @@
             "opened": "2026-12-13",
             "owner": 283442,
             "person": true,
-            "stars": 23533
+            "stars": 23532
         },
         {
             "repo": "spotify/luigi",
@@ -224,6 +214,15 @@
             "opened": "2026-12-11",
             "owner": 12554859,
             "stars": 26312
+        },
+        {
+            "repo": "pypa/pipenv",
+            "number": 6863,
+            "title": "Fix `pipenv uninstall` traceback in a project without a virtualenv",
+            "url": "https://github.com/pypa/pipenv/pull/6863",
+            "opened": "2026-12-13",
+            "owner": 647025,
+            "stars": 25015
         },
         {
             "repo": "pypa/pipenv",
