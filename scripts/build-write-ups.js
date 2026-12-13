@@ -261,8 +261,8 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         .toolbar-links {
           width: 100%;
           justify-content: space-between;
-          gap: 0.25rem;
-          font-size: clamp(0.8125rem, 3.7vw, 0.9375rem);
+          gap: 0.1rem;
+          font-size: clamp(0.78rem, 3.7vw, 0.9375rem);
         }
       }
       @media (min-width: 601px) {
@@ -608,7 +608,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
                 { "href_matches": "/write-ups/*" },
                 { "href_matches": "/robotics/" },
                 { "href_matches": "/honors/" },
-                { "href_matches": "/open-source/" }
+                { "href_matches": "/contributions/" }
               ]
             },
             "eagerness": "moderate"
@@ -627,7 +627,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         <a href="/write-ups/" aria-current="true">Write-ups</a>
         <a href="/robotics/">Robotics</a>
         <a href="/honors/">Honors</a>
-        <a href="/open-source/">Open source</a>
+        <a href="/contributions/">Contributions</a>
       </div>
     </nav>
     <main>

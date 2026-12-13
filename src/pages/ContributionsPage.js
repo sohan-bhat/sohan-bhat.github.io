@@ -1,15 +1,17 @@
 import React from 'react';
 import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
-import { Pull, TeamRepo, review, merged, team, mergedCount } from '../components/Pulls';
+import { Pull, TeamRepo, First, review, outside, lists, team, mergedCount } from '../components/Pulls';
 import '../styles/Pages.css';
 import '../styles/Awards.css';
 
-// The Open source page: every pull request of mine to someone else's repo.
-// The ones in review come first, the repos with the most stars at the top,
-// then the merged ones: code merged by other projects, the robotics team's
-// repos, each with its count, then the additions to lists. A count sits
-// beside each heading.
+// The Contributions page: every pull request of mine to someone else's
+// repo. Under the heading and one line about the page is a card for the
+// pull request the site puts first. Then come the merged ones in three
+// parts, code merged by other projects, the robotics team's repos, each
+// with its count, and the additions to lists. Last are the ones in review,
+// the repos with the most stars at the top. A count sits beside each
+// heading.
 const Group = ({ id, title, count, children }) => (
     <section className="page-group" id={id}>
         <div className="awards-head">
@@ -21,31 +23,51 @@ const Group = ({ id, title, count, children }) => (
                 </span>
             </p>
         </div>
-        <ul className="pulls">{children}</ul>
+        {children}
     </section>
 );
 
-const OpenSourcePage = () => (
+// One part of the merged ones, under a small heading. A part with nothing
+// in it is left out.
+const Part = ({ title, children }) =>
+    React.Children.count(children) > 0 && (
+        <>
+            <h3 className="pull-part">{title}</h3>
+            <ul className="pulls">{children}</ul>
+        </>
+    );
+
+const ContributionsPage = () => (
     <>
-        <Toolbar current="open-source" />
+        <Toolbar current="contributions" />
         <main className="page">
             <div className="container">
-                <h1 className="visually-hidden">Open source</h1>
-                <Group id="review" title="In review" count={review.length}>
-                    {review.map((pull) => (
-                        <Pull key={pull.url} pull={pull} />
-                    ))}
-                </Group>
+                <h1 className="section-title">Contributions</h1>
+                <p className="page-intro">Bug fixes I have sent to projects I use. Merged work comes first.</p>
+                <First />
                 <Group id="merged" title="Merged" count={mergedCount}>
-                    {merged.filter((pull) => !pull.list).map((pull) => (
-                        <Pull key={pull.url} pull={pull} />
-                    ))}
-                    {team.map((repo) => (
-                        <TeamRepo key={repo.repo} repo={repo} />
-                    ))}
-                    {merged.filter((pull) => pull.list).map((pull) => (
-                        <Pull key={pull.url} pull={pull} />
-                    ))}
+                    <Part title="Other projects">
+                        {outside.map((pull) => (
+                            <Pull key={pull.url} pull={pull} />
+                        ))}
+                    </Part>
+                    <Part title="FRC Team 2714">
+                        {team.map((repo) => (
+                            <TeamRepo key={repo.repo} repo={repo} />
+                        ))}
+                    </Part>
+                    <Part title="Lists">
+                        {lists.map((pull) => (
+                            <Pull key={pull.url} pull={pull} />
+                        ))}
+                    </Part>
+                </Group>
+                <Group id="review" title="In review" count={review.length}>
+                    <ul className="pulls">
+                        {review.map((pull) => (
+                            <Pull key={pull.url} pull={pull} />
+                        ))}
+                    </ul>
                 </Group>
             </div>
         </main>
@@ -53,4 +75,4 @@ const OpenSourcePage = () => (
     </>
 );
 
-export default OpenSourcePage;
+export default ContributionsPage;

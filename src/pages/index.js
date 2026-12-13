@@ -3,7 +3,7 @@ import ProjectsPage from './ProjectsPage';
 import WriteUpsPage from './WriteUpsPage';
 import RoboticsPage from './RoboticsPage';
 import HonorsPage from './HonorsPage';
-import OpenSourcePage from './OpenSourcePage';
+import ContributionsPage from './ContributionsPage';
 
 // Every page of the site besides the write-ups themselves, which
 // scripts/build-write-ups.js writes. Each has its address and its component, and
@@ -12,7 +12,8 @@ import OpenSourcePage from './OpenSourcePage';
 //
 // The project sites share this domain, each at /<its repo's name>/, and a
 // repo's site wins over a page here with the same address. So no repo with a
-// site may be named projects, write-ups, robotics, honors or open-source.
+// site may be named projects, write-ups, robotics, honors, contributions or open-source,
+// which sends visitors on to contributions.
 export const pages = [
     { path: '/', Page: Home },
     {
@@ -40,10 +41,10 @@ export const pages = [
         description: 'Awards won by FRC Team 2714 in the 2025 and 2026 seasons, and every certificate Sohan Bhat has earned, each with a link for verification.',
     },
     {
-        path: '/open-source/',
-        Page: OpenSourcePage,
-        title: 'Open source by Sohan Bhat',
-        description: 'Every pull request Sohan Bhat has opened on other projects, with the repo, what the change does and whether the change is merged or in review.',
+        path: '/contributions/',
+        Page: ContributionsPage,
+        title: 'Contributions by Sohan Bhat',
+        description: 'Bug fixes and other pull requests by Sohan Bhat on projects such as pipenv, with the repo, what each change does and whether the change is merged.',
     },
 ];
 

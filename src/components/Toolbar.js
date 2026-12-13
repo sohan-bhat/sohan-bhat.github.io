@@ -11,7 +11,7 @@ const LINKS = [
     ['write-ups', 'Write-ups', '/write-ups/'],
     ['robotics', 'Robotics', '/robotics/'],
     ['honors', 'Honors', '/honors/'],
-    ['open-source', 'Open source', '/open-source/'],
+    ['contributions', 'Contributions', '/contributions/'],
 ];
 
 const Toolbar = ({ current }) => (

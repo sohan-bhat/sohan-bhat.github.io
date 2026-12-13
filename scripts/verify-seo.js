@@ -79,10 +79,10 @@ for (const file of fs.readdirSync(path.resolve(__dirname, '../write-ups')).filte
     expect(html.includes(`<a href="/write-ups/${name}/">`), `a link from the home page to write-ups/${name}/`);
 }
 
-// The pages for Projects, Write-ups, Robotics, Honors and Open source: each has its own file with
+// The pages for Projects, Write-ups, Robotics, Honors and Contributions: each has its own file with
 // one h1, its own description and canonical link, is in the sitemap and is
 // linked from the home page.
-for (const name of ['projects', 'write-ups', 'robotics', 'honors', 'open-source']) {
+for (const name of ['projects', 'write-ups', 'robotics', 'honors', 'contributions']) {
     const url = `${HOME}${name}/`;
     const file = path.join(BUILD, name, 'index.html');
     const page = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
