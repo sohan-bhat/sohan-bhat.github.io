@@ -217,17 +217,46 @@
     <!-- Marks each picture once it has loaded, or failed to, so the styles
          can show a skeleton in its place until then (see SKELETONS in
          src/styles/App.css). It runs before any picture is read, and
-         without it no skeleton is drawn. -->
+         without it no skeleton is drawn. It also marks the pictures that
+         are on the screen, because only those move their band: a picture
+         further down the page waits to load until it is scrolled near, and
+         a band moving in it would make the browser redraw it sixty times a
+         second for nobody, which slows every other animation. -->
     <script>
       (function () {
         var d = document;
+        var root = d.documentElement;
+        var seen =
+          'IntersectionObserver' in window &&
+          new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              entry.target.toggleAttribute('data-onscreen', entry.isIntersecting);
+            });
+          });
         function shown(e) {
           var t = e.target;
-          if (t && t.tagName === 'IMG') t.setAttribute('data-loaded', '');
+          if (t && t.tagName === 'IMG') {
+            t.setAttribute('data-loaded', '');
+            if (seen) seen.unobserve(t);
+          }
         }
-        d.documentElement.setAttribute('data-skeleton', '');
+        function watch(node) {
+          if (node.nodeType !== 1) return;
+          var pictures = node.tagName === 'IMG' ? [node] : node.getElementsByTagName('img');
+          for (var i = 0; i < pictures.length; i++) {
+            if (!pictures[i].hasAttribute('data-loaded')) seen.observe(pictures[i]);
+          }
+        }
+        root.setAttribute('data-skeleton', '');
         d.addEventListener('load', shown, true);
         d.addEventListener('error', shown, true);
+        if (seen && 'MutationObserver' in window) {
+          new MutationObserver(function (changes) {
+            for (var i = 0; i < changes.length; i++) {
+              for (var j = 0; j < changes[i].addedNodes.length; j++) watch(changes[i].addedNodes[j]);
+            }
+          }).observe(root, { childList: true, subtree: true });
+        }
       })();
     </script>
     <!-- Loads one of the site's own pages ahead when a link to it is about
