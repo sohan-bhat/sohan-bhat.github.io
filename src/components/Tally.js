@@ -9,10 +9,11 @@ import '../styles/Tally.css';
 // that project's row on Contributions. Each leads with what happened in
 // plain words, with no number: the heading, then who it was with, as a
 // picture and a name, then one gray line that says how far it went. The contest's
-// heading is the contest's own tag. Pointed at, nothing changes colour:
-// a straight black line runs in from the left under the heading's
-// words, under a project's name, or under the contest's name, whose
-// heading is a picture.
+// heading is the contest's own tag. A heading ends in an arrow, and
+// pointed at, the heading turns orange and the arrow steps to the right.
+// The small names keep their colour and get a straight black line that
+// runs in under them from the left: a project's name, or the contest's
+// name.
 const contest = contests[0];
 const NASA = 848102;
 
@@ -42,6 +43,15 @@ const Mark = ({ src, href, line, children }) => {
     );
 };
 
+// The arrow after a heading, the same one as in the View all buttons. The
+// arrow shows that the heading is a link, and steps to the right when the
+// heading is pointed at.
+const Arrow = () => (
+    <svg className="tally-arrow" viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />
+    </svg>
+);
+
 const Tally = () => (
     <section className="tally" aria-label="Highlights">
         <ul className="container tally-list">
@@ -49,7 +59,8 @@ const Tally = () => (
                 <li>
                     <a href="/contributions/#merged">
                         <strong>
-                            <span className="tally-line">Open-source contributor</span>
+                            Open-source contributor
+                            <Arrow />
                         </strong>
                     </a>
                     <span className="tally-proof">
@@ -64,7 +75,8 @@ const Tally = () => (
             <li>
                 <a href="/robotics/">
                     <strong>
-                        <span className="tally-line">Lead robotics programmer</span>
+                        Lead robotics programmer
+                        <Arrow />
                     </strong>
                     <span className="tally-proof">
                         <Mark src={team.length > 0 ? ownerPicture(team[0].owner) : null}>{frc.name}</Mark>
@@ -76,6 +88,7 @@ const Tally = () => (
                 <a href="/honors/">
                     <strong>
                         <NomineeTag />
+                        <Arrow />
                     </strong>
                     <span className="tally-proof">
                         <Mark src={ownerPicture(NASA)} line>
