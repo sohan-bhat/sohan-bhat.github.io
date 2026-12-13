@@ -28,7 +28,7 @@
             "url": "https://github.com/psf/black/pull/5853",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42289
+            "stars": 42293
         },
         {
             "repo": "psf/black",
@@ -37,7 +37,7 @@
             "url": "https://github.com/psf/black/pull/5852",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42289
+            "stars": 42293
         },
         {
             "repo": "markedjs/marked",
@@ -64,7 +64,7 @@
             "url": "https://github.com/rollup/rollup/pull/6742",
             "opened": "2026-12-13",
             "owner": 12554859,
-            "stars": 26313
+            "stars": 26311
         },
         {
             "repo": "valyala/fasthttp",
@@ -113,15 +113,6 @@
             "stars": 13908
         },
         {
-            "repo": "sshuttle/sshuttle",
-            "number": 1360,
-            "title": "fix: forward IPv6 UDP through a server that isn't Linux",
-            "url": "https://github.com/sshuttle/sshuttle/pull/1360",
-            "opened": "2026-12-13",
-            "owner": 8774006,
-            "stars": 13710
-        },
-        {
             "repo": "rubocop/rubocop",
             "number": 16638,
             "title": "[Fix #15086] Fix a false negative for `Style/SafeNavigation` with `!foo.nil? && !foo.bar.nil?`",
@@ -137,7 +128,7 @@
             "url": "https://github.com/go-co-op/gocron/pull/1029",
             "opened": "2026-12-13",
             "owner": 62412798,
-            "stars": 7203
+            "stars": 7201
         },
         {
             "repo": "pry/pry",
@@ -213,7 +204,7 @@
             "url": "https://github.com/zed-industries/zed/pull/68179",
             "opened": "2026-12-12",
             "owner": 79345384,
-            "stars": 96746
+            "stars": 96748
         },
         {
             "repo": "gofiber/fiber",
@@ -222,7 +213,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5024",
             "opened": "2026-12-13",
             "owner": 59947262,
-            "stars": 40480
+            "stars": 40482
         },
         {
             "repo": "nicolargo/glances",
@@ -241,7 +232,7 @@
             "url": "https://github.com/rollup/rollup/pull/6739",
             "opened": "2026-12-11",
             "owner": 12554859,
-            "stars": 26313
+            "stars": 26311
         },
         {
             "repo": "pypa/pipenv",
@@ -278,6 +269,15 @@
             "opened": "2026-12-13",
             "owner": 647025,
             "stars": 25016
+        },
+        {
+            "repo": "sshuttle/sshuttle",
+            "number": 1360,
+            "title": "fix: forward IPv6 UDP through a server that isn't Linux",
+            "url": "https://github.com/sshuttle/sshuttle/pull/1360",
+            "opened": "2026-12-13",
+            "owner": 8774006,
+            "stars": 13710
         },
         {
             "repo": "rhaiscript/rhai",
