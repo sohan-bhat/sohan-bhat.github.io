@@ -11,7 +11,6 @@ import '../styles/Tally.css';
 // other projects, the autonomous routines I wrote, and the broken training
 // runs my detector found, then the contest. A phone shows the first two.
 const contest = contests[0];
-const pictures = (owners) => [...new Set(owners)].map(ownerPicture).slice(0, 5);
 
 // NASA's picture on GitHub, then the project's own icon.
 const NASA = 848102;
@@ -41,7 +40,7 @@ const NUMBERS = [
         href: outside.length === 1 ? outside[0].url : '/contributions/#merged',
         number: outside.length,
         words: outsideWords,
-        pictures: pictures(projects.filter((project) => !project.person).map((project) => project.owner)),
+        pictures: projects.map((project) => project.picture).filter(Boolean).slice(0, 5),
     },
     { href: '/robotics/', ...AUTOS },
     { on: 'wide', href: '/write-ups/lhd/', ...LHD },
