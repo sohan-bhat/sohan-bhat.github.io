@@ -260,6 +260,11 @@ html:has(.photo-dialog[open]) {
     border-radius: 3px;
 }
 
+/* A tag with no picture starts as far in as the tag ends. */
+.hero-honor .merged-tag.plain {
+    padding-left: 0.6rem;
+}
+
 /* The pull request numbers in a tag: smaller, gray, underlined. */
 .hero-honor .merged-tag a {
     gap: 0;
@@ -536,8 +541,17 @@ html:has(.photo-dialog[open]) {
         height: 26px;
     }
 
+    /* A tag wider than the narrowest phones puts its last numbers on a
+       second row inside the tag. */
     .hero-honor .merged-tag {
-        height: 26px;
+        flex-wrap: wrap;
+        max-width: 100%;
+        row-gap: 0;
+        height: auto;
+        min-height: 26px;
+        padding-top: 2px;
+        padding-bottom: 2px;
+        line-height: 1.4;
         font-size: clamp(0.875rem, 4.1vw, 1rem);
     }
 

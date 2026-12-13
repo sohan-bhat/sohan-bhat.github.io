@@ -33,11 +33,12 @@ const Header = () => {
                     </a>
                     {/* One tag in the first one's form for each project
                         that merged code of mine: the project's picture,
+                        left out where the picture is one person's face,
                         the project as the one I contributed to, then
                         each merged pull request's number as a link. */}
                     {projects.map((project) => (
-                        <span className="merged-tag" key={project.name}>
-                            <img className="merged-tag-mark" src={ownerPicture(project.owner)} width="20" height="20" alt="" decoding="async" />
+                        <span className={`merged-tag${project.person ? ' plain' : ''}`} key={project.name}>
+                            {!project.person && <img className="merged-tag-mark" src={ownerPicture(project.owner)} width="20" height="20" alt="" decoding="async" />}
                             <span>{project.name} contributor</span>
                             {project.pulls.map((pull) => (
                                 <a key={pull.number} href={pull.url} target="_blank" rel="noreferrer" aria-label={`${project.name} pull request ${pull.number}`}>
