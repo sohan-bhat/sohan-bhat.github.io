@@ -357,13 +357,15 @@ section {
 }
 
 /* Titles that open a page: the Write-ups heading on the home page, which
-   has no View all link beside it, and a write-up's title. They keep the ink
+   has no View all link beside it, a write-up's title, and a repo on the
+   Open source page. They keep the ink
    and carry a thin, soft underline that steps round the tails of letters,
    so they read as links but sit below the blue text links. Pointed at,
    the words and the line turn orange, and nothing moves. */
 .section-title a,
 .write-up-title a,
-.show-title a {
+.show-title a,
+.pull-repo {
     color: inherit;
     text-decoration: underline;
     text-decoration-color: rgb(0 0 0 / 0.3);
@@ -377,7 +379,8 @@ section {
 
 .section-title a:focus-visible,
 .write-up-title a:focus-visible,
-.show-title a:focus-visible {
+.show-title a:focus-visible,
+.pull-repo:focus-visible {
     color: var(--accent-bright);
     text-decoration-color: currentColor;
 }
@@ -385,7 +388,8 @@ section {
 @media (hover: hover) and (pointer: fine) {
     .section-title a:hover,
     .write-up-title a:hover,
-    .show-title a:hover {
+    .show-title a:hover,
+    .pull-repo:hover {
         color: var(--accent-bright);
         text-decoration-color: currentColor;
     }
@@ -430,7 +434,8 @@ section {
 .toolbar-links a:active,
 .section-title a:active,
 .write-up-title a:active,
-.show-title a:active {
+.show-title a:active,
+.pull-repo:active {
     opacity: 0.6;
 }
 
