@@ -1,23 +1,46 @@
 import React from 'react';
 import { FaStar } from 'react-icons/fa6';
 import data from '../data/open-source.json';
+import featured from '../data/featured-pull';
 import '../styles/Pulls.css';
 
 // My pull requests to other people's repos, read from GitHub by
 // scripts/fetch-prs.js into src/data/open-source.json. `review` is the ones
 // still open, `merged` the ones merged, and `team` the robotics team's
-// repos, each with how many of mine it merged.
+// repos, each with how many of mine it merged. The merged ones are in two
+// groups: `outside`, code merged by other projects, and `lists`, additions
+// of a project to a list or a gallery. A pull request that merges moves
+// into its group the next time the script is run.
 export const review = data.review;
 export const merged = data.merged;
 export const team = data.team;
+export const outside = merged.filter((pull) => !pull.list);
+export const lists = merged.filter((pull) => pull.list);
 export const teamMerged = team.reduce((count, repo) => count + repo.merged, 0);
 export const mergedCount = merged.length + teamMerged;
+
+// The pull request the site puts first (src/data/featured-pull.js), with
+// its words, once GitHub shows it merged.
+const featuredPull = outside.find((pull) => pull.url === featured.url);
+export const first = featuredPull && { ...featuredPull, ...featured };
 
 // A repo owner's picture, as GitHub serves it.
 export const ownerPicture = (owner) => `https://avatars.githubusercontent.com/u/${owner}?s=72&v=4`;
 
 // 96705 is shown as 96.7k. A repo under a thousand stars shows no count.
-const stars = (count) => (count >= 1000 ? `${(count / 1000).toFixed(count >= 100000 ? 0 : 1).replace(/\.0$/, '')}k` : null);
+export const stars = (count) => (count >= 1000 ? `${(count / 1000).toFixed(count >= 100000 ? 0 : 1).replace(/\.0$/, '')}k` : null);
+
+// The last part of a repo's name: pipenv for pypa/pipenv.
+export const short = (repo) => repo.split('/')[1];
+
+const Stars = ({ count }) =>
+    stars(count) && (
+        <span className="pull-stars">
+            <FaStar aria-hidden="true" />
+            {stars(count)}
+            <span className="visually-hidden"> stars</span>
+        </span>
+    );
 
 // A title as plain words: GitHub's backticks for code are left out, since
 // the site has no monospace.
@@ -35,13 +58,7 @@ export const Pull = ({ pull }) => (
                 <a className="pull-repo" href={pull.url} target="_blank" rel="noreferrer" aria-label={`${pull.repo} pull request ${pull.number}`}>
                     {pull.repo}
                 </a>
-                {stars(pull.stars) && (
-                    <span className="pull-stars">
-                        <FaStar aria-hidden="true" />
-                        {stars(pull.stars)}
-                        <span className="visually-hidden"> stars</span>
-                    </span>
-                )}
+                <Stars count={pull.stars} />
             </p>
             <p className="pull-title">{plain(pull.title)}</p>
         </div>
@@ -71,3 +88,23 @@ export const TeamRepo = ({ repo }) => (
         </div>
     </li>
 );
+
+// The card at the top of the Contributions page for the pull request the
+// site puts first: the owner's picture, the repo, which opens the pull
+// request, a Merged tag and the stars on one row, then what the fix was.
+export const First = () =>
+    first ? (
+        <article className="pull-first">
+            <div className="pull-first-head">
+                <img className="pull-owner" src={ownerPicture(first.owner)} width="36" height="36" alt="" decoding="async" />
+                <h2 className="pull-first-repo">
+                    <a className="pull-repo" href={first.url} target="_blank" rel="noreferrer" aria-label={`${first.repo} pull request ${first.number}`}>
+                        {first.repo}
+                    </a>
+                </h2>
+                <span className="pull-tag">Merged</span>
+                <Stars count={first.stars} />
+            </div>
+            <p className="pull-first-about">{first.about}</p>
+        </article>
+    ) : null;

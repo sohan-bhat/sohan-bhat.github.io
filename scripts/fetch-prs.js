@@ -1,4 +1,4 @@
-// Writes src/data/open-source.json, the pull requests the Open source page
+// Writes src/data/open-source.json, the pull requests the Contributions page
 // shows. Run it by hand with `node scripts/fetch-prs.js` when one is opened
 // or merged, then commit the file. It needs the GitHub CLI, signed in.
 //
