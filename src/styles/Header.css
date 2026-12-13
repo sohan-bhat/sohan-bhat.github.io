@@ -20,8 +20,8 @@
     grid-template-areas:
         'text facts'
         'text photo'
-        'text bio';
-    grid-template-rows: auto auto 1fr;
+        'bio photo';
+    grid-template-rows: auto 1fr auto;
     row-gap: 0.6rem;
 }
 
@@ -176,12 +176,14 @@ html:has(.photo-dialog[open]) {
     color: var(--ink-soft);
 }
 
-/* What I build, under the photo and as wide as it, in the same small gray
-   style as the row above. */
+/* What I build, at the foot of the intro's left side and level with the
+   foot of the photo, so the sentence stands right above the row of what I
+   have done. The words are the size and gray of the line under the name. */
 .hero-bio {
     grid-area: bio;
-    margin-top: 0.4rem;
-    font-size: var(--size-small);
+    align-self: end;
+    max-width: 34rem;
+    font-size: var(--size-body);
     color: var(--ink-soft);
 }
 
