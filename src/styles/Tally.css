@@ -1,4 +1,4 @@
-/* The numbers under the intro: four across, each set off from the one
+/* The numbers under the intro: side by side, each set off from the one
    before by a thin upright rule, and two across on a phone, with one rule
    between the two columns. A number is in the headings' face at 40px with a
    row of round pictures beside it, and the words under it are small and
@@ -10,7 +10,8 @@
 .tally-list {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
 }
 
 .tally-list li {
@@ -89,6 +90,7 @@
 
 @media (max-width: 760px) {
     .tally-list {
+        grid-auto-flow: row;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         row-gap: 1.75rem;
     }

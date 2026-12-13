@@ -6,10 +6,12 @@ import '../styles/Tally.css';
 // The numbers under the intro on the home page, each large with a few gray
 // words under it, and each a link to what was counted. Every number is
 // counted from the site's own lists, so none is typed here. Beside each
-// number is a short row of round pictures of what was counted, where
-// there is one. The numbers that are my own work lead: the fixes merged by
-// other projects, the autonomous routines I wrote, and the broken training
-// runs my detector found, then the contest. A phone shows the first two.
+// number is a short row of round pictures of what was counted. The words
+// under a number say what was counted to someone who knows nothing else
+// about me, and a number that needs more than a line to explain is left
+// off. The numbers that are my own work lead: the fixes merged by other
+// projects and the autonomous routines I wrote, then the contest. A phone
+// shows the first two.
 const contest = contests[0];
 
 // NASA's picture on GitHub, then the project's own icon.
@@ -17,21 +19,20 @@ const NASA = 848102;
 const contestPictures = [ownerPicture(NASA), '/imgs/icons/hullo.svg'];
 // The fact under Autonomous routines in src/data/robotics.js, and TACO, the
 // robot the routines run on, cut from its photo to 78px square.
-const AUTOS = { number: '11 of 12', words: 'autonomous routines written by me', pictures: ['/imgs/tally-taco-78.webp'] };
-// The result of the LHD write-up (write-ups/lhd.md): 459 of the 470 runs
-// with a planted fault.
-const LHD = { number: '459 of 470', words: 'broken training runs detected by LHD', pictures: [] };
+const AUTOS = { number: '11 of 12', words: 'autonomous routines on my robotics team’s competition robot, written by me', pictures: ['/imgs/tally-taco-78.webp'] };
 
 // Code merged by projects other than the team's. With one it is named with
 // its stars and the number opens the pull request. With more the number
-// opens the list, and the words name the projects, or count them past two.
-const fixes = outside.length === 1 ? 'fix' : 'fixes';
+// opens the list, and the words name the first two projects and count the
+// others.
+const fixes = outside.length === 1 ? 'bug fix' : 'bug fixes';
+const others = projects.length - 2;
 const outsideWords =
     projects.length === 1
-        ? `${fixes} merged into ${projects[0].name}, ${stars(outside[0].stars)} stars`
+        ? `${fixes} merged into ${projects[0].name}, an open source project with ${stars(outside[0].stars)} stars`
         : projects.length === 2
-          ? `${fixes} merged into ${projects[0].name} and ${projects[1].name}`
-          : `${fixes} merged into ${projects.length} projects`;
+          ? `${fixes} merged into ${projects[0].name} and ${projects[1].name}, two open source projects`
+          : `${fixes} merged into ${projects[0].name}, ${projects[1].name} and ${others} other open source ${others === 1 ? 'project' : 'projects'}`;
 // Projects and teams only: a repo kept by one person has that person's
 // face as its picture, and no stranger's face goes on the home page.
 // `on: 'wide'` keeps a number off a phone.
@@ -43,8 +44,7 @@ const NUMBERS = [
         pictures: projects.map((project) => project.picture).filter(Boolean).slice(0, 5),
     },
     { href: '/robotics/', ...AUTOS },
-    { on: 'wide', href: '/write-ups/lhd/', ...LHD },
-    { on: 'wide', href: '/honors/', number: contest.top, words: `${contest.name}, ${contest.of.replace(/^of /, '')}`, pictures: contestPictures },
+    { on: 'wide', href: '/honors/', number: contest.top, words: `${contest.of} in the ${contest.year} ${contest.name} Challenge`, pictures: contestPictures },
 ].filter(Boolean);
 
 const Pictures = ({ pictures: list }) => (
