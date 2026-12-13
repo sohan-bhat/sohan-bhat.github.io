@@ -1,9 +1,11 @@
 import React, { useRef } from 'react';
 import { FaGithub, FaXTwitter, FaInstagram, FaLocationDot } from 'react-icons/fa6';
 import NomineeTag from './NomineeTag';
+import { first, ownerPicture } from './Pulls';
 import '../styles/Header.css';
 
-// The intro: the name, one line, my top honor and the links, beside my
+// The intro: the name, one line, my top honor, a tag for my first merged
+// fix in another project, and the links, beside my
 // photo, which has my town in one small row above it and one sentence about
 // what I build under it. The honor
 // is one link to the Honors page: NASA Space Apps' own Global Nominee tag
@@ -28,6 +30,15 @@ const Header = () => {
                         <NomineeTag />{' '}
                         <span>NASA Space Apps 2026</span>
                     </a>
+                    {/* A second tag in the first one's form, for the pull
+                        request the site puts first: the owner's own logo
+                        on its white, then the words. */}
+                    {first && (
+                        <a className="merged-tag" href={first.url} target="_blank" rel="noreferrer">
+                            <img src={ownerPicture(first.owner)} width="58" height="22" alt="" decoding="async" />
+                            {first.tag}
+                        </a>
+                    )}
                 </p>
 
                 <div className="social-links">

@@ -217,7 +217,37 @@ html:has(.photo-dialog[open]) {
    The two are one link to the Honors page, and the words turn orange when
    the link is pointed at. */
 .hero-honor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.5rem;
     margin: -0.35rem 0 1.75rem;
+}
+
+/* The second tag, in the form of NASA's: as tall, with the same corner
+   and the same 1px ink line, on white, since the logo in it is on white.
+   The logo is the owner's picture on GitHub, which is square with the mark
+   across its middle, so only that band of it shows. */
+.hero-honor .merged-tag {
+    gap: 0.45rem;
+    height: 30px;
+    padding: 0 0.7rem 0 0.35rem;
+    border: 1px solid #1b1b1b;
+    border-radius: 4px;
+    background: #ffffff;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    color: #1b1b1b;
+    white-space: nowrap;
+}
+
+.merged-tag img {
+    display: block;
+    width: 58px;
+    height: 22px;
+    object-fit: cover;
+    object-position: 50% 57%;
+    background-color: #ffffff;
 }
 
 .hero-honor a {
@@ -481,6 +511,16 @@ html:has(.photo-dialog[open]) {
 
     .hero-honor .nominee-tag svg {
         height: 26px;
+    }
+
+    .hero-honor .merged-tag {
+        height: 26px;
+        font-size: 1rem;
+    }
+
+    .merged-tag img {
+        width: 50px;
+        height: 19px;
     }
 }
 
