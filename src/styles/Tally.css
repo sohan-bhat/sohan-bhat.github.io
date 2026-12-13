@@ -1,6 +1,7 @@
 /* The numbers under the intro: four across between two hairlines, two
-   across on a phone. A number is in the headings' face at 40px, and the
-   words under it are small and gray. Pointed at, the number turns orange
+   across on a phone. A number is in the headings' face at 40px with a
+   row of round pictures beside it, and the words under it are small and
+   gray. Pointed at, the number turns orange
    and nothing moves. */
 .tally {
     padding: 2.25rem 0 0.25rem;
@@ -25,10 +26,14 @@
     text-decoration: none;
 }
 
+/* The number never breaks. Where the pictures do not fit beside it, on
+   the narrowest phones, they go under it. */
 .tally-list strong {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.7rem;
+    gap: 0.4rem 0.7rem;
+    white-space: nowrap;
     font-family: var(--font-display);
     font-size: 2.5rem;
     font-weight: 700;
@@ -59,21 +64,23 @@
     opacity: 0.6;
 }
 
-/* The owners' pictures, each over the edge of the one before. */
-.tally-owners {
+/* The round pictures beside a number, each over the edge of the one
+   before. */
+.tally-pictures {
     display: flex;
 }
 
-.tally-owners img {
+.tally-pictures img {
     display: block;
     width: 26px;
     height: 26px;
+    object-fit: cover;
     border: 1px solid var(--edge);
     border-radius: 50%;
     background-color: var(--sand);
 }
 
-.tally-owners img + img {
+.tally-pictures img + img {
     margin-left: -8px;
 }
 
@@ -88,6 +95,7 @@
     }
 
     .tally-list strong {
-        font-size: 2.125rem;
+        column-gap: 0.5rem;
+        font-size: 2rem;
     }
 }
