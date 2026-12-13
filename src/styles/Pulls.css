@@ -126,6 +126,14 @@
     margin-top: -0.75rem;
 }
 
+/* The line under Merged that says how many. */
+.page .section-title + .page-note {
+    margin: -1.5rem 0 1.5rem;
+    font-size: var(--size-body);
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
 @media (max-width: 760px) {
     .work {
         grid-template-columns: minmax(0, 1fr);

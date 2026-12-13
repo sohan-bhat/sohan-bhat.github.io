@@ -6,10 +6,11 @@ import '../styles/Pulls.css';
 // My pull requests to other people's repos, read from GitHub by
 // scripts/fetch-prs.js into src/data/open-source.json. `review` is the ones
 // still open, `merged` the ones merged, and `team` the robotics team's
-// repos, each with how many of mine it merged. The merged ones are in two
-// groups: `outside`, code merged by other projects, and `lists`, additions
-// of a project to a list or a gallery. A pull request that merges moves
-// into its group the next time the script is run.
+// repos, each with how many of mine it merged. `outside` is the code that
+// other projects merged. A pull request that only adds one of my own
+// projects to a list or a gallery is marked `list` and is not shown, since
+// that is my project and not a fix to someone else's. A pull request that
+// merges moves to the merged ones the next time the script is run.
 export const review = data.review;
 export const merged = data.merged;
 export const team = data.team;
@@ -23,7 +24,6 @@ const place = (repo) => (ORDER.includes(repo) ? ORDER.indexOf(repo) : ORDER.leng
 const byProject = (a, b) => place(a) - place(b) || merges(b) - merges(a) || a.localeCompare(b);
 
 export const outside = [...code].sort((a, b) => byProject(a.repo, b.repo) || a.number - b.number);
-export const lists = merged.filter((pull) => pull.list);
 export const teamMerged = team.reduce((count, repo) => count + repo.merged, 0);
 
 // A repo owner's picture, as GitHub serves it.
@@ -51,7 +51,7 @@ const byRepo = (pulls) => {
 // `projects` is every project that merged code of mine, and `waiting` every
 // project with a pull request of mine still open.
 export const projects = byRepo(outside);
-export const waiting = byRepo(review);
+export const waiting = byRepo(review.filter((pull) => !pull.list));
 
 // 96705 is shown as 96.7k. A repo under a thousand stars shows no count.
 export const stars = (count) => (count >= 1000 ? `${(count / 1000).toFixed(count >= 100000 ? 0 : 1).replace(/\.0$/, '')}k` : null);
@@ -130,21 +130,6 @@ export const Team = () => (
                     {repo.repo.split('/')[1]}
                 </a>
                 <span className="work-note">{repo.merged} merged</span>
-            </li>
-        ))}
-    </Work>
-);
-
-// The lists and galleries that took one of my projects: each addition's
-// title, which opens the pull request, with the list after it.
-export const Lists = () => (
-    <Work head={<span className="work-name">Lists</span>}>
-        {lists.map((pull) => (
-            <li key={pull.url}>
-                <a href={pull.url} target="_blank" rel="noreferrer">
-                    {plain(pull.title)}
-                </a>
-                <span className="work-note">{pull.repo.split('/')[1]}</span>
             </li>
         ))}
     </Work>
