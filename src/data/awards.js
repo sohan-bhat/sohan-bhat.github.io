@@ -58,13 +58,19 @@ export const contests = [
 ];
 
 // Contests placed in by rank, newest first: the contest, when, the
-// division, and what was won.
+// division, what was won, and a photo of each medal cut out of its
+// background, in the order of the wins.
 export const placements = [
     {
         name: 'Frisco Cup',
         when: 'February 2026',
         division: 'Novice division',
         won: ['First place, individual testing', 'First place, team coding challenge'],
+        medals: [
+            { src: '/imgs/medal-frisco-cup-1.webp', width: 112, height: 104 },
+            { src: '/imgs/medal-frisco-cup-2.webp', width: 109, height: 104 },
+        ],
+        medalAlt: 'Medal from the Frisco Cup with the word CODING across a disc of ones and zeros',
     },
 ];
 

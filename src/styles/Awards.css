@@ -107,6 +107,50 @@
     color: var(--ink-soft);
 }
 
+/* Wins that came with a medal: the medal, cut out of its photo, with the
+   win and the division beside it. Two across on a laptop and one under the
+   other on a phone. */
+.medal-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 2.5rem;
+}
+
+.medal-list li {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+}
+
+.medal-list img {
+    /* One box for both, so the words beside them start on one line. */
+    flex: none;
+    width: 112px;
+    height: 104px;
+    object-fit: contain;
+}
+
+.medal-list p {
+    display: grid;
+    row-gap: 0.15rem;
+}
+
+@media (max-width: 760px) {
+    .medal-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .medal-list li {
+        gap: 1.1rem;
+    }
+
+    .medal-list img {
+        width: 91px;
+        height: 84px;
+    }
+}
+
 /* The photo, with the tiles' edge and corner. */
 .awards-photo {
     display: block;

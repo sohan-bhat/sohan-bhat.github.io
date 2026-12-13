@@ -118,7 +118,8 @@ export const Contests = () =>
     ));
 
 // Contests placed in by rank: the contest with when beside it, then one
-// row for each thing won, with the division at the row's end. The list is
+// row for each thing won, with the division at the row's end. Where there
+// are medals, each win has its medal beside it instead. The list is
 // `placements` in src/data/awards.js.
 export const Placements = () =>
     placements.map((placement) => (
@@ -129,14 +130,28 @@ export const Placements = () =>
                     <span>{placement.when}</span>
                 </p>
             </div>
-            <ul className="award-list">
-                {placement.won.map((won) => (
-                    <li key={won}>
-                        <span className="award-name">{won}</span>
-                        <span className="award-event">{placement.division}</span>
-                    </li>
-                ))}
-            </ul>
+            {placement.medals ? (
+                <ul className="medal-list">
+                    {placement.won.map((won, i) => (
+                        <li key={won}>
+                            <img {...placement.medals[i]} alt={placement.medalAlt} loading="lazy" decoding="async" />
+                            <p>
+                                <span className="award-name">{won}</span>
+                                <span className="award-event">{placement.division}</span>
+                            </p>
+                        </li>
+                    ))}
+                </ul>
+            ) : (
+                <ul className="award-list">
+                    {placement.won.map((won) => (
+                        <li key={won}>
+                            <span className="award-name">{won}</span>
+                            <span className="award-event">{placement.division}</span>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </section>
     ));
 
