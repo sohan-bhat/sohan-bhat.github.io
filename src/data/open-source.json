@@ -2,13 +2,33 @@
     "read": "2026-12-13",
     "review": [
         {
+            "repo": "rollup/rollup",
+            "number": 6739,
+            "title": "Keep the previous left value of logical assignments",
+            "url": "https://github.com/rollup/rollup/pull/6739",
+            "opened": "2026-12-11",
+            "owner": 12554859,
+            "approved": true,
+            "stars": 26312
+        },
+        {
+            "repo": "pypa/pipenv",
+            "number": 6863,
+            "title": "Fix `pipenv uninstall` traceback in a project without a virtualenv",
+            "url": "https://github.com/pypa/pipenv/pull/6863",
+            "opened": "2026-12-13",
+            "owner": 647025,
+            "approved": true,
+            "stars": 25015
+        },
+        {
             "repo": "zed-industries/zed",
             "number": 68179,
             "title": "editor: Fix uncommenting after multibyte characters",
             "url": "https://github.com/zed-industries/zed/pull/68179",
             "opened": "2026-12-12",
             "owner": 79345384,
-            "stars": 96706
+            "stars": 96709
         },
         {
             "repo": "sveltejs/svelte",
@@ -17,7 +37,7 @@
             "url": "https://github.com/sveltejs/svelte/pull/19664",
             "opened": "2026-12-12",
             "owner": 23617963,
-            "stars": 90215
+            "stars": 90216
         },
         {
             "repo": "psf/black",
@@ -26,7 +46,7 @@
             "url": "https://github.com/psf/black/pull/5853",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42292
+            "stars": 42291
         },
         {
             "repo": "psf/black",
@@ -35,7 +55,16 @@
             "url": "https://github.com/psf/black/pull/5852",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42292
+            "stars": 42291
+        },
+        {
+            "repo": "gofiber/fiber",
+            "number": 5024,
+            "title": "🐛 bug: drop Content-Disposition when Download fails",
+            "url": "https://github.com/gofiber/fiber/pull/5024",
+            "opened": "2026-12-13",
+            "owner": 59947262,
+            "stars": 40477
         },
         {
             "repo": "nicolargo/glances",
@@ -44,25 +73,8 @@
             "url": "https://github.com/nicolargo/glances/pull/3924",
             "opened": "2026-12-13",
             "owner": 776747,
-            "stars": 34104
-        },
-        {
-            "repo": "rollup/rollup",
-            "number": 6739,
-            "title": "Keep the previous left value of logical assignments",
-            "url": "https://github.com/rollup/rollup/pull/6739",
-            "opened": "2026-12-11",
-            "owner": 12554859,
-            "stars": 26312
-        },
-        {
-            "repo": "pypa/pipenv",
-            "number": 6861,
-            "title": "Normalize underscores in package names that contain git, hg, svn or bzr",
-            "url": "https://github.com/pypa/pipenv/pull/6861",
-            "opened": "2026-12-13",
-            "owner": 647025,
-            "stars": 25015
+            "person": true,
+            "stars": 34105
         },
         {
             "repo": "valyala/fasthttp",
@@ -71,6 +83,7 @@
             "url": "https://github.com/valyala/fasthttp/pull/2669",
             "opened": "2026-12-13",
             "owner": 283442,
+            "person": true,
             "stars": 23533
         },
         {
@@ -110,6 +123,24 @@
             "stars": 13710
         },
         {
+            "repo": "go-co-op/gocron",
+            "number": 1029,
+            "title": "fix(executor): release limiter block on stop",
+            "url": "https://github.com/go-co-op/gocron/pull/1029",
+            "opened": "2026-12-13",
+            "owner": 62412798,
+            "stars": 7204
+        },
+        {
+            "repo": "rhaiscript/rhai",
+            "number": 1246,
+            "title": "Treat inclusive ranges like `3..=2` as empty in array, BLOB and string functions",
+            "url": "https://github.com/rhaiscript/rhai/pull/1246",
+            "opened": "2026-12-13",
+            "owner": 77088405,
+            "stars": 5875
+        },
+        {
             "repo": "pylint-dev/pylint",
             "number": 11979,
             "title": "Fix a crash in `has_known_bases` when base classes form a cycle",
@@ -134,7 +165,17 @@
             "url": "https://github.com/duke-git/lancet/pull/454",
             "opened": "2026-12-13",
             "owner": 5037603,
+            "person": true,
             "stars": 5304
+        },
+        {
+            "repo": "dromara/carbon",
+            "number": 426,
+            "title": "fix(comparer): find the week start from the calendar date in IsSameWeek",
+            "url": "https://github.com/dromara/carbon/pull/426",
+            "opened": "2026-12-13",
+            "owner": 41095225,
+            "stars": 5229
         },
         {
             "repo": "prooflinedev/cli",
@@ -161,6 +202,7 @@
             "url": "https://github.com/punkpeye/awesome-mcp-servers/pull/19534",
             "opened": "2026-11-14",
             "owner": 108313943,
+            "person": true,
             "list": true
         },
         {
@@ -170,10 +212,20 @@
             "url": "https://github.com/beriberikix/awesome-mcp-hardware/pull/17",
             "opened": "2026-11-07",
             "owner": 178376,
+            "person": true,
             "list": true
         }
     ],
     "merged": [
+        {
+            "repo": "pypa/pipenv",
+            "number": 6861,
+            "title": "Normalize underscores in package names that contain git, hg, svn or bzr",
+            "url": "https://github.com/pypa/pipenv/pull/6861",
+            "opened": "2026-12-13",
+            "owner": 647025,
+            "stars": 25015
+        },
         {
             "repo": "pypa/pipenv",
             "number": 6860,
@@ -226,6 +278,7 @@
             "url": "https://github.com/emmabostian/developer-portfolios/pull/4477",
             "opened": "2026-11-14",
             "owner": 7671983,
+            "person": true,
             "list": true
         }
     ],
@@ -256,7 +309,7 @@
         },
         {
             "repo": "FRC2714/bbq-hud",
-            "merged": 4,
+            "merged": 5,
             "latest": "2025-02-15",
             "owner": 45082790
         }
