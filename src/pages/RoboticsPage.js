@@ -2,13 +2,16 @@ import React from 'react';
 import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
 import builds from '../data/robotics';
+import { teamMerged } from '../components/Pulls';
 import '../styles/Cards.css';
 import '../styles/Pages.css';
+import '../styles/Awards.css';
 
 // The Robotics page: everything I built and the robots, team by team, so a
 // team is named once and not under every picture. Each is its picture, its
 // title with the link to its code beside it, what I did where there is
-// something to say, and the season.
+// something to say, and the season. Beside the heading is how many of my
+// pull requests the team's repos merged, which opens the list of them.
 const teams = [...new Set(builds.map((build) => build.team))].sort();
 // The first picture on the page is what loads first, so it is not lazy.
 const first = builds.find((build) => build.team === teams[0]);
@@ -49,7 +52,14 @@ const RoboticsPage = () => (
         <Toolbar current="robotics" />
         <main className="page">
             <div className="container">
-                <h1 className="section-title">Robotics</h1>
+                <div className="awards-head">
+                    <h1 className="section-title">Robotics</h1>
+                    <p className="awards-team">
+                        <a className="text-link" href="/open-source/#merged">
+                            {teamMerged} merged pull requests
+                        </a>
+                    </p>
+                </div>
 
                 {teams.map((team) => (
                     <section className="page-group" key={team}>
