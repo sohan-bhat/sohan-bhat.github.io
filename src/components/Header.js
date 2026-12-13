@@ -35,7 +35,7 @@ const Header = () => {
                         request the site puts first: the owner's own logo
                         on its white, then the words. */}
                     {first && (
-                        <a className="merged-tag" href={first.url} target="_blank" rel="noreferrer">
+                        <a className="merged-tag" {...(first.count > 1 ? { href: '/contributions/#merged' } : { href: first.url, target: '_blank', rel: 'noreferrer' })}>
                             <img src={ownerPicture(first.owner)} width="58" height="22" alt="" decoding="async" />
                             {first.tag}
                         </a>

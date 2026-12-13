@@ -21,8 +21,16 @@ export const mergedCount = merged.length + teamMerged;
 
 // The pull request the site puts first (src/data/featured-pull.js), with
 // its words, once GitHub shows it merged.
+// `count` is how many of mine the same project has merged, and with more
+// than one the home page's tag says the count.
 const featuredPull = outside.find((pull) => pull.url === featured.url);
-export const first = featuredPull && { ...featuredPull, ...featured };
+const featuredCount = featuredPull ? outside.filter((pull) => pull.repo === featuredPull.repo).length : 0;
+export const first = featuredPull && {
+    ...featuredPull,
+    ...featured,
+    count: featuredCount,
+    tag: featuredCount > 1 ? `${featuredCount} merged fixes in ${featuredPull.repo.split('/')[1]}` : featured.tag,
+};
 
 // A repo owner's picture, as GitHub serves it.
 export const ownerPicture = (owner) => `https://avatars.githubusercontent.com/u/${owner}?s=72&v=4`;
@@ -58,6 +66,7 @@ export const Pull = ({ pull }) => (
                 <a className="pull-repo" href={pull.url} target="_blank" rel="noreferrer" aria-label={`${pull.repo} pull request ${pull.number}`}>
                     {pull.repo}
                 </a>
+                {pull.approved && <span className="pull-tag open">Approved</span>}
                 <Stars count={pull.stars} />
             </p>
             <p className="pull-title">{plain(pull.title)}</p>
