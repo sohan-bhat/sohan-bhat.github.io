@@ -17,7 +17,18 @@ export const team = data.team;
 
 // The order projects are shown in, everywhere projects are listed. A
 // project that is not named here goes after these, most merges first.
-const ORDER = ['zed-industries/zed', 'rollup/rollup', 'pypa/pipenv', 'gofiber/fiber', 'nicolargo/glances'];
+const ORDER = [
+    'zed-industries/zed',
+    'pypa/pipenv',
+    'rollup/rollup',
+    'pylint-dev/pylint',
+    'gofiber/fiber',
+    'valyala/fasthttp',
+    'nicolargo/glances',
+    'sshuttle/sshuttle',
+    'rhaiscript/rhai',
+    'dromara/carbon',
+];
 const code = merged.filter((pull) => !pull.list);
 const merges = (repo) => code.filter((pull) => pull.repo === repo).length;
 const place = (repo) => (ORDER.includes(repo) ? ORDER.indexOf(repo) : ORDER.length);
