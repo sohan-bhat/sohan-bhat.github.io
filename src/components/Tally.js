@@ -10,10 +10,9 @@ import '../styles/Tally.css';
 // plain words, with no number: the heading, then who it was with, as a
 // picture and a name, then one gray line that says how far it went. The contest's
 // heading is the contest's own tag. A heading of words has a gray wavy
-// line under it, and pointed at, a heading turns orange.
-// The small names keep their colour and get a straight black line that
-// runs in under them from the left: a project's name, or the contest's
-// name.
+// line under it, and pointed at, a heading turns orange and the tag gets
+// an orange edge. A project's name is a link of its own, keeps its colour
+// and gets a straight black line that runs in under it from the left.
 const contest = contests[0];
 const NASA = 848102;
 // The contest's own logo, which stands beside its tag.
@@ -26,12 +25,12 @@ const wins = seasons
     .sort();
 const years = wins.length > 1 ? `${wins.slice(0, -1).join(', ')} and ${wins[wins.length - 1]}` : `${wins[0]}`;
 
-// A picture and a name. With an address the pair is a link of its own.
-// A name marked `line` is in a span of its own, so the underline that
-// draws in on hover runs under the words and not under the picture.
-const Mark = ({ src, href, line, children }) => {
+// A picture and a name. With an address the pair is a link of its own,
+// and the name is in a span of its own, so the underline that draws in on
+// hover runs under the words and not under the picture.
+const Mark = ({ src, href, children }) => {
     const picture = src && <img src={src} width="18" height="18" alt="" loading="lazy" decoding="async" />;
-    const name = line || href ? <span className="tally-line">{children}</span> : children;
+    const name = href ? <span className="tally-line">{children}</span> : children;
     return href ? (
         <a href={href}>
             {picture}
@@ -82,7 +81,7 @@ const Tally = () => (
                         <img className="tally-logo" {...SPACE_APPS} alt="NASA International Space Apps Challenge" decoding="async" />
                     </strong>
                     <span className="tally-proof">
-                        <Mark src={ownerPicture(NASA)} line>
+                        <Mark src={ownerPicture(NASA)}>
                             {contest.name} Challenge {contest.year}
                         </Mark>
                     </span>

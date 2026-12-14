@@ -120,10 +120,29 @@
     color: var(--ink-soft);
 }
 
-/* Pointed at, a heading turns orange, and its wavy line with it. */
+/* Pointed at, a heading turns orange, and its wavy line with it. The
+   contest's tag is a picture and cannot change colour, so its black edge
+   turns orange and grows to 3px. */
+.tally-list .nominee-tag {
+    border-radius: 4px;
+    transition: box-shadow var(--fade) ease;
+}
+
+.tally-list .nominee-tag rect {
+    transition: stroke var(--fade) ease;
+}
+
 .tally-list a:focus-visible strong {
     color: var(--accent-bright);
     text-decoration-color: var(--accent-bright);
+}
+
+.tally-list a:focus-visible .nominee-tag {
+    box-shadow: 0 0 0 2px var(--accent-bright);
+}
+
+.tally-list a:focus-visible .nominee-tag rect {
+    stroke: var(--accent-bright);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -131,11 +150,19 @@
         color: var(--accent-bright);
         text-decoration-color: var(--accent-bright);
     }
+
+    .tally-list a:hover .nominee-tag {
+        box-shadow: 0 0 0 2px var(--accent-bright);
+    }
+
+    .tally-list a:hover .nominee-tag rect {
+        stroke: var(--accent-bright);
+    }
 }
 
 /* Pointed at, a small name keeps its colour and a straight line in the
-   ink's black runs in under it from the left in 220ms: a project's name,
-   or the contest's name. When the pointer leaves, the line runs on and
+   ink's black runs in under it from the left in 220ms, which is for a
+   project's name. When the pointer leaves, the line runs on and
    out to the right, so the line always travels one way. */
 .tally-line {
     position: relative;
