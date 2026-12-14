@@ -16,7 +16,7 @@
 
 .tally-list li {
     position: relative;
-    padding: 0.2rem 0 0.3rem 3rem;
+    padding: 0.2rem 0 0.3rem 3.3rem;
 }
 
 .tally-list li:first-child {
@@ -24,18 +24,20 @@
 }
 
 /* The slash between two of them: a plain black bar that leans to the
-   right, 3px wide with square ends, as tall as what stands beside it and
-   with room on both sides. */
+   right, 3px wide with square ends, as tall as what stands beside it. The
+   top of the bar stands midway between the two headings and the bar leans
+   from there, so the lean takes no room from the heading on its right. */
 .tally-list li + li::before {
     content: '';
     position: absolute;
     top: 0.25rem;
     bottom: 0.35rem;
-    left: calc(1.5rem - 1.5px);
+    left: calc(1.65rem - 1.5px);
     width: 3px;
     border-radius: 1px;
     background-color: var(--ink);
     transform: skewX(-14deg);
+    transform-origin: top;
 }
 
 .tally-list a {
