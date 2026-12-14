@@ -162,7 +162,8 @@
 
 /* Pointed at, a small name keeps its colour and a straight line in the
    ink's black runs in under it from the left in 220ms, which is for a
-   project's name. When the pointer leaves, the line runs on and
+   project's link, and the line is as wide as the picture and the name
+   together. When the pointer leaves, the line runs on and
    out to the right, so the line always travels one way. */
 .tally-line {
     position: relative;
@@ -172,7 +173,7 @@
     content: '';
     position: absolute;
     right: 0;
-    bottom: -2px;
+    bottom: -3px;
     left: 0;
     height: 1.5px;
     background-color: currentColor;
@@ -182,13 +183,13 @@
     pointer-events: none;
 }
 
-.tally-list a:focus-visible .tally-line::after {
+.tally-list a.tally-line:focus-visible::after {
     transform: scaleX(1);
     transform-origin: left;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .tally-list a:hover .tally-line::after {
+    .tally-list a.tally-line:hover::after {
         transform: scaleX(1);
         transform-origin: left;
     }

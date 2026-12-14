@@ -11,8 +11,9 @@ import '../styles/Tally.css';
 // picture and a name, then one gray line that says how far it went. The contest's
 // heading is the contest's own tag. A heading of words has a gray wavy
 // line under it, and pointed at, a heading turns orange and the tag gets
-// an orange edge. A project's name is a link of its own, keeps its colour
-// and gets a straight black line that runs in under it from the left.
+// an orange edge. A project's picture and name are a link of their own,
+// which keeps its colour and gets a straight black line that runs in
+// under the picture and the name from the left.
 const contest = contests[0];
 const NASA = 848102;
 // The contest's own logo, which stands beside its tag.
@@ -26,20 +27,19 @@ const wins = seasons
 const years = wins.length > 1 ? `${wins.slice(0, -1).join(', ')} and ${wins[wins.length - 1]}` : `${wins[0]}`;
 
 // A picture and a name. With an address the pair is a link of its own,
-// and the name is in a span of its own, so the underline that draws in on
-// hover runs under the words and not under the picture.
+// and the underline that draws in on hover runs under the whole pair, the
+// picture and the words.
 const Mark = ({ src, href, children }) => {
     const picture = src && <img src={src} width="18" height="18" alt="" loading="lazy" decoding="async" />;
-    const name = href ? <span className="tally-line">{children}</span> : children;
     return href ? (
-        <a href={href}>
+        <a className="tally-line" href={href}>
             {picture}
-            {name}
+            {children}
         </a>
     ) : (
         <span>
             {picture}
-            {name}
+            {children}
         </span>
     );
 };
