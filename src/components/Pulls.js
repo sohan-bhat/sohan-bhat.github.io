@@ -47,6 +47,7 @@ const LOGOS = {
     'nicolargo/glances': 'https://raw.githubusercontent.com/nicolargo/glances/develop/docs/_static/Glances%20Logo.svg',
     // The project's own organisation on GitHub, whose picture is the logo.
     'valyala/fasthttp': ownerPicture(42277636),
+    'duke-git/lancet': 'https://raw.githubusercontent.com/duke-git/lancet/main/logo.png',
 };
 const picture = (pull) => LOGOS[pull.repo] || (pull.person ? null : ownerPicture(pull.owner));
 
