@@ -213,6 +213,11 @@
         grid-template-columns: minmax(0, 1fr) max-content max-content;
     }
 
+    /* The foot of the bar leans back over the first column, so the names
+       in that column stop short of the bar. */
+    .tally-list li:first-child .tally-proof {
+        padding-right: 2rem;
+    }
 }
 
 /* A phone or a narrow window shows one under the other, with no slash. */
