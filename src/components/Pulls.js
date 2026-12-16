@@ -15,26 +15,11 @@ export const review = data.review;
 export const merged = data.merged;
 export const team = data.team;
 
-// The order projects are shown in, everywhere projects are listed. A
-// project that is not named here goes after these, most merges first.
-const ORDER = [
-    'zed-industries/zed',
-    'pypa/pipenv',
-    'rollup/rollup',
-    'pylint-dev/pylint',
-    'gofiber/fiber',
-    'valyala/fasthttp',
-    'nicolargo/glances',
-    'sshuttle/sshuttle',
-    'rhaiscript/rhai',
-    'dromara/carbon',
-];
-const code = merged.filter((pull) => !pull.list);
-const merges = (repo) => code.filter((pull) => pull.repo === repo).length;
-const place = (repo) => (ORDER.includes(repo) ? ORDER.indexOf(repo) : ORDER.length);
-const byProject = (a, b) => place(a) - place(b) || merges(b) - merges(a) || a.localeCompare(b);
+// Projects are always listed by stars, most first, everywhere they are
+// listed, and a project's own pull requests oldest first.
+const byStars = (a, b) => b.stars - a.stars || a.repo.localeCompare(b.repo) || a.number - b.number;
 
-export const outside = [...code].sort((a, b) => byProject(a.repo, b.repo) || a.number - b.number);
+export const outside = merged.filter((pull) => !pull.list).sort(byStars);
 export const teamMerged = team.reduce((count, repo) => count + repo.merged, 0);
 
 // A repo owner's picture, as GitHub serves it.
@@ -65,7 +50,7 @@ const byRepo = (pulls) => {
 // `projects` is every project that merged code of mine, and `waiting` every
 // project with a pull request of mine still open.
 export const projects = byRepo(outside);
-export const waiting = byRepo(review.filter((pull) => !pull.list));
+export const waiting = byRepo(review.filter((pull) => !pull.list).sort(byStars));
 
 // 96705 is shown as 96.7k. A repo under a thousand stars shows no count.
 export const stars = (count) => (count >= 1000 ? `${(count / 1000).toFixed(count >= 100000 ? 0 : 1).replace(/\.0$/, '')}k` : null);

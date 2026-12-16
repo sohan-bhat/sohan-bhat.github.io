@@ -2,23 +2,13 @@
     "read": "2026-12-16",
     "review": [
         {
-            "repo": "markedjs/marked",
-            "number": 4392,
-            "title": "fix: keep trailing space or tab in token raw",
-            "url": "https://github.com/markedjs/marked/pull/4392",
-            "opened": "2026-12-13",
-            "owner": 19886934,
-            "approved": true,
-            "stars": 37365
-        },
-        {
             "repo": "n8n-io/n8n",
             "number": 47427,
             "title": "fix: Resolve child_process bindings by scope in community node lint rule",
             "url": "https://github.com/n8n-io/n8n/pull/47427",
             "opened": "2026-12-14",
             "owner": 45487711,
-            "stars": 214260
+            "stars": 214264
         },
         {
             "repo": "supabase/supabase",
@@ -27,7 +17,7 @@
             "url": "https://github.com/supabase/supabase/pull/55178",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116011
+            "stars": 116012
         },
         {
             "repo": "supabase/supabase",
@@ -36,7 +26,7 @@
             "url": "https://github.com/supabase/supabase/pull/55176",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116011
+            "stars": 116012
         },
         {
             "repo": "supabase/supabase",
@@ -45,7 +35,7 @@
             "url": "https://github.com/supabase/supabase/pull/55174",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116011
+            "stars": 116012
         },
         {
             "repo": "sveltejs/svelte",
@@ -63,7 +53,7 @@
             "url": "https://github.com/psf/black/pull/5853",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42305
+            "stars": 42309
         },
         {
             "repo": "psf/black",
@@ -72,7 +62,17 @@
             "url": "https://github.com/psf/black/pull/5852",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42305
+            "stars": 42309
+        },
+        {
+            "repo": "markedjs/marked",
+            "number": 4392,
+            "title": "fix: keep trailing space or tab in token raw",
+            "url": "https://github.com/markedjs/marked/pull/4392",
+            "opened": "2026-12-13",
+            "owner": 19886934,
+            "approved": true,
+            "stars": 37365
         },
         {
             "repo": "mobxjs/mobx",
@@ -202,7 +202,7 @@
             "url": "https://github.com/zed-industries/zed/pull/68179",
             "opened": "2026-12-12",
             "owner": 79345384,
-            "stars": 96977
+            "stars": 96979
         },
         {
             "repo": "gofiber/fiber",
@@ -211,7 +211,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5024",
             "opened": "2026-12-13",
             "owner": 59947262,
-            "stars": 40438
+            "stars": 40439
         },
         {
             "repo": "nicolargo/glances",
@@ -221,7 +221,7 @@
             "opened": "2026-12-13",
             "owner": 776747,
             "person": true,
-            "stars": 34116
+            "stars": 34117
         },
         {
             "repo": "rollup/rollup",

@@ -33,12 +33,11 @@ for (const name of new Set(found.map((pr) => pr.repository.nameWithOwner))) {
 
 const shown = found.filter((pr) => !repos[pr.repository.nameWithOwner].private);
 const LISTS = /awesome|developer-portfolios|hackclub\/capitol/i;
-const byStars = (a, b) => Boolean(b.approved) - Boolean(a.approved) || Boolean(a.list) - Boolean(b.list) || (b.stars || 0) - (a.stars || 0) || b.opened.localeCompare(a.opened);
+const byStars = (a, b) => Boolean(a.list) - Boolean(b.list) || (b.stars || 0) - (a.stars || 0) || b.opened.localeCompare(a.opened);
 const row = (pr) => {
     const repo = pr.repository.nameWithOwner;
     const base = { repo, number: pr.number, title: pr.title, url: pr.url, opened: pr.createdAt.slice(0, 10), owner: repos[repo].owner };
-    // An open pull request that a maintainer approved is marked, and listed
-    // first among the ones in review.
+    // An open pull request that a maintainer approved is marked.
     const approved = pr.state === 'open' && gh(['pr', 'view', String(pr.number), '-R', repo, '--json', 'reviewDecision']).reviewDecision === 'APPROVED';
     // `person` marks a repo kept by one person, whose picture is a face.
     const mark = { ...(approved ? { approved: true } : {}), ...(repos[repo].person ? { person: true } : {}) };
