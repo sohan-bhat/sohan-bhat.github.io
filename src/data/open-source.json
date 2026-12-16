@@ -8,7 +8,7 @@
             "url": "https://github.com/n8n-io/n8n/pull/47427",
             "opened": "2026-12-14",
             "owner": 45487711,
-            "stars": 214264
+            "stars": 214363
         },
         {
             "repo": "supabase/supabase",
@@ -17,7 +17,7 @@
             "url": "https://github.com/supabase/supabase/pull/55178",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116012
+            "stars": 116045
         },
         {
             "repo": "supabase/supabase",
@@ -26,7 +26,7 @@
             "url": "https://github.com/supabase/supabase/pull/55176",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116012
+            "stars": 116045
         },
         {
             "repo": "supabase/supabase",
@@ -35,7 +35,7 @@
             "url": "https://github.com/supabase/supabase/pull/55174",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116012
+            "stars": 116045
         },
         {
             "repo": "sveltejs/svelte",
@@ -44,7 +44,16 @@
             "url": "https://github.com/sveltejs/svelte/pull/19664",
             "opened": "2026-12-12",
             "owner": 23617963,
-            "stars": 90174
+            "stars": 90187
+        },
+        {
+            "repo": "tldr-pages/tldr",
+            "number": 26077,
+            "title": "jq: fix remove keys example",
+            "url": "https://github.com/tldr-pages/tldr/pull/26077",
+            "opened": "2026-12-16",
+            "owner": 7366472,
+            "stars": 64436
         },
         {
             "repo": "psf/black",
@@ -53,7 +62,7 @@
             "url": "https://github.com/psf/black/pull/5853",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42309
+            "stars": 42314
         },
         {
             "repo": "psf/black",
@@ -62,7 +71,7 @@
             "url": "https://github.com/psf/black/pull/5852",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42309
+            "stars": 42314
         },
         {
             "repo": "markedjs/marked",
@@ -81,7 +90,7 @@
             "url": "https://github.com/mobxjs/mobx/pull/4804",
             "opened": "2026-12-13",
             "owner": 17475736,
-            "stars": 28207
+            "stars": 28206
         },
         {
             "repo": "go-chi/chi",
@@ -90,7 +99,7 @@
             "url": "https://github.com/go-chi/chi/pull/1291",
             "opened": "2026-12-13",
             "owner": 29575368,
-            "stars": 23286
+            "stars": 23289
         },
         {
             "repo": "spotify/luigi",
@@ -99,7 +108,7 @@
             "url": "https://github.com/spotify/luigi/pull/3507",
             "opened": "2026-12-13",
             "owner": 251374,
-            "stars": 18809
+            "stars": 18810
         },
         {
             "repo": "spotify/luigi",
@@ -108,7 +117,7 @@
             "url": "https://github.com/spotify/luigi/pull/3506",
             "opened": "2026-12-13",
             "owner": 251374,
-            "stars": 18809
+            "stars": 18810
         },
         {
             "repo": "modelcontextprotocol/typescript-sdk",
@@ -117,7 +126,7 @@
             "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/3308",
             "opened": "2026-12-11",
             "owner": 182288589,
-            "stars": 13926
+            "stars": 13934
         },
         {
             "repo": "go-co-op/gocron",
@@ -144,7 +153,7 @@
             "url": "https://github.com/pylint-dev/pylint/pull/12028",
             "opened": "2026-12-15",
             "owner": 121692054,
-            "stars": 5754
+            "stars": 5756
         },
         {
             "repo": "bazelbuild/bazelisk",
@@ -153,7 +162,7 @@
             "url": "https://github.com/bazelbuild/bazelisk/pull/837",
             "opened": "2026-12-13",
             "owner": 11684617,
-            "stars": 2762
+            "stars": 2763
         },
         {
             "repo": "prooflinedev/cli",
@@ -202,7 +211,7 @@
             "url": "https://github.com/zed-industries/zed/pull/68179",
             "opened": "2026-12-12",
             "owner": 79345384,
-            "stars": 96979
+            "stars": 97043
         },
         {
             "repo": "gofiber/fiber",
@@ -211,7 +220,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5024",
             "opened": "2026-12-13",
             "owner": 59947262,
-            "stars": 40439
+            "stars": 40646
         },
         {
             "repo": "nicolargo/glances",
@@ -221,7 +230,7 @@
             "opened": "2026-12-13",
             "owner": 776747,
             "person": true,
-            "stars": 34117
+            "stars": 34118
         },
         {
             "repo": "rollup/rollup",
@@ -230,7 +239,7 @@
             "url": "https://github.com/rollup/rollup/pull/6742",
             "opened": "2026-12-13",
             "owner": 12554859,
-            "stars": 26309
+            "stars": 26308
         },
         {
             "repo": "rollup/rollup",
@@ -239,7 +248,7 @@
             "url": "https://github.com/rollup/rollup/pull/6739",
             "opened": "2026-12-11",
             "owner": 12554859,
-            "stars": 26309
+            "stars": 26308
         },
         {
             "repo": "pypa/pipenv",
@@ -248,7 +257,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6866",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25017
+            "stars": 25016
         },
         {
             "repo": "pypa/pipenv",
@@ -257,7 +266,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6863",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25017
+            "stars": 25016
         },
         {
             "repo": "pypa/pipenv",
@@ -266,7 +275,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6861",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25017
+            "stars": 25016
         },
         {
             "repo": "pypa/pipenv",
@@ -275,7 +284,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6860",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25017
+            "stars": 25016
         },
         {
             "repo": "valyala/fasthttp",
@@ -285,7 +294,7 @@
             "opened": "2026-12-13",
             "owner": 283442,
             "person": true,
-            "stars": 23530
+            "stars": 23532
         },
         {
             "repo": "sshuttle/sshuttle",
@@ -312,7 +321,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1246",
             "opened": "2026-12-13",
             "owner": 77088405,
-            "stars": 5879
+            "stars": 5883
         },
         {
             "repo": "pylint-dev/pylint",
@@ -321,7 +330,7 @@
             "url": "https://github.com/pylint-dev/pylint/pull/11979",
             "opened": "2026-12-12",
             "owner": 121692054,
-            "stars": 5754
+            "stars": 5756
         },
         {
             "repo": "buildbot/buildbot",
@@ -340,7 +349,7 @@
             "opened": "2026-12-13",
             "owner": 5037603,
             "person": true,
-            "stars": 5304
+            "stars": 5305
         },
         {
             "repo": "dromara/carbon",
