@@ -24,7 +24,7 @@
 }
 
 /* The slash between two of them: a plain black bar that leans to the
-   right, 3px wide with square ends, as tall as what stands beside it. The
+   right, 1.5px wide, as tall as what stands beside it. The
    top of the bar stands midway between the two headings and the bar leans
    from there, so the lean takes no room from the heading on its right. */
 .tally-list li + li::before {
@@ -32,8 +32,8 @@
     position: absolute;
     top: 0.25rem;
     bottom: 0.35rem;
-    left: calc(1.65rem - 1px);
-    width: 2px;
+    left: calc(1.65rem - 0.75px);
+    width: 1.5px;
     border-radius: 1px;
     background-color: var(--ink);
     transform: skewX(-14deg);
