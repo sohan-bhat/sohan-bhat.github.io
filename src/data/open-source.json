@@ -1,6 +1,16 @@
 {
-    "read": "2026-12-15",
+    "read": "2026-12-16",
     "review": [
+        {
+            "repo": "markedjs/marked",
+            "number": 4392,
+            "title": "fix: keep trailing space or tab in token raw",
+            "url": "https://github.com/markedjs/marked/pull/4392",
+            "opened": "2026-12-13",
+            "owner": 19886934,
+            "approved": true,
+            "stars": 37365
+        },
         {
             "repo": "n8n-io/n8n",
             "number": 47427,
@@ -8,7 +18,7 @@
             "url": "https://github.com/n8n-io/n8n/pull/47427",
             "opened": "2026-12-14",
             "owner": 45487711,
-            "stars": 214165
+            "stars": 214260
         },
         {
             "repo": "supabase/supabase",
@@ -17,7 +27,7 @@
             "url": "https://github.com/supabase/supabase/pull/55178",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 115980
+            "stars": 116011
         },
         {
             "repo": "supabase/supabase",
@@ -26,7 +36,7 @@
             "url": "https://github.com/supabase/supabase/pull/55176",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 115980
+            "stars": 116011
         },
         {
             "repo": "supabase/supabase",
@@ -35,7 +45,7 @@
             "url": "https://github.com/supabase/supabase/pull/55174",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 115980
+            "stars": 116011
         },
         {
             "repo": "sveltejs/svelte",
@@ -44,7 +54,7 @@
             "url": "https://github.com/sveltejs/svelte/pull/19664",
             "opened": "2026-12-12",
             "owner": 23617963,
-            "stars": 90169
+            "stars": 90174
         },
         {
             "repo": "psf/black",
@@ -53,7 +63,7 @@
             "url": "https://github.com/psf/black/pull/5853",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42299
+            "stars": 42305
         },
         {
             "repo": "psf/black",
@@ -62,16 +72,7 @@
             "url": "https://github.com/psf/black/pull/5852",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42299
-        },
-        {
-            "repo": "markedjs/marked",
-            "number": 4392,
-            "title": "fix: keep trailing space or tab in token raw",
-            "url": "https://github.com/markedjs/marked/pull/4392",
-            "opened": "2026-12-13",
-            "owner": 19886934,
-            "stars": 37360
+            "stars": 42305
         },
         {
             "repo": "mobxjs/mobx",
@@ -80,16 +81,7 @@
             "url": "https://github.com/mobxjs/mobx/pull/4804",
             "opened": "2026-12-13",
             "owner": 17475736,
-            "stars": 28206
-        },
-        {
-            "repo": "rollup/rollup",
-            "number": 6742,
-            "title": "Deconflict unused anonymous default classes",
-            "url": "https://github.com/rollup/rollup/pull/6742",
-            "opened": "2026-12-13",
-            "owner": 12554859,
-            "stars": 26312
+            "stars": 28207
         },
         {
             "repo": "go-chi/chi",
@@ -98,7 +90,7 @@
             "url": "https://github.com/go-chi/chi/pull/1291",
             "opened": "2026-12-13",
             "owner": 29575368,
-            "stars": 23282
+            "stars": 23286
         },
         {
             "repo": "spotify/luigi",
@@ -107,7 +99,7 @@
             "url": "https://github.com/spotify/luigi/pull/3507",
             "opened": "2026-12-13",
             "owner": 251374,
-            "stars": 18807
+            "stars": 18809
         },
         {
             "repo": "spotify/luigi",
@@ -116,7 +108,7 @@
             "url": "https://github.com/spotify/luigi/pull/3506",
             "opened": "2026-12-13",
             "owner": 251374,
-            "stars": 18807
+            "stars": 18809
         },
         {
             "repo": "modelcontextprotocol/typescript-sdk",
@@ -125,7 +117,7 @@
             "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/3308",
             "opened": "2026-12-11",
             "owner": 182288589,
-            "stars": 13918
+            "stars": 13926
         },
         {
             "repo": "go-co-op/gocron",
@@ -134,7 +126,7 @@
             "url": "https://github.com/go-co-op/gocron/pull/1029",
             "opened": "2026-12-13",
             "owner": 62412798,
-            "stars": 7202
+            "stars": 7205
         },
         {
             "repo": "pry/pry",
@@ -143,16 +135,16 @@
             "url": "https://github.com/pry/pry/pull/2377",
             "opened": "2026-12-13",
             "owner": 845682,
-            "stars": 6835
+            "stars": 6836
         },
         {
-            "repo": "buildbot/buildbot",
-            "number": 9394,
-            "title": "www/oauth2: honor the redirect after login",
-            "url": "https://github.com/buildbot/buildbot/pull/9394",
-            "opened": "2026-12-13",
-            "owner": 324515,
-            "stars": 5495
+            "repo": "pylint-dev/pylint",
+            "number": 12028,
+            "title": "Fix `cell-var-from-loop` false positive for a function only called in the same iteration",
+            "url": "https://github.com/pylint-dev/pylint/pull/12028",
+            "opened": "2026-12-15",
+            "owner": 121692054,
+            "stars": 5754
         },
         {
             "repo": "bazelbuild/bazelisk",
@@ -170,7 +162,7 @@
             "url": "https://github.com/prooflinedev/cli/pull/173",
             "opened": "2026-12-06",
             "owner": 319525737,
-            "stars": 23
+            "stars": 24
         },
         {
             "repo": "topoteretes/awesome-ai-memory",
@@ -210,7 +202,7 @@
             "url": "https://github.com/zed-industries/zed/pull/68179",
             "opened": "2026-12-12",
             "owner": 79345384,
-            "stars": 96859
+            "stars": 96977
         },
         {
             "repo": "gofiber/fiber",
@@ -219,7 +211,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5024",
             "opened": "2026-12-13",
             "owner": 59947262,
-            "stars": 40420
+            "stars": 40438
         },
         {
             "repo": "nicolargo/glances",
@@ -229,7 +221,16 @@
             "opened": "2026-12-13",
             "owner": 776747,
             "person": true,
-            "stars": 34113
+            "stars": 34116
+        },
+        {
+            "repo": "rollup/rollup",
+            "number": 6742,
+            "title": "Deconflict unused anonymous default classes",
+            "url": "https://github.com/rollup/rollup/pull/6742",
+            "opened": "2026-12-13",
+            "owner": 12554859,
+            "stars": 26309
         },
         {
             "repo": "rollup/rollup",
@@ -238,7 +239,7 @@
             "url": "https://github.com/rollup/rollup/pull/6739",
             "opened": "2026-12-11",
             "owner": 12554859,
-            "stars": 26312
+            "stars": 26309
         },
         {
             "repo": "pypa/pipenv",
@@ -293,7 +294,7 @@
             "url": "https://github.com/sshuttle/sshuttle/pull/1360",
             "opened": "2026-12-13",
             "owner": 8774006,
-            "stars": 13711
+            "stars": 13712
         },
         {
             "repo": "rubocop/rubocop",
@@ -311,7 +312,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1246",
             "opened": "2026-12-13",
             "owner": 77088405,
-            "stars": 5877
+            "stars": 5879
         },
         {
             "repo": "pylint-dev/pylint",
@@ -320,7 +321,16 @@
             "url": "https://github.com/pylint-dev/pylint/pull/11979",
             "opened": "2026-12-12",
             "owner": 121692054,
-            "stars": 5753
+            "stars": 5754
+        },
+        {
+            "repo": "buildbot/buildbot",
+            "number": 9394,
+            "title": "www/oauth2: honor the redirect after login",
+            "url": "https://github.com/buildbot/buildbot/pull/9394",
+            "opened": "2026-12-13",
+            "owner": 324515,
+            "stars": 5495
         },
         {
             "repo": "duke-git/lancet",
@@ -339,7 +349,7 @@
             "url": "https://github.com/dromara/carbon/pull/426",
             "opened": "2026-12-13",
             "owner": 41095225,
-            "stars": 5227
+            "stars": 5226
         },
         {
             "repo": "TensorBlock/awesome-mcp-servers",
