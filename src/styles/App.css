@@ -525,3 +525,9 @@ section {
 .App > main {
     flex: 1 0 auto;
 }
+
+/* The home page's parts stay direct items of .App, since a phone puts the
+   parts in another order (src/styles/Header.css). */
+.App > .home {
+    display: contents;
+}

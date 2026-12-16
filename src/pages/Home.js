@@ -17,13 +17,15 @@ import Footer from '../components/Footer';
 const Home = () => (
     <>
         <Toolbar />
-        <Header />
-        <Tally />
-        <Projects />
-        <div className="container intro-more">
-            <WriteUps />
-        </div>
-        <Robotics />
+        <main className="home">
+            <Header />
+            <Tally />
+            <Projects />
+            <div className="container intro-more">
+                <WriteUps />
+            </div>
+            <Robotics />
+        </main>
         <Footer />
     </>
 );

@@ -436,7 +436,7 @@ html:has(.photo-dialog[open]) {
         order: 4;
     }
 
-    .header ~ .footer {
+    .home ~ .footer {
         order: 5;
     }
 }
