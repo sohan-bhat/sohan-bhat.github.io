@@ -120,6 +120,12 @@
     color: var(--ink-soft);
 }
 
+/* The link to the rest of the projects is as wide as its words, so the
+   line that runs in under it is too. */
+.tally-list .tally-note > a {
+    display: inline-block;
+}
+
 /* Pointed at, a heading turns orange, and its wavy line with it. The
    contest's tag is a picture and cannot change colour, so its black edge
    turns orange and grows to 3px. */
@@ -216,7 +222,7 @@
     /* The foot of the bar leans back over the first column, so the names
        in that column stop short of the bar. */
     .tally-list li:first-child .tally-proof {
-        padding-right: 2rem;
+        padding-right: 1rem;
     }
 }
 

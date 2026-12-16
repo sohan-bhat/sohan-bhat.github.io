@@ -19,6 +19,11 @@ const NASA = 848102;
 // The contest's own logo, which stands beside its tag.
 const SPACE_APPS = { src: '/imgs/space-apps-logo.png', width: 84, height: 32 };
 
+// The eight projects with the most stars are named. The rest are one gray
+// line that opens Contributions, where every project has a row.
+const named = projects.slice(0, 8);
+const rest = projects.length - named.length;
+
 // The years the team won a district event, oldest first: 2025 and 2026.
 const wins = seasons
     .filter((season) => season.awards.some((award) => award.name === 'District Event Winner'))
@@ -55,12 +60,20 @@ const Tally = () => (
                         </strong>
                     </a>
                     <span className="tally-proof">
-                        {projects.map((project) => (
+                        {named.map((project) => (
                             <Mark key={project.repo} src={project.picture} href={`/contributions/#${project.name}`}>
                                 {project.name}
                             </Mark>
                         ))}
                     </span>
+                    {rest > 0 && (
+                        <span className="tally-note">
+                            <a className="tally-line" href="/contributions/">
+                                and {rest} more
+                                <span className="visually-hidden"> open source projects</span>
+                            </a>
+                        </span>
+                    )}
                 </li>
             )}
             <li>
