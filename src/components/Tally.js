@@ -19,9 +19,14 @@ const NASA = 848102;
 // The contest's own logo, which stands beside its tag.
 const SPACE_APPS = { src: '/imgs/space-apps-logo.png', width: 84, height: 32 };
 
-// The eight projects with the most stars are named. The rest are one gray
-// line that opens Contributions, where every project has a row.
-const named = projects.slice(0, 8);
+// Eight projects are named, in star order, except that luigi comes right
+// after zed under Spotify's name, since people know Spotify and not luigi,
+// and the row shows no star counts. The rest are one gray line that opens
+// Contributions, where every project has a row in star order.
+const SPOTIFY = 'spotify/luigi';
+const LABELS = { [SPOTIFY]: 'Spotify luigi' };
+const ordered = [projects[0], ...projects.filter((p) => p.repo === SPOTIFY), ...projects.slice(1).filter((p) => p.repo !== SPOTIFY)];
+const named = ordered.slice(0, 8);
 const rest = projects.length - named.length;
 
 // The years the team won a district event, oldest first: 2025 and 2026.
@@ -62,7 +67,7 @@ const Tally = () => (
                     <span className="tally-proof">
                         {named.map((project) => (
                             <Mark key={project.repo} src={project.picture} href={`/contributions/#${project.name}`}>
-                                {project.name}
+                                {LABELS[project.repo] || project.name}
                             </Mark>
                         ))}
                     </span>
