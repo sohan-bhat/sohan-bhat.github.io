@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The portfolio, the write-up, and the project sites under sohanbhat.me that
      have no sitemap of their own. OpenHAL and wobbl have theirs, listed in
-     robots.txt. The image entry points image search at the portrait. -->
+     robots.txt. The image entries point image search at the home page photo
+     and at both photos on the Photos page, which no link points to. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://sohanbhat.me/</loc>
+    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sohanbhat.me/photos/</loc>
+    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-960.webp</image:loc></image:image>
     <image:image><image:loc>https://sohanbhat.me/imgs/sohan-1200.webp</image:loc></image:image>
   </url>
   <url><loc>https://sohanbhat.me/projects/</loc></url>

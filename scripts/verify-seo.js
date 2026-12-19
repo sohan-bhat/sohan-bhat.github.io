@@ -98,6 +98,25 @@ for (const name of ['projects', 'write-ups', 'robotics', 'honors', 'contribution
     expect(html.includes(`href="/${name}/"`), `a link from the home page to ${name}/`);
 }
 
+// The Photos page, which no link points to: its own file with one h1 and
+// its canonical link, both photos, and the page in the sitemap with both.
+// The home page shows the newer photo.
+{
+    const url = `${HOME}photos/`;
+    const file = path.join(BUILD, 'photos', 'index.html');
+    const page = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+    expect(page, 'the page at photos/');
+    expect((page.match(/<h1[ >]/g) || []).length === 1, 'one h1 on photos/');
+    expect(page.includes(`<link rel="canonical" href="${url}"`), `the canonical link to ${url}`);
+    expect(!/noindex/i.test(page), 'no noindex on photos/');
+    expect(sitemap.includes(`<loc>${url}</loc>`), 'photos/ in the sitemap');
+    for (const photo of ['sohan-bhat-960.webp', 'sohan-1200.webp']) {
+        expect(page.includes(`/imgs/${photo}`), `${photo} on photos/`);
+        expect(sitemap.includes(`${HOME}imgs/${photo}`), `${photo} in the sitemap`);
+    }
+    expect(html.includes('/imgs/sohan-bhat-960.webp'), 'the newer photo on the home page');
+}
+
 if (problems.length) {
     console.error(`SEO check failed. Expected:\n${problems.map((p) => `  - ${p}`).join('\n')}`);
     process.exit(1);
