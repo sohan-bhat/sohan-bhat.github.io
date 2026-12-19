@@ -1,5 +1,5 @@
 {
-    "read": "2026-12-16",
+    "read": "2026-12-19",
     "review": [
         {
             "repo": "n8n-io/n8n",
@@ -8,7 +8,7 @@
             "url": "https://github.com/n8n-io/n8n/pull/47427",
             "opened": "2026-12-14",
             "owner": 45487711,
-            "stars": 214363
+            "stars": 214615
         },
         {
             "repo": "supabase/supabase",
@@ -17,7 +17,7 @@
             "url": "https://github.com/supabase/supabase/pull/55178",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116045
+            "stars": 116158
         },
         {
             "repo": "supabase/supabase",
@@ -26,7 +26,7 @@
             "url": "https://github.com/supabase/supabase/pull/55176",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116045
+            "stars": 116158
         },
         {
             "repo": "supabase/supabase",
@@ -35,7 +35,7 @@
             "url": "https://github.com/supabase/supabase/pull/55174",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116045
+            "stars": 116158
         },
         {
             "repo": "sveltejs/svelte",
@@ -44,16 +44,7 @@
             "url": "https://github.com/sveltejs/svelte/pull/19664",
             "opened": "2026-12-12",
             "owner": 23617963,
-            "stars": 90187
-        },
-        {
-            "repo": "tldr-pages/tldr",
-            "number": 26077,
-            "title": "jq: fix remove keys example",
-            "url": "https://github.com/tldr-pages/tldr/pull/26077",
-            "opened": "2026-12-16",
-            "owner": 7366472,
-            "stars": 64436
+            "stars": 90239
         },
         {
             "repo": "psf/black",
@@ -62,7 +53,7 @@
             "url": "https://github.com/psf/black/pull/5853",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42314
+            "stars": 42325
         },
         {
             "repo": "psf/black",
@@ -71,7 +62,7 @@
             "url": "https://github.com/psf/black/pull/5852",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42314
+            "stars": 42325
         },
         {
             "repo": "markedjs/marked",
@@ -81,7 +72,7 @@
             "opened": "2026-12-13",
             "owner": 19886934,
             "approved": true,
-            "stars": 37365
+            "stars": 37373
         },
         {
             "repo": "mobxjs/mobx",
@@ -90,7 +81,7 @@
             "url": "https://github.com/mobxjs/mobx/pull/4804",
             "opened": "2026-12-13",
             "owner": 17475736,
-            "stars": 28206
+            "stars": 28204
         },
         {
             "repo": "go-chi/chi",
@@ -99,25 +90,7 @@
             "url": "https://github.com/go-chi/chi/pull/1291",
             "opened": "2026-12-13",
             "owner": 29575368,
-            "stars": 23289
-        },
-        {
-            "repo": "spotify/luigi",
-            "number": 3507,
-            "title": "fix: default optional choice and numerical parameters to None",
-            "url": "https://github.com/spotify/luigi/pull/3507",
-            "opened": "2026-12-13",
-            "owner": 251374,
-            "stars": 18810
-        },
-        {
-            "repo": "spotify/luigi",
-            "number": 3506,
-            "title": "fix: stop false UnconsumedParameterWarning for options Luigi reads from [core]",
-            "url": "https://github.com/spotify/luigi/pull/3506",
-            "opened": "2026-12-13",
-            "owner": 251374,
-            "stars": 18810
+            "stars": 23298
         },
         {
             "repo": "modelcontextprotocol/typescript-sdk",
@@ -126,7 +99,7 @@
             "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/3308",
             "opened": "2026-12-11",
             "owner": 182288589,
-            "stars": 13934
+            "stars": 13942
         },
         {
             "repo": "go-co-op/gocron",
@@ -135,7 +108,7 @@
             "url": "https://github.com/go-co-op/gocron/pull/1029",
             "opened": "2026-12-13",
             "owner": 62412798,
-            "stars": 7205
+            "stars": 7203
         },
         {
             "repo": "pry/pry",
@@ -144,7 +117,16 @@
             "url": "https://github.com/pry/pry/pull/2377",
             "opened": "2026-12-13",
             "owner": 845682,
-            "stars": 6836
+            "stars": 6837
+        },
+        {
+            "repo": "pylint-dev/pylint",
+            "number": 12081,
+            "title": "Fix `too-few-public-methods` false positive for properties and descriptors assigned in a class body",
+            "url": "https://github.com/pylint-dev/pylint/pull/12081",
+            "opened": "2026-12-18",
+            "owner": 121692054,
+            "stars": 5756
         },
         {
             "repo": "pylint-dev/pylint",
@@ -163,15 +145,6 @@
             "opened": "2026-12-13",
             "owner": 11684617,
             "stars": 2763
-        },
-        {
-            "repo": "prooflinedev/cli",
-            "number": 173,
-            "title": "Write the Claude Code entry to the directory CLAUDE_CONFIG_DIR names",
-            "url": "https://github.com/prooflinedev/cli/pull/173",
-            "opened": "2026-12-06",
-            "owner": 319525737,
-            "stars": 24
         },
         {
             "repo": "topoteretes/awesome-ai-memory",
@@ -211,7 +184,7 @@
             "url": "https://github.com/zed-industries/zed/pull/68179",
             "opened": "2026-12-12",
             "owner": 79345384,
-            "stars": 97043
+            "stars": 97206
         },
         {
             "repo": "gofiber/fiber",
@@ -220,7 +193,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5024",
             "opened": "2026-12-13",
             "owner": 59947262,
-            "stars": 40646
+            "stars": 41094
         },
         {
             "repo": "nicolargo/glances",
@@ -230,7 +203,7 @@
             "opened": "2026-12-13",
             "owner": 776747,
             "person": true,
-            "stars": 34118
+            "stars": 34117
         },
         {
             "repo": "rollup/rollup",
@@ -239,7 +212,7 @@
             "url": "https://github.com/rollup/rollup/pull/6742",
             "opened": "2026-12-13",
             "owner": 12554859,
-            "stars": 26308
+            "stars": 26310
         },
         {
             "repo": "rollup/rollup",
@@ -248,7 +221,7 @@
             "url": "https://github.com/rollup/rollup/pull/6739",
             "opened": "2026-12-11",
             "owner": 12554859,
-            "stars": 26308
+            "stars": 26310
         },
         {
             "repo": "pypa/pipenv",
@@ -294,7 +267,16 @@
             "opened": "2026-12-13",
             "owner": 283442,
             "person": true,
-            "stars": 23532
+            "stars": 23530
+        },
+        {
+            "repo": "spotify/luigi",
+            "number": 3507,
+            "title": "fix: default optional choice and numerical parameters to None",
+            "url": "https://github.com/spotify/luigi/pull/3507",
+            "opened": "2026-12-13",
+            "owner": 251374,
+            "stars": 18810
         },
         {
             "repo": "sshuttle/sshuttle",
@@ -303,7 +285,7 @@
             "url": "https://github.com/sshuttle/sshuttle/pull/1360",
             "opened": "2026-12-13",
             "owner": 8774006,
-            "stars": 13712
+            "stars": 13717
         },
         {
             "repo": "rubocop/rubocop",
@@ -312,7 +294,7 @@
             "url": "https://github.com/rubocop/rubocop/pull/16638",
             "opened": "2026-12-13",
             "owner": 10871348,
-            "stars": 12931
+            "stars": 12932
         },
         {
             "repo": "rhaiscript/rhai",
@@ -321,7 +303,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1246",
             "opened": "2026-12-13",
             "owner": 77088405,
-            "stars": 5883
+            "stars": 5896
         },
         {
             "repo": "pylint-dev/pylint",
@@ -339,7 +321,7 @@
             "url": "https://github.com/buildbot/buildbot/pull/9394",
             "opened": "2026-12-13",
             "owner": 324515,
-            "stars": 5495
+            "stars": 5497
         },
         {
             "repo": "duke-git/lancet",
@@ -358,7 +340,7 @@
             "url": "https://github.com/dromara/carbon/pull/426",
             "opened": "2026-12-13",
             "owner": 41095225,
-            "stars": 5226
+            "stars": 5223
         },
         {
             "repo": "TensorBlock/awesome-mcp-servers",
