@@ -1,0 +1,27 @@
+# Sohan Bhat
+
+> Sohan Bhat is a high school sophomore in Frisco, Texas who builds software from first principles, including tools for AI agents, neural networks and robots. Sohan Bhat has bug fixes merged into open source projects such as Zed, Spotify's luigi, Rollup and pipenv, is the lead programmer of FRC Team 2714 and was a NASA Space Apps 2026 Global Nominee for hullo.
+
+## Pages
+
+- [Home](https://sohanbhat.me/): the projects, open source work, write-ups and robotics in short
+- [Projects](https://sohanbhat.me/projects/): every project with the tools used and links to the site and code
+- [Contributions](https://sohanbhat.me/contributions/): every merged and open pull request to open source projects, by project
+- [Honors](https://sohanbhat.me/honors/): NASA Space Apps, the Frisco Cup, the robotics team's awards and every certificate
+- [Robotics](https://sohanbhat.me/robotics/): the code written for FRC Team 2714 and Team 2728
+- [Write-ups](https://sohanbhat.me/write-ups/): LHD, a library that finds silent training failures in neural networks
+- [Photos](https://sohanbhat.me/photos/): photos of Sohan Bhat
+
+## Projects
+
+- [agent-ctx](https://sohanbhat.me/agent-ctx/): universal memory shared by coding agents
+- [OpenHAL](https://sohanbhat.me/OpenHAL/): lets AI agents control hardware through 36 drivers
+- [wobbl](https://sohanbhat.me/wobbl/): lets AI coding agents run stress, heat and circuit simulations and check the results
+- [signnet](https://sohanbhat.me/signnet/): a GTSRB trained neural network built in pure math with 90.06% accuracy
+
+## Profiles
+
+- [GitHub](https://github.com/sohan-bhat)
+- [YouTube](https://www.youtube.com/@thesohanbhat)
+- [Hugging Face](https://huggingface.co/sohanbhat)
+- [Devpost](https://devpost.com/sohanrambhat)
