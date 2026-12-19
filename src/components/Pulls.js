@@ -22,17 +22,21 @@ const byStars = (a, b) => b.stars - a.stars || a.repo.localeCompare(b.repo) || a
 export const outside = merged.filter((pull) => !pull.list).sort(byStars);
 export const teamMerged = team.reduce((count, repo) => count + repo.merged, 0);
 
-// A repo owner's picture, as GitHub serves it.
-export const ownerPicture = (owner) => `https://avatars.githubusercontent.com/u/${owner}?s=72&v=4`;
+// A repo owner's picture, a 72px copy of the one GitHub shows, kept in
+// public/logos under the owner's GitHub id. The site serves every logo
+// itself, because school networks block avatars.githubusercontent.com and
+// a page that loads should show its logos too. scripts/fetch-prs.js saves
+// the picture of each new owner.
+export const ownerPicture = (owner) => `/logos/${owner}.png`;
 
 // A repo kept by one person has that person's face as its owner's picture,
-// so a project like that shows its own logo, read from its repo, or no
-// picture where none is named here.
+// so a project like that shows its own logo, copied from its repo into
+// public/logos, or no picture where none is named here.
 const LOGOS = {
-    'nicolargo/glances': 'https://raw.githubusercontent.com/nicolargo/glances/develop/docs/_static/Glances%20Logo.svg',
+    'nicolargo/glances': '/logos/glances.svg',
     // The project's own organisation on GitHub, whose picture is the logo.
     'valyala/fasthttp': ownerPicture(42277636),
-    'duke-git/lancet': 'https://raw.githubusercontent.com/duke-git/lancet/main/logo.png',
+    'duke-git/lancet': '/logos/lancet.png',
 };
 const picture = (pull) => LOGOS[pull.repo] || (pull.person ? null : ownerPicture(pull.owner));
 
