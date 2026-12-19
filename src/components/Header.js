@@ -101,13 +101,13 @@ const Header = () => {
             >
                 <img
                     className="hero-photo"
-                    src="/imgs/sohan-320.webp"
-                    srcSet="/imgs/sohan-320.webp 320w, /imgs/sohan-600.webp 600w, /imgs/sohan-1200.webp 1200w"
+                    src="/imgs/sohan-bhat-320.webp"
+                    srcSet="/imgs/sohan-bhat-320.webp 320w, /imgs/sohan-bhat-600.webp 600w, /imgs/sohan-bhat-960.webp 960w"
                     sizes="(max-width: 600px) 76px, 270px"
                     width="230"
                     height="230"
                     fetchPriority="high"
-                    alt="Sohan Bhat in the Rocky Mountains"
+                    alt="Sohan Bhat"
                 />
             </button>
 
@@ -125,14 +125,14 @@ const Header = () => {
                 onClick={(event) => event.target === dialog.current && dialog.current.close()}
             >
                 <img
-                    src="/imgs/sohan-600.webp"
-                    srcSet="/imgs/sohan-600.webp 600w, /imgs/sohan-1200.webp 1200w"
+                    src="/imgs/sohan-bhat-600.webp"
+                    srcSet="/imgs/sohan-bhat-600.webp 600w, /imgs/sohan-bhat-960.webp 960w"
                     sizes="(max-width: 600px) 92vw, 560px"
                     width="560"
                     height="560"
                     loading="lazy"
                     decoding="async"
-                    alt="Sohan Bhat in the Rocky Mountains"
+                    alt="Sohan Bhat"
                 />
                 <button type="button" className="photo-close" aria-label="Close" onClick={() => dialog.current.close()}>
                     <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
