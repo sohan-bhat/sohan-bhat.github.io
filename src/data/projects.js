@@ -129,7 +129,7 @@ const projects = [
         date: '2026-11-14',
         line: 'What NASA left in space',
         team: [
-            { name: 'Manas Agarwal', url: 'https://www.linkedin.com/in/manas-agarwal-610201322' },
+            { name: 'Manas Agarwal', url: 'https://manasagarwal.me/' },
             { name: 'Shiven Garisa', url: 'https://www.linkedin.com/in/shiven-garisa-2b10b0286' },
         ],
         stack: ['Astro', 'React', 'Python'],
