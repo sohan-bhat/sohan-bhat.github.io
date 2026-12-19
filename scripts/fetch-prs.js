@@ -63,3 +63,24 @@ const data = {
 
 fs.writeFileSync(OUT, `${JSON.stringify(data, null, 4)}\n`);
 console.log(`${data.review.length} in review, ${data.merged.length} merged, ${data.team.reduce((n, r) => n + r.merged, 0)} merged for the team.`);
+
+// The picture of each owner whose logo the site shows, saved once in
+// public/logos as a 72px PNG under the owner's GitHub id, because the site
+// serves its logos itself. sips, which comes with macOS, turns a JPEG or a
+// bigger picture into that PNG. A new file needs a commit.
+const LOGOS = path.resolve(__dirname, '../public/logos');
+const owners = new Set([
+    ...[...data.review, ...data.merged].filter((pr) => !pr.list && !pr.person).map((pr) => pr.owner),
+    ...data.team.map((repo) => repo.owner),
+]);
+(async () => {
+    for (const owner of owners) {
+        const file = path.join(LOGOS, `${owner}.png`);
+        if (fs.existsSync(file)) continue;
+        const res = await fetch(`https://avatars.githubusercontent.com/u/${owner}?s=72&v=4`);
+        if (!res.ok) throw new Error(`GitHub returned ${res.status} for owner ${owner}'s picture, so run the script again.`);
+        fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+        execFileSync('sips', ['-s', 'format', 'png', '-Z', '72', file], { stdio: 'ignore' });
+        console.log(`Saved public/logos/${owner}.png, so commit it.`);
+    }
+})();
