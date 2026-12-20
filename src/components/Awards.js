@@ -70,6 +70,10 @@ const Awards = () => (
     </section>
 );
 
+// A contest's place on the page, such as #nasa-space-apps, which the home
+// page's Competitions links to.
+export const idOf = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
 // Contests outside robotics, at the top of the Honors page. On the left,
 // the contest's name with the year and a link to what was entered beside
 // it, then the contest's own Global Nominee tag with how far the entry went
@@ -78,7 +82,7 @@ const Awards = () => (
 // `contests` in src/data/awards.js.
 export const Contests = () =>
     contests.map((contest) => (
-        <section className="page-group contest" key={`${contest.name} ${contest.year}`}>
+        <section className="page-group contest" id={idOf(contest.name)} key={`${contest.name} ${contest.year}`}>
             <div>
                 <div className="awards-head">
                     <h2 className="section-title">{contest.name}</h2>
@@ -123,7 +127,7 @@ export const Contests = () =>
 // `placements` in src/data/awards.js.
 export const Placements = () =>
     placements.map((placement) => (
-        <section className="page-group" key={placement.name}>
+        <section className="page-group" id={idOf(placement.name)} key={placement.name}>
             <div className="awards-head">
                 <h2 className="section-title">{placement.name}</h2>
                 <p className="awards-team">
