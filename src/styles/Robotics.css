@@ -1,7 +1,30 @@
-/* Competitions on the home page. The name of a competition is a size
-   under the section's heading, the size of a tile's title, and a
-   competition stands well apart from the next, further than its name
-   stands from its tiles, so each reads as one group. */
+/* Competitions on the home page. A competition is two columns: its mark,
+   128px wide, and the rest, with the tiles, where there are any, across
+   both under them. The name of a competition is a size under the
+   section's heading, the size of a tile's title, and a competition stands
+   well apart from the next, further than its parts stand from each other,
+   so each reads as one group. */
+.competition {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    column-gap: 2rem;
+    align-items: start;
+}
+
+.competition + .competition {
+    margin-top: 3.25rem;
+}
+
+.competition > .cards {
+    grid-column: 1 / -1;
+    margin-top: 2rem;
+}
+
+.competition > .more-foot {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
 .competition-name {
     font-family: var(--font-display);
     font-size: var(--size-title);
@@ -10,12 +33,117 @@
     margin: 0;
 }
 
-.competition + .competition {
-    margin-top: 2.75rem;
+.competition-body .section-head {
+    margin-bottom: 0;
 }
 
-.competition:not(:has(.cards)) .section-head {
-    margin-bottom: 0;
+/* What was won, under the name: the thing itself, in a row. */
+.competition-proof {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1rem;
+}
+
+.competition-proof .nominee-tag svg {
+    display: block;
+    width: auto;
+    height: 34px;
+}
+
+/* The team's blue banners, side by side like the banners hung in a gym,
+   each 84px tall. */
+.competition-banners {
+    list-style: none;
+    display: flex;
+    gap: 0.6rem;
+}
+
+.competition-banners img {
+    display: block;
+    width: auto;
+    height: 84px;
+}
+
+.competition-note {
+    color: var(--ink-soft);
+    font-size: var(--size-body);
+    line-height: 1.4;
+}
+
+/* The marks. Each is as wide as it needs and starts at the top left of its
+   column, level with the name. The contest's logo is drawn on nothing, the
+   team's logo is a white square 72px across, so it sits on a white tile
+   64px across with a thin edge, and the two medals stand side by side,
+   leaning apart, 56px tall so the pair fits the column. */
+.competition-mark {
+    display: flex;
+    padding-top: 0.15rem;
+}
+
+.competition-logo {
+    display: block;
+    width: 120px;
+    height: auto;
+}
+
+.competition-badge {
+    display: block;
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.competition-medals {
+    display: flex;
+    gap: 4px;
+}
+
+.competition-medals img {
+    display: block;
+    width: auto;
+    height: 56px;
+    transform: rotate(-8deg);
+}
+
+.competition-medals img + img {
+    transform: rotate(8deg);
+}
+
+/* Phones: one column. The mark goes over the name, a little smaller. */
+@media (max-width: 600px) {
+    .competition {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1rem;
+    }
+
+    .competition + .competition {
+        margin-top: 3rem;
+    }
+
+    .competition > .cards {
+        margin-top: 1.75rem;
+    }
+
+    .competition-logo {
+        width: 104px;
+    }
+
+    .competition-badge {
+        width: 56px;
+        height: 56px;
+    }
+
+    .competition-medals img {
+        height: 52px;
+    }
+
+    .competition-banners img {
+        height: 72px;
+    }
 }
 
 /* The robotics builds under FIRST Robotics: four tiles in a row. */
