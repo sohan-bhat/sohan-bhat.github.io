@@ -2,6 +2,7 @@ import React from 'react';
 import seasons, { team as frc, contests } from '../data/awards';
 import { projects, team, ownerPicture } from './Pulls';
 import NomineeTag from './NomineeTag';
+import competitions from '../data/competitions';
 import '../styles/Tally.css';
 
 // What I have done, under the intro on the home page, each a link to the
@@ -29,6 +30,11 @@ const ordered = [projects[0], ...projects.filter((p) => p.repo === SPOTIFY), ...
 const named = ordered.slice(0, 8);
 const rest = projects.length - named.length;
 
+// The American Rocketry Challenge's block on Competitions: my role there is
+// the heading, its name and season stand beside its logo, and its first
+// link, the practice launches, is the gray line.
+const arc = competitions.find((c) => c.id === 'american-rocketry-challenge');
+
 // The years the team won a district event, oldest first: 2025 and 2026.
 const wins = seasons
     .filter((season) => season.awards.some((award) => award.name === 'District Event Winner'))
@@ -38,9 +44,10 @@ const years = wins.length > 1 ? `${wins.slice(0, -1).join(', ')} and ${wins[wins
 
 // A picture and a name. With an address the pair is a link of its own,
 // and the underline that draws in on hover runs under the whole pair, the
-// picture and the words.
-const Mark = ({ src, href, children }) => {
-    const picture = src && <img src={src} width="18" height="18" alt="" loading="lazy" decoding="async" />;
+// picture and the words. A round picture, such as a round logo, is drawn
+// round.
+const Mark = ({ src, href, round, children }) => {
+    const picture = src && <img className={round ? 'is-round' : undefined} src={src} width="18" height="18" alt="" loading="lazy" decoding="async" />;
     return href ? (
         <a className="tally-line" href={href}>
             {picture}
@@ -108,6 +115,25 @@ const Tally = () => (
                     </span>
                 </a>
             </li>
+            {arc && (
+                <li>
+                    <a href={`/competitions/#${arc.id}`}>
+                        <strong>{arc.role}</strong>
+                    </a>
+                    <span className="tally-proof">
+                        <Mark src={arc.mark.src} round={arc.mark.round}>
+                            {arc.name} {arc.when}
+                        </Mark>
+                    </span>
+                    {arc.links.length > 0 && (
+                        <span className="tally-note">
+                            <a className="tally-line" href={arc.links[0].href} target="_blank" rel="noreferrer" aria-label={arc.links[0].name}>
+                                {arc.links[0].label}
+                            </a>
+                        </span>
+                    )}
+                </li>
+            )}
         </ul>
     </section>
 );
