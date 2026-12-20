@@ -20,20 +20,22 @@ const NASA = 848102;
 // The contest's own logo, which stands beside its tag.
 const SPACE_APPS = { src: '/imgs/space-apps-logo.png', width: 84, height: 32 };
 
-// Eight projects are named, in star order, except that luigi comes right
+// Five projects are named, in star order, except that luigi comes right
 // after zed under Spotify's name, since people know Spotify and not luigi,
 // and the row shows no star counts. The rest are one gray line that opens
 // Contributions, where every project has a row in star order.
 const SPOTIFY = 'spotify/luigi';
 const LABELS = { [SPOTIFY]: 'Spotify luigi' };
 const ordered = [projects[0], ...projects.filter((p) => p.repo === SPOTIFY), ...projects.slice(1).filter((p) => p.repo !== SPOTIFY)];
-const named = ordered.slice(0, 8);
+const named = ordered.slice(0, 5);
 const rest = projects.length - named.length;
 
-// The American Rocketry Challenge's block on Competitions: my role there is
-// the heading, its name and season stand beside its logo, and its first
-// link, the practice launches, is the gray line.
+// The American Rocketry Challenge: its name and season are the heading,
+// which opens the challenge's own website, my place on the team stands
+// beside its logo and opens its block on Competitions, and its first link,
+// the practice launches, is the gray line.
 const arc = competitions.find((c) => c.id === 'american-rocketry-challenge');
+const ARC_ROLE = 'Team lead';
 
 // The years the team won a district event, oldest first: 2025 and 2026.
 const wins = seasons
@@ -117,12 +119,14 @@ const Tally = () => (
             </li>
             {arc && (
                 <li>
-                    <a href={`/competitions/#${arc.id}`}>
-                        <strong>{arc.role}</strong>
+                    <a href={arc.site} target="_blank" rel="noreferrer" aria-label={`${arc.name} ${arc.when}, the challenge's website`}>
+                        <strong>
+                            {arc.name} {arc.when}
+                        </strong>
                     </a>
                     <span className="tally-proof">
-                        <Mark src={arc.mark.src} round={arc.mark.round}>
-                            {arc.name} {arc.when}
+                        <Mark src={arc.mark.src} href={`/competitions/#${arc.id}`} round={arc.mark.round}>
+                            {ARC_ROLE}
                         </Mark>
                     </span>
                     {arc.links.length > 0 && (

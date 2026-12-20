@@ -15,6 +15,8 @@ import media from './media.json';
 //   for one picture, `tile: true` to sit a white square logo on a white
 //   tile with a thin edge, `round: true` for a round logo, or `pictures`
 //   for two pictures that lean apart.
+// - `site` is the competition's own website, where the home page's
+//   highlights link its name. Optional.
 // - `role` is my role, or '' where the site has no words for it yet.
 // - `result` is what came of it. `tag: 'nominee'` shows NASA's Global
 //   Nominee tag, `strong` and `text` are a line with its first words bold,
@@ -110,6 +112,7 @@ const competitions = [
         id: 'american-rocketry-challenge',
         name: 'American Rocketry Challenge',
         when: '2026-27',
+        site: 'https://www.rocketrychallenge.org/',
         mark: {
             src: '/imgs/arc-logo.png',
             width: 192,
