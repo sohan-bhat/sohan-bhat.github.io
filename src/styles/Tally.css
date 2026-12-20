@@ -22,21 +22,20 @@
     padding-left: 0;
 }
 
-/* The slash between two of them: a plain black bar that leans to the
-   right, 1.5px wide, as tall as what stands beside it. The
-   top of the bar stands midway between the two headings and the bar leans
-   from there, so the lean takes no room from the heading on its right. */
+/* The slash between two of them: a plain black line 1px wide that runs
+   the whole height of the row and leans a little to the right about its
+   middle, which stands midway between the two, so the lean stays clear of
+   the words on both sides. */
 .tally-list li + li::before {
     content: '';
     position: absolute;
     top: 0.25rem;
     bottom: 0.35rem;
-    left: calc(1.65rem - 0.75px);
-    width: 1.5px;
-    border-radius: 1px;
+    left: calc(1.65rem - 0.5px);
+    width: 1px;
     background-color: var(--ink);
-    transform: skewX(-14deg);
-    transform-origin: top;
+    transform: skewX(-5deg);
+    transform-origin: center;
 }
 
 .tally-list a {
@@ -217,18 +216,14 @@
 /* On a laptop the four are as wide as each other, closer together, and a
    heading too long for its column breaks onto a second line at its full
    size. Every heading is as tall as the tallest, the contest's tag with
-   its logo under it, so the four rows of names start level, and each
-   slash is as tall as the headings, so its lean stays clear of the names
-   in the column before it. */
+   its logo under it, so the four rows of names start level. */
 @media (min-width: 1000px) {
     .tally-list li {
         padding-left: 1.75rem;
     }
 
     .tally-list li + li::before {
-        left: calc(0.875rem - 0.75px);
-        bottom: auto;
-        height: 72px;
+        left: calc(0.875rem - 0.5px);
     }
 
     .tally-list strong {
