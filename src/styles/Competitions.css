@@ -1,0 +1,409 @@
+/* Competitions, on the home page and the Competitions page. A competition
+   is two columns: its mark, 128px wide, and the rest. The rest is the name
+   with my role after a thin slash, what came of it, and the links to check
+   it, one under the next, so every competition reads the same way. The
+   name is a size under the section's heading, and a competition stands
+   well apart from the next, further than its parts stand from each other,
+   so each reads as one group. The blocks are src/data/competitions.js and
+   src/components/CompetitionBlock.js. */
+.competition {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    column-gap: 2rem;
+    align-items: start;
+}
+
+/* On the Competitions page a competition and the certificates are
+   sections, without the padding every section of the site gets, since
+   the space between them is set here. */
+section.competition,
+section.competition-certificates {
+    padding: 0;
+}
+
+.competition + .competition {
+    margin-top: 3.25rem;
+}
+
+.competition-name {
+    font-family: var(--font-display);
+    font-size: var(--size-title);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin: 0;
+}
+
+/* A name on the home page is a link to its place on the Competitions
+   page, with the underline of a title that opens a page (App.css). */
+/* The name's row: the name, a few gray words beside it, and my role after
+   a drawn slash, the same as a heading's role (.section-role in
+   Cards.css). */
+.competition-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.7rem;
+}
+
+.competition-when {
+    font-size: var(--size-body);
+    color: var(--ink-soft);
+}
+
+@media (min-width: 601px) {
+    .competition-head {
+        align-items: center;
+    }
+}
+
+/* What came of it: the contest's own tag, the banners, a line with its
+   first words bold, or rows in the form of an award's, in one row where
+   they fit. */
+.competition-result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1rem;
+}
+
+.competition-result .nominee-tag svg {
+    display: block;
+    width: auto;
+    height: 34px;
+}
+
+.competition-reach {
+    font-size: var(--size-body);
+    line-height: 1.4;
+    color: var(--ink-soft);
+}
+
+.competition-reach strong {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.competition-rows {
+    flex: 1 1 100%;
+    max-width: 36rem;
+}
+
+/* The team's blue banners, side by side like the banners hung in a gym,
+   each 84px tall. */
+.competition-banners {
+    list-style: none;
+    display: flex;
+    gap: 0.6rem;
+}
+
+.competition-banners img {
+    display: block;
+    width: auto;
+    height: 84px;
+}
+
+/* The links, in a row a little under the rest. */
+.competition-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.5rem;
+    margin-top: 0.9rem;
+    font-size: var(--size-body);
+}
+
+/* The marks. Each is as wide as it needs and starts at the top left of its
+   column, level with the name. The contest's logo is drawn on nothing, the
+   team's logo is a white square 72px across, so it sits on a white tile
+   64px across with a thin edge, and the two medals stand side by side,
+   leaning apart, 56px tall so the pair fits the column. */
+.competition-mark {
+    display: flex;
+    padding-top: 0.15rem;
+}
+
+.competition-logo {
+    display: block;
+    width: 120px;
+    height: auto;
+}
+
+.competition-tile {
+    display: block;
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.competition-pair {
+    display: flex;
+    gap: 4px;
+}
+
+.competition-pair img {
+    display: block;
+    width: auto;
+    height: 56px;
+    transform: rotate(-8deg);
+}
+
+.competition-pair img + img {
+    transform: rotate(8deg);
+}
+
+/* What runs under a competition: the tiles on the home page, across both
+   columns, and the longer parts on the Competitions page, under the name
+   in the second column, so the mark stands alone at the left of all of
+   it. */
+.competition-more {
+    grid-column: 1 / -1;
+    margin-top: 2rem;
+}
+
+.competition:not(.compact) .competition-more {
+    grid-column: 2 / -1;
+    margin-top: 3rem;
+}
+
+/* Rows under the result on the Competitions page, such as the challenge
+   entered at NASA Space Apps. */
+.competition-body > .competition-rows {
+    max-width: 36rem;
+    margin-top: 1.25rem;
+}
+
+/* A picture beside a competition on the Competitions page, such as my
+   certificate, in a third column at the right, its top level with the
+   name's capital letters. */
+.page .competition.has-aside {
+    grid-template-columns: 128px minmax(0, 1fr) var(--side);
+}
+
+.competition-aside {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin-left: 1rem;
+    padding-top: calc(var(--size-heading) * (1.25 - var(--cap-display)) / 2);
+}
+
+/* The Competitions page: the name at a heading's size, and each
+   competition after the first under a hairline, since a competition there
+   is long. */
+.page .competition-name {
+    font-size: var(--size-heading);
+}
+
+.page .competition + .competition,
+.page .competition + .competition-certificates {
+    margin-top: 4rem;
+    padding-top: 4rem;
+    border-top: 1px solid var(--line);
+}
+
+/* A part of a competition: the builds of one team, the team's awards, or
+   the challenge and the certificate. Each part has a title at a tile's
+   title's size, and the things in it are a size smaller. */
+.competition-part + .competition-part {
+    margin-top: 3.5rem;
+}
+
+.competition-part-title {
+    margin-bottom: 1.5rem;
+    font-family: var(--font-display);
+    font-size: var(--size-title);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.competition-part .shows {
+    row-gap: 2.75rem;
+}
+
+.competition-part .show-title,
+.competition-part .award-year {
+    font-size: var(--size-body);
+}
+
+.competition-part .awards-head {
+    margin-bottom: 1.5rem;
+}
+
+.competition-part .awards-head .competition-part-title {
+    margin-bottom: 0;
+}
+
+/* The builds of one team, two across, each its picture over its words. */
+.builds {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.75rem 2rem;
+}
+
+.build-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--sand);
+}
+
+.build .show-head {
+    margin-top: 0.9rem;
+}
+
+/* The row of links at the top of the Competitions page, one to each
+   competition with a small copy of its mark, and one to the
+   certificates. */
+.competition-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: -0.75rem 0 3.5rem;
+    font-size: var(--size-body);
+}
+
+.competition-jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+
+.competition-jump img {
+    display: block;
+    width: auto;
+    height: 22px;
+}
+
+.competition-jump .jump-tile {
+    border: 1px solid var(--edge);
+    border-radius: 2px;
+    background: #fff;
+}
+
+/* The certificates at the foot of the Competitions page. */
+.competition-certificates .competition-name {
+    margin-bottom: 2.25rem;
+}
+
+/* A competition linked to by its address, such as #frisco-cup, stops
+   under the toolbar with room above its name. */
+.competition,
+.competition-certificates {
+    scroll-margin-top: 5.5rem;
+}
+
+/* Phones: one column. The mark goes over the name, a little smaller, and
+   the parts run the screen's width. */
+@media (max-width: 860px) {
+    .page .competition.has-aside {
+        grid-template-columns: 128px minmax(0, 1fr);
+    }
+
+    .competition-aside {
+        grid-column: 2;
+        grid-row: auto;
+        width: min(100%, 22rem);
+        margin: 2rem 0 0;
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .competition {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1rem;
+    }
+
+    .competition + .competition {
+        margin-top: 3rem;
+    }
+
+    .competition-more,
+    .competition:not(.compact) .competition-more,
+    .page .competition.has-aside,
+    .competition-aside {
+        grid-column: 1;
+    }
+
+    .page .competition.has-aside {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .competition-more,
+    .competition:not(.compact) .competition-more {
+        margin-top: 1.75rem;
+    }
+
+    .competition-aside {
+        margin-top: 0.75rem;
+    }
+
+    .builds {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page .competition + .competition,
+    .page .competition + .competition-certificates {
+        margin-top: 3rem;
+        padding-top: 3rem;
+    }
+
+    .page .competition-name {
+        font-size: 1.5rem;
+    }
+
+    .competition-logo {
+        width: 104px;
+    }
+
+    .competition-tile {
+        width: 56px;
+        height: 56px;
+    }
+
+    .competition-pair img {
+        height: 52px;
+    }
+
+    .competition-banners img {
+        height: 72px;
+    }
+
+    .competition-jump {
+        gap: 0.6rem 1.5rem;
+        margin-bottom: 2.75rem;
+    }
+}
+
+/* The robotics builds under FRC Team 2714 on the home page: four tiles in
+   a row. */
+.robotics-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.25rem 1.75rem;
+}
+
+/* Tablets: two across. */
+@media (max-width: 960px) {
+    .robotics-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem 1.1rem;
+    }
+}
+
+/* Phones: one tile under the next, like the projects. Ten portfolios whose
+   code I read all show one column on a phone. */
+@media (max-width: 600px) {
+    .robotics-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

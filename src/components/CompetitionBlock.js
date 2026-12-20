@@ -1,0 +1,132 @@
+import React from 'react';
+import NomineeTag from './NomineeTag';
+import seasons from '../data/awards';
+import '../styles/Competitions.css';
+
+// One competition, the same on the home page and the Competitions page, so
+// every competition reads the same way: its mark on the left, then its
+// name with my role in gray after a thin slash, what came of it, and the
+// links to check it. A slot with nothing in it shows nothing. On the home
+// page (`compact`) the name links to the competition's place on the
+// Competitions page. On the Competitions page `extra` is more rows under
+// the result and `aside` is a picture in a third column, at the right.
+// Whatever is passed inside the block, tiles or the longer parts, runs
+// under it. The blocks are
+// src/data/competitions.js.
+
+// The seasons with a blue banner, oldest first.
+const banners = seasons.filter((season) => season.banner).sort((a, b) => a.year - b.year);
+
+const isOutside = (href) => /^https?:/.test(href) || href.startsWith('/imgs/');
+
+const Mark = ({ mark }) => {
+    if (mark.pictures) {
+        return (
+            <span className="competition-pair">
+                {mark.pictures.map((picture) => (
+                    <img key={picture.src} {...picture} alt={mark.alt} loading="lazy" decoding="async" />
+                ))}
+            </span>
+        );
+    }
+    return (
+        <img
+            className={mark.tile ? 'competition-tile' : 'competition-logo'}
+            src={mark.src}
+            width={mark.width}
+            height={mark.height}
+            alt={mark.alt}
+            loading="lazy"
+            decoding="async"
+        />
+    );
+};
+
+const Result = ({ result, compact }) => (
+    <div className="competition-result">
+        {result.tag === 'nominee' && <NomineeTag />}
+        {compact && result.banners && (
+            <ul className="competition-banners">
+                {banners.map((season) => (
+                    <li key={season.year}>
+                        <img
+                            src={`/imgs/banner-${season.banner}-560.webp`}
+                            width="560"
+                            height="780"
+                            alt={`The blue banner for winning the ${season.year} ${season.awards[0].event}`}
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    </li>
+                ))}
+            </ul>
+        )}
+        {(result.strong || result.text) && (
+            <p className="competition-reach">
+                {result.strong && <strong>{result.strong}</strong>} {result.text}
+            </p>
+        )}
+        {result.rows && <Rows rows={result.rows} />}
+    </div>
+);
+
+// Rows in the form of an award's: the win in bold, then a gray note at the
+// row's end, under a hairline.
+export const Rows = ({ rows }) => (
+    <ul className="award-list competition-rows">
+        {rows.map((row) => (
+            <li key={row.name}>
+                <span className="award-name">{row.name}</span>
+                {row.note && <span className="award-event">{row.note}</span>}
+            </li>
+        ))}
+    </ul>
+);
+
+const hasResult = (result) => result && (result.tag || result.text || result.strong || (result.rows && result.rows.length));
+
+const CompetitionBlock = ({ competition: c, compact = false, Heading = 'h2', extra, aside, children }) => {
+    const Block = compact ? 'div' : 'section';
+    return (
+        <Block
+            className={`competition${compact ? ' compact' : ''}${aside ? ' has-aside' : ''}`}
+            id={compact ? undefined : c.id}
+            aria-labelledby={compact ? undefined : `${c.id}-name`}
+        >
+            <div className="competition-mark">
+                <Mark mark={c.mark} />
+            </div>
+            <div className="competition-body">
+                <div className="competition-head">
+                    <Heading className="competition-name" id={compact ? undefined : `${c.id}-name`}>
+                        {compact ? <a href={`/competitions/#${c.id}`}>{c.name}</a> : c.name}
+                    </Heading>
+                    {c.when && <span className="competition-when">{c.when}</span>}
+                    {c.role && <p className="section-role">{c.role}</p>}
+                </div>
+                {hasResult(c.result) && <Result result={c.result} compact={compact} />}
+                {extra}
+                {c.links.length > 0 && (
+                    <p className="competition-links">
+                        {c.links.map((link) => (
+                            <a
+                                key={link.href}
+                                className="text-link"
+                                href={link.href}
+                                target={isOutside(link.href) ? '_blank' : undefined}
+                                rel={isOutside(link.href) ? 'noreferrer' : undefined}
+                                aria-label={link.name}
+                            >
+                                {link.label}
+                            </a>
+                        ))}
+                    </p>
+                )}
+            </div>
+            {aside && <div className="competition-aside">{aside}</div>}
+            {children && <div className="competition-more">{children}</div>}
+        </Block>
+    );
+};
+
+export default CompetitionBlock;
