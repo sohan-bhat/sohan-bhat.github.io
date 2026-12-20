@@ -89,8 +89,15 @@
     --settle: 200ms;
     /* The width of the home page's right column, which holds the photo and
        the certificates, so the two share both their edges. The toolbar's
-       links end at the same right edge. */
-    --side: clamp(240px, 26vw, 270px);
+       links end at the same right edge. 260px on a 1000px window, as
+       before, and up to 330px on a wide one. */
+    --side: clamp(240px, 24vw + 20px, 330px);
+    /* The page's width and the room at its sides: 1440px at most, with 24px
+       sides up to a 1040px window, growing to 48px, so a laptop shows the
+       page nearly from edge to edge and no window shows it narrower than
+       the 1000px page before. */
+    --page: 1440px;
+    --gutter: clamp(1.5rem, 6vw - 2.4rem, 3rem);
     /* The four text styles' sizes: section headings 28px, item titles
        22px, body text 18px, and dates, issuers and labels 15px. */
     --size-heading: 1.75rem;
@@ -228,11 +235,11 @@ body {
     white-space: nowrap;
 }
 
-/* The page is 1000px wide at most. */
+/* The page is 1440px wide at most (--page and --gutter above). */
 .container {
-    max-width: 1000px;
+    max-width: var(--page);
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 var(--gutter);
 }
 
 section {

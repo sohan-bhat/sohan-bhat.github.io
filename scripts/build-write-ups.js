@@ -237,9 +237,9 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
-        max-width: 1000px;
+        max-width: 1440px;
         margin: 0 auto;
-        padding: 1.1rem 1.5rem;
+        padding: 1.1rem clamp(1.5rem, 6vw - 2.4rem, 3rem);
       }
       .toolbar-home {
         display: flex;
