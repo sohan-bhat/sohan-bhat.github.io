@@ -56,7 +56,7 @@ const Awards = () => (
                 className="awards-photo"
                 src="/imgs/robot-rebuilt-540.webp"
                 srcSet="/imgs/robot-rebuilt-540.webp 540w, /imgs/robot-rebuilt-1080.webp 1080w"
-                sizes="(max-width: 700px) calc(100vw - 3rem), 330px"
+                sizes="(max-width: 700px) calc(100vw - 3rem), 270px"
                 width="1080"
                 height="1020"
                 alt="Team 2714’s 2026 robot on the REBUILT field"

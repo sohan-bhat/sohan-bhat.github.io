@@ -103,7 +103,7 @@ const Header = () => {
                     className="hero-photo"
                     src="/imgs/sohan-bhat-320.webp"
                     srcSet="/imgs/sohan-bhat-320.webp 320w, /imgs/sohan-bhat-600.webp 600w, /imgs/sohan-bhat-960.webp 960w"
-                    sizes="(max-width: 600px) 76px, 330px"
+                    sizes="(max-width: 600px) 76px, 270px"
                     width="230"
                     height="230"
                     fetchPriority="high"

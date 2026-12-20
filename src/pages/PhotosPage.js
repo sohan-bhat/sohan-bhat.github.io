@@ -24,7 +24,7 @@ const PhotosPage = () => (
                             <img
                                 src={`/imgs/${photo.name}-600.webp`}
                                 srcSet={photo.widths.map((w) => `/imgs/${photo.name}-${w}.webp ${w}w`).join(', ')}
-                                sizes="(max-width: 600px) 92vw, (max-width: 1440px) 46vw, 660px"
+                                sizes="(max-width: 600px) 92vw, 480px"
                                 width="480"
                                 height="480"
                                 alt={photo.alt}
