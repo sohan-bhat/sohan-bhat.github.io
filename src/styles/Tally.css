@@ -1,6 +1,6 @@
-/* What I have done, under the intro: four side by side, each set off from
-   the one before by a thin slanted slash, two by two on a tablet, and one
-   under the other on a phone. Each is a heading in the headings' face at 24px, and under it who
+/* What I have done, under the intro: three side by side, each set off
+   from the one before by a thin upright line, and one under the other on
+   a phone. Each is a heading in the headings' face at 24px, and under it who
    it was with, a small picture and a name in the ink, then a few gray
    words. */
 .tally {
@@ -10,7 +10,8 @@
 .tally-list {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
 }
 
 .tally-list li {
@@ -22,10 +23,9 @@
     padding-left: 0;
 }
 
-/* The slash between two of them: a plain black line 1px wide that runs
-   the whole height of the row and leans a little to the right about its
-   middle, which stands midway between the two, so the lean stays clear of
-   the words on both sides. */
+/* The line between two of them: a plain black line 1px wide, straight
+   up and down, that runs the whole height of the row midway between the
+   two. */
 .tally-list li + li::before {
     content: '';
     position: absolute;
@@ -34,8 +34,6 @@
     left: calc(1.65rem - 0.5px);
     width: 1px;
     background-color: var(--ink);
-    transform: skewX(-5deg);
-    transform-origin: center;
 }
 
 .tally-list a {
@@ -44,7 +42,7 @@
     text-decoration: none;
 }
 
-/* The heading is as tall as the contest's tag, so the rows of names
+/* The heading is as tall as the contest's tag, so the three rows of names
    start level. */
 .tally-list strong {
     display: flex;
@@ -108,10 +106,6 @@
     border-radius: 3px;
     background-color: #ffffff;
     object-fit: contain;
-}
-
-.tally-proof img.is-round {
-    border-radius: 50%;
 }
 
 .tally-note {
@@ -213,50 +207,23 @@
     opacity: 0.6;
 }
 
-/* On a laptop the four are as wide as each other, closer together, and a
-   heading too long for its column breaks onto a second line at its full
-   size. Every heading is as tall as the tallest, the contest's tag with
-   its logo under it, so the four rows of names start level. */
+/* On a laptop the first takes the room that is left and the other two are
+   as wide as their words, so no heading breaks onto a second line. */
 @media (min-width: 1000px) {
-    .tally-list li {
-        padding-left: 1.75rem;
-    }
-
-    .tally-list li + li::before {
-        left: calc(0.875rem - 0.5px);
-    }
-
-    .tally-list strong {
-        min-height: 72px;
-        align-items: flex-start;
+    .tally-list {
+        grid-auto-flow: row;
+        grid-template-columns: minmax(0, 1fr) max-content max-content;
     }
 }
 
-/* A tablet or a narrow window shows them two by two, with a slash between
-   the two in a row. */
+/* A phone or a narrow window shows one under the other, with no line. */
 @media (max-width: 999px) {
     .tally {
         padding-top: 2rem;
     }
 
     .tally-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        row-gap: 2rem;
-    }
-
-    .tally-list li:nth-child(odd) {
-        padding-left: 0;
-    }
-
-    .tally-list li:nth-child(odd)::before {
-        content: none;
-    }
-}
-
-/* A phone shows one under the other, with no slash. */
-@media (max-width: 600px) {
-    .tally-list {
-        grid-template-columns: minmax(0, 1fr);
+        grid-auto-flow: row;
         row-gap: 1.75rem;
     }
 
