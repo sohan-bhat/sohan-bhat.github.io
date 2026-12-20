@@ -1,8 +1,7 @@
 import Home from './Home';
 import ProjectsPage from './ProjectsPage';
 import WriteUpsPage from './WriteUpsPage';
-import RoboticsPage from './RoboticsPage';
-import HonorsPage from './HonorsPage';
+import CompetitionsPage from './CompetitionsPage';
 import ContributionsPage from './ContributionsPage';
 import PhotosPage from './PhotosPage';
 
@@ -13,8 +12,9 @@ import PhotosPage from './PhotosPage';
 //
 // The project sites share this domain, each at /<its repo's name>/, and a
 // repo's site wins over a page here with the same address. So no repo with a
-// site may be named projects, write-ups, robotics, honors, contributions, photos or open-source,
-// which sends visitors on to contributions.
+// site may be named projects, write-ups, competitions, contributions, photos,
+// open-source, robotics, honors or certificates, the last four of which send
+// visitors on to the page that holds them now.
 export const pages = [
     { path: '/', Page: Home },
     {
@@ -30,16 +30,10 @@ export const pages = [
         description: 'Write-ups by Sohan Bhat on machine learning research and the tools I build.',
     },
     {
-        path: '/robotics/',
-        Page: RoboticsPage,
-        title: 'Robotics by Sohan Bhat',
-        description: 'What Sohan Bhat builds for FRC Team 2714 and Team 2728, with the robots and links to the code.',
-    },
-    {
-        path: '/honors/',
-        Page: HonorsPage,
-        title: 'Honors of Sohan Bhat',
-        description: 'Awards won by FRC Team 2714 in the 2025 and 2026 seasons, and every certificate Sohan Bhat has earned, each with a link for verification.',
+        path: '/competitions/',
+        Page: CompetitionsPage,
+        title: 'Competitions by Sohan Bhat',
+        description: 'FRC Team 2714 with its robots and awards, NASA Space Apps 2026 and the Frisco Cup, then every certificate Sohan Bhat has earned.',
     },
     {
         path: '/contributions/',
