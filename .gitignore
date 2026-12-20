@@ -32,3 +32,7 @@ yarn-error.log*
 # scripts/build-write-ups.js before each build and start
 /public/write-ups
 /src/data/write-ups.json
+
+# the videos in public/arc, listed by scripts/list-media.js before each
+# build and start
+/src/data/media.json
