@@ -117,8 +117,9 @@ section.competition-certificates {
 /* The marks. Each is as wide as it needs and starts at the top left of its
    column, level with the name. The contest's logo is drawn on nothing, the
    team's logo is a white square 72px across, so it sits on a white tile
-   64px across with a thin edge, and the two medals stand side by side,
-   leaning apart, 56px tall so the pair fits the column. */
+   64px across with a thin edge, a round logo is 72px across, and the two
+   medals stand side by side, leaning apart, 56px tall so the pair fits
+   the column. */
 .competition-mark {
     display: flex;
     padding-top: 0.15rem;
@@ -139,6 +140,12 @@ section.competition-certificates {
     background: #fff;
 }
 
+.competition-round {
+    display: block;
+    width: 72px;
+    height: 72px;
+}
+
 .competition-pair {
     display: flex;
     gap: 4px;
@@ -153,6 +160,23 @@ section.competition-certificates {
 
 .competition-pair img + img {
     transform: rotate(8deg);
+}
+
+/* Short videos under a competition's links on the Competitions page, two
+   side by side, each at its own shape, in the frame of a Projects page
+   tile (Video.css). */
+.media-row {
+    display: grid;
+    grid-template-columns: repeat(2, 200px);
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.media-row .tile-frame img {
+    aspect-ratio: var(--shape);
+    opacity: 1;
 }
 
 /* What runs under a competition: the tiles on the home page, across both
@@ -369,6 +393,17 @@ section.competition-certificates {
     .competition-tile {
         width: 56px;
         height: 56px;
+    }
+
+    .competition-round {
+        width: 64px;
+        height: 64px;
+    }
+
+    .media-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        max-width: 24rem;
     }
 
     .competition-pair img {

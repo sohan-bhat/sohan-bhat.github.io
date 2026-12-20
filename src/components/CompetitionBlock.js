@@ -9,7 +9,8 @@ import '../styles/Competitions.css';
 // links to check it. A slot with nothing in it shows nothing. On the home
 // page (`compact`) the name links to the competition's place on the
 // Competitions page. On the Competitions page `extra` is more rows under
-// the result and `aside` is a picture in a third column, at the right.
+// the result, `media` is a row of videos under the links, and `aside` is
+// a picture in a third column, at the right.
 // Whatever is passed inside the block, tiles or the longer parts, runs
 // under it. The blocks are
 // src/data/competitions.js.
@@ -31,7 +32,7 @@ const Mark = ({ mark }) => {
     }
     return (
         <img
-            className={mark.tile ? 'competition-tile' : 'competition-logo'}
+            className={mark.tile ? 'competition-tile' : mark.round ? 'competition-round' : 'competition-logo'}
             src={mark.src}
             width={mark.width}
             height={mark.height}
@@ -85,7 +86,7 @@ export const Rows = ({ rows }) => (
 
 const hasResult = (result) => result && (result.tag || result.text || result.strong || (result.rows && result.rows.length));
 
-const CompetitionBlock = ({ competition: c, compact = false, Heading = 'h2', extra, aside, children }) => {
+const CompetitionBlock = ({ competition: c, compact = false, Heading = 'h2', extra, media, aside, children }) => {
     const Block = compact ? 'div' : 'section';
     return (
         <Block
@@ -122,6 +123,7 @@ const CompetitionBlock = ({ competition: c, compact = false, Heading = 'h2', ext
                         ))}
                     </p>
                 )}
+                {media}
             </div>
             {aside && <div className="competition-aside">{aside}</div>}
             {children && <div className="competition-more">{children}</div>}

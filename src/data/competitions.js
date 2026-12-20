@@ -1,5 +1,6 @@
 import { contests, placements } from './awards';
 import data from './open-source.json';
+import media from './media.json';
 
 // Every competition, in the order the home page and the Competitions page
 // show them. Each one is a block with the same four slots, then its own
@@ -12,21 +13,31 @@ import data from './open-source.json';
 //   or ''.
 // - `mark` is the picture on the left. `src`, `width`, `height` and `alt`
 //   for one picture, `tile: true` to sit a white square logo on a white
-//   tile with a thin edge, or `pictures` for two pictures that lean apart.
+//   tile with a thin edge, `round: true` for a round logo, or `pictures`
+//   for two pictures that lean apart.
 // - `role` is my role, or '' where the site has no words for it yet.
 // - `result` is what came of it. `tag: 'nominee'` shows NASA's Global
 //   Nominee tag, `strong` and `text` are a line with its first words bold,
 //   `banners: true` shows the team's blue winner banners on the home page,
-//   and `rows` are wins, each with a gray note at the row's end.
+//   and `rows` are wins, each with a gray note at the row's end. `{}`
+//   where there is no result yet.
 // - `links` are where to check it or see more, each a `label` and an
 //   `href`, with `name` read out in place of the label where the label
 //   alone is unclear. [] where there are none.
 // - `details` are extra parts on the Competitions page only. `builds` and
 //   `awards` are the robotics parts under the block, `rows` are more rows
 //   like a result's under the result, and `certificate` is a picture at
-//   the right that opens at full size.
+//   the right that opens at full size. `media` is a row of up to two
+//   short videos under the links, from a folder of public such as
+//   public/arc, which scripts/list-media.js lists before each build, and
+//   an empty folder shows no row.
 // - `tiles: true` shows the four robotics builds marked `top` under the
 //   block on the home page.
+
+// The album of the team's practice launches for the American Rocketry
+// Challenge, which the block and the highlights under the intro link to.
+export const ARC_MEDIA_URL =
+    'https://photos.google.com/share/AF1QipPQz9nqeITh7DOf3xlEpMiJKLHjSftQJDNTMsxL1zK6sulxA3iXEM7R5Rq2FzlYCA?key=LWNPTmg1b3dRaXRGSHdWaHBaWFV2OXlsb0hiamp3';
 
 const nasa = contests[0];
 const frisco = placements[0];
@@ -94,6 +105,28 @@ const competitions = [
             rows: frisco.won.map((won) => ({ name: won, note: frisco.division })),
         },
         links: [],
+    },
+    {
+        id: 'american-rocketry-challenge',
+        name: 'American Rocketry Challenge',
+        when: '2026-27',
+        mark: {
+            src: '/imgs/arc-logo.png',
+            width: 192,
+            height: 192,
+            round: true,
+            alt: 'The American Rocketry Challenge logo, three rockets climbing into a blue sky',
+        },
+        role: 'Lead technical designer',
+        result: {},
+        links: [
+            {
+                label: 'Practice launches',
+                href: ARC_MEDIA_URL,
+                name: 'Practice launches for the American Rocketry Challenge, an album on Google Photos',
+            },
+        ],
+        details: { media: media.arc },
     },
 ];
 
