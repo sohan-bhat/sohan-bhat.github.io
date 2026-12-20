@@ -17,7 +17,7 @@ const Build = ({ build }) => (
             className="build-shot"
             src={build.src}
             srcSet={build.srcSet}
-            sizes={build.srcSet ? '(max-width: 600px) calc(100vw - 3rem), (max-width: 1000px) 40vw, 404px' : undefined}
+            sizes={build.srcSet ? '(max-width: 600px) calc(100vw - 3rem), (max-width: 1440px) 40vw, 580px' : undefined}
             width={build.photo ? build.size[0] : 560}
             height={build.photo ? build.size[1] : 350}
             style={build.focus ? { objectPosition: build.focus } : undefined}

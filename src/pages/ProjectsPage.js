@@ -49,7 +49,7 @@ const ProjectsPage = () => {
                                         .filter((p) => p.date.startsWith(year))
                                         .map((p) => {
                                             const first = p === listed[0];
-                                            const image = picture(p, '(max-width: 600px) calc(100vw - 4.4rem), (max-width: 960px) 40vw, 268px');
+                                            const image = picture(p, '(max-width: 600px) calc(100vw - 4.4rem), (max-width: 960px) 40vw, (max-width: 1440px) 28vw, 404px');
                                             return (
                                                 <li className="tile" key={p.id}>
                                                     {p.video ? (

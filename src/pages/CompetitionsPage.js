@@ -30,7 +30,7 @@ const Certificate = ({ certificate }) => (
         <img
             src={`/imgs/${certificate.image}-540.webp`}
             srcSet={`/imgs/${certificate.image}-540.webp 540w, /imgs/${certificate.image}-1056.webp 1056w`}
-            sizes="(max-width: 700px) calc(100vw - 3rem), 270px"
+            sizes="(max-width: 700px) calc(100vw - 3rem), 330px"
             width={certificate.width}
             height={certificate.height}
             alt={certificate.alt}

@@ -30,7 +30,7 @@ const Projects = () => {
                         <Card
                             key={p.id}
                             id={p.id}
-                            image={picture(p, '(max-width: 600px) calc(100vw - 3rem), (max-width: 1000px) 48vw, 462px')}
+                            image={picture(p, '(max-width: 600px) calc(100vw - 3rem), (max-width: 1440px) 46vw, 660px')}
                             title={p.title}
                             video={clip(p)}
                             note={

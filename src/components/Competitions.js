@@ -27,7 +27,7 @@ const Competitions = () => {
                     image={{
                         src: build.src,
                         srcSet: build.srcSet,
-                        sizes: '(max-width: 600px) calc(100vw - 3rem), (max-width: 960px) 46vw, 217px',
+                        sizes: '(max-width: 600px) calc(100vw - 3rem), (max-width: 960px) 46vw, (max-width: 1440px) 22vw, 320px',
                         focus: build.focus,
                         alt: build.alt,
                     }}
