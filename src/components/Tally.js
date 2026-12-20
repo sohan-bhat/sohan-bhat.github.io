@@ -82,7 +82,7 @@ const Tally = () => (
                 </li>
             )}
             <li>
-                <a href="/robotics/">
+                <a href="/competitions/#frc-team-2714">
                     <strong>
                         Lead robotics programmer
                     </strong>
@@ -93,7 +93,7 @@ const Tally = () => (
                 </a>
             </li>
             <li>
-                <a href="/honors/">
+                <a href="/competitions/#nasa-space-apps">
                     <strong>
                         <NomineeTag />
                         <img className="tally-logo" {...SPACE_APPS} alt="NASA International Space Apps Challenge" decoding="async" />

@@ -14,7 +14,7 @@ const PdfIcon = () => (
 );
 
 // The home page's certificates: the newest five of those not kept to the
-// Honors page.
+// Competitions page.
 const onHome = certificates.filter((c) => c.home !== false).slice(0, 5);
 
 // A certificate's words: its title, then one line with who gave it and the
@@ -63,7 +63,7 @@ export const Certificate = ({ certificate, short, Title = 'h3' }) => (
     </li>
 );
 
-// One certificate in the Honors page's gallery: a picture of it in a frame,
+// One certificate in the Competitions page's gallery: a picture of it in a frame,
 // every frame the same shape, and its words underneath, or beside it on a
 // phone. `eager` is for the pictures a visitor sees first; the rest load
 // when scrolled to.
@@ -89,13 +89,13 @@ export const CertificateShot = ({ certificate: c, eager }) => (
 );
 
 // Certificates on the home page, under my photo. The View all
-// link at the end of the heading's row opens the Honors page at its
+// link at the end of the heading's row opens the Competitions page at its
 // certificates, where every one has its picture. The list is src/data/certificates.js.
 const Certificates = () => (
     <div className="hero-certs" id="certificates">
         <div className="section-head">
             <h2 className="section-title">Certificates</h2>
-            <More href="/honors/#certificates" place="head" rest="certificates">
+            <More href="/competitions/#certificates" place="head" rest="certificates">
                 View all
             </More>
         </div>
@@ -104,7 +104,7 @@ const Certificates = () => (
                 <Certificate key={c.id} certificate={c} short />
             ))}
         </ul>
-        <More href="/honors/#certificates" place="foot" rest="certificates">
+        <More href="/competitions/#certificates" place="foot" rest="certificates">
             View all
         </More>
     </div>

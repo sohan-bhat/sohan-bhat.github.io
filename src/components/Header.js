@@ -7,7 +7,7 @@ import '../styles/Header.css';
 // fix in another project, and the links, beside my
 // photo, which has my town and my school year in one small row above it and one sentence about
 // what I build under it. The honor
-// is one link to the Honors page: NASA Space Apps' own Global Nominee tag
+// is one link to the Competitions page: NASA Space Apps' own Global Nominee tag
 // with the contest and year beside it.
 // Write-ups and Certificates follow it in src/pages/Home.js.
 //

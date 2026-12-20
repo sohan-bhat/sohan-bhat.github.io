@@ -134,7 +134,7 @@ const projects = [
         ],
         stack: ['Astro', 'React', 'Python'],
         links: [{ label: 'Site', url: 'https://sayhullo.netlify.app/' }],
-        honor: { name: 'NASA Space Apps 2026', url: '/honors/' },
+        honor: { name: 'NASA Space Apps 2026', url: '/competitions/#nasa-space-apps' },
         image: 'hullo',
         icon: '/imgs/icons/hullo.svg',
         alt: 'Hullo’s site, “NASA left hardware across the solar system,” beside the Earth rising over the Moon.',

@@ -4,11 +4,10 @@
 
 ## Pages
 
-- [Home](https://sohanbhat.me/): the projects, open source work, write-ups and robotics in short
+- [Home](https://sohanbhat.me/): the projects, open source work, write-ups and competitions in short
 - [Projects](https://sohanbhat.me/projects/): every project with the tools used and links to the site and code
 - [Contributions](https://sohanbhat.me/contributions/): every merged and open pull request to open source projects, by project
-- [Honors](https://sohanbhat.me/honors/): NASA Space Apps, the Frisco Cup, the robotics team's awards and every certificate
-- [Robotics](https://sohanbhat.me/robotics/): the code written for FRC Team 2714 and Team 2728
+- [Competitions](https://sohanbhat.me/competitions/): FRC Team 2714 with the code written for Team 2714 and Team 2728 and the team's awards, NASA Space Apps, the Frisco Cup and every certificate
 - [Write-ups](https://sohanbhat.me/write-ups/): LHD, a library that finds silent training failures in neural networks
 - [Photos](https://sohanbhat.me/photos/): photos of Sohan Bhat
 

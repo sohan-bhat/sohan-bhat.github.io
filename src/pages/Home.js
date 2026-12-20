@@ -8,7 +8,7 @@ import Competitions from '../components/Competitions';
 import Footer from '../components/Footer';
 
 // The home page: the intro, three things I have done, a short look at the projects, the
-// write-ups, then the competitions. The certificates are on the Honors page only. Each part has its own page
+// write-ups, then the competitions. The certificates are on the Competitions page only. Each part has its own page
 // that shows it in full.
 //
 // On a phone the order is set in src/styles/Header.css: the projects come
