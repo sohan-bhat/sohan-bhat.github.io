@@ -1,6 +1,5 @@
-/* What I have done, under the intro: three side by side, each set off
-   from the one before by a thin upright line, and one under the other on
-   a phone. Each is a heading in the headings' face at 24px, and under it who
+/* What I have done, under the intro: three side by side with a gap and no
+   line between them, and one under the other on a phone. Each is a heading in the headings' face at 24px, and under it who
    it was with, a small picture and a name in the ink, then a few gray
    words. */
 .tally {
@@ -21,19 +20,6 @@
 
 .tally-list li:first-child {
     padding-left: 0;
-}
-
-/* The line between two of them: a plain black line 1px wide, straight
-   up and down, that runs the whole height of the row midway between the
-   two. */
-.tally-list li + li::before {
-    content: '';
-    position: absolute;
-    top: 0.25rem;
-    bottom: 0.35rem;
-    left: calc(1.65rem - 0.5px);
-    width: 1px;
-    background-color: var(--ink);
 }
 
 .tally-list a {
@@ -216,7 +202,7 @@
     }
 }
 
-/* A phone or a narrow window shows one under the other, with no line. */
+/* A phone or a narrow window shows one under the other. */
 @media (max-width: 999px) {
     .tally {
         padding-top: 2rem;
@@ -229,9 +215,5 @@
 
     .tally-list li {
         padding: 0;
-    }
-
-    .tally-list li + li::before {
-        content: none;
     }
 }
