@@ -75,12 +75,14 @@ const FullIcon = ({ on }) => (
 
 // `clip` is the video: its file, its length in seconds and the colour of
 // the bars above and under it. `image` is the screenshot shown until it
-// plays. The three class names let the home page's tiles and the Projects
+// plays, 560 by 350 unless it gives its own `width` and `height`. The
+// three class names let the home page's tiles and the Projects
 // page's tiles each keep their own look. `children` is what the strip
 // holds beside the controls. `open` and `onOpen` are the home page's
 // tap-to-open, for touch screens: there the first tap opens the strip, as
-// on every other tile, and the second plays.
-const VideoFrame = ({ id, title, image, clip, frameClass, shotClass, barClass, eager, open, onOpen, hint, children }) => {
+// on every other tile, and the second plays. `muted` starts the video
+// with no sound, which the sound button turns on.
+const VideoFrame = ({ id, title, image, clip, frameClass, shotClass, barClass, eager, open, onOpen, hint, muted: quiet = false, children }) => {
     const frame = useRef(null);
     const video = useRef(null);
     const bar = useRef(null);
@@ -94,7 +96,7 @@ const VideoFrame = ({ id, title, image, clip, frameClass, shotClass, barClass, e
     const [awake, setAwake] = useState(false);
     const [time, setTime] = useState(0);
     const [length, setLength] = useState(clip.seconds);
-    const [muted, setMuted] = useState(false);
+    const [muted, setMuted] = useState(quiet);
     const [full, setFull] = useState(false);
     const [canFull, setCanFull] = useState(false);
     const [inline, setInline] = useState(true);
@@ -325,8 +327,8 @@ const VideoFrame = ({ id, title, image, clip, frameClass, shotClass, barClass, e
                     src={image.src}
                     srcSet={image.srcSet}
                     sizes={image.sizes}
-                    width="560"
-                    height="350"
+                    width={image.width || 560}
+                    height={image.height || 350}
                     alt={image.alt}
                     loading={eager ? 'eager' : 'lazy'}
                     fetchPriority={eager ? 'high' : undefined}
@@ -337,6 +339,7 @@ const VideoFrame = ({ id, title, image, clip, frameClass, shotClass, barClass, e
                         ref={video}
                         src={clip.src}
                         preload="auto"
+                        muted={quiet}
                         playsInline={inline}
                         onLoadedMetadata={(event) => {
                             const v = event.currentTarget;
