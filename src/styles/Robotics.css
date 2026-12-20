@@ -1,4 +1,24 @@
-/* Robotics on the home page: four tiles in a row. */
+/* Competitions on the home page. The name of a competition is a size
+   under the section's heading, the size of a tile's title, and a
+   competition stands well apart from the next, further than its name
+   stands from its tiles, so each reads as one group. */
+.competition-name {
+    font-family: var(--font-display);
+    font-size: var(--size-title);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0;
+}
+
+.competition + .competition {
+    margin-top: 2.75rem;
+}
+
+.competition:not(:has(.cards)) .section-head {
+    margin-bottom: 0;
+}
+
+/* The robotics builds under FIRST Robotics: four tiles in a row. */
 .robotics-cards {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 2.25rem 1.75rem;
@@ -17,5 +37,18 @@
 @media (max-width: 600px) {
     .robotics-cards {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* A competition's row, its name and a See more button, needs 330px, which
+   a screen 360px wide gives it. On anything narrower the button goes under
+   the competition, at the left. */
+@media (max-width: 359px) {
+    .competition .more.more-head {
+        display: none;
+    }
+
+    .competition .more.more-foot {
+        display: inline-flex;
     }
 }

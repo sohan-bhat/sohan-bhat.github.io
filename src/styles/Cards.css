@@ -1,4 +1,4 @@
-/* A tile, used by Projects and Robotics on the home page so they read as
+/* A tile, used by Projects and Competitions on the home page so they read as
    one design: a picture, 16:10 with a thin edge, and under it only the
    title. Pointing at a tile, or reaching it with the keyboard, fades the
    picture back and slides its line and links up over the foot of it. */
@@ -268,9 +268,9 @@ button.card-shot:focus-visible {
     }
 }
 
-/* The longer of the two rows, Robotics, needs 275px, which a screen 323px
-   wide just gives it. On anything narrower the button goes under the
-   tiles, at the left. */
+/* A heading's row fits a screen 323px wide, and a competition's row has
+   its own width in Robotics.css. On anything narrower the button goes
+   under the tiles, at the left. */
 .more.more-foot {
     display: none;
     margin-top: 1.75rem;

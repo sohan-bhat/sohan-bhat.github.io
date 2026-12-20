@@ -4,15 +4,15 @@ import Header from '../components/Header';
 import Tally from '../components/Tally';
 import WriteUps from '../components/WriteUps';
 import Projects from '../components/Projects';
-import Robotics from '../components/Robotics';
+import Competitions from '../components/Competitions';
 import Footer from '../components/Footer';
 
 // The home page: the intro, three things I have done, a short look at the projects, the
-// write-ups, then the robotics. The certificates are on the Honors page only. Each part has its own page
+// write-ups, then the competitions. The certificates are on the Honors page only. Each part has its own page
 // that shows it in full.
 //
 // On a phone the order is set in src/styles/Header.css: the projects come
-// straight after the intro too, then the write-ups, the robotics and the
+// straight after the intro too, then the write-ups, the competitions and the
 // certificates, a block of words between two blocks of pictures.
 const Home = () => (
     <>
@@ -24,7 +24,7 @@ const Home = () => (
             <div className="container intro-more">
                 <WriteUps />
             </div>
-            <Robotics />
+            <Competitions />
         </main>
         <Footer />
     </>

@@ -407,7 +407,7 @@ html:has(.photo-dialog[open]) {
        past two lists of words to reach the work. So the projects come
        straight after the intro, and Write-ups and Certificates each become
        a part of the page in their own right: write-ups after the projects,
-       certificates after the robotics. The page reads pictures, words,
+       certificates after the competitions. The page reads pictures, words,
        pictures, words. The parts of a page are laid out in a column by
        .App, so `order` moves them. */
     .intro-more {
@@ -428,7 +428,7 @@ html:has(.photo-dialog[open]) {
         order: 2;
     }
 
-    .header ~ .robotics {
+    .header ~ .competitions {
         order: 3;
     }
 
