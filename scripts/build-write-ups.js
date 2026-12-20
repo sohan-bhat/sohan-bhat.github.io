@@ -661,8 +661,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
                 { "href_matches": "/" },
                 { "href_matches": "/projects/" },
                 { "href_matches": "/write-ups/*" },
-                { "href_matches": "/robotics/" },
-                { "href_matches": "/honors/" },
+                { "href_matches": "/competitions/" },
                 { "href_matches": "/contributions/" }
               ]
             },
@@ -682,8 +681,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         <a class="toolbar-phone-home" href="/">Home</a>
         <a href="/projects/">Projects</a>
         <a href="/write-ups/" aria-current="true">Write-ups</a>
-        <a href="/robotics/">Robotics</a>
-        <a href="/honors/">Honors</a>
+        <a href="/competitions/">Competitions</a>
         <a href="/contributions/">Contributions</a>
       </div>
       <button type="button" class="toolbar-more left" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5" /></svg></button>

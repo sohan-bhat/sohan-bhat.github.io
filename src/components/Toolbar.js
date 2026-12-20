@@ -12,8 +12,7 @@ import '../styles/Toolbar.css';
 const LINKS = [
     ['projects', 'Projects', '/projects/'],
     ['write-ups', 'Write-ups', '/write-ups/'],
-    ['robotics', 'Robotics', '/robotics/'],
-    ['honors', 'Honors', '/honors/'],
+    ['competitions', 'Competitions', '/competitions/'],
     ['contributions', 'Contributions', '/contributions/'],
 ];
 
