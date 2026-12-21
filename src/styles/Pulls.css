@@ -131,12 +131,114 @@
     scroll-margin-top: 1.5rem;
 }
 
-/* The line under Merged that says how many. */
-.page .section-title + .page-note {
-    margin: -1.5rem 0 1.5rem;
-    font-size: var(--size-body);
-    line-height: 1.5;
-    color: var(--ink-soft);
+/* A fix that a release carries: the title on the left and the release at
+   the row's right edge, so the versions run down one edge of the list. A
+   long title wraps beside its release, and on a narrow screen the release
+   drops under the title. */
+.work-lines li.shipped {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.4rem 1.25rem;
+}
+
+.work-fix {
+    flex: 1 1 14rem;
+    min-width: 0;
+}
+
+.work-lines .badge {
+    flex: none;
+}
+
+.badge-mark svg {
+    width: 0.8125rem;
+    height: 0.8125rem;
+}
+
+/* A preview release is a step quieter: an ink tag on the paper, with a
+   line between the tag and the version. */
+.badge.preview .badge-mark {
+    border-right: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+}
+
+.work-lines .badge.preview:focus-visible .badge-mark {
+    border-color: var(--accent-bright);
+    background: transparent;
+    color: var(--accent-bright);
+}
+
+@media (hover: hover) {
+    .work-lines .badge.preview:hover .badge-mark {
+        border-color: var(--accent-bright);
+        background: transparent;
+        color: var(--accent-bright);
+    }
+}
+
+/* What a maintainer wrote about a fix, under the fix: the orange line of
+   the write-ups beside the words, which are in italics as quotes are, and
+   under the words a link to where the maintainer wrote them. */
+.work-quote {
+    flex: 1 1 100%;
+    margin-top: 0.3rem;
+    padding: 0.1rem 0 0.15rem 0.9rem;
+    border-left: 2px solid var(--accent-bright);
+}
+
+.work-quote p {
+    font-style: italic;
+    line-height: 1.45;
+}
+
+.work-lines .work-quote a {
+    display: inline-block;
+    margin-top: 0.3rem;
+    font-size: var(--size-small);
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+/* Under Merged, before the projects: a card that says how many fixes
+   stable releases carry, with the release tag large beside the words, and
+   under the card the badge of a membership. The card is raised paper with
+   an ink edge, and its words are a title's. */
+.page .section-title + .page-proof {
+    display: grid;
+    justify-items: start;
+    row-gap: 0.75rem;
+    margin: -1.25rem 0 1.75rem;
+}
+
+.shipped-count {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--raised);
+    font-family: var(--font-display);
+    font-size: var(--size-title);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.shipped-count .badge-mark {
+    width: 3rem;
+}
+
+.shipped-count .badge-mark svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.shipped-count > span:last-child {
+    padding: 0.6rem 1rem;
 }
 
 @media (max-width: 760px) {
@@ -150,6 +252,15 @@
 
     .work.bare .work-lines {
         padding-left: 0;
+    }
+
+    .work-fix {
+        flex-basis: 100%;
+    }
+
+    /* A release sits under its own fix, so the next fix starts lower. */
+    .work-lines li.shipped + li {
+        margin-top: 0.45rem;
     }
 
     .works.plain .work {

@@ -1,6 +1,7 @@
 import React from 'react';
-import { FaStar } from 'react-icons/fa6';
+import { FaStar, FaTag } from 'react-icons/fa6';
 import data from '../data/open-source.json';
+import '../styles/Badge.css';
 import '../styles/Pulls.css';
 
 // My pull requests to other people's repos, read from GitHub by
@@ -56,6 +57,22 @@ const byRepo = (pulls) => {
 export const projects = byRepo(outside);
 export const waiting = byRepo(review.filter((pull) => !pull.list).sort(byStars));
 
+// The fixes that a stable release carries, and the projects that released
+// those fixes. scripts/fetch-prs.js finds each release on GitHub. A fix in
+// a preview release is not counted until a stable release carries the fix.
+export const released = outside.filter((pull) => pull.release && !pull.release.preview);
+export const releasers = new Set(released.map((pull) => pull.repo)).size;
+
+// What a maintainer wrote about one fix in the release notes, word for
+// word, with a link that opens the notes at those words.
+const QUOTES = {
+    'valyala/fasthttp#2669': {
+        words: 'fasthttpadaptor.ConvertRequest correctly parses authority-form CONNECT targets such as example.com:443 and takes the host from the request target.',
+        from: 'Maintainer’s notes on v1.84.0',
+        url: 'https://github.com/valyala/fasthttp/releases/tag/v1.84.0#:~:text=CONNECT%20requests%20and%20proxy%20tunnels%20preserve%20their%20targets%20and%20data.',
+    },
+};
+
 // 96705 is shown as 96.7k. A repo under a thousand stars shows no count.
 export const stars = (count) => (count >= 1000 ? `${(count / 1000).toFixed(count >= 100000 ? 0 : 1).replace(/\.0$/, '')}k` : null);
 
@@ -82,6 +99,36 @@ const plain = (title) => {
     return words.charAt(0).toUpperCase() + words.slice(1);
 };
 
+// The mark of a release, a tag in an ink square, as GitHub marks one.
+export const ReleaseMark = () => (
+    <span className="badge-mark">
+        <FaTag aria-hidden="true" focusable="false" />
+    </span>
+);
+
+// The release that carries a fix: the tag, then the version, which opens
+// the release notes. A preview release has a paper square with an ink tag
+// and says preview after the version.
+const Release = ({ release, project }) => {
+    const version = release.preview ? `${release.version.replace(/-pre$/, '')} preview` : release.version;
+    const words = `Released in ${project} ${version}`;
+    return (
+        <a className={`badge release${release.preview ? ' preview' : ''}`} href={release.url} target="_blank" rel="noreferrer" aria-label={words} title={words}>
+            <ReleaseMark />
+            <span className="badge-name">{version}</span>
+        </a>
+    );
+};
+
+const Quote = ({ quote }) => (
+    <blockquote className="work-quote">
+        <p>“{quote.words}”</p>
+        <a href={quote.url} target="_blank" rel="noreferrer">
+            {quote.from}
+        </a>
+    </blockquote>
+);
+
 const Picture = ({ src }) => (src ? <img className="work-picture" src={src} width="36" height="36" alt="" loading="lazy" decoding="async" /> : null);
 
 // One row of the Contributions page: what the row is about on the left,
@@ -99,6 +146,8 @@ const Work = ({ id, src, head, children }) => (
 // One project: its picture, its name, which opens the repo, and its stars,
 // then each pull request's title, which opens the pull request, with the
 // number after it. An open one that a maintainer approved says so. A
+// merged one that a release carries has that release at the row's right
+// edge, and one that a maintainer wrote about has those words under it. A
 // merged project's row carries the project's name as its id, so the home
 // page links straight to the row.
 export const Project = ({ project, id }) => (
@@ -114,15 +163,22 @@ export const Project = ({ project, id }) => (
             </>
         }
     >
-        {project.pulls.map((pull) => (
-            <li key={pull.url}>
-                <a href={pull.url} target="_blank" rel="noreferrer">
-                    {plain(pull.title)}
-                </a>
-                <span className="work-note">#{pull.number}</span>
-                {pull.approved && <span className="work-note">Approved</span>}
-            </li>
-        ))}
+        {project.pulls.map((pull) => {
+            const quote = QUOTES[`${pull.repo}#${pull.number}`];
+            return (
+                <li key={pull.url} className={pull.release ? 'shipped' : undefined}>
+                    <span className="work-fix">
+                        <a href={pull.url} target="_blank" rel="noreferrer">
+                            {plain(pull.title)}
+                        </a>
+                        <span className="work-note">#{pull.number}</span>
+                        {pull.approved && <span className="work-note">Approved</span>}
+                    </span>
+                    {pull.release && <Release release={pull.release} project={project.name} />}
+                    {quote && <Quote quote={quote} />}
+                </li>
+            );
+        })}
     </Work>
 );
 
