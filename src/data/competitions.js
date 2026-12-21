@@ -10,13 +10,12 @@ import media from './media.json';
 // - `id` is the block's place on /competitions/, as in
 //   /competitions/#frisco-cup. Lowercase words joined by hyphens.
 // - `name` is the competition, and `when` is a few gray words beside it,
-//   or ''.
+//   or ''. `short` is a word or two for the competition's tab at the
+//   top of the Competitions page.
 // - `mark` is the picture on the left. `src`, `width`, `height` and `alt`
 //   for one picture, `tile: true` to sit a white square logo on a white
 //   tile with a thin edge, `round: true` for a round logo, or `pictures`
-//   for two pictures that lean apart. `mini` is a small picture for the
-//   row of links at the top of the Competitions page, for a logo whose
-//   words are too small to read at that size.
+//   for two pictures that lean apart.
 // - `role` is my role, or '' where the site has no words for it yet.
 // - `result` is what came of it. `tag: 'nominee'` shows NASA's Global
 //   Nominee tag, `strong` and `text` are a line with its first words bold,
@@ -49,6 +48,7 @@ const competitions = [
     {
         id: 'frc-team-2714',
         name: 'FRC Team 2714',
+        short: 'Robotics',
         when: '',
         mark: {
             src: '/logos/45082790.png',
@@ -76,13 +76,13 @@ const competitions = [
     {
         id: 'nasa-space-apps',
         name: nasa.name,
+        short: 'Space Apps',
         when: `${nasa.year}`,
         mark: {
             src: '/imgs/space-apps-logo.png',
             width: 301,
             height: 114,
             alt: 'NASA International Space Apps Challenge',
-            mini: { src: '/logos/848102.png', width: 72, height: 72 },
         },
         role: '',
         result: { tag: 'nominee', strong: nasa.top, text: nasa.of },
@@ -101,6 +101,7 @@ const competitions = [
     {
         id: 'frisco-cup',
         name: frisco.name,
+        short: 'Frisco Cup',
         when: frisco.when,
         mark: { pictures: frisco.medals, alt: frisco.medalAlt },
         role: '',
@@ -112,6 +113,7 @@ const competitions = [
     {
         id: 'american-rocketry-challenge',
         name: 'American Rocketry Challenge',
+        short: 'Rocketry',
         when: '2026-27',
         mark: {
             src: '/imgs/arc-logo.png',
@@ -134,13 +136,13 @@ const competitions = [
     {
         id: 'congressional-app-challenge',
         name: 'Congressional App Challenge',
+        short: 'Congressional',
         when: '2026',
         mark: {
             src: '/imgs/cac-logo.png',
             width: 480,
             height: 315,
             alt: 'The 2026 Congressional App Challenge logo, the Capitol dome behind a ribbon',
-            mini: { src: '/imgs/cac-mark.png', width: 298, height: 193 },
         },
         role: '',
         result: { strong: 'Submitted' },
@@ -160,13 +162,13 @@ const competitions = [
     {
         id: 'samsung-solve-for-tomorrow',
         name: 'Samsung Solve for Tomorrow',
+        short: 'Samsung',
         when: '2026-27',
         mark: {
             src: '/imgs/solve-for-tomorrow-logo.png',
             width: 547,
             height: 167,
             alt: 'The Samsung Solve for Tomorrow logo, four coloured blocks that lock together',
-            mini: { src: '/imgs/solve-for-tomorrow-mark.png', width: 146, height: 165 },
         },
         role: '',
         result: { strong: 'Submitted' },

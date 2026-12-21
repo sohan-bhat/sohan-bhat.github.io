@@ -1,7 +1,7 @@
 import React from 'react';
-import { FaCertificate } from 'react-icons/fa6';
 import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
+import PageHead from '../components/PageHead';
 import CompetitionBlock, { Rows } from '../components/CompetitionBlock';
 import MediaRow from '../components/MediaRow';
 import Builds from '../components/Builds';
@@ -13,9 +13,7 @@ import '../styles/Pages.css';
 import '../styles/Awards.css';
 import '../styles/Competitions.css';
 
-// The Competitions page: a row of links to each part, which is one row of
-// chips that slides sideways on a phone, then one block for
-// each competition in the order of src/data/competitions.js, then every
+// The Competitions page: a tab to each part, then one block for each competition in the order of src/data/competitions.js, then every
 // certificate, newest first, as a compact gallery of pictures with each
 // one's words under it. Under FRC Team 2714 are the builds team by team and
 // the team's awards. Beside NASA Space Apps is my certificate, which opens
@@ -49,39 +47,14 @@ const Details = ({ details }) => (
     </>
 );
 
-// A small copy of a block's mark for the row of links at the top, whole
-// inside a white square, so the seven marks are one size: the block's
-// `mini` picture, its logo, or the first of two pictures.
-const Mini = ({ mark }) => {
-    const picture = mark.mini || (mark.pictures ? mark.pictures[0] : mark);
-    return (
-        <span className="jump-mark">
-            <img src={picture.src} width={picture.width} height={picture.height} alt="" decoding="async" />
-        </span>
-    );
-};
+const parts = [...competitions.map((c) => ({ id: c.id, label: c.short })), { id: 'certificates', label: 'Certificates' }];
 
 const CompetitionsPage = () => (
     <>
         <Toolbar current="competitions" />
         <main className="page">
             <div className="container">
-                <h1 className="section-title">Competitions</h1>
-
-                <nav className="competition-jump" aria-label="Parts of this page">
-                    {competitions.map((c) => (
-                        <a key={c.id} href={`#${c.id}`}>
-                            <Mini mark={c.mark} />
-                            {c.name}
-                        </a>
-                    ))}
-                    <a href="#certificates">
-                        <span className="jump-mark">
-                            <FaCertificate aria-hidden="true" focusable="false" />
-                        </span>
-                        Certificates
-                    </a>
-                </nav>
+                <PageHead title="Competitions" parts={parts} />
 
                 {competitions.map((c) => {
                     const d = c.details || {};
