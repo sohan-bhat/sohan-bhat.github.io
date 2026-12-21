@@ -1,6 +1,7 @@
 import React from 'react';
 import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
+import PageHead from '../components/PageHead';
 import PostDate from '../components/PostDate';
 import writeUps from '../data/write-ups.json';
 import '../styles/Cards.css';
@@ -15,7 +16,7 @@ const WriteUpsPage = () => (
         <Toolbar current="write-ups" />
         <main className="page">
             <div className="container">
-                <h1 className="section-title">Write-ups</h1>
+                <PageHead title="Write-ups" />
                 <ul className="posts">
                     {writeUps.map((post) => (
                         <li className="post" key={post.name}>

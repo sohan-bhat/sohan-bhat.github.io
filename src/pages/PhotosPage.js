@@ -1,6 +1,7 @@
 import React from 'react';
 import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
+import PageHead from '../components/PageHead';
 import '../styles/Pages.css';
 
 // The Photos page: every photo of me the site has, the one on the home page
@@ -17,7 +18,7 @@ const PhotosPage = () => (
         <Toolbar />
         <main className="page">
             <div className="container">
-                <h1 className="section-title">Photos</h1>
+                <PageHead title="Photos" />
                 <ul className="photo-wall">
                     {photos.map((photo) => (
                         <li key={photo.name}>

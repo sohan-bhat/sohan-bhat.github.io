@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
+import PageHead from '../components/PageHead';
 import VideoFrame from '../components/Video';
 import { picture, clip, ProjectLine, ProjectProof } from '../components/ProjectParts';
 import projects from '../data/projects';
@@ -10,8 +11,8 @@ import '../styles/Pages.css';
 // The Projects page: every project on a timeline, newest first, each year
 // down a line on the left with its projects beside it. A project is its
 // picture, its name, its one line and its links. A project with a video
-// plays it in place of the picture when the picture is clicked. The sorter beside the
-// heading lists one kind of project at a time.
+// plays it in place of the picture when the picture is clicked. The tabs beside the
+// heading list one kind of project at a time.
 const sorted = [...projects].sort((a, b) => b.date.localeCompare(a.date));
 
 // A group with no project in it gets no tab.
@@ -27,16 +28,15 @@ const ProjectsPage = () => {
             <Toolbar current="projects" />
             <main className="page">
                 <div className="container">
-                    <div className="page-head">
-                        <h1 className="section-title">Projects</h1>
-                        <div className="sorter" role="group" aria-label="Show one kind of project">
+                    <PageHead title="Projects">
+                        <div className="page-tabs" role="group" aria-label="Show one kind of project">
                             {TABS.map((name) => (
-                                <button key={name} type="button" className="sorter-tab" aria-pressed={name === tab} onClick={() => setTab(name)}>
+                                <button key={name} type="button" className="page-tab" aria-pressed={name === tab} onClick={() => setTab(name)}>
                                     {name}
                                 </button>
                             ))}
                         </div>
-                    </div>
+                    </PageHead>
 
                     {/* A timeline: each year down a line on the left, with its
                         projects beside it, newest first. */}

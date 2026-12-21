@@ -1,7 +1,7 @@
 // `best: N` makes a project one of the large cards on the home page, in that
 // order. Every project, best or not, is on the Projects page, newest first
 // (`date` is when each project started), with its `kind` and `stack`.
-// `groups` says which tabs of that page's sorter list it: tools, ml, apps or
+// `groups` says which tabs of that page list it: tools, ml, apps or
 // hardware. A project can be in more than one.
 // `image` names the card-<image>-560 and -1120 screenshots in public/imgs: an
 // overview of the project's site, 16:10.

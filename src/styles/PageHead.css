@@ -1,0 +1,124 @@
+/* The top of every page but the home page (src/components/PageHead.js): the
+   page's name, larger than the headings of its parts, and its tabs at the
+   other end of the same row, over a line the page's width. The open tab is
+   in ink over an orange line, which lies on the gray one. */
+.page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--edge);
+}
+
+.page .page-head .section-title {
+    margin: 0;
+    padding: 0.6rem 0 0.7rem;
+    font-size: 2.25rem;
+    line-height: 1.15;
+}
+
+/* The tabs of a long page stay at the top of the screen. The number is
+   over the tiles and their videos. */
+.page-head.stays {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--bg);
+}
+
+.page-tabs {
+    position: relative;
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: -1px;
+}
+
+.page-tab {
+    flex: none;
+    padding: 0.7rem 0 0.85rem;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--ink-soft);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: color var(--fade) ease;
+}
+
+.page-tab[aria-pressed='true'],
+.page-tab[aria-current] {
+    border-bottom-color: var(--accent-bright);
+    color: var(--ink);
+}
+
+.page-tab:focus-visible {
+    outline-offset: -2px;
+}
+
+.page-tab:active {
+    opacity: 0.6;
+}
+
+@media (hover: hover) {
+    .page-tab:hover {
+        color: var(--ink);
+    }
+}
+
+/* A part opened from its tab stops under the tabs. */
+.page-head.stays ~ * [id],
+.page-head.stays ~ [id] {
+    scroll-margin-top: 6rem;
+}
+
+/* A part that starts with a line across the page stops with that line
+   behind the line of the tabs. */
+.page-head.stays ~ .competition + [id] {
+    scroll-margin-top: 3.75rem;
+}
+
+/* Narrow screens: the tabs go under the name in one row, each 44px tall or
+   more to tap. A row wider than the screen slides sideways to the screen's
+   right edge with no scrollbar. The name scrolls away, and the tabs alone
+   stay at the top. */
+@media (max-width: 860px) {
+    .page-head {
+        display: block;
+        margin-bottom: 2rem;
+    }
+
+    .page .page-head .section-title {
+        height: 3rem;
+        padding: 0.25rem 0 0;
+        font-size: 1.875rem;
+    }
+
+    .page-head.stays {
+        top: -3rem;
+    }
+
+    .page-tabs {
+        margin-right: -1.5rem;
+        padding-right: 1.5rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .page-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .page-head.stays ~ * [id],
+    .page-head.stays ~ [id] {
+        scroll-margin-top: 5rem;
+    }
+
+    .page-head.stays ~ .competition + [id] {
+        scroll-margin-top: 2.75rem;
+    }
+}

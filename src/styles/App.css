@@ -363,7 +363,7 @@ section {
 
 /* Titles that open a page: the Write-ups heading on the home page, which
    has no View all link beside it, a write-up's title, a competition's name
-   on the home page, the links at the top of the Competitions page, and a
+   on the home page, and a
    repo on the Contributions page. They keep the ink
    and carry a thin, soft underline that steps round the tails of letters,
    so they read as links but sit below the blue text links. Pointed at,
@@ -372,7 +372,6 @@ section {
 .write-up-title a,
 .show-title a,
 .competition-name a,
-.competition-jump a,
 .pull-repo {
     color: inherit;
     text-decoration: underline;
@@ -389,7 +388,6 @@ section {
 .write-up-title a:focus-visible,
 .show-title a:focus-visible,
 .competition-name a:focus-visible,
-.competition-jump a:focus-visible,
 .pull-repo:focus-visible {
     color: var(--accent-bright);
     text-decoration-color: currentColor;
@@ -400,7 +398,6 @@ section {
     .write-up-title a:hover,
     .show-title a:hover,
     .competition-name a:hover,
-    .competition-jump a:hover,
     .pull-repo:hover {
         color: var(--accent-bright);
         text-decoration-color: currentColor;
@@ -432,8 +429,7 @@ section {
 .toolbar-home,
 .social-link,
 .footer-icon,
-.cert-pdf,
-.sorter-tab {
+.cert-pdf {
     transition: color var(--fade) ease;
 }
 
@@ -448,7 +444,6 @@ section {
 .write-up-title a:active,
 .show-title a:active,
 .competition-name a:active,
-.competition-jump a:active,
 .pull-repo:active {
     opacity: 0.6;
 }
@@ -457,8 +452,7 @@ section {
     .toolbar-home,
     .social-link,
     .footer-icon,
-    .cert-pdf,
-    .sorter-tab {
+    .cert-pdf {
         transition:
             color var(--fade) ease,
             transform var(--settle) var(--spring);
@@ -467,16 +461,11 @@ section {
     .toolbar-home:active,
     .social-link:active,
     .footer-icon:active,
-    .cert-pdf:active,
-    .sorter-tab:active {
+    .cert-pdf:active {
         transform: scale(0.9);
         transition:
             color var(--fade) ease,
             transform var(--press) var(--ease-out);
-    }
-
-    .sorter-tab:active {
-        transform: scale(0.94);
     }
 
     @view-transition {

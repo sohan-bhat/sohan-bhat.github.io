@@ -10,47 +10,12 @@
     margin-bottom: 2.25rem;
 }
 
+.page-group {
+    padding: 0;
+}
+
 .page-group + .page-group {
-    margin-top: 4.5rem;
-}
-
-/* A page's own heading is larger than the headings of its parts, and one
-   thick straight gray line runs under its word, close below the letters
-   that hang under the line, so no letter breaks it. */
-.page h1.section-title {
-    position: relative;
-    width: fit-content;
-    font-size: 2.25rem;
-    line-height: 1.15;
-}
-
-.page h1.section-title::after {
-    content: '';
-    position: absolute;
-    top: calc(100% + 2px);
-    right: 0;
-    left: 0;
-    height: 3px;
-    border-radius: 1.5px;
-    background-color: var(--edge);
-}
-
-.page .container > h1.section-title,
-.page .container > .page-head,
-.page .container > .awards-head:first-child {
-    margin-bottom: 2.75rem;
-}
-
-@media (max-width: 600px) {
-    .page h1.section-title {
-        font-size: 1.875rem;
-    }
-
-    .page .container > h1.section-title,
-    .page .container > .page-head,
-    .page .container > .awards-head:first-child {
-        margin-bottom: 2.25rem;
-    }
+    margin-top: 4rem;
 }
 
 .shows {
@@ -167,46 +132,6 @@
         grid-template-columns: minmax(0, 1fr);
         row-gap: 1.1rem;
     }
-}
-
-/* The Projects page. The heading with the sorter at the end of its line:
-   one tab for every project, then one for each kind. The open tab is cream
-   over an orange line. */
-.page-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    margin-bottom: 2.25rem;
-}
-
-.page .page-head .section-title {
-    margin-bottom: 0;
-}
-
-.sorter {
-    display: flex;
-    flex-wrap: wrap;
-}
-
-.sorter-tab {
-    padding: 0.4rem 0.55rem;
-    border: 0;
-    background: none;
-    color: var(--ink-soft);
-    font-family: inherit;
-    font-size: var(--size-small);
-    cursor: var(--cursor-point, pointer);
-}
-
-.sorter-tab:hover {
-    color: var(--ink);
-}
-
-.sorter-tab[aria-pressed='true'] {
-    box-shadow: inset 0 -2px 0 var(--accent-bright);
-    color: var(--ink);
 }
 
 /* The timeline: a line down the left, and on it a dot and the year at the
@@ -365,15 +290,6 @@
 
     .tile .proof {
         margin-top: 0.75rem;
-    }
-
-    /* Each kind of project is 44px tall to tap. */
-    .sorter {
-        margin-left: -0.55rem;
-    }
-
-    .sorter-tab {
-        padding: 0.7rem 0.55rem;
     }
 }
 
