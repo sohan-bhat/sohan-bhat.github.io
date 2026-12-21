@@ -128,6 +128,51 @@ const competitions = [
         ],
         details: { media: media.arc },
     },
+    {
+        id: 'congressional-app-challenge',
+        name: 'Congressional App Challenge',
+        when: '2026',
+        mark: {
+            src: '/imgs/cac-logo.png',
+            width: 480,
+            height: 315,
+            alt: 'The 2026 Congressional App Challenge logo, the Capitol dome behind a ribbon',
+        },
+        role: '',
+        result: { strong: 'Submitted' },
+        links: [
+            {
+                label: 'taro',
+                href: 'https://trytaro.vercel.app',
+                name: 'taro, the project entered in the Congressional App Challenge',
+            },
+            {
+                label: 'Demo video',
+                href: 'https://youtu.be/_PAWPBLSH14',
+                name: 'The demo video of taro for the Congressional App Challenge, on YouTube',
+            },
+        ],
+    },
+    {
+        id: 'samsung-solve-for-tomorrow',
+        name: 'Samsung Solve for Tomorrow',
+        when: '2026-27',
+        mark: {
+            src: '/imgs/solve-for-tomorrow-logo.png',
+            width: 547,
+            height: 167,
+            alt: 'The Samsung Solve for Tomorrow logo, four coloured blocks that lock together',
+        },
+        role: '',
+        result: { strong: 'Submitted' },
+        links: [
+            {
+                label: 'Shady',
+                href: 'https://getshady.netlify.app',
+                name: 'Shady, the project entered in Samsung Solve for Tomorrow',
+            },
+        ],
+    },
 ];
 
 export default competitions;
