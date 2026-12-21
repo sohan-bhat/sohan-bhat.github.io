@@ -61,7 +61,7 @@ export const waiting = byRepo(review.filter((pull) => !pull.list).sort(byStars))
 // those fixes. scripts/fetch-prs.js finds each release on GitHub. A fix in
 // a preview release is not counted until a stable release carries the fix.
 export const released = outside.filter((pull) => pull.release && !pull.release.preview);
-export const releasers = new Set(released.map((pull) => pull.repo)).size;
+export const releasers = projects.filter((project) => project.pulls.some((pull) => released.includes(pull)));
 
 // What a maintainer wrote about one fix in the release notes, word for
 // word, with a link that opens the notes at those words.
@@ -129,7 +129,7 @@ const Quote = ({ quote }) => (
     </blockquote>
 );
 
-const Picture = ({ src }) => (src ? <img className="work-picture" src={src} width="36" height="36" alt="" loading="lazy" decoding="async" /> : null);
+export const Picture = ({ src }) => (src ? <img className="work-picture" src={src} width="36" height="36" alt="" loading="lazy" decoding="async" /> : null);
 
 // One row of the Contributions page: what the row is about on the left,
 // with a picture where there is one, and its lines on the right.
