@@ -1,6 +1,6 @@
 import React from 'react';
 import seasons, { team as frc, contests } from '../data/awards';
-import { projects, team, ownerPicture } from './Pulls';
+import { ReleaseMark, projects, released, team, ownerPicture } from './Pulls';
 import NomineeTag from './NomineeTag';
 import '../styles/Tally.css';
 
@@ -22,7 +22,9 @@ const SPACE_APPS = { src: '/imgs/space-apps-logo.png', width: 84, height: 32 };
 // Five projects are named, in star order, except that luigi comes right
 // after zed under Spotify's name, since people know Spotify and not luigi,
 // and the row shows no star counts. The rest are one gray line that opens
-// Contributions, where every project has a row in star order.
+// Contributions, where every project has a row in star order. Under that
+// line a badge with the release tag says how many fixes stable releases
+// carry, and opens the same page.
 const SPOTIFY = 'spotify/luigi';
 const LABELS = { [SPOTIFY]: 'Spotify luigi' };
 const ordered = [projects[0], ...projects.filter((p) => p.repo === SPOTIFY), ...projects.slice(1).filter((p) => p.repo !== SPOTIFY)];
@@ -78,6 +80,12 @@ const Tally = () => (
                                 <span className="visually-hidden"> open source projects</span>
                             </a>
                         </span>
+                    )}
+                    {released.length > 0 && (
+                        <a className="badge tally-badge" href="/contributions/#merged">
+                            <ReleaseMark />
+                            <span className="badge-name">{released.length} fixes in stable releases</span>
+                        </a>
                     )}
                 </li>
             )}

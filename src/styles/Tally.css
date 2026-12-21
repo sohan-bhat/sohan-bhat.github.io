@@ -108,6 +108,24 @@
     display: inline-block;
 }
 
+/* The badge under the projects, which says how many fixes stable releases
+   carry. */
+.tally-list .tally-badge {
+    display: inline-flex;
+    margin-top: 0.75rem;
+    color: var(--ink);
+}
+
+.tally-list .tally-badge:focus-visible {
+    color: var(--accent-bright);
+}
+
+@media (hover: hover) {
+    .tally-list .tally-badge:hover {
+        color: var(--accent-bright);
+    }
+}
+
 /* Pointed at, a heading turns orange, and its wavy line with it. The
    contest's tag is a picture and cannot change colour, so its black edge
    turns orange and grows to 3px. */
