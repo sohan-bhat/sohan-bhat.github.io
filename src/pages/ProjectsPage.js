@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
-import PageHead from '../components/PageHead';
+import PageHead, { Tabs } from '../components/PageHead';
 import VideoFrame from '../components/Video';
 import { picture, clip, ProjectLine, ProjectProof } from '../components/ProjectParts';
 import projects from '../data/projects';
@@ -29,13 +29,13 @@ const ProjectsPage = () => {
             <main className="page">
                 <div className="container">
                     <PageHead title="Projects">
-                        <div className="page-tabs" role="group" aria-label="Show one kind of project">
+                        <Tabs role="group" aria-label="Show one kind of project" open={tab}>
                             {TABS.map((name) => (
                                 <button key={name} type="button" className="page-tab" aria-pressed={name === tab} onClick={() => setTab(name)}>
                                     {name}
                                 </button>
                             ))}
-                        </div>
+                        </Tabs>
                     </PageHead>
 
                     {/* A timeline: each year down a line on the left, with its

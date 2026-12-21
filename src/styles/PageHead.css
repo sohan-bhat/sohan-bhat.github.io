@@ -1,14 +1,12 @@
 /* The top of every page but the home page (src/components/PageHead.js): the
    page's name, larger than the headings of its parts, and its tabs at the
-   other end of the same row, over a line the page's width. The open tab is
-   in ink over an orange line, which lies on the gray one. */
+   other end of the same row. The open tab is in ink over an orange mark. */
 .page-head {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 0 1.5rem;
-    margin-bottom: 2.5rem;
-    border-bottom: 1px solid var(--edge);
+    margin-bottom: 2rem;
 }
 
 .page .page-head .section-title {
@@ -18,27 +16,84 @@
     line-height: 1.15;
 }
 
-/* The tabs of a long page stay at the top of the screen. The number is
-   over the tiles and their videos. */
+/* The head of a long page stays at the top of the screen, a little below
+   the edge. The number is over the tiles and their videos. */
 .page-head.stays {
     position: sticky;
-    top: 0;
+    top: 0.75rem;
     z-index: 2;
-    background: var(--bg);
+}
+
+/* The card under it while it floats, a step darker than the page, with the
+   edge and the hard shadow of the push buttons. It reaches past the page's
+   column on both sides, so what scrolls under it is covered, and a
+   strip in the page's colour covers the gap above. */
+.page-head.stays::before {
+    content: '';
+    position: absolute;
+    inset: 0 -1rem;
+    z-index: -1;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--raised);
+    box-shadow:
+        var(--shadow-hard),
+        0 -0.75rem 0 var(--bg);
+    opacity: 0;
+    transition: opacity 200ms var(--ease-out);
+}
+
+.page-head.floating::before {
+    opacity: 1;
+}
+
+/* The name is smaller on the card. */
+.page-head.stays .section-title {
+    transform-origin: 0 72%;
+}
+
+.page-head.floating .section-title {
+    transform: scale(0.72);
 }
 
 .page-tabs {
     position: relative;
     display: flex;
     gap: 1.25rem;
-    margin-bottom: -1px;
+}
+
+/* 100px wide, and scaled to the width of the open tab. */
+.page-tab-mark {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100px;
+    height: 3px;
+    background: var(--accent-bright);
+    transform: scaleX(0);
+    transform-origin: 0 0;
+    pointer-events: none;
+}
+
+/* A click on a tab scrolls the page to its part, and the mark slides. */
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.page-head.stays) {
+        scroll-behavior: smooth;
+    }
+
+    .page-tab-mark {
+        transition: transform 280ms var(--ease-out);
+    }
+
+    .page-head.stays .section-title {
+        transition: transform 200ms var(--ease-out);
+    }
 }
 
 .page-tab {
     flex: none;
-    padding: 0.7rem 0 0.85rem;
+    padding: 0.7rem 0 1rem;
     border: 0;
-    border-bottom: 3px solid transparent;
     background: none;
     color: var(--ink-soft);
     font-family: var(--font-display);
@@ -52,7 +107,6 @@
 
 .page-tab[aria-pressed='true'],
 .page-tab[aria-current] {
-    border-bottom-color: var(--accent-bright);
     color: var(--ink);
 }
 
@@ -77,16 +131,16 @@
 }
 
 /* A part that starts with a line across the page stops with that line
-   behind the line of the tabs. */
+   behind the card. */
 .page-head.stays ~ .competition + [id] {
-    scroll-margin-top: 3.75rem;
+    scroll-margin-top: 4.25rem;
 }
 
 /* Narrow screens: the tabs go under the name in one row, each 44px tall or
-   more to tap. A row wider than the screen slides sideways to the screen's
-   right edge with no scrollbar. The name scrolls away, and the tabs alone
+   more to tap. A row wider than the screen slides sideways
+   inside the card with no scrollbar. The name scrolls away, and the tabs alone
    stay at the top. */
-@media (max-width: 860px) {
+@media (max-width: 940px) {
     .page-head {
         display: block;
         margin-bottom: 2rem;
@@ -99,12 +153,20 @@
     }
 
     .page-head.stays {
-        top: -3rem;
+        top: -2.5rem;
+    }
+
+    .page-head.stays::before {
+        inset: 3rem -0.75rem 0;
+    }
+
+    .page-head.floating .section-title {
+        transform: none;
     }
 
     .page-tabs {
-        margin-right: -1.5rem;
-        padding-right: 1.5rem;
+        margin: 0 -0.75rem;
+        padding: 0 0.75rem;
         overflow-x: auto;
         scrollbar-width: none;
     }
@@ -119,6 +181,6 @@
     }
 
     .page-head.stays ~ .competition + [id] {
-        scroll-margin-top: 2.75rem;
+        scroll-margin-top: 3.25rem;
     }
 }
