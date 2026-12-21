@@ -126,11 +126,6 @@
     margin-top: -0.75rem;
 }
 
-/* A row opened from the home page stops a little under the top edge. */
-.work[id] {
-    scroll-margin-top: 1.5rem;
-}
-
 /* A fix that a release carries: the title on the left and the release at
    the row's right edge, so the versions run down one edge of the list. A
    long title wraps beside its release, and on a narrow screen the release
@@ -204,41 +199,79 @@
     text-underline-offset: 0.2em;
 }
 
-/* Under Merged, before the projects: a card that says how many fixes
-   stable releases carry, with the release tag large beside the words, and
-   under the card the badge of a membership. The card is raised paper with
-   an ink edge, and its words are a title's. */
-.page .section-title + .page-proof {
-    display: grid;
-    justify-items: start;
-    row-gap: 0.75rem;
-    margin: -1.25rem 0 1.75rem;
-}
-
-.shipped-count {
+/* At the top of the page: one card in two halves, how many fixes stable
+   releases carry and the membership, each with its mark in an ink square.
+   The halves stand side by side, and one over the other where the screen
+   is narrow. */
+.page-proof {
+    list-style: none;
     display: flex;
-    align-items: stretch;
+    margin-bottom: 3rem;
     border: 1px solid var(--ink);
     border-radius: var(--radius);
     overflow: hidden;
     background: var(--raised);
     font-family: var(--font-display);
-    font-size: var(--size-title);
+    font-size: var(--size-body);
     font-weight: 700;
     line-height: 1.25;
 }
 
-.shipped-count .badge-mark {
-    width: 3rem;
+.page-proof li {
+    display: flex;
+    flex: 1 1 auto;
 }
 
-.shipped-count .badge-mark svg {
-    width: 1.25rem;
-    height: 1.25rem;
+.page-proof a {
+    display: flex;
+    flex: 1;
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--fade) ease;
 }
 
-.shipped-count > span:last-child {
-    padding: 0.6rem 1rem;
+.page-proof .badge-mark {
+    width: 2.75rem;
+}
+
+.page-proof .badge-mark svg {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.proof-words {
+    align-self: center;
+    padding: 0.75rem 0.9rem;
+}
+
+.page-proof a:focus-visible {
+    outline-offset: -3px;
+}
+
+@media (hover: hover) {
+    .page-proof a:hover {
+        color: var(--accent-bright);
+    }
+
+    .page-proof a:hover .badge-mark {
+        background: var(--accent-bright);
+    }
+}
+
+@media (max-width: 960px) {
+    .page-proof {
+        display: grid;
+        margin-bottom: 2.5rem;
+    }
+
+    .page-proof li + li {
+        border-top: 1px solid var(--ink);
+    }
+
+    /* The line between the halves is paper where it crosses the marks. */
+    .page-proof li + li .badge-mark {
+        box-shadow: 0 -1px 0 var(--bg);
+    }
 }
 
 @media (max-width: 760px) {
