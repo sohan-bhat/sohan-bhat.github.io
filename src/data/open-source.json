@@ -1,5 +1,5 @@
 {
-    "read": "2026-12-19",
+    "read": "2026-12-21",
     "review": [
         {
             "repo": "n8n-io/n8n",
@@ -8,7 +8,7 @@
             "url": "https://github.com/n8n-io/n8n/pull/47427",
             "opened": "2026-12-14",
             "owner": 45487711,
-            "stars": 214615
+            "stars": 214855
         },
         {
             "repo": "supabase/supabase",
@@ -17,7 +17,7 @@
             "url": "https://github.com/supabase/supabase/pull/55178",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116158
+            "stars": 116271
         },
         {
             "repo": "supabase/supabase",
@@ -26,7 +26,7 @@
             "url": "https://github.com/supabase/supabase/pull/55176",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116158
+            "stars": 116271
         },
         {
             "repo": "supabase/supabase",
@@ -35,7 +35,7 @@
             "url": "https://github.com/supabase/supabase/pull/55174",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116158
+            "stars": 116271
         },
         {
             "repo": "sveltejs/svelte",
@@ -44,7 +44,16 @@
             "url": "https://github.com/sveltejs/svelte/pull/19664",
             "opened": "2026-12-12",
             "owner": 23617963,
-            "stars": 90239
+            "stars": 90306
+        },
+        {
+            "repo": "python/cpython",
+            "number": 164200,
+            "title": "gh-88290: Improve the SyntaxError for '=' after the '!' conversion in f-strings",
+            "url": "https://github.com/python/cpython/pull/164200",
+            "opened": "2026-12-21",
+            "owner": 1525981,
+            "stars": 76898
         },
         {
             "repo": "psf/black",
@@ -53,7 +62,7 @@
             "url": "https://github.com/psf/black/pull/5853",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42325
+            "stars": 42338
         },
         {
             "repo": "psf/black",
@@ -62,7 +71,7 @@
             "url": "https://github.com/psf/black/pull/5852",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42325
+            "stars": 42338
         },
         {
             "repo": "markedjs/marked",
@@ -72,7 +81,7 @@
             "opened": "2026-12-13",
             "owner": 19886934,
             "approved": true,
-            "stars": 37373
+            "stars": 37379
         },
         {
             "repo": "mobxjs/mobx",
@@ -81,7 +90,7 @@
             "url": "https://github.com/mobxjs/mobx/pull/4804",
             "opened": "2026-12-13",
             "owner": 17475736,
-            "stars": 28204
+            "stars": 28206
         },
         {
             "repo": "go-chi/chi",
@@ -90,7 +99,7 @@
             "url": "https://github.com/go-chi/chi/pull/1291",
             "opened": "2026-12-13",
             "owner": 29575368,
-            "stars": 23298
+            "stars": 23309
         },
         {
             "repo": "modelcontextprotocol/typescript-sdk",
@@ -99,7 +108,16 @@
             "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/3308",
             "opened": "2026-12-11",
             "owner": 182288589,
-            "stars": 13942
+            "stars": 13957
+        },
+        {
+            "repo": "anthropics/claude-agent-sdk-python",
+            "number": 1687,
+            "title": "fix(query): clear the run-end ceiling on a system/init frame",
+            "url": "https://github.com/anthropics/claude-agent-sdk-python/pull/1687",
+            "opened": "2026-12-19",
+            "owner": 76263028,
+            "stars": 8835
         },
         {
             "repo": "go-co-op/gocron",
@@ -126,7 +144,7 @@
             "url": "https://github.com/pylint-dev/pylint/pull/12081",
             "opened": "2026-12-18",
             "owner": 121692054,
-            "stars": 5756
+            "stars": 5757
         },
         {
             "repo": "pylint-dev/pylint",
@@ -135,7 +153,7 @@
             "url": "https://github.com/pylint-dev/pylint/pull/12028",
             "opened": "2026-12-15",
             "owner": 121692054,
-            "stars": 5756
+            "stars": 5757
         },
         {
             "repo": "bazelbuild/bazelisk",
@@ -144,7 +162,7 @@
             "url": "https://github.com/bazelbuild/bazelisk/pull/837",
             "opened": "2026-12-13",
             "owner": 11684617,
-            "stars": 2763
+            "stars": 2765
         },
         {
             "repo": "topoteretes/awesome-ai-memory",
@@ -184,7 +202,12 @@
             "url": "https://github.com/zed-industries/zed/pull/68179",
             "opened": "2026-12-12",
             "owner": 79345384,
-            "stars": 97206
+            "stars": 97362,
+            "release": {
+                "version": "v1.34.0-pre",
+                "url": "https://github.com/zed-industries/zed/releases/tag/v1.34.0-pre",
+                "preview": true
+            }
         },
         {
             "repo": "gofiber/fiber",
@@ -193,7 +216,11 @@
             "url": "https://github.com/gofiber/fiber/pull/5024",
             "opened": "2026-12-13",
             "owner": 59947262,
-            "stars": 41094
+            "stars": 41132,
+            "release": {
+                "version": "v3.8.0",
+                "url": "https://github.com/gofiber/fiber/releases/tag/v3.8.0"
+            }
         },
         {
             "repo": "nicolargo/glances",
@@ -203,7 +230,7 @@
             "opened": "2026-12-13",
             "owner": 776747,
             "person": true,
-            "stars": 34117
+            "stars": 34125
         },
         {
             "repo": "rollup/rollup",
@@ -212,7 +239,11 @@
             "url": "https://github.com/rollup/rollup/pull/6742",
             "opened": "2026-12-13",
             "owner": 12554859,
-            "stars": 26310
+            "stars": 26311,
+            "release": {
+                "version": "v4.71.1",
+                "url": "https://github.com/rollup/rollup/releases/tag/v4.71.1"
+            }
         },
         {
             "repo": "rollup/rollup",
@@ -221,7 +252,11 @@
             "url": "https://github.com/rollup/rollup/pull/6739",
             "opened": "2026-12-11",
             "owner": 12554859,
-            "stars": 26310
+            "stars": 26311,
+            "release": {
+                "version": "v4.71.0",
+                "url": "https://github.com/rollup/rollup/releases/tag/v4.71.0"
+            }
         },
         {
             "repo": "pypa/pipenv",
@@ -230,7 +265,11 @@
             "url": "https://github.com/pypa/pipenv/pull/6866",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25016
+            "stars": 25018,
+            "release": {
+                "version": "v2026.13.0",
+                "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
+            }
         },
         {
             "repo": "pypa/pipenv",
@@ -239,7 +278,11 @@
             "url": "https://github.com/pypa/pipenv/pull/6863",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25016
+            "stars": 25018,
+            "release": {
+                "version": "v2026.13.0",
+                "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
+            }
         },
         {
             "repo": "pypa/pipenv",
@@ -248,7 +291,11 @@
             "url": "https://github.com/pypa/pipenv/pull/6861",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25016
+            "stars": 25018,
+            "release": {
+                "version": "v2026.13.0",
+                "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
+            }
         },
         {
             "repo": "pypa/pipenv",
@@ -257,7 +304,11 @@
             "url": "https://github.com/pypa/pipenv/pull/6860",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25016
+            "stars": 25018,
+            "release": {
+                "version": "v2026.13.0",
+                "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
+            }
         },
         {
             "repo": "valyala/fasthttp",
@@ -267,7 +318,11 @@
             "opened": "2026-12-13",
             "owner": 283442,
             "person": true,
-            "stars": 23530
+            "stars": 23531,
+            "release": {
+                "version": "v1.84.0",
+                "url": "https://github.com/valyala/fasthttp/releases/tag/v1.84.0"
+            }
         },
         {
             "repo": "spotify/luigi",
@@ -276,7 +331,7 @@
             "url": "https://github.com/spotify/luigi/pull/3507",
             "opened": "2026-12-13",
             "owner": 251374,
-            "stars": 18810
+            "stars": 18814
         },
         {
             "repo": "sshuttle/sshuttle",
@@ -285,7 +340,11 @@
             "url": "https://github.com/sshuttle/sshuttle/pull/1360",
             "opened": "2026-12-13",
             "owner": 8774006,
-            "stars": 13717
+            "stars": 13718,
+            "release": {
+                "version": "v2.1.0",
+                "url": "https://github.com/sshuttle/sshuttle/releases/tag/v2.1.0"
+            }
         },
         {
             "repo": "rubocop/rubocop",
@@ -294,7 +353,7 @@
             "url": "https://github.com/rubocop/rubocop/pull/16638",
             "opened": "2026-12-13",
             "owner": 10871348,
-            "stars": 12932
+            "stars": 12934
         },
         {
             "repo": "rhaiscript/rhai",
@@ -303,7 +362,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1246",
             "opened": "2026-12-13",
             "owner": 77088405,
-            "stars": 5896
+            "stars": 5903
         },
         {
             "repo": "pylint-dev/pylint",
@@ -312,7 +371,11 @@
             "url": "https://github.com/pylint-dev/pylint/pull/11979",
             "opened": "2026-12-12",
             "owner": 121692054,
-            "stars": 5756
+            "stars": 5757,
+            "release": {
+                "version": "v4.2.1",
+                "url": "https://github.com/pylint-dev/pylint/releases/tag/v4.2.1"
+            }
         },
         {
             "repo": "buildbot/buildbot",
@@ -321,7 +384,7 @@
             "url": "https://github.com/buildbot/buildbot/pull/9394",
             "opened": "2026-12-13",
             "owner": 324515,
-            "stars": 5497
+            "stars": 5495
         },
         {
             "repo": "duke-git/lancet",

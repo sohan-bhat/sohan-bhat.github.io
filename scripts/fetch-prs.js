@@ -8,7 +8,8 @@
 // are counted per repo, since there are too many to list one by one.
 // A pull request that only adds a project to a list or a gallery is marked
 // `list`, goes after the code, and carries no star count, since the stars
-// are the list's.
+// are the list's. A merged pull request that a published release holds
+// carries that release: its version, its notes and whether it is a preview.
 
 const { execFileSync } = require('child_process');
 const fs = require('fs');
@@ -54,10 +55,39 @@ for (const pr of shown.filter((p) => p.repository.nameWithOwner.startsWith(`${TE
     if (pr.createdAt > team[repo].latest) team[repo].latest = pr.createdAt.slice(0, 10);
 }
 
+// The release that shipped a merged pull request: the oldest published
+// release whose tag holds the merge commit, a stable one before a preview.
+// A fix that a project copied onto an older branch has another commit
+// there, so the release that carried the copy is named here by hand.
+const BACKPORTS = { 'pylint-dev/pylint#11979': 'v4.2.1' };
+const attempt = (args) => {
+    try {
+        return gh(args);
+    } catch (error) {
+        return null;
+    }
+};
+const shipped = (pr) => {
+    const { repo, number } = pr;
+    if (pr.list) return pr;
+    const pull = gh(['api', `repos/${repo}/pulls/${number}`]);
+    const later = (attempt(['api', `repos/${repo}/releases?per_page=50`]) || [])
+        .filter((release) => !release.draft && release.published_at >= pull.merged_at)
+        .sort((a, b) => a.published_at.localeCompare(b.published_at));
+    const holds = (release) => {
+        if (BACKPORTS[`${repo}#${number}`]) return BACKPORTS[`${repo}#${number}`] === release.tag_name;
+        const compared = attempt(['api', `repos/${repo}/compare/${pull.merge_commit_sha}...${encodeURIComponent(release.tag_name)}`]);
+        return Boolean(compared) && ['ahead', 'identical'].includes(compared.status);
+    };
+    const release = later.filter((r) => !r.prerelease).find(holds) || later.filter((r) => r.prerelease).find(holds);
+    if (!release) return pr;
+    return { ...pr, release: { version: release.tag_name, url: release.html_url, ...(release.prerelease ? { preview: true } : {}) } };
+};
+
 const data = {
     read: new Date().toISOString().slice(0, 10),
     review: outside.filter((pr) => pr.state === 'open').map(row).sort(byStars),
-    merged: outside.filter((pr) => pr.state === 'merged').map(row).sort(byStars),
+    merged: outside.filter((pr) => pr.state === 'merged').map(row).sort(byStars).map(shipped),
     team: Object.values(team).sort((a, b) => b.latest.localeCompare(a.latest)),
 };
 
