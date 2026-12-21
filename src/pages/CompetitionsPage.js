@@ -1,4 +1,5 @@
 import React from 'react';
+import { FaCertificate } from 'react-icons/fa6';
 import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
 import CompetitionBlock, { Rows } from '../components/CompetitionBlock';
@@ -12,7 +13,8 @@ import '../styles/Pages.css';
 import '../styles/Awards.css';
 import '../styles/Competitions.css';
 
-// The Competitions page: a row of links to each part, then one block for
+// The Competitions page: a row of links to each part, which is one row of
+// chips that slides sideways on a phone, then one block for
 // each competition in the order of src/data/competitions.js, then every
 // certificate, newest first, as a compact gallery of pictures with each
 // one's words under it. Under FRC Team 2714 are the builds team by team and
@@ -47,11 +49,16 @@ const Details = ({ details }) => (
     </>
 );
 
-// A small copy of a block's mark for the row of links at the top: the
-// logo, or the first of two pictures.
+// A small copy of a block's mark for the row of links at the top, whole
+// inside a white square, so the seven marks are one size: the block's
+// `mini` picture, its logo, or the first of two pictures.
 const Mini = ({ mark }) => {
-    const picture = mark.pictures ? mark.pictures[0] : mark;
-    return <img className={mark.tile ? 'jump-tile' : undefined} src={picture.src} width={picture.width} height={picture.height} alt="" decoding="async" />;
+    const picture = mark.mini || (mark.pictures ? mark.pictures[0] : mark);
+    return (
+        <span className="jump-mark">
+            <img src={picture.src} width={picture.width} height={picture.height} alt="" decoding="async" />
+        </span>
+    );
 };
 
 const CompetitionsPage = () => (
@@ -68,7 +75,12 @@ const CompetitionsPage = () => (
                             {c.name}
                         </a>
                     ))}
-                    <a href="#certificates">Certificates</a>
+                    <a href="#certificates">
+                        <span className="jump-mark">
+                            <FaCertificate aria-hidden="true" focusable="false" />
+                        </span>
+                        Certificates
+                    </a>
                 </nav>
 
                 {competitions.map((c) => {

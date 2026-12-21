@@ -14,7 +14,9 @@ import media from './media.json';
 // - `mark` is the picture on the left. `src`, `width`, `height` and `alt`
 //   for one picture, `tile: true` to sit a white square logo on a white
 //   tile with a thin edge, `round: true` for a round logo, or `pictures`
-//   for two pictures that lean apart.
+//   for two pictures that lean apart. `mini` is a small picture for the
+//   row of links at the top of the Competitions page, for a logo whose
+//   words are too small to read at that size.
 // - `role` is my role, or '' where the site has no words for it yet.
 // - `result` is what came of it. `tag: 'nominee'` shows NASA's Global
 //   Nominee tag, `strong` and `text` are a line with its first words bold,
@@ -80,6 +82,7 @@ const competitions = [
             width: 301,
             height: 114,
             alt: 'NASA International Space Apps Challenge',
+            mini: { src: '/logos/848102.png', width: 72, height: 72 },
         },
         role: '',
         result: { tag: 'nominee', strong: nasa.top, text: nasa.of },
@@ -137,6 +140,7 @@ const competitions = [
             width: 480,
             height: 315,
             alt: 'The 2026 Congressional App Challenge logo, the Capitol dome behind a ribbon',
+            mini: { src: '/imgs/cac-mark.png', width: 298, height: 193 },
         },
         role: '',
         result: { strong: 'Submitted' },
@@ -162,6 +166,7 @@ const competitions = [
             width: 547,
             height: 167,
             alt: 'The Samsung Solve for Tomorrow logo, four coloured blocks that lock together',
+            mini: { src: '/imgs/solve-for-tomorrow-mark.png', width: 146, height: 165 },
         },
         role: '',
         result: { strong: 'Submitted' },
