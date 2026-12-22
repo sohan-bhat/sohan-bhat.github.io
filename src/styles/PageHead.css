@@ -188,3 +188,23 @@
         scroll-margin-top: 3.25rem;
     }
 }
+
+/* While the site's bar is back at the top of the screen (Toolbar.css), the
+   head floats under it. */
+@media (max-width: 1279px) {
+    .bar-back .page-head.stays {
+        top: calc(0.75rem + var(--bar));
+    }
+}
+
+@media (max-width: 940px) {
+    .bar-back .page-head.stays {
+        top: calc(-2.5rem + var(--bar));
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .page-head.stays {
+        transition: top 200ms var(--ease-out);
+    }
+}

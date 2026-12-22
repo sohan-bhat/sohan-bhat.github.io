@@ -12,14 +12,19 @@ const PageHead = ({ title, parts, children }) => {
     const [floating, setFloating] = useState(false);
 
     // The head floats once its place in the page is above the place it
-    // stops at, its `top`, which is another number on narrow screens.
+    // stops at, its `top` in PageHead.css, which is another number on
+    // narrow screens and lower while the site's bar is back above it.
     useEffect(() => {
         if (!parts) return undefined;
         const narrow = window.matchMedia('(max-width: 940px)');
+        const wide = window.matchMedia('(min-width: 1280px)');
+        const root = document.documentElement;
         let seen;
         const watch = () => {
             if (seen) seen.disconnect();
-            const top = parseFloat(getComputedStyle(start.current.nextElementSibling).top);
+            const rem = parseFloat(getComputedStyle(root).fontSize);
+            const bar = !wide.matches && root.classList.contains('bar-back') ? document.querySelector('.toolbar').offsetHeight : 0;
+            const top = (narrow.matches ? -2.5 : 0.75) * rem + bar;
             seen = new IntersectionObserver(([entry]) => setFloating(!entry.isIntersecting && entry.boundingClientRect.top < top), {
                 rootMargin: `${-top}px 0px 0px 0px`,
             });
@@ -27,9 +32,13 @@ const PageHead = ({ title, parts, children }) => {
         };
         watch();
         narrow.addEventListener('change', watch);
+        wide.addEventListener('change', watch);
+        window.addEventListener('bar', watch);
         return () => {
             seen.disconnect();
             narrow.removeEventListener('change', watch);
+            wide.removeEventListener('change', watch);
+            window.removeEventListener('bar', watch);
         };
     }, [parts]);
 

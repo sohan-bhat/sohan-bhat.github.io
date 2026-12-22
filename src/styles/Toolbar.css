@@ -1,7 +1,45 @@
-/* The bar across the top, as plain as it can be: the S, and five quiet
-   links that brighten when pointed at. A phone has the links only. */
+/* The way around the site, as plain as it can be: the S, and four quiet
+   links that brighten when pointed at. A phone has the links only.
+   scripts/build-write-ups.js puts this whole file in each write-up too. */
+
+/* The bar across the top. It scrolls away with the page, and --bar is its
+   height. `bar-back` is on <html> after the page is scrolled up: the bar is
+   back at the top of the screen then, a step darker than the page with a
+   thin edge, like the card the page tabs float on. */
+:root {
+    --bar: 3.75rem;
+}
+
 .toolbar {
-    padding: 1.1rem 0;
+    --paper: var(--bg);
+    position: sticky;
+    top: calc(-1 * var(--bar) - 1px);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    height: var(--bar);
+    background: var(--paper);
+    line-height: 1.6;
+}
+
+.toolbar > .container {
+    width: 100%;
+}
+
+.bar-back .toolbar,
+.toolbar:has(:focus-visible) {
+    top: 0;
+}
+
+.bar-back .toolbar {
+    --paper: var(--raised);
+    box-shadow: 0 1px 0 var(--edge);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .toolbar {
+        transition: top 200ms var(--ease-out);
+    }
 }
 
 .toolbar-inner {
@@ -94,14 +132,14 @@
         right: 0;
         justify-content: flex-end;
         padding: 0 1rem 0 0;
-        background: linear-gradient(to right, transparent, var(--bg) 55%);
+        background: linear-gradient(to right, transparent, var(--paper) 55%);
     }
 
     .toolbar-more.left {
         left: -0.25rem;
         justify-content: flex-start;
         padding: 0;
-        background: linear-gradient(to left, transparent, var(--bg) 55%);
+        background: linear-gradient(to left, transparent, var(--paper) 55%);
     }
 
     .more-right .toolbar-more.right,
@@ -115,8 +153,7 @@
 }
 
 /* Wider than a phone, the links end where the home page's photo ends, on
-   every page. Five of them need more room than the photo's column has, so
-   they start a little to its left. */
+   every page. */
 @media (min-width: 601px) {
     .toolbar-links {
         gap: 1.5rem;
@@ -137,12 +174,71 @@
 
 /* Phones: each link is 44px tall to tap. */
 @media (max-width: 600px) {
-    .toolbar {
-        padding: 0.25rem 0 0;
+    :root {
+        --bar: 3.25rem;
     }
 
     .toolbar-links a {
         flex: none;
         padding: 0.7rem 0;
+    }
+}
+
+/* A screen with room beside the page: the S and the links are a column to
+   the left of the page and stay in place, so every page is one click away
+   from anywhere. The words start under the S, and an orange mark like the
+   one under the page tabs hangs to the left of the page being shown. The
+   column stands 56px from the page, or 24px from the edge of the screen
+   where that is less. 476px is half the page without its padding. */
+@media (min-width: 1280px) {
+    /* A page too short to scroll keeps room for the scrollbar, so the
+       column is in the same place on every page. */
+    html {
+        scrollbar-gutter: stable;
+    }
+
+    .toolbar {
+        position: fixed;
+        top: 5.25rem;
+        left: max(1.5rem, calc(50% - 476px - 9.5rem));
+        display: block;
+        height: auto;
+        background: none;
+        box-shadow: none;
+        transition: none;
+    }
+
+    .bar-back .toolbar,
+    .toolbar:has(:focus-visible) {
+        top: 5.25rem;
+        box-shadow: none;
+    }
+
+    .toolbar > .toolbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.875rem;
+        padding: 0;
+    }
+
+    .toolbar-links {
+        flex-direction: column;
+        gap: 0;
+        font-size: 1rem;
+    }
+
+    .toolbar-links a {
+        position: relative;
+        padding: 0.45rem 0;
+    }
+
+    .toolbar-links a[aria-current]::before {
+        content: '';
+        position: absolute;
+        top: 0.6rem;
+        bottom: 0.6rem;
+        left: -0.875rem;
+        width: 3px;
+        background: var(--accent-bright);
     }
 }

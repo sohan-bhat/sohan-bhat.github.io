@@ -2,6 +2,13 @@
     padding: 3.5rem 0 0;
 }
 
+/* No bar above the page here, so the name stands level with the S. */
+@media (min-width: 1280px) {
+    .header {
+        padding-top: 3.825rem;
+    }
+}
+
 /* The name and links beside the photo, which has my town in a row above it
    and a sentence under it, then, in a second block with the same two
    columns, Write-ups beside Certificates.

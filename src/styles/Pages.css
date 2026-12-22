@@ -6,6 +6,13 @@
     padding: 3rem 0 1rem;
 }
 
+/* No bar above the page here, so the heading stands level with the S. */
+@media (min-width: 1280px) {
+    .page {
+        padding-top: 4.5rem;
+    }
+}
+
 .page .section-title {
     margin-bottom: 2.25rem;
 }
@@ -170,6 +177,13 @@
     font-size: var(--size-title);
     font-weight: 700;
     line-height: 1.2;
+}
+
+/* Under the site's bar while it is back at the top of the screen. */
+@media (max-width: 1279px) {
+    .bar-back .year-label {
+        top: calc(1.5rem + var(--bar));
+    }
 }
 
 .year-label::before {
