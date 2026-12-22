@@ -25,6 +25,12 @@ const path = require('path');
 const { marked } = require('marked');
 const { figure, script } = require('./write-up-figure');
 
+// The site's bar in each write-up is the site's own: the same styles and
+// the same function, read from src.
+const src = (file) => fs.readFileSync(path.join(__dirname, '..', 'src', file), 'utf8');
+const barStyles = src('styles/Toolbar.css');
+const watchBar = src('components/bar.js').replace(/^\/\/.*\n/gm, '').replace('export function', 'function');
+
 const ROOT = path.resolve(__dirname, '..');
 const POSTS = path.join(ROOT, 'write-ups');
 const OUT = path.join(ROOT, 'public', 'write-ups');
@@ -150,7 +156,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         font-display: swap;
         src: url('/fonts/source-sans-3-variable.woff2') format('woff2');
       }
-      /* The home page's tokens and toolbar, from src/styles/App.css. */
+      /* The site's tokens, from src/styles/App.css. */
       :root {
         color-scheme: light;
         --bg: #f4f0e2;
@@ -166,6 +172,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         --font-display: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         --weight-body: 300;
+        --size-small: 0.9375rem;
         /* The site's motion tokens, from src/styles/App.css. */
         --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
         --spring: var(--ease-out);
@@ -232,108 +239,12 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         outline: 2px solid var(--ink);
         outline-offset: 3px;
       }
-      .toolbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
+      .container {
         max-width: 1000px;
         margin: 0 auto;
-        padding: 1.1rem 1.5rem;
+        padding: 0 1.5rem;
       }
-      .toolbar-home {
-        display: flex;
-      }
-      .toolbar-home img {
-        display: block;
-        border: 1px solid var(--edge);
-        border-radius: 5px;
-      }
-      .toolbar-links {
-        display: flex;
-        font-size: 0.9375rem;
-      }
-      .toolbar-phone-home,
-      .toolbar-more {
-        display: none;
-      }
-      .toolbar-row {
-        display: contents;
-      }
-      @media (max-width: 600px) {
-        .toolbar {
-          padding: 0.25rem 0 0 1.5rem;
-        }
-        .toolbar-home {
-          display: none;
-        }
-        .toolbar-phone-home {
-          display: block;
-        }
-        .toolbar-row {
-          position: relative;
-          display: block;
-          flex: 1;
-          min-width: 0;
-        }
-        .toolbar-links {
-          gap: 1.5rem;
-          padding-right: 3.5rem;
-          overflow-x: auto;
-          scrollbar-width: none;
-          white-space: nowrap;
-          font-size: 1rem;
-        }
-        .toolbar-links::-webkit-scrollbar {
-          display: none;
-        }
-        .toolbar-more {
-          position: absolute;
-          top: 0;
-          bottom: 0;
-          align-items: center;
-          width: 4rem;
-          border: 0;
-          color: var(--ink);
-          font-family: inherit;
-        }
-        .toolbar-more.right {
-          right: 0;
-          justify-content: flex-end;
-          padding: 0 1rem 0 0;
-          background: linear-gradient(to right, transparent, var(--bg) 55%);
-        }
-        .toolbar-more.left {
-          left: -0.25rem;
-          justify-content: flex-start;
-          padding: 0;
-          background: linear-gradient(to left, transparent, var(--bg) 55%);
-        }
-        .more-right .toolbar-more.right,
-        .more-left .toolbar-more.left {
-          display: flex;
-        }
-      }
-      @media (min-width: 601px) {
-        .toolbar-links {
-          gap: 1.5rem;
-        }
-      }
-      .toolbar-links a {
-        flex: none;
-        padding: 0.45rem 0;
-        color: var(--ink-soft);
-        text-decoration: none;
-      }
-      .toolbar-links a:hover,
-      .toolbar-links a[aria-current] {
-        color: var(--ink);
-      }
-      @media (max-width: 600px) {
-        .toolbar-links a {
-          padding: 0.7rem 0;
-        }
-      }
+${barStyles}
       /* The site's motion, from MOTION in src/styles/App.css: colours fade,
          whatever is pressed gives a little and springs back a hair past
          where it rests, a pressed text link dims, and going to another
@@ -374,6 +285,11 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         max-width: 50rem;
         margin: 0 auto;
         padding: 3rem 1.5rem 6rem;
+      }
+      @media (min-width: 1280px) {
+        main {
+          padding-top: 4.5rem;
+        }
       }
       h1 {
         font-family: var(--font-display);
@@ -673,6 +589,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
   </head>
   <body>
     <nav class="toolbar" aria-label="Site">
+      <div class="container toolbar-inner">
       <a class="toolbar-home" href="/" aria-label="Sohan Bhat, home">
         <img src="/favicon.svg?v=2" alt="" width="26" height="26" />
       </a>
@@ -687,8 +604,11 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
       <button type="button" class="toolbar-more left" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5" /></svg></button>
       <button type="button" class="toolbar-more right" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5" /></svg></button>
       </div>
+      </div>
     </nav>
     <script>
+      ${watchBar}
+      watchBar();
       // The phone's row of links: a chevron shows at a side while links
       // are off the screen there, and a tap on one slides the row.
       (function () {
