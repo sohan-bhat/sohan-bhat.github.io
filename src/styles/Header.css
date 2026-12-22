@@ -2,7 +2,7 @@
     padding: 3.5rem 0 0;
 }
 
-/* No bar above the page here, so the name stands level with the S. */
+/* No bar above the page here, so the name starts lower. */
 @media (min-width: 1280px) {
     .header {
         padding-top: 3.825rem;

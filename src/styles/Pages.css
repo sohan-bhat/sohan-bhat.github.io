@@ -6,7 +6,7 @@
     padding: 3rem 0 1rem;
 }
 
-/* No bar above the page here, so the heading stands level with the S. */
+/* No bar above the page here, so the heading starts lower. */
 @media (min-width: 1280px) {
     .page {
         padding-top: 4.5rem;
