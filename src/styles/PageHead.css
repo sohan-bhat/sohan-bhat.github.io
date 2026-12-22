@@ -1,17 +1,18 @@
 /* The top of every page but the home page (src/components/PageHead.js): the
    page's name, larger than the headings of its parts, and its tabs at the
-   other end of the same row. The open tab is in ink over an orange mark. */
+   other end of the same row, both centred on one line. The open tab is in
+   ink over an orange mark. */
 .page-head {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 0 1.5rem;
+    min-height: 3.25rem;
     margin-bottom: 2rem;
 }
 
 .page .page-head .section-title {
     margin: 0;
-    padding: 0.6rem 0 0.7rem;
     font-size: 2.25rem;
     line-height: 1.15;
 }
@@ -24,10 +25,10 @@
     z-index: 2;
 }
 
-/* The card under it while it floats, a step darker than the page, with the
-   edge and the hard shadow of the push buttons. It reaches past the page's
-   column on both sides, so what scrolls under it is covered, and a
-   strip in the page's colour covers the gap above. */
+/* The card under it while it floats, a step darker than the page with a thin
+   edge and no shadow, so the space around the words is even. It reaches
+   past the page's column by the same amount on both sides, and a strip in
+   the page's colour covers the gap above. */
 .page-head.stays::before {
     content: '';
     position: absolute;
@@ -36,9 +37,7 @@
     border: 1px solid var(--edge);
     border-radius: var(--radius);
     background: var(--raised);
-    box-shadow:
-        var(--shadow-hard),
-        0 -0.75rem 0 var(--bg);
+    box-shadow: 0 -0.75rem 0 var(--bg);
     opacity: 0;
     transition: opacity 200ms var(--ease-out);
 }
@@ -47,9 +46,10 @@
     opacity: 1;
 }
 
-/* The name is smaller on the card. */
+/* The name is smaller on the card, and shrinks around its middle, so it
+   stays level with the tabs. */
 .page-head.stays .section-title {
-    transform-origin: 0 72%;
+    transform-origin: 0 50%;
 }
 
 .page-head.floating .section-title {
@@ -92,7 +92,7 @@
 
 .page-tab {
     flex: none;
-    padding: 0.7rem 0 1rem;
+    padding: 1rem 0;
     border: 0;
     background: none;
     color: var(--ink-soft);
@@ -127,19 +127,19 @@
 /* A part opened from its tab stops under the tabs. */
 .page-head.stays ~ * [id],
 .page-head.stays ~ [id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 5.5rem;
 }
 
 /* A part that starts with a line across the page stops with that line
    behind the card. */
 .page-head.stays ~ .competition + [id] {
-    scroll-margin-top: 4.25rem;
+    scroll-margin-top: 3.75rem;
 }
 
 /* Narrow screens: the tabs go under the name in one row, each 44px tall or
-   more to tap. A row wider than the screen slides sideways
-   inside the card with no scrollbar. The name scrolls away, and the tabs alone
-   stay at the top. */
+   more to tap. A row wider than the screen slides sideways inside the card
+   with no scrollbar. The name scrolls away, and the tabs alone stay at the
+   top. */
 @media (max-width: 940px) {
     .page-head {
         display: block;
@@ -173,6 +173,10 @@
 
     .page-tabs::-webkit-scrollbar {
         display: none;
+    }
+
+    .page-tab {
+        padding: 0.875rem 0;
     }
 
     .page-head.stays ~ * [id],
