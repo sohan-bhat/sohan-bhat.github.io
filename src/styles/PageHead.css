@@ -62,10 +62,11 @@
     gap: 1.25rem;
 }
 
-/* 100px wide, and scaled to the width of the open tab. */
+/* 100px wide, and scaled to the width of the open tab. It stands a little
+   above the card's edge. */
 .page-tab-mark {
     position: absolute;
-    bottom: 0;
+    bottom: 0.375rem;
     left: 0;
     width: 100px;
     height: 3px;
