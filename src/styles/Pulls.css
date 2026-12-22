@@ -202,7 +202,8 @@
 /* At the top of the page, two columns on the bare page: the logos of the
    projects whose stable releases carry a fix of mine over how many fixes
    there are, and Python's logo over the membership. The columns are one
-   over the other where the screen is narrow. */
+   over the other where the screen is narrow, and the logos shrink together
+   to stay on one row. */
 .page-proof {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -221,13 +222,19 @@
     gap: 0.75rem;
 }
 
+.proof-logos > * {
+    flex: 0 1 44px;
+    min-width: 0;
+}
+
 .proof-logos a {
     display: block;
 }
 
 .proof-logos .work-picture {
-    width: 44px;
-    height: 44px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
     transition: border-color var(--fade) ease;
 }
 
@@ -272,6 +279,7 @@
 
     .work-lines {
         padding-left: calc(36px + 0.9rem);
+        overflow-wrap: anywhere;
     }
 
     .work.bare .work-lines {
