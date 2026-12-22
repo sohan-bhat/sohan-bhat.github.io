@@ -404,12 +404,13 @@ ${barStyles}
         text-align: left;
         white-space: normal;
       }
-      /* The summary, in a card. Its label is small and spaced, not bold. */
+      /* The summary, and the figure below, each on a block of the site's
+         darker cream with the site's small corner and no outline. The
+         summary's label is small and spaced, not bold. */
       .tldr,
       .demo-panel {
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: rgb(255 255 255 / 0.32);
+        border-radius: 3px;
+        background: var(--raised);
       }
       .tldr {
         padding: 1rem 1.25rem 1.15rem;
