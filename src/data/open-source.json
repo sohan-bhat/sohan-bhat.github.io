@@ -1,5 +1,5 @@
 {
-    "read": "2026-12-21",
+    "read": "2026-12-22",
     "review": [
         {
             "repo": "n8n-io/n8n",
@@ -8,7 +8,7 @@
             "url": "https://github.com/n8n-io/n8n/pull/47427",
             "opened": "2026-12-14",
             "owner": 45487711,
-            "stars": 214855
+            "stars": 214974
         },
         {
             "repo": "supabase/supabase",
@@ -17,7 +17,7 @@
             "url": "https://github.com/supabase/supabase/pull/55178",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116271
+            "stars": 116308
         },
         {
             "repo": "supabase/supabase",
@@ -26,7 +26,7 @@
             "url": "https://github.com/supabase/supabase/pull/55176",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116271
+            "stars": 116308
         },
         {
             "repo": "supabase/supabase",
@@ -35,7 +35,7 @@
             "url": "https://github.com/supabase/supabase/pull/55174",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116271
+            "stars": 116308
         },
         {
             "repo": "sveltejs/svelte",
@@ -44,7 +44,7 @@
             "url": "https://github.com/sveltejs/svelte/pull/19664",
             "opened": "2026-12-12",
             "owner": 23617963,
-            "stars": 90306
+            "stars": 90334
         },
         {
             "repo": "python/cpython",
@@ -53,7 +53,7 @@
             "url": "https://github.com/python/cpython/pull/164200",
             "opened": "2026-12-21",
             "owner": 1525981,
-            "stars": 76898
+            "stars": 76934
         },
         {
             "repo": "psf/black",
@@ -62,7 +62,7 @@
             "url": "https://github.com/psf/black/pull/5853",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42338
+            "stars": 42346
         },
         {
             "repo": "psf/black",
@@ -71,26 +71,27 @@
             "url": "https://github.com/psf/black/pull/5852",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42338
+            "stars": 42346
         },
         {
-            "repo": "markedjs/marked",
-            "number": 4392,
-            "title": "fix: keep trailing space or tab in token raw",
-            "url": "https://github.com/markedjs/marked/pull/4392",
-            "opened": "2026-12-13",
-            "owner": 19886934,
-            "approved": true,
-            "stars": 37379
+            "repo": "nicolargo/glances",
+            "number": 3962,
+            "title": "fix(ports): skip a default route without a gateway",
+            "url": "https://github.com/nicolargo/glances/pull/3962",
+            "opened": "2026-12-21",
+            "owner": 776747,
+            "person": true,
+            "stars": 34130
         },
         {
-            "repo": "mobxjs/mobx",
-            "number": 4804,
-            "title": "fix(mobx): clear when timeout on dispose",
-            "url": "https://github.com/mobxjs/mobx/pull/4804",
-            "opened": "2026-12-13",
-            "owner": 17475736,
-            "stars": 28206
+            "repo": "valyala/fasthttp",
+            "number": 2727,
+            "title": "fix(fasthttpadaptor): ignore WriteHeader after the first Write",
+            "url": "https://github.com/valyala/fasthttp/pull/2727",
+            "opened": "2026-12-21",
+            "owner": 283442,
+            "person": true,
+            "stars": 23531
         },
         {
             "repo": "go-chi/chi",
@@ -99,7 +100,7 @@
             "url": "https://github.com/go-chi/chi/pull/1291",
             "opened": "2026-12-13",
             "owner": 29575368,
-            "stars": 23309
+            "stars": 23335
         },
         {
             "repo": "modelcontextprotocol/typescript-sdk",
@@ -108,7 +109,79 @@
             "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/3308",
             "opened": "2026-12-11",
             "owner": 182288589,
-            "stars": 13957
+            "stars": 13958
+        },
+        {
+            "repo": "sshuttle/sshuttle",
+            "number": 1378,
+            "title": "fix: skip the header lines of the netsh route table",
+            "url": "https://github.com/sshuttle/sshuttle/pull/1378",
+            "opened": "2026-12-21",
+            "owner": 8774006,
+            "stars": 13717
+        },
+        {
+            "repo": "sshuttle/sshuttle",
+            "number": 1377,
+            "title": "fix: keep the server alive when a UDP recvfrom fails",
+            "url": "https://github.com/sshuttle/sshuttle/pull/1377",
+            "opened": "2026-12-21",
+            "owner": 8774006,
+            "stars": 13717
+        },
+        {
+            "repo": "sshuttle/sshuttle",
+            "number": 1376,
+            "title": "fix: drop a DNS request or UDP packet when no channel is free",
+            "url": "https://github.com/sshuttle/sshuttle/pull/1376",
+            "opened": "2026-12-21",
+            "owner": 8774006,
+            "stars": 13717
+        },
+        {
+            "repo": "sshuttle/sshuttle",
+            "number": 1375,
+            "title": "fix: ignore empty entries in --ns-hosts",
+            "url": "https://github.com/sshuttle/sshuttle/pull/1375",
+            "opened": "2026-12-21",
+            "owner": 8774006,
+            "stars": 13717
+        },
+        {
+            "repo": "rubocop/rubocop",
+            "number": 16709,
+            "title": "Fix false negatives for `Layout/MultilineAssignmentLayout` with a numbered parameter or `it` block",
+            "url": "https://github.com/rubocop/rubocop/pull/16709",
+            "opened": "2026-12-21",
+            "owner": 10871348,
+            "stars": 12934
+        },
+        {
+            "repo": "rubocop/rubocop",
+            "number": 16708,
+            "title": "Fix false positives for `Layout/MultilineOperationIndentation` and `Layout/MultilineMethodCallIndentation` in a numbered parameter or `it` block",
+            "url": "https://github.com/rubocop/rubocop/pull/16708",
+            "opened": "2026-12-21",
+            "owner": 10871348,
+            "stars": 12934
+        },
+        {
+            "repo": "rubocop/rubocop",
+            "number": 16707,
+            "title": "Fix false negatives for `Style/MapCompactWithConditionalBlock` with a numbered parameter or `it`",
+            "url": "https://github.com/rubocop/rubocop/pull/16707",
+            "opened": "2026-12-21",
+            "owner": 10871348,
+            "stars": 12934
+        },
+        {
+            "repo": "rubocop/rubocop",
+            "number": 16706,
+            "title": "Fix `Lint/UselessTimes` autocorrection for a numbered parameter or `it` block",
+            "url": "https://github.com/rubocop/rubocop/pull/16706",
+            "opened": "2026-12-21",
+            "owner": 10871348,
+            "stars": 12934
         },
         {
             "repo": "anthropics/claude-agent-sdk-python",
@@ -117,7 +190,7 @@
             "url": "https://github.com/anthropics/claude-agent-sdk-python/pull/1687",
             "opened": "2026-12-19",
             "owner": 76263028,
-            "stars": 8835
+            "stars": 8840
         },
         {
             "repo": "go-co-op/gocron",
@@ -154,6 +227,86 @@
             "opened": "2026-12-15",
             "owner": 121692054,
             "stars": 5757
+        },
+        {
+            "repo": "buildbot/buildbot",
+            "number": 9432,
+            "title": "data/resultspec: fix contains with several values on string fields",
+            "url": "https://github.com/buildbot/buildbot/pull/9432",
+            "opened": "2026-12-21",
+            "owner": 324515,
+            "stars": 5495
+        },
+        {
+            "repo": "buildbot/buildbot",
+            "number": 9431,
+            "title": "changes/p4poller: honor ticket_login_interval",
+            "url": "https://github.com/buildbot/buildbot/pull/9431",
+            "opened": "2026-12-21",
+            "owner": 324515,
+            "stars": 5495
+        },
+        {
+            "repo": "duke-git/lancet",
+            "number": 474,
+            "title": "fix(package): [iterator] stop RangeIterator when adding step overflows",
+            "url": "https://github.com/duke-git/lancet/pull/474",
+            "opened": "2026-12-21",
+            "owner": 5037603,
+            "approved": true,
+            "person": true,
+            "stars": 5305
+        },
+        {
+            "repo": "duke-git/lancet",
+            "number": 473,
+            "title": "fix(package): [iterator] return the last element after Prev at the end",
+            "url": "https://github.com/duke-git/lancet/pull/473",
+            "opened": "2026-12-21",
+            "owner": 5037603,
+            "approved": true,
+            "person": true,
+            "stars": 5305
+        },
+        {
+            "repo": "duke-git/lancet",
+            "number": 472,
+            "title": "fix(package): [maputil] return a deleted value once in GetAndDelete",
+            "url": "https://github.com/duke-git/lancet/pull/472",
+            "opened": "2026-12-21",
+            "owner": 5037603,
+            "approved": true,
+            "person": true,
+            "stars": 5305
+        },
+        {
+            "repo": "duke-git/lancet",
+            "number": 471,
+            "title": "fix(package): [maputil] keep the minus sign in ToMarkdownTable",
+            "url": "https://github.com/duke-git/lancet/pull/471",
+            "opened": "2026-12-21",
+            "owner": 5037603,
+            "approved": true,
+            "person": true,
+            "stars": 5305
+        },
+        {
+            "repo": "dromara/carbon",
+            "number": 440,
+            "title": "fix(setter): keep the second occurrence of a repeated hour in SetMinute and the smaller setters",
+            "url": "https://github.com/dromara/carbon/pull/440",
+            "opened": "2026-12-21",
+            "owner": 41095225,
+            "stars": 5223
+        },
+        {
+            "repo": "dromara/carbon",
+            "number": 439,
+            "title": "fix(traveler): find the month end from the calendar date in AddMonthsNoOverflow",
+            "url": "https://github.com/dromara/carbon/pull/439",
+            "opened": "2026-12-21",
+            "owner": 41095225,
+            "stars": 5223
         },
         {
             "repo": "bazelbuild/bazelisk",
@@ -202,7 +355,7 @@
             "url": "https://github.com/zed-industries/zed/pull/68179",
             "opened": "2026-12-12",
             "owner": 79345384,
-            "stars": 97362,
+            "stars": 97396,
             "release": {
                 "version": "v1.34.0-pre",
                 "url": "https://github.com/zed-industries/zed/releases/tag/v1.34.0-pre",
@@ -211,16 +364,94 @@
         },
         {
             "repo": "gofiber/fiber",
+            "number": 5102,
+            "title": "🐛 bug: cap the value slices from client Params and AllFormData",
+            "url": "https://github.com/gofiber/fiber/pull/5102",
+            "opened": "2026-12-21",
+            "owner": 59947262,
+            "stars": 41164
+        },
+        {
+            "repo": "gofiber/fiber",
+            "number": 5101,
+            "title": "🐛 bug: use the fallback filename for a root path in Attachment",
+            "url": "https://github.com/gofiber/fiber/pull/5101",
+            "opened": "2026-12-21",
+            "owner": 59947262,
+            "stars": 41164
+        },
+        {
+            "repo": "gofiber/fiber",
+            "number": 5100,
+            "title": "🐛 bug: keep the Content-Type when Attachment gets a name without an extension",
+            "url": "https://github.com/gofiber/fiber/pull/5100",
+            "opened": "2026-12-21",
+            "owner": 59947262,
+            "stars": 41164
+        },
+        {
+            "repo": "gofiber/fiber",
+            "number": 5099,
+            "title": "🐛 bug: drop the handler's headers before OnTimeout on a returned timeout error",
+            "url": "https://github.com/gofiber/fiber/pull/5099",
+            "opened": "2026-12-21",
+            "owner": 59947262,
+            "stars": 41164
+        },
+        {
+            "repo": "gofiber/fiber",
+            "number": 5098,
+            "title": "🐛 bug: return the first Set-Cookie line from client Response.Header",
+            "url": "https://github.com/gofiber/fiber/pull/5098",
+            "opened": "2026-12-21",
+            "owner": 59947262,
+            "stars": 41164
+        },
+        {
+            "repo": "gofiber/fiber",
             "number": 5024,
             "title": "🐛 bug: drop Content-Disposition when Download fails",
             "url": "https://github.com/gofiber/fiber/pull/5024",
             "opened": "2026-12-13",
             "owner": 59947262,
-            "stars": 41132,
+            "stars": 41164,
             "release": {
                 "version": "v3.8.0",
                 "url": "https://github.com/gofiber/fiber/releases/tag/v3.8.0"
             }
+        },
+        {
+            "repo": "markedjs/marked",
+            "number": 4392,
+            "title": "fix: keep trailing space or tab in token raw",
+            "url": "https://github.com/markedjs/marked/pull/4392",
+            "opened": "2026-12-13",
+            "owner": 19886934,
+            "stars": 37378,
+            "release": {
+                "version": "v18.4.4",
+                "url": "https://github.com/markedjs/marked/releases/tag/v18.4.4"
+            }
+        },
+        {
+            "repo": "nicolargo/glances",
+            "number": 3961,
+            "title": "fix(amps): sum CPU and memory when a process stat is missing",
+            "url": "https://github.com/nicolargo/glances/pull/3961",
+            "opened": "2026-12-21",
+            "owner": 776747,
+            "person": true,
+            "stars": 34130
+        },
+        {
+            "repo": "nicolargo/glances",
+            "number": 3960,
+            "title": "fix(amps): show the error when an AMP command cannot start",
+            "url": "https://github.com/nicolargo/glances/pull/3960",
+            "opened": "2026-12-21",
+            "owner": 776747,
+            "person": true,
+            "stars": 34130
         },
         {
             "repo": "nicolargo/glances",
@@ -230,7 +461,52 @@
             "opened": "2026-12-13",
             "owner": 776747,
             "person": true,
-            "stars": 34125
+            "stars": 34130
+        },
+        {
+            "repo": "mobxjs/mobx",
+            "number": 4804,
+            "title": "fix(mobx): clear when timeout on dispose",
+            "url": "https://github.com/mobxjs/mobx/pull/4804",
+            "opened": "2026-12-13",
+            "owner": 17475736,
+            "stars": 28205
+        },
+        {
+            "repo": "rollup/rollup",
+            "number": 6803,
+            "title": "Keep exports of reassigned function and class declarations live",
+            "url": "https://github.com/rollup/rollup/pull/6803",
+            "opened": "2026-12-21",
+            "owner": 12554859,
+            "stars": 26344
+        },
+        {
+            "repo": "rollup/rollup",
+            "number": 6802,
+            "title": "Do not shadow SystemJS exports named v",
+            "url": "https://github.com/rollup/rollup/pull/6802",
+            "opened": "2026-12-21",
+            "owner": 12554859,
+            "stars": 26344
+        },
+        {
+            "repo": "rollup/rollup",
+            "number": 6801,
+            "title": "Do not bind this when a simplified callee is an optional chain",
+            "url": "https://github.com/rollup/rollup/pull/6801",
+            "opened": "2026-12-21",
+            "owner": 12554859,
+            "stars": 26344
+        },
+        {
+            "repo": "rollup/rollup",
+            "number": 6800,
+            "title": "Keep the meaning of simplified delete and typeof operands",
+            "url": "https://github.com/rollup/rollup/pull/6800",
+            "opened": "2026-12-21",
+            "owner": 12554859,
+            "stars": 26344
         },
         {
             "repo": "rollup/rollup",
@@ -239,7 +515,7 @@
             "url": "https://github.com/rollup/rollup/pull/6742",
             "opened": "2026-12-13",
             "owner": 12554859,
-            "stars": 26311,
+            "stars": 26344,
             "release": {
                 "version": "v4.71.1",
                 "url": "https://github.com/rollup/rollup/releases/tag/v4.71.1"
@@ -252,10 +528,75 @@
             "url": "https://github.com/rollup/rollup/pull/6739",
             "opened": "2026-12-11",
             "owner": 12554859,
-            "stars": 26311,
+            "stars": 26344,
             "release": {
                 "version": "v4.71.0",
                 "url": "https://github.com/rollup/rollup/releases/tag/v4.71.0"
+            }
+        },
+        {
+            "repo": "pypa/pipenv",
+            "number": 6949,
+            "title": "fix(run): run every command of a script list whose first command sets a variable",
+            "url": "https://github.com/pypa/pipenv/pull/6949",
+            "opened": "2026-12-21",
+            "owner": 647025,
+            "stars": 25017,
+            "release": {
+                "version": "v2026.14.4",
+                "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
+            }
+        },
+        {
+            "repo": "pypa/pipenv",
+            "number": 6948,
+            "title": "fix(graph): show the missing virtualenv warning in `pipenv graph`",
+            "url": "https://github.com/pypa/pipenv/pull/6948",
+            "opened": "2026-12-21",
+            "owner": 647025,
+            "stars": 25017,
+            "release": {
+                "version": "v2026.14.4",
+                "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
+            }
+        },
+        {
+            "repo": "pypa/pipenv",
+            "number": 6947,
+            "title": "fix: replace a Pipfile entry spelled with `_` or `.` when the package is added again",
+            "url": "https://github.com/pypa/pipenv/pull/6947",
+            "opened": "2026-12-21",
+            "owner": 647025,
+            "stars": 25017,
+            "release": {
+                "version": "v2026.14.4",
+                "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
+            }
+        },
+        {
+            "repo": "pypa/pipenv",
+            "number": 6946,
+            "title": "fix: remove a dotted Pipfile key in `pipenv uninstall`",
+            "url": "https://github.com/pypa/pipenv/pull/6946",
+            "opened": "2026-12-21",
+            "owner": 647025,
+            "stars": 25017,
+            "release": {
+                "version": "v2026.14.4",
+                "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
+            }
+        },
+        {
+            "repo": "pypa/pipenv",
+            "number": 6945,
+            "title": "fix(open): accept an `EDITOR` value with arguments in `pipenv open`",
+            "url": "https://github.com/pypa/pipenv/pull/6945",
+            "opened": "2026-12-21",
+            "owner": 647025,
+            "stars": 25017,
+            "release": {
+                "version": "v2026.14.4",
+                "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
             }
         },
         {
@@ -265,7 +606,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6866",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25018,
+            "stars": 25017,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
@@ -278,7 +619,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6863",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25018,
+            "stars": 25017,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
@@ -291,7 +632,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6861",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25018,
+            "stars": 25017,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
@@ -304,11 +645,31 @@
             "url": "https://github.com/pypa/pipenv/pull/6860",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25018,
+            "stars": 25017,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
             }
+        },
+        {
+            "repo": "valyala/fasthttp",
+            "number": 2728,
+            "title": "fix(tcplisten): accept a numeric IPv6 zone",
+            "url": "https://github.com/valyala/fasthttp/pull/2728",
+            "opened": "2026-12-21",
+            "owner": 283442,
+            "person": true,
+            "stars": 23531
+        },
+        {
+            "repo": "valyala/fasthttp",
+            "number": 2726,
+            "title": "fix: add the 425 Too Early status",
+            "url": "https://github.com/valyala/fasthttp/pull/2726",
+            "opened": "2026-12-21",
+            "owner": 283442,
+            "person": true,
+            "stars": 23531
         },
         {
             "repo": "valyala/fasthttp",
@@ -331,7 +692,7 @@
             "url": "https://github.com/spotify/luigi/pull/3507",
             "opened": "2026-12-13",
             "owner": 251374,
-            "stars": 18814
+            "stars": 18815
         },
         {
             "repo": "sshuttle/sshuttle",
@@ -340,7 +701,7 @@
             "url": "https://github.com/sshuttle/sshuttle/pull/1360",
             "opened": "2026-12-13",
             "owner": 8774006,
-            "stars": 13718,
+            "stars": 13717,
             "release": {
                 "version": "v2.1.0",
                 "url": "https://github.com/sshuttle/sshuttle/releases/tag/v2.1.0"
@@ -357,12 +718,57 @@
         },
         {
             "repo": "rhaiscript/rhai",
+            "number": 1264,
+            "title": "Count a negative index from the end when assigning a character to a string",
+            "url": "https://github.com/rhaiscript/rhai/pull/1264",
+            "opened": "2026-12-21",
+            "owner": 77088405,
+            "stars": 5907
+        },
+        {
+            "repo": "rhaiscript/rhai",
+            "number": 1263,
+            "title": "Parse negative hexadecimal, octal and binary literals",
+            "url": "https://github.com/rhaiscript/rhai/pull/1263",
+            "opened": "2026-12-21",
+            "owner": 77088405,
+            "stars": 5907
+        },
+        {
+            "repo": "rhaiscript/rhai",
+            "number": 1262,
+            "title": "Cut at the start for `split(0)` on a string",
+            "url": "https://github.com/rhaiscript/rhai/pull/1262",
+            "opened": "2026-12-21",
+            "owner": 77088405,
+            "stars": 5907
+        },
+        {
+            "repo": "rhaiscript/rhai",
+            "number": 1261,
+            "title": "Mark `get`, `extract`, `order` and range `contains` as pure",
+            "url": "https://github.com/rhaiscript/rhai/pull/1261",
+            "opened": "2026-12-21",
+            "owner": 77088405,
+            "stars": 5907
+        },
+        {
+            "repo": "rhaiscript/rhai",
+            "number": 1260,
+            "title": "Keep the entry in the object map when a `drain` or `retain` filter fails",
+            "url": "https://github.com/rhaiscript/rhai/pull/1260",
+            "opened": "2026-12-21",
+            "owner": 77088405,
+            "stars": 5907
+        },
+        {
+            "repo": "rhaiscript/rhai",
             "number": 1246,
             "title": "Treat inclusive ranges like `3..=2` as empty in array, BLOB and string functions",
             "url": "https://github.com/rhaiscript/rhai/pull/1246",
             "opened": "2026-12-13",
             "owner": 77088405,
-            "stars": 5903
+            "stars": 5907
         },
         {
             "repo": "pylint-dev/pylint",
