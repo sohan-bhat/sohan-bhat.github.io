@@ -12,7 +12,7 @@
     grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
     gap: 0.6rem 2.5rem;
     align-items: start;
-    padding: 1.15rem 0;
+    padding: 1.75rem 0;
     border-top: 1px solid var(--line);
 }
 
@@ -75,7 +75,7 @@
 .work-lines {
     list-style: none;
     display: grid;
-    row-gap: 0.5rem;
+    row-gap: 0.85rem;
     font-size: var(--size-body);
     line-height: 1.4;
 }
@@ -111,7 +111,7 @@
 /* In review: the same rows, closer together and with no pictures and no
    lines, since most projects there have one pull request. */
 .works.plain .work {
-    padding: 0.55rem 0;
+    padding: 0.9rem 0;
     border-top: 0;
 }
 
@@ -207,8 +207,8 @@
 .page-proof {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 4rem;
-    margin-bottom: 4rem;
+    gap: 3rem 4rem;
+    margin-bottom: 6rem;
 }
 
 .page-proof > a {
@@ -264,7 +264,7 @@
 @media (max-width: 760px) {
     .page-proof {
         grid-template-columns: minmax(0, 1fr);
-        margin-bottom: 3rem;
+        margin-bottom: 4.5rem;
     }
 
     .proof-logos {
@@ -297,6 +297,6 @@
 
     .works.plain .work {
         row-gap: 0.2rem;
-        padding: 0.7rem 0;
+        padding: 1rem 0;
     }
 }

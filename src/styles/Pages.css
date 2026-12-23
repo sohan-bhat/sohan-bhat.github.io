@@ -3,7 +3,7 @@
    Projects is a compact grid, so ten projects are a short scroll. Robotics
    is a list of rows, a picture with its text beside it. */
 .page {
-    padding: 3rem 0 1rem;
+    padding: 3rem 0 4rem;
 }
 
 /* No bar above the page here, so the heading starts lower. */
@@ -14,7 +14,7 @@
 }
 
 .page .section-title {
-    margin-bottom: 2.25rem;
+    margin-bottom: var(--room-head);
 }
 
 .page-group {
@@ -22,13 +22,13 @@
 }
 
 .page-group + .page-group {
-    margin-top: 4rem;
+    margin-top: calc(var(--room-part) * 1.5);
 }
 
 .shows {
     list-style: none;
     display: grid;
-    row-gap: 3.5rem;
+    row-gap: var(--room-item);
 }
 
 .show {
@@ -116,7 +116,7 @@
 .posts {
     list-style: none;
     display: grid;
-    row-gap: 2.75rem;
+    row-gap: var(--room-item);
     max-width: 46rem;
 }
 
@@ -127,14 +127,10 @@
 }
 
 .post .show-line {
-    margin-top: 0.6rem;
+    margin-top: 1rem;
 }
 
 @media (max-width: 760px) {
-    .shows {
-        row-gap: 3rem;
-    }
-
     .show {
         grid-template-columns: minmax(0, 1fr);
         row-gap: 1.1rem;
@@ -166,7 +162,7 @@
 }
 
 .year + .year {
-    margin-top: 3.5rem;
+    margin-top: calc(var(--room-item) * 1.5);
 }
 
 .year-label {
@@ -204,7 +200,7 @@
     list-style: none;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem 1.5rem;
+    gap: 3.5rem 2rem;
 }
 
 .tile {
@@ -230,7 +226,7 @@
 }
 
 .tile-title {
-    margin-top: 0.85rem;
+    margin-top: 1.1rem;
     font-family: var(--font-display);
     font-size: var(--size-title);
     font-weight: 700;
@@ -238,7 +234,7 @@
 }
 
 .tile .show-line {
-    margin-top: 0.3rem;
+    margin-top: 0.4rem;
     line-height: 1.5;
 }
 
@@ -248,12 +244,12 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.2rem 1rem;
-    margin-top: 0.5rem;
+    margin-top: 0.75rem;
     font-size: var(--size-small);
 }
 
 .tile .proof {
-    margin-top: 0.6rem;
+    margin-top: 0.9rem;
 }
 
 /* Tablets: two across. */
@@ -264,7 +260,7 @@
 
     .tiles {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 2.25rem 1.25rem;
+        gap: 3rem 1.75rem;
     }
 }
 
@@ -279,10 +275,6 @@
         padding-left: 1.4rem;
     }
 
-    .year + .year {
-        margin-top: 3.25rem;
-    }
-
     .year-label {
         position: relative;
         top: 0;
@@ -291,19 +283,11 @@
 
     .tiles {
         grid-template-columns: minmax(0, 1fr);
-        gap: 3rem;
+        gap: var(--room-item);
     }
 
     .tile .show-line {
         font-size: 1rem;
-    }
-
-    .tile-links {
-        margin-top: 0.6rem;
-    }
-
-    .tile .proof {
-        margin-top: 0.75rem;
     }
 }
 

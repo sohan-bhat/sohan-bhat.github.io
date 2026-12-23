@@ -8,7 +8,7 @@
     justify-content: space-between;
     gap: 0 1.5rem;
     min-height: 3.25rem;
-    margin-bottom: 2rem;
+    margin-bottom: 3rem;
 }
 
 .page .page-head .section-title {
@@ -144,7 +144,7 @@
 @media (max-width: 940px) {
     .page-head {
         display: block;
-        margin-bottom: 2rem;
+        margin-bottom: 2.5rem;
     }
 
     .page .page-head .section-title {
