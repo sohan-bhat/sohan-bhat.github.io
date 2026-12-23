@@ -8,11 +8,11 @@ import '../styles/Tally.css';
 
 // What I have done, under the intro on the home page, two rows of two. Each
 // leads with what happened in plain words, and never starts with a number:
-// the heading, then pictures of who it was with, then one ribbon
-// of a few words that says how far it went, in a colour the thing already
-// has. The contest's heading is the contest's own tag. A heading of
-// words has a gray wavy line under it, and pointed at, a heading turns
-// orange and the tag gets an orange edge.
+// the heading, then who it was with, as a small picture and a name, then
+// one ribbon of a few words that says how far it went, in a colour the
+// thing already has. The contest's heading is the contest's own tag. A
+// heading of words has a gray wavy line under it, and pointed at, a heading
+// turns orange and the tag gets an orange edge.
 const contest = contests[0];
 const NASA = 848102;
 // The contest's own logo, which stands beside its tag.
@@ -20,14 +20,31 @@ const SPACE_APPS = { src: '/imgs/space-apps-logo.png', width: 84, height: 32 };
 
 // Five projects are shown, in star order, except that luigi comes right
 // after zed under Spotify's name, since people know Spotify and not luigi.
-// Each is its logo over its name and opens that project's row on
-// Contributions. The rest are one square with how many there are, which
-// opens the page.
+// Each opens that project's row on Contributions, and the link after the
+// five says how many more there are and opens the page.
 const SPOTIFY = 'spotify/luigi';
 const LABELS = { [SPOTIFY]: 'Spotify luigi' };
 const ordered = [projects[0], ...projects.filter((p) => p.repo === SPOTIFY), ...projects.slice(1).filter((p) => p.repo !== SPOTIFY)];
 const named = ordered.slice(0, 5);
 const rest = projects.length - named.length;
+
+// A small picture and a name. With an address the pair is a link of its
+// own, and the line that draws in on hover runs under the picture and the
+// name.
+const Name = ({ src, href, children }) => {
+    const picture = <img src={src} width="18" height="18" alt="" decoding="async" />;
+    return href ? (
+        <a className="tally-line" href={href}>
+            {picture}
+            {children}
+        </a>
+    ) : (
+        <span>
+            {picture}
+            {children}
+        </span>
+    );
+};
 
 const Tally = () => (
     <section className="tally" aria-label="Highlights">
@@ -37,17 +54,16 @@ const Tally = () => (
                     <a href="/contributions/#merged">
                         <strong>Open-source contributor</strong>
                     </a>
-                    <span className="tally-logos">
+                    <span className="tally-names">
                         {named.map((project) => (
-                            <a className="tally-app" key={project.repo} href={`/contributions/#${project.name}`}>
-                                <img className="tally-tile" src={project.picture} width="44" height="44" alt="" decoding="async" />
+                            <Name key={project.repo} src={project.picture} href={`/contributions/#${project.name}`}>
                                 {LABELS[project.repo] || project.name}
-                            </a>
+                            </Name>
                         ))}
                         {rest > 0 && (
-                            <a className="tally-app" href="/contributions/" aria-label={`and ${rest} more open source projects`}>
-                                <span className="tally-tile">+{rest}</span>
-                                more
+                            <a className="tally-line" href="/contributions/">
+                                and {rest} more
+                                <span className="visually-hidden"> open source projects</span>
                             </a>
                         )}
                     </span>
@@ -93,14 +109,8 @@ const Tally = () => (
             <li>
                 <a href="/competitions/#frc-team-2714">
                     <strong>Lead robotics programmer</strong>
-                    <span className="tally-who">
-                        <img className="tally-tile" src={ownerPicture(team[0].owner)} width="44" height="44" alt="" decoding="async" />
-                        {frc.name}
-                        <span className="tally-banners">
-                            {districtWins.map((season) => (
-                                <img key={season.year} src={`/imgs/banner-${season.banner}-560.webp`} width="32" height="44" alt="" decoding="async" />
-                            ))}
-                        </span>
+                    <span className="tally-names">
+                        <Name src={ownerPicture(team[0].owner)}>{frc.name}</Name>
                     </span>
                     <span className="ribbon-row">
                         <Ribbon color="banner">{districtWins.length} district wins</Ribbon>
@@ -113,9 +123,10 @@ const Tally = () => (
                         <NomineeTag />
                         <img className="tally-logo" {...SPACE_APPS} alt="NASA International Space Apps Challenge" decoding="async" />
                     </strong>
-                    <span className="tally-who">
-                        <img className="tally-tile" src={ownerPicture(NASA)} width="44" height="44" alt="" decoding="async" />
-                        {contest.name} Challenge {contest.year}
+                    <span className="tally-names">
+                        <Name src={ownerPicture(NASA)}>
+                            {contest.name} Challenge {contest.year}
+                        </Name>
                     </span>
                     <span className="ribbon-row">
                         <Ribbon color="nasa">

@@ -1,14 +1,13 @@
 /* What I have done, under the intro in a band of its own: two rows of two
    with no line between them, and one under the other on a phone. Each is a
-   heading in the headings' face at 24px, and under it who it was with, a
-   row of logos or a small picture and a name, then a ribbon. The second
-   column starts where the second column of the projects does. */
+   heading in the headings' face at 24px, and under it who it was with,
+   each a small picture and a name, then a ribbon. The second column starts
+   where the second column of the projects does. */
 .tally {
     padding: 5.5rem 0 var(--room-part);
 }
 
 .tally-list {
-    --logo: 44px;
     list-style: none;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -70,12 +69,15 @@
     color: #ffffff;
 }
 
-/* Where the proof can be read, in the page's text links. */
+/* Where the proof can be read, in the page's text links. The title and
+   these links are as tall as two rows of names, so the ribbons beside each
+   other are level. */
 .tally-links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem 1.5rem;
-    margin-top: 1rem;
+    margin-top: 0.5rem;
+    line-height: 1.3;
 }
 
 .tally-list .text-link {
@@ -89,9 +91,9 @@
 /* The paper's title, straight under the proof's heading. */
 .tally-title {
     display: block;
-    margin-top: 1.3rem;
+    margin-top: 1.1rem;
     font-family: var(--font-display);
-    line-height: 1.35;
+    line-height: 1.3;
     text-wrap: balance;
 }
 
@@ -99,95 +101,32 @@
     display: inline-block;
 }
 
-/* A logo in a square the size of the ones on Contributions. */
-.tally-tile {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: var(--logo);
-    height: var(--logo);
-    border: 1px solid var(--edge);
-    border-radius: var(--radius);
-    background-color: #ffffff;
-    object-fit: contain;
-    transition: border-color var(--fade) ease;
-}
-
-/* The projects, each its logo over its name, at even steps. A step is
-   wider than a logo, so the row starts half the difference to the left and
-   the first logo stands at the column's edge. In a narrow column the steps
-   shrink until the last logo ends at the other edge. */
-.tally-logos {
-    --step: 76px;
+/* Who it was with: small pictures, each with its name beside it, in a row
+   that wraps. */
+.tally-names {
     display: flex;
-    margin: 1.25rem 0 0 calc((var(--logo) - var(--step)) / 2);
-}
-
-@supports (width: 1cqw) {
-    .tally-list li {
-        container-type: inline-size;
-    }
-
-    .tally-logos {
-        --step: min(76px, (100cqw - var(--logo)) / 5);
-    }
-}
-
-.tally-list .tally-app {
-    display: flex;
-    flex: none;
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.4rem;
-    width: var(--step);
-    font-size: 0.875rem;
-    line-height: 1.2;
-    text-align: center;
-    color: var(--ink-soft);
+    gap: 0.5rem 1rem;
+    margin-top: 1.1rem;
 }
 
-/* The square with how many more projects there are. */
-.tally-app span {
-    background-color: transparent;
-    font-family: var(--font-display);
-    font-size: 1.0625rem;
-    color: var(--ink);
-}
-
-.tally-list a.tally-app:focus-visible {
-    color: var(--accent-bright);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .tally-list a.tally-app:hover {
-        color: var(--accent-bright);
-    }
-
-    a.tally-app:hover .tally-tile {
-        border-color: var(--accent-bright);
-    }
-}
-
-/* The team or the contest: its logo with its name beside it, and after the
-   team's name the blue banners it won. */
-.tally-who {
-    display: flex;
+.tally-names > span,
+.tally-list .tally-names > a {
+    display: inline-flex;
     align-items: center;
-    gap: 0.85rem;
-    margin-top: 1.25rem;
+    gap: 0.35rem;
     font-family: var(--font-display);
     line-height: 1.3;
 }
 
-.tally-banners {
-    display: flex;
-    gap: 0.4rem;
-}
-
-.tally-banners img {
+.tally-names img {
     display: block;
-    width: auto;
-    height: var(--logo);
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius);
+    background-color: #ffffff;
+    object-fit: contain;
 }
 
 /* Pointed at, a heading turns orange, and its wavy line with it. The
@@ -284,16 +223,5 @@
     .tally-list {
         grid-template-columns: minmax(0, 1fr);
         row-gap: 3.5rem;
-    }
-}
-
-/* The smallest phones. */
-@media (max-width: 360px) {
-    .tally-list {
-        --logo: 36px;
-    }
-
-    .tally-list .tally-app {
-        font-size: 0.75rem;
     }
 }
