@@ -1,79 +1,153 @@
-/* What a thing won or how far it went, in a few words on a ribbon. The
-   ribbon is cut at the right end the way the blue banners a robotics team
-   wins are cut at the foot, and has a thin lighter line woven in along the
-   top and the foot. Each colour is one the thing already has. The ribbon
-   is drawn behind the words, so a focus ring round the words is not cut. */
+/* What a thing won or how far it went, in a few words on a ribbon that is
+   cut at the end the way the blue banners a robotics team wins are cut at
+   the foot. The ribbon is made as the push buttons are, a paper face
+   with a 1px edge, dyed a colour the thing already has. A ribbon that opens
+   something also has the buttons' hard shadow, and one that opens nothing
+   lies flat, so the two can be told apart before anything is pointed at.
+
+   The edge and the face are two shapes behind the words, one 1px inside
+   the other, since a border cannot follow the cut. */
 .ribbon {
-    --face: var(--ink);
-    --weave: rgb(255 255 255 / 0.32);
+    --words: var(--dye);
     --cut: 9px;
+    --more: 0px;
     position: relative;
     isolation: isolate;
     display: inline-block;
-    padding: 0.45rem 1.5rem 0.45rem 0.8rem;
+    padding: 0.4375rem 1.4rem 0.4375rem 0.75rem;
     font-family: var(--font-display);
     font-size: 1.0625rem;
     font-weight: 500;
     line-height: 1.2;
     white-space: nowrap;
-    color: #ffffff;
+    color: var(--words);
+    transition: color var(--fade) ease;
+}
+
+.ribbon::before,
+.ribbon::after {
+    content: '';
+    position: absolute;
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 50%, 100% 100%, 0 100%);
+    transition:
+        right 200ms var(--ease-out),
+        background-color var(--fade) ease;
 }
 
 .ribbon::before {
-    content: '';
-    position: absolute;
-    inset: 0;
+    inset: 0 calc(0px - var(--more)) 0 0;
+    z-index: -2;
+    background-color: var(--dye);
+}
+
+.ribbon::after {
+    --cut: 8.5px;
+    inset: 1px calc(1.7px - var(--more)) 1px 1px;
     z-index: -1;
-    background:
-        linear-gradient(var(--weave), var(--weave)) 0 3px / 100% 1px no-repeat,
-        linear-gradient(var(--weave), var(--weave)) 0 calc(100% - 3px) / 100% 1px no-repeat,
-        var(--face);
-    clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 50%, 100% 100%, 0 100%);
-    transition: clip-path 180ms var(--ease-out);
+    background-color: var(--face);
 }
 
-/* The green of a release on GitHub. */
+/* Each colour is a dye for the words and the edge, a paper with a little of
+   that dye in the face, and a middle tone for the side. */
+
+/* The green of a release on GitHub, a little darker. */
 .ribbon-release {
-    --face: #1a7f37;
+    --dye: #176b2f;
+    --face: #dbe5cf;
+    --side: #92b891;
 }
 
-/* The blue of the winner banners themselves. */
+/* The link blue, which is close to the blue of the winner banners. */
 .ribbon-banner {
-    --face: #0f4bcb;
+    --dye: var(--blue);
+    --face: #d6e0e8;
+    --side: #86a4c7;
 }
 
 /* The blue of NASA's logo. */
 .ribbon-nasa {
-    --face: #0b3d91;
+    --dye: #0b3d91;
+    --face: #d6dde8;
+    --side: #8b9fbe;
 }
 
-/* The page's burnt orange, dark enough for white words, 5.9:1. */
+/* The page's burnt orange, darker so small words can be read. */
 .ribbon-proof {
-    --face: #b0400a;
+    --dye: #9c3807;
+    --face: #eedcc8;
+    --side: #d0a083;
 }
 
-/* Nothing won yet: a pale ribbon with black words. */
+/* Nothing won yet, so gray. */
 .ribbon-plain {
-    --face: #dcd4bc;
-    --weave: rgb(0 0 0 / 0.14);
-    color: var(--ink);
+    --dye: #5a564b;
+    --face: #e4dfd0;
+    --side: #b2aea1;
 }
 
-/* Pointed at, the cut goes deeper, as a ribbon's end does in the wind. */
-a:focus-visible > .ribbon-row .ribbon,
-a.ribbon:focus-visible {
-    --cut: 14px;
+/* The arrow of the See more buttons, which shows only when the ribbon is
+   pointed at. */
+.ribbon-arrow {
+    position: absolute;
+    top: 50%;
+    right: 0.15rem;
+    width: 0.8125rem;
+    height: 0.8125rem;
+    opacity: 0;
+    transform: translate(-0.4rem, -50%);
+    transition:
+        opacity var(--fade) ease,
+        transform 200ms var(--ease-out);
+}
+
+.ribbon-opens {
+    --push: 3px;
+    filter: drop-shadow(var(--push) var(--push) 0 var(--side));
+    transition:
+        color var(--fade) ease,
+        filter var(--press) var(--ease-out),
+        transform var(--settle) var(--spring);
+}
+
+/* Pointed at, the ribbon fills with its colour, runs on to the right and
+   shows an arrow. Pressed, it sinks onto its shadow as a button does. */
+a.ribbon-opens:focus-visible,
+a:focus-visible .ribbon-opens {
+    --face: var(--dye);
+    --more: 1.15rem;
+    --words: var(--bg);
+}
+
+a:focus-visible .ribbon-arrow {
+    opacity: 1;
+    transform: translate(0, -50%);
 }
 
 @media (hover: hover) and (pointer: fine) {
-    a:hover > .ribbon-row .ribbon,
-    a.ribbon:hover {
-        --cut: 14px;
+    a.ribbon-opens:hover,
+    a:hover .ribbon-opens {
+        --face: var(--dye);
+        --more: 1.15rem;
+        --words: var(--bg);
+    }
+
+    a:hover .ribbon-arrow {
+        opacity: 1;
+        transform: translate(0, -50%);
     }
 }
 
+a.ribbon-opens:active,
+a:active .ribbon-opens {
+    --push: 0px;
+    transform: translate(3px, 3px);
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .ribbon::before {
+    .ribbon,
+    .ribbon::before,
+    .ribbon::after,
+    .ribbon-arrow {
         transition: none;
     }
 }

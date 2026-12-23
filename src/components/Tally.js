@@ -112,7 +112,7 @@ const Tally = () => (
                         <Name src={ownerPicture(team[0].owner)}>{frc.name}</Name>
                     </span>
                     <span className="ribbon-row">
-                        <Ribbon color="banner">{districtWins.length} district wins</Ribbon>
+                        <Ribbon color="banner" opens>{districtWins.length} district wins</Ribbon>
                     </span>
                 </a>
             </li>
@@ -128,7 +128,7 @@ const Tally = () => (
                         </Name>
                     </span>
                     <span className="ribbon-row">
-                        <Ribbon color="nasa">
+                        <Ribbon color="nasa" opens>
                             {contest.top} {contest.of}
                         </Ribbon>
                     </span>

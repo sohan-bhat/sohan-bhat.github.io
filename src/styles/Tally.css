@@ -66,7 +66,11 @@
 
 .tally-list a.ribbon {
     display: inline-block;
-    color: #ffffff;
+    color: var(--words);
+}
+
+.tally-list a.ribbon:active {
+    opacity: 1;
 }
 
 /* Where the proof can be read, in the page's text links. The title and
@@ -223,5 +227,9 @@
     .tally-list {
         grid-template-columns: minmax(0, 1fr);
         row-gap: 3.5rem;
+    }
+
+    .tally-links {
+        margin-top: 0.8rem;
     }
 }
