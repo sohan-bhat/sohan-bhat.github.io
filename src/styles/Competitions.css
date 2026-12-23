@@ -22,7 +22,7 @@ section.competition-certificates {
 }
 
 .competition + .competition {
-    margin-top: 3.25rem;
+    margin-top: 5rem;
 }
 
 .competition-name {
@@ -65,7 +65,7 @@ section.competition-certificates {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem 1.25rem;
-    margin-top: 1rem;
+    margin-top: 1.25rem;
 }
 
 .competition-result .nominee-tag svg {
@@ -110,7 +110,7 @@ section.competition-certificates {
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem 1.5rem;
-    margin-top: 0.9rem;
+    margin-top: 1.25rem;
     font-size: var(--size-body);
 }
 
@@ -185,7 +185,7 @@ section.competition-certificates {
    it. */
 .competition-more {
     grid-column: 1 / -1;
-    margin-top: 2rem;
+    margin-top: 2.75rem;
 }
 
 .competition:not(.compact) .competition-more {
@@ -223,8 +223,8 @@ section.competition-certificates {
 
 .page .competition + .competition,
 .page .competition + .competition-certificates {
-    margin-top: 4rem;
-    padding-top: 4rem;
+    margin-top: 5rem;
+    padding-top: 5rem;
     border-top: 1px solid var(--line);
 }
 
@@ -232,11 +232,11 @@ section.competition-certificates {
    the challenge and the certificate. Each part has a title at a tile's
    title's size, and the things in it are a size smaller. */
 .competition-part + .competition-part {
-    margin-top: 3.5rem;
+    margin-top: 5rem;
 }
 
 .competition-part-title {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
     font-family: var(--font-display);
     font-size: var(--size-title);
     font-weight: 700;
@@ -265,7 +265,7 @@ section.competition-certificates {
     list-style: none;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.75rem 2rem;
+    gap: 3.5rem 2rem;
 }
 
 .build-shot {
@@ -280,7 +280,7 @@ section.competition-certificates {
 }
 
 .build .show-head {
-    margin-top: 0.9rem;
+    margin-top: 1.1rem;
 }
 
 /* The certificates at the foot of the Competitions page. */
@@ -311,7 +311,7 @@ section.competition-certificates {
     }
 
     .competition + .competition {
-        margin-top: 3rem;
+        margin-top: 4rem;
     }
 
     .competition-more,
@@ -340,8 +340,8 @@ section.competition-certificates {
 
     .page .competition + .competition,
     .page .competition + .competition-certificates {
-        margin-top: 3rem;
-        padding-top: 3rem;
+        margin-top: 4rem;
+        padding-top: 4rem;
     }
 
     .page .competition-name {
@@ -381,7 +381,7 @@ section.competition-certificates {
    a row. */
 .robotics-cards {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2.25rem 1.75rem;
+    gap: 2.75rem 2rem;
 }
 
 /* Tablets: two across. */

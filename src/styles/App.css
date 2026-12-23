@@ -97,6 +97,14 @@
     --size-title: 1.375rem;
     --size-body: 1.125rem;
     --size-small: 0.9375rem;
+    /* Room. Things that belong together stand close and things that do not
+       stand far apart, each step about twice the one before: 12px between
+       the lines of one item, 40px from a heading to what it names, 64px
+       between items, and 144px between the parts of a page, which is
+       --room-part above and below each part. */
+    --room-head: 2.5rem;
+    --room-item: 4rem;
+    --room-part: 4.5rem;
 }
 
 /* THE CURSOR, drawn for the site where a mouse is used. All three are
@@ -236,7 +244,7 @@ body {
 }
 
 section {
-    padding: 3.25rem 0;
+    padding: var(--room-part) 0;
 }
 
 .section-title {
@@ -244,19 +252,17 @@ section {
     font-size: var(--size-heading);
     font-weight: 700;
     letter-spacing: -0.01em;
-    margin-bottom: 1.75rem;
+    margin-bottom: var(--room-head);
 }
 
-/* Phones: section headings are 24px and the parts of a page stand 88px
-   apart, close to the middle of ten portfolios whose code I read (24px
-   headings, 24px at the sides, one column for every list). */
+/* Phones: section headings are 24px, and each step of room is smaller, so
+   the parts of a page stand 112px apart. */
 @media (max-width: 600px) {
     :root {
         --size-heading: 1.5rem;
-    }
-
-    section {
-        padding: 2.75rem 0;
+        --room-head: 2rem;
+        --room-item: 3.5rem;
+        --room-part: 3.5rem;
     }
 }
 

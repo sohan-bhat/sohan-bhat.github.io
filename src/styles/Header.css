@@ -36,8 +36,8 @@
    is only as wide as its contents unless told otherwise. */
 .container.intro-more {
     width: 100%;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
+    padding-top: var(--room-part);
+    padding-bottom: var(--room-part);
 }
 
 .hero-text {
@@ -424,7 +424,7 @@ html:has(.photo-dialog[open]) {
     .hero-write-ups,
     .hero-certs {
         max-width: none;
-        padding: 2.75rem 1.5rem;
+        padding: var(--room-part) 1.5rem;
     }
 
     .header ~ .projects {

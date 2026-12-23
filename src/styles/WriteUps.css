@@ -6,14 +6,10 @@
     max-width: 30rem;
 }
 
-.hero-write-ups .section-title {
-    margin-bottom: 1rem;
-}
-
 .write-up-list {
     list-style: none;
     display: grid;
-    gap: 1.25rem;
+    gap: 2.5rem;
 }
 
 .write-up {
