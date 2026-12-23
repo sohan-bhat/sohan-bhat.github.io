@@ -1,4 +1,4 @@
-import { contests, placements } from './awards';
+import { contests, districtWins, placements } from './awards';
 import data from './open-source.json';
 import media from './media.json';
 
@@ -18,7 +18,7 @@ import media from './media.json';
 //   for two pictures that lean apart.
 // - `role` is my role, or '' where the site has no words for it yet.
 // - `result` is what came of it. `tag: 'nominee'` shows NASA's Global
-//   Nominee tag, `text` is a plain sentence with no bold words,
+//   Nominee tag, `text` is a tag of a few words, never a sentence,
 //   `banners: true` shows the team's blue winner banners on the home page,
 //   and `rows` are wins, each with a gray note at the row's end. `{}`
 //   where there is no result yet.
@@ -58,7 +58,7 @@ const competitions = [
             alt: 'FRC Team 2714’s logo, the state of Texas with 2714 BBQ across it',
         },
         role: 'Lead programmer',
-        result: { text: 'District winners in 2025 and 2026', banners: true },
+        result: { text: `${districtWins.length} district wins`, banners: true },
         links: [
             {
                 label: 'Verify',
