@@ -18,7 +18,8 @@ import media from './media.json';
 //   for two pictures that lean apart.
 // - `role` is my role, or '' where the site has no words for it yet.
 // - `result` is what came of it. `tag: 'nominee'` shows NASA's Global
-//   Nominee tag, `text` is a tag of a few words, never a sentence,
+//   Nominee tag, `text` is a few words on a ribbon, `ribbon` is the
+//   ribbon's colour where something was won (components/Ribbon.js),
 //   `banners: true` shows the team's blue winner banners on the home page,
 //   and `rows` are wins, each with a gray note at the row's end. `{}`
 //   where there is no result yet.
@@ -58,7 +59,7 @@ const competitions = [
             alt: 'FRC Team 2714’s logo, the state of Texas with 2714 BBQ across it',
         },
         role: 'Lead programmer',
-        result: { text: `${districtWins.length} district wins`, banners: true },
+        result: { text: `${districtWins.length} district wins`, ribbon: 'banner', banners: true },
         links: [
             {
                 label: 'Verify',
@@ -85,7 +86,7 @@ const competitions = [
             alt: 'NASA International Space Apps Challenge',
         },
         role: '',
-        result: { tag: 'nominee', text: `${nasa.top} ${nasa.of}` },
+        result: { tag: 'nominee', text: `${nasa.top} ${nasa.of}`, ribbon: 'nasa' },
         links: [
             {
                 label: nasa.entry.name,

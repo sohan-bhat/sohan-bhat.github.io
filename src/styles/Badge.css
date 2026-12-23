@@ -75,33 +75,3 @@
         transition: none;
     }
 }
-
-/* A tag that says how far something went in a few words, such as "20 fixes
-   shipped". The black line and the 4px corner are those of NASA's Global
-   Nominee tag, which stands beside some of these, and there is no fill and
-   no icon, so a tag is not taken for a project's badge. */
-.result-tag {
-    padding: 0.3125rem 0.625rem;
-    border: 1px solid var(--ink);
-    border-radius: 4px;
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.25;
-    color: var(--ink);
-    transition:
-        border-color var(--fade) ease,
-        color var(--fade) ease;
-}
-
-.tally-list a.result-tag:focus-visible {
-    border-color: var(--accent-bright);
-    color: var(--accent-bright);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .tally-list a.result-tag:hover {
-        border-color: var(--accent-bright);
-        color: var(--accent-bright);
-    }
-}

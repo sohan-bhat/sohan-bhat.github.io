@@ -1,7 +1,7 @@
 import React from 'react';
 import NomineeTag from './NomineeTag';
+import Ribbon from './Ribbon';
 import seasons from '../data/awards';
-import '../styles/Badge.css';
 import '../styles/Competitions.css';
 
 // One competition, the same on the home page and the Competitions page, so
@@ -63,7 +63,7 @@ const Result = ({ result, compact }) => (
                 ))}
             </ul>
         )}
-        {result.text && <p className="result-tag">{result.text}</p>}
+        {result.text && <Ribbon color={result.ribbon}>{result.text}</Ribbon>}
         {result.rows && <Rows rows={result.rows} />}
     </div>
 );
