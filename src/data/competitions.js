@@ -18,7 +18,7 @@ import media from './media.json';
 //   for two pictures that lean apart.
 // - `role` is my role, or '' where the site has no words for it yet.
 // - `result` is what came of it. `tag: 'nominee'` shows NASA's Global
-//   Nominee tag, `strong` and `text` are a line with its first words bold,
+//   Nominee tag, `text` is a plain sentence with no bold words,
 //   `banners: true` shows the team's blue winner banners on the home page,
 //   and `rows` are wins, each with a gray note at the row's end. `{}`
 //   where there is no result yet.
@@ -85,7 +85,7 @@ const competitions = [
             alt: 'NASA International Space Apps Challenge',
         },
         role: '',
-        result: { tag: 'nominee', strong: nasa.top, text: nasa.of },
+        result: { tag: 'nominee', text: `${nasa.top} ${nasa.of}` },
         links: [
             {
                 label: nasa.entry.name,
@@ -145,7 +145,7 @@ const competitions = [
             alt: 'The 2026 Congressional App Challenge logo, the Capitol dome behind a ribbon',
         },
         role: '',
-        result: { strong: 'Submitted' },
+        result: { text: 'Submitted' },
         links: [
             {
                 label: 'taro',
@@ -171,7 +171,7 @@ const competitions = [
             alt: 'The Samsung Solve for Tomorrow logo, four coloured blocks that lock together',
         },
         role: '',
-        result: { strong: 'Submitted' },
+        result: { text: 'Submitted' },
         links: [
             {
                 label: 'Shady',

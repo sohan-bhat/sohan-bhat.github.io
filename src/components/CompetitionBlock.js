@@ -62,11 +62,7 @@ const Result = ({ result, compact }) => (
                 ))}
             </ul>
         )}
-        {(result.strong || result.text) && (
-            <p className="competition-reach">
-                {result.strong && <strong>{result.strong}</strong>} {result.text}
-            </p>
-        )}
+        {result.text && <p className="competition-reach">{result.text}</p>}
         {result.rows && <Rows rows={result.rows} />}
     </div>
 );
@@ -84,7 +80,7 @@ export const Rows = ({ rows }) => (
     </ul>
 );
 
-const hasResult = (result) => result && (result.tag || result.text || result.strong || (result.rows && result.rows.length));
+const hasResult = (result) => result && (result.tag || result.text || (result.rows && result.rows.length));
 
 const CompetitionBlock = ({ competition: c, compact = false, Heading = 'h2', extra, media, aside, children }) => {
     const Block = compact ? 'div' : 'section';
