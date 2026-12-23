@@ -2,15 +2,15 @@ import React from 'react';
 import { team as frc, contests, districtWins } from '../data/awards';
 import { projects, released, team, ownerPicture } from './Pulls';
 import NomineeTag from './NomineeTag';
+import Ribbon from './Ribbon';
 import proof from '../data/proof';
-import '../styles/Badge.css';
 import '../styles/Tally.css';
 
 // What I have done, under the intro on the home page, two rows of two. Each
 // leads with what happened in plain words, and never starts with a number:
-// the heading, then pictures of who it was with, then a tag or two
-// of a few words that say how far it went. A tag is never a sentence and
-// has no icon. The contest's heading is the contest's own tag. A heading of
+// the heading, then pictures of who it was with, then one ribbon
+// of a few words that says how far it went, in a colour the thing already
+// has. The contest's heading is the contest's own tag. A heading of
 // words has a gray wavy line under it, and pointed at, a heading turns
 // orange and the tag gets an orange edge.
 const contest = contests[0];
@@ -28,16 +28,6 @@ const LABELS = { [SPOTIFY]: 'Spotify luigi' };
 const ordered = [projects[0], ...projects.filter((p) => p.repo === SPOTIFY), ...projects.slice(1).filter((p) => p.repo !== SPOTIFY)];
 const named = ordered.slice(0, 5);
 const rest = projects.length - named.length;
-
-// A tag with a few words and no picture. With an address the tag is a link.
-const Tag = ({ href, children }) =>
-    href ? (
-        <a className="result-tag" href={href} {...(href.startsWith('/') ? {} : { target: '_blank', rel: 'noreferrer' })}>
-            {children}
-        </a>
-    ) : (
-        <span className="result-tag">{children}</span>
-    );
 
 const Tally = () => (
     <section className="tally" aria-label="Highlights">
@@ -62,8 +52,10 @@ const Tally = () => (
                         )}
                     </span>
                     {released.length > 0 && (
-                        <span className="tally-tags">
-                            <Tag href="/contributions/#merged">{released.length} fixes shipped</Tag>
+                        <span className="ribbon-row">
+                            <Ribbon color="release" href="/contributions/#merged">
+                                {released.length} fixes shipped
+                            </Ribbon>
                         </span>
                     )}
                 </li>
@@ -80,12 +72,22 @@ const Tally = () => (
                     </a>{' '}
                     on the number of divisors modulo 4
                 </span>
-                <span className="tally-tags">
-                    <Tag href={proof.file}>Lean proof</Tag>
-                    <Tag href={proof.preprint}>Preprint</Tag>
-                    <Tag href={proof.registry}>Palomar registry</Tag>
+                <span className="tally-links">
+                    <a className="text-link" href={proof.preprint} target="_blank" rel="noreferrer">
+                        Preprint
+                    </a>
+                    <a className="text-link" href={proof.registry} target="_blank" rel="noreferrer">
+                        Palomar registry
+                    </a>
                     {/* The README says how AI was used. */}
-                    <Tag href={`${proof.code}#readme`}>AI assisted</Tag>
+                    <a className="text-link" href={`${proof.code}#readme`} target="_blank" rel="noreferrer">
+                        AI assisted
+                    </a>
+                </span>
+                <span className="ribbon-row">
+                    <Ribbon color="proof" href={proof.file}>
+                        Proved in Lean
+                    </Ribbon>
                 </span>
             </li>
             <li>
@@ -100,8 +102,8 @@ const Tally = () => (
                             ))}
                         </span>
                     </span>
-                    <span className="tally-tags">
-                        <Tag>{districtWins.length} district wins</Tag>
+                    <span className="ribbon-row">
+                        <Ribbon color="banner">{districtWins.length} district wins</Ribbon>
                     </span>
                 </a>
             </li>
@@ -115,8 +117,10 @@ const Tally = () => (
                         <img className="tally-tile" src={ownerPicture(NASA)} width="44" height="44" alt="" decoding="async" />
                         {contest.name} Challenge {contest.year}
                     </span>
-                    <span className="tally-tags">
-                        <Tag>{contest.top} {contest.of}</Tag>
+                    <span className="ribbon-row">
+                        <Ribbon color="nasa">
+                            {contest.top} {contest.of}
+                        </Ribbon>
                     </span>
                 </a>
             </li>

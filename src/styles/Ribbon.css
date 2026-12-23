@@ -1,0 +1,79 @@
+/* What a thing won or how far it went, in a few words on a ribbon. The
+   ribbon is cut at the right end the way the blue banners a robotics team
+   wins are cut at the foot, and has a thin lighter line woven in along the
+   top and the foot. Each colour is one the thing already has. The ribbon
+   is drawn behind the words, so a focus ring round the words is not cut. */
+.ribbon {
+    --face: var(--ink);
+    --weave: rgb(255 255 255 / 0.32);
+    --cut: 9px;
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    padding: 0.45rem 1.5rem 0.45rem 0.8rem;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: #ffffff;
+}
+
+.ribbon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(var(--weave), var(--weave)) 0 3px / 100% 1px no-repeat,
+        linear-gradient(var(--weave), var(--weave)) 0 calc(100% - 3px) / 100% 1px no-repeat,
+        var(--face);
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 50%, 100% 100%, 0 100%);
+    transition: clip-path 180ms var(--ease-out);
+}
+
+/* The green of a release on GitHub. */
+.ribbon-release {
+    --face: #1a7f37;
+}
+
+/* The blue of the winner banners themselves. */
+.ribbon-banner {
+    --face: #0f4bcb;
+}
+
+/* The blue of NASA's logo. */
+.ribbon-nasa {
+    --face: #0b3d91;
+}
+
+/* The page's burnt orange, dark enough for white words, 5.9:1. */
+.ribbon-proof {
+    --face: #b0400a;
+}
+
+/* Nothing won yet: a pale ribbon with black words. */
+.ribbon-plain {
+    --face: #dcd4bc;
+    --weave: rgb(0 0 0 / 0.14);
+    color: var(--ink);
+}
+
+/* Pointed at, the cut goes deeper, as a ribbon's end does in the wind. */
+a:focus-visible > .ribbon-row .ribbon,
+a.ribbon:focus-visible {
+    --cut: 14px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    a:hover > .ribbon-row .ribbon,
+    a.ribbon:hover {
+        --cut: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ribbon::before {
+        transition: none;
+    }
+}
