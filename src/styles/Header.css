@@ -5,7 +5,7 @@
 /* No bar above the page here, so the name starts lower. */
 @media (min-width: 1280px) {
     .header {
-        padding-top: 3.825rem;
+        padding-top: 5.5rem;
     }
 }
 
@@ -28,7 +28,7 @@
         'text facts'
         'text photo'
         'bio photo';
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto auto 1fr;
     row-gap: 0.6rem;
 }
 
@@ -187,12 +187,12 @@ html:has(.photo-dialog[open]) {
     color: var(--ink-soft);
 }
 
-/* What I build, at the foot of the intro's left side and level with the
-   foot of the photo, so the sentence stands right above the row of what I
-   have done. The words are the size and gray of the line under the name. */
+/* What I build, a little under the links and far from the highlights, so
+   the sentence reads as the end of the intro. The words are the size and
+   gray of the line under the name. */
 .hero-bio {
     grid-area: bio;
-    align-self: end;
+    margin-top: 1.5rem;
     max-width: 34rem;
     font-size: var(--size-body);
     color: var(--ink-soft);
