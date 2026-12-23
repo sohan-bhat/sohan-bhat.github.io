@@ -9,7 +9,7 @@ const proof = {
     file: `${REPO}/blob/main/Merca.lean`,
     preprint: 'https://doi.org/10.5281/zenodo.25513189',
     registry: 'https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000021',
-    // Where the conjectures were first stated.
+    // Where Merca first stated the conjectures.
     source: 'https://doi.org/10.3390/axioms11070342',
 };
 
