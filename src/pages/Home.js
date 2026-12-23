@@ -7,7 +7,7 @@ import Projects from '../components/Projects';
 import Competitions from '../components/Competitions';
 import Footer from '../components/Footer';
 
-// The home page: the intro, three things I have done, a short look at the projects, the
+// The home page: the intro, four things I have done, a short look at the projects, the
 // write-ups, then the competitions. The certificates are on the Competitions page only. Each part has its own page
 // that shows it in full.
 //

@@ -1,0 +1,16 @@
+// The proof in the highlights on the home page. The registry's entry shows
+// what Lean checked, and the preprint says an AI system helped and nobody
+// has peer reviewed the paper, so the page never says published or reviewed.
+const REPO = 'https://github.com/sohan-bhat/merca-divisor-conjectures-lean';
+
+const proof = {
+    name: 'Resolved four math conjectures',
+    code: REPO,
+    file: `${REPO}/blob/main/Merca.lean`,
+    preprint: 'https://doi.org/10.5281/zenodo.25513189',
+    registry: 'https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000021',
+    // Where the conjectures were first stated.
+    source: 'https://doi.org/10.3390/axioms11070342',
+};
+
+export default proof;

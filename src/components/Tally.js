@@ -1,13 +1,15 @@
 import React from 'react';
+import { FaFileLines, FaGithub } from 'react-icons/fa6';
 import seasons, { team as frc, contests } from '../data/awards';
 import { ReleaseMark, projects, released, team, ownerPicture } from './Pulls';
 import NomineeTag from './NomineeTag';
+import proof from '../data/proof';
 import '../styles/Tally.css';
 
 // What I have done, under the intro on the home page, each a link to the
 // page that shows how much, and each open source project's name opens
 // that project's row on Contributions. Each leads with what happened in
-// plain words, with no number: the heading, then who it was with, as a
+// plain words, and never starts with a number: the heading, then who it was with, as a
 // picture and a name, then one gray line that says how far it went. The contest's
 // heading is the contest's own tag. A heading of words has a gray wavy
 // line under it, and pointed at, a heading turns orange and the tag gets
@@ -30,6 +32,20 @@ const LABELS = { [SPOTIFY]: 'Spotify luigi' };
 const ordered = [projects[0], ...projects.filter((p) => p.repo === SPOTIFY), ...projects.slice(1).filter((p) => p.repo !== SPOTIFY)];
 const named = ordered.slice(0, 5);
 const rest = projects.length - named.length;
+
+// The mark of Palomar, the registry that holds the proof: the telescope of
+// the registry's own icon, in one colour.
+const PalomarMark = () => (
+    <span className="badge-mark">
+        <svg viewBox="0 0 32 32" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M4.8 13.8 24.7 4.6 27 9.6 6 16.7Z" />
+            <path d="m5 15 2.6.5-1.4 4.2-2.7-.6Z" />
+            <path d="m2.8 18.2 4.1 1.3-.8 2.5L2 20.7Z" />
+            <circle cx="14.8" cy="17.1" r="2.7" />
+            <path d="M13.1 18.5h3.4L10.2 29H6.5Zm2.4.3h3.2L25 29h-3.7Z" />
+        </svg>
+    </span>
+);
 
 // The years the team won a district event, oldest first: 2025 and 2026.
 const wins = seasons
@@ -89,6 +105,31 @@ const Tally = () => (
                     )}
                 </li>
             )}
+            <li>
+                <a href={proof.code} target="_blank" rel="noreferrer">
+                    <strong>{proof.name}</strong>
+                </a>
+                <span className="tally-proof">
+                    <a className="tally-line" href={proof.file} target="_blank" rel="noreferrer">
+                        <FaGithub aria-hidden="true" focusable="false" />
+                        Lean proof
+                    </a>
+                    <a className="tally-line" href={proof.preprint} target="_blank" rel="noreferrer">
+                        <FaFileLines aria-hidden="true" focusable="false" />
+                        Preprint
+                    </a>
+                </span>
+                <span className="tally-note">
+                    With AI assistance, from{' '}
+                    <a className="tally-line" href={proof.source} target="_blank" rel="noreferrer">
+                        Merca’s paper on divisors modulo 4
+                    </a>
+                </span>
+                <a className="badge tally-badge" href={proof.registry} target="_blank" rel="noreferrer">
+                    <PalomarMark />
+                    <span className="badge-name">Registered on Palomar</span>
+                </a>
+            </li>
             <li>
                 <a href="/competitions/#frc-team-2714">
                     <strong>
