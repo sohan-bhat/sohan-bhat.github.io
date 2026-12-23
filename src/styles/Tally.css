@@ -1,8 +1,8 @@
 /* What I have done, under the intro in a band of its own: two rows of two
    with no line between them, and one under the other on a phone. Each is a
    heading in the headings' face at 24px, and under it who it was with, a
-   row of logos or a small picture and a name, then one plain sentence. The
-   second column starts where the second column of the projects does. */
+   row of logos or a small picture and a name, then tags of a few words.
+   The second column starts where the second column of the projects does. */
 .tally {
     padding: 5.5rem 0 var(--room-part);
 }
@@ -59,36 +59,12 @@
     height: 32px;
 }
 
-.tally-proof {
+/* How far it went, in tags that stand side by side and wrap. */
+.tally-tags {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1rem;
-    margin-top: 1.1rem;
-}
-
-.tally-list .tally-proof > a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-family: var(--font-display);
-    font-size: var(--size-body);
-    line-height: 1.3;
-}
-
-.tally-proof svg {
-    display: block;
-    width: 18px;
-    height: 18px;
-}
-
-/* How far it went: a plain sentence, all in one weight and in the ink. */
-.tally-note {
-    display: block;
-    margin-top: 1rem;
-    font-family: var(--font-display);
-    line-height: 1.35;
-    text-wrap: pretty;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
 }
 
 /* The paper's title, straight under the proof's heading. */
@@ -102,10 +78,6 @@
 
 .tally-title a {
     display: inline-block;
-}
-
-.tally-title + .tally-proof {
-    margin-top: 1.2rem;
 }
 
 /* A logo in a square the size of the ones on Contributions. */
@@ -293,14 +265,6 @@
     .tally-list {
         grid-template-columns: minmax(0, 1fr);
         row-gap: 3.5rem;
-    }
-
-    .tally-proof {
-        column-gap: 0.75rem;
-    }
-
-    .tally-list .tally-proof > a {
-        font-size: 1rem;
     }
 }
 

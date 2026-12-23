@@ -32,10 +32,14 @@ const seasons = [
     },
 ];
 
+// The seasons the team won a district event, oldest first.
+export const districtWins = seasons
+    .filter((season) => season.awards.some((award) => award.name === 'District Event Winner'))
+    .sort((a, b) => a.year - b.year);
+
 // Contests outside robotics, newest first. Each is the contest's name, the
 // year, a link to what was entered, the challenge entered, and how far the
-// entry went, as the few words to show in bold (`top`) and the words after
-// them (`of`). The counts are the contest's own, read on 2026-12-07: 2,128
+// entry went, as the place (`top`) and out of how many (`of`). The counts are the contest's own, read on 2026-12-07: 2,128
 // teams on spaceappschallenge.org/2026/awards/global-nominees/ of 33,741
 // teams on spaceappschallenge.org/2026/find-a-team/, which is 6.3%.
 // `certificate` is the picture of my certificate,

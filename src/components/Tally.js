@@ -1,17 +1,16 @@
 import React from 'react';
-import { FaFileLines, FaGithub } from 'react-icons/fa6';
-import seasons, { team as frc, contests } from '../data/awards';
+import { team as frc, contests, districtWins } from '../data/awards';
 import { projects, released, team, ownerPicture } from './Pulls';
 import NomineeTag from './NomineeTag';
 import proof from '../data/proof';
+import '../styles/Badge.css';
 import '../styles/Tally.css';
 
 // What I have done, under the intro on the home page, two rows of two. Each
 // leads with what happened in plain words, and never starts with a number:
-// the heading, then pictures of who it was with, then one plain sentence
-// that says how far it went. No word of that sentence is bold or gray, since
-// a line that is half bold and half gray looks like AI wrote it. No badge stands here, since a badge is for a place that lists a
-// project. The contest's heading is the contest's own tag. A heading of
+// the heading, then pictures of who it was with, then a tag or two
+// of a few words that say how far it went. A tag is never a sentence and
+// has no icon. The contest's heading is the contest's own tag. A heading of
 // words has a gray wavy line under it, and pointed at, a heading turns
 // orange and the tag gets an orange edge.
 const contest = contests[0];
@@ -30,31 +29,15 @@ const ordered = [projects[0], ...projects.filter((p) => p.repo === SPOTIFY), ...
 const named = ordered.slice(0, 5);
 const rest = projects.length - named.length;
 
-// The seasons the team won a district event, oldest first: 2025 and 2026.
-const wins = seasons
-    .filter((season) => season.awards.some((award) => award.name === 'District Event Winner'))
-    .sort((a, b) => a.year - b.year);
-const years = wins.map((season) => season.year).join(' and ');
-
-// The telescope of Palomar, the registry that holds the proof, from the
-// registry's own icon.
-const Telescope = () => (
-    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false">
-        <path d="M4.8 13.8 24.7 4.6 27 9.6 6 16.7Z" />
-        <path d="m5 15 2.6.5-1.4 4.2-2.7-.6Z" />
-        <path d="m2.8 18.2 4.1 1.3-.8 2.5L2 20.7Z" />
-        <circle cx="14.8" cy="17.1" r="2.7" />
-        <path d="M13.1 18.5h3.4L10.2 29H6.5Zm2.4.3h3.2L25 29h-3.7Z" />
-    </svg>
-);
-
-// A link in the proof's row: a small mark and a word or two.
-const Source = ({ href, mark, children }) => (
-    <a className="tally-line" href={href} target="_blank" rel="noreferrer">
-        {mark}
-        {children}
-    </a>
-);
+// A tag with a few words and no picture. With an address the tag is a link.
+const Tag = ({ href, children }) =>
+    href ? (
+        <a className="result-tag" href={href} {...(href.startsWith('/') ? {} : { target: '_blank', rel: 'noreferrer' })}>
+            {children}
+        </a>
+    ) : (
+        <span className="result-tag">{children}</span>
+    );
 
 const Tally = () => (
     <section className="tally" aria-label="Highlights">
@@ -79,8 +62,8 @@ const Tally = () => (
                         )}
                     </span>
                     {released.length > 0 && (
-                        <span className="tally-note">
-                            Shipped {released.length} fixes in stable releases
+                        <span className="tally-tags">
+                            <Tag href="/contributions/#merged">{released.length} fixes shipped</Tag>
                         </span>
                     )}
                 </li>
@@ -97,19 +80,12 @@ const Tally = () => (
                     </a>{' '}
                     on the number of divisors modulo 4
                 </span>
-                <span className="tally-proof">
-                    <Source href={proof.file} mark={<FaGithub aria-hidden="true" focusable="false" />}>
-                        Lean proof
-                    </Source>
-                    <Source href={proof.preprint} mark={<FaFileLines aria-hidden="true" focusable="false" />}>
-                        Preprint
-                    </Source>
-                    <Source href={proof.registry} mark={<Telescope />}>
-                        Palomar registry
-                    </Source>
-                </span>
-                <span className="tally-note">
-                    Proved two and disproved two, with AI assistance
+                <span className="tally-tags">
+                    <Tag href={proof.file}>Lean proof</Tag>
+                    <Tag href={proof.preprint}>Preprint</Tag>
+                    <Tag href={proof.registry}>Palomar registry</Tag>
+                    {/* The README says how AI was used. */}
+                    <Tag href={`${proof.code}#readme`}>AI assisted</Tag>
                 </span>
             </li>
             <li>
@@ -119,13 +95,13 @@ const Tally = () => (
                         <img className="tally-tile" src={ownerPicture(team[0].owner)} width="44" height="44" alt="" decoding="async" />
                         {frc.name}
                         <span className="tally-banners">
-                            {wins.map((season) => (
+                            {districtWins.map((season) => (
                                 <img key={season.year} src={`/imgs/banner-${season.banner}-560.webp`} width="32" height="44" alt="" decoding="async" />
                             ))}
                         </span>
                     </span>
-                    <span className="tally-note">
-                        Won district events in {years}
+                    <span className="tally-tags">
+                        <Tag>{districtWins.length} district wins</Tag>
                     </span>
                 </a>
             </li>
@@ -139,8 +115,8 @@ const Tally = () => (
                         <img className="tally-tile" src={ownerPicture(NASA)} width="44" height="44" alt="" decoding="async" />
                         {contest.name} Challenge {contest.year}
                     </span>
-                    <span className="tally-note">
-                        {contest.top} {contest.of}
+                    <span className="tally-tags">
+                        <Tag>{contest.top} {contest.of}</Tag>
                     </span>
                 </a>
             </li>
