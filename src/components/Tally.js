@@ -95,9 +95,8 @@ const Tally = () => (
                     <a className="text-link" href={proof.registry} target="_blank" rel="noreferrer">
                         Palomar registry
                     </a>
-                    {/* The README says how AI was used. */}
-                    <a className="text-link" href={`${proof.code}#readme`} target="_blank" rel="noreferrer">
-                        AI assisted
+                    <a className="text-link" href={proof.code} target="_blank" rel="noreferrer">
+                        GitHub
                     </a>
                 </span>
                 <span className="ribbon-row">
