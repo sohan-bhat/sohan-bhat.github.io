@@ -101,10 +101,6 @@
     text-wrap: balance;
 }
 
-.tally-title a {
-    display: inline-block;
-}
-
 /* Who it was with: small pictures, each with its name beside it, in a row
    that wraps. */
 .tally-names {

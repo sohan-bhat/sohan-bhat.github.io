@@ -81,13 +81,7 @@ const Tally = () => (
                     <strong>{proof.name}</strong>
                 </a>
                 {/* The paper's own title, word for word. */}
-                <span className="tally-title">
-                    Four{' '}
-                    <a className="tally-line" href={proof.source} target="_blank" rel="noreferrer">
-                        conjectures of Merca
-                    </a>{' '}
-                    on the number of divisors modulo 4
-                </span>
+                <span className="tally-title">Four conjectures of Merca on the number of divisors modulo 4</span>
                 <span className="tally-links">
                     <a className="text-link" href={proof.preprint} target="_blank" rel="noreferrer">
                         Preprint
@@ -95,8 +89,8 @@ const Tally = () => (
                     <a className="text-link" href={proof.registry} target="_blank" rel="noreferrer">
                         Palomar registry
                     </a>
-                    <a className="text-link" href={proof.code} target="_blank" rel="noreferrer">
-                        GitHub
+                    <a className="text-link" href={proof.source} target="_blank" rel="noreferrer">
+                        Merca’s paper
                     </a>
                 </span>
                 <span className="ribbon-row">
