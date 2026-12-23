@@ -8,9 +8,9 @@ import '../styles/Tally.css';
 
 // What I have done, under the intro on the home page, two rows of two. Each
 // leads with what happened in plain words, and never starts with a number:
-// the heading, then pictures of who it was with, then one line with its
-// first words bold that says how far it went, as on the Competitions
-// page. No badge stands here, since a badge is for a place that lists a
+// the heading, then pictures of who it was with, then one plain sentence
+// that says how far it went. No word of that sentence is bold or gray, since
+// a line that is half bold and half gray looks like AI wrote it. No badge stands here, since a badge is for a place that lists a
 // project. The contest's heading is the contest's own tag. A heading of
 // words has a gray wavy line under it, and pointed at, a heading turns
 // orange and the tag gets an orange edge.
@@ -73,14 +73,14 @@ const Tally = () => (
                         ))}
                         {rest > 0 && (
                             <a className="tally-app" href="/contributions/" aria-label={`and ${rest} more open source projects`}>
-                                <b className="tally-tile">+{rest}</b>
+                                <span className="tally-tile">+{rest}</span>
                                 more
                             </a>
                         )}
                     </span>
                     {released.length > 0 && (
                         <span className="tally-note">
-                            <b>{released.length} fixes</b> in stable releases
+                            Shipped {released.length} fixes in stable releases
                         </span>
                     )}
                 </li>
@@ -109,7 +109,7 @@ const Tally = () => (
                     </Source>
                 </span>
                 <span className="tally-note">
-                    <b>Two proved</b> and two disproved, with AI assistance
+                    Proved two and disproved two, with AI assistance
                 </span>
             </li>
             <li>
@@ -125,7 +125,7 @@ const Tally = () => (
                         </span>
                     </span>
                     <span className="tally-note">
-                        <b>District winners</b> in {years}
+                        Won district events in {years}
                     </span>
                 </a>
             </li>
@@ -140,7 +140,7 @@ const Tally = () => (
                         {contest.name} Challenge {contest.year}
                     </span>
                     <span className="tally-note">
-                        <b>{contest.top}</b> {contest.of}
+                        {contest.top} {contest.of}
                     </span>
                 </a>
             </li>

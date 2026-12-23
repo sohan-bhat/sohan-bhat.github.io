@@ -1,9 +1,8 @@
 /* What I have done, under the intro in a band of its own: two rows of two
    with no line between them, and one under the other on a phone. Each is a
    heading in the headings' face at 24px, and under it who it was with, a
-   row of logos or a small picture and a name, then one line with its first
-   words bold. The second column starts where the second column of the
-   projects does. */
+   row of logos or a small picture and a name, then one plain sentence. The
+   second column starts where the second column of the projects does. */
 .tally {
     padding: 5.5rem 0 var(--room-part);
 }
@@ -83,19 +82,13 @@
     height: 18px;
 }
 
-/* How far it went: a line with its first words bold and in ink. */
+/* How far it went: a plain sentence, all in one weight and in the ink. */
 .tally-note {
     display: block;
     margin-top: 1rem;
-    line-height: 1.4;
-    text-wrap: pretty;
-    color: var(--ink-soft);
-}
-
-.tally-note b {
     font-family: var(--font-display);
-    font-weight: 700;
-    color: var(--ink);
+    line-height: 1.35;
+    text-wrap: pretty;
 }
 
 /* The paper's title, straight under the proof's heading. */
@@ -162,11 +155,11 @@
     color: var(--ink-soft);
 }
 
-.tally-app b {
+/* The square with how many more projects there are. */
+.tally-app span {
     background-color: transparent;
     font-family: var(--font-display);
     font-size: 1.0625rem;
-    font-weight: 700;
     color: var(--ink);
 }
 
