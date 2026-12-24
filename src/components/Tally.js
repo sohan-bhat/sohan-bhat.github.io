@@ -9,8 +9,8 @@ import '../styles/Tally.css';
 // What I have done, under the intro on the home page, two rows of two. Each
 // leads with what happened in plain words, and never starts with a number:
 // the heading, then who it was with, as a small picture and a name, then
-// one ribbon of a few words that says how far it went, in a colour the
-// thing already has. The contest's heading is the contest's own tag. A
+// one ribbon of a few words that says how far it went, in a calm colour of
+// its own. The contest's heading is the contest's own tag. A
 // heading of words has a gray wavy line under it, and pointed at, a heading
 // turns orange and the tag gets an orange edge.
 //

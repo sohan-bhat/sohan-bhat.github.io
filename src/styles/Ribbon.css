@@ -1,7 +1,7 @@
 /* What a thing won or how far it went, in a few words on a ribbon that is
    cut at the end the way the blue banners a robotics team wins are cut at
    the foot. The ribbon is made as the push buttons are, a paper face
-   with a 1px edge, dyed a colour the thing already has. A ribbon that opens
+   with a 1px edge, each dyed a calm colour of its own. A ribbon that opens
    something also has the buttons' hard shadow, and one that opens nothing
    lies flat, so the two can be told apart before anything is pointed at.
 
@@ -57,18 +57,18 @@
     --side: #92b891;
 }
 
-/* The link blue, which is close to the blue of the winner banners. */
+/* A soft teal, calmer than the blue of the winner banners. */
 .ribbon-banner {
-    --dye: var(--blue);
-    --face: #d6e0e8;
-    --side: #86a4c7;
+    --dye: #235c5e;
+    --face: #d3e1d9;
+    --side: #96b6b0;
 }
 
-/* The blue of NASA's logo. */
+/* A warm gold, which goes with the contest's yellow tag. */
 .ribbon-nasa {
-    --dye: #0b3d91;
-    --face: #d6dde8;
-    --side: #8b9fbe;
+    --dye: #6f500c;
+    --face: #ebdfbf;
+    --side: #c7b37e;
 }
 
 /* The page's burnt orange, darker so small words can be read. */
