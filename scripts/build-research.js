@@ -547,6 +547,20 @@ ${math ? `      /* A paper in mathematics. The math is a little larger than the 
       article h2 .katex {
         font-size: 1.05em;
       }
+      .letter {
+        font: italic 1.13em/1 KaTeX_Math, 'Times New Roman', serif;
+      }
+      /* A section out of view is not drawn until the reader is near. */
+      article section {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 1500px;
+        overflow-clip-margin: 0.5rem;
+      }
+      @media print {
+        article section {
+          content-visibility: visible;
+        }
+      }
       article .equation {
         margin-top: 1.25rem;
         text-align: center;
@@ -895,7 +909,10 @@ const asPaper = (html) =>
         .replace(/<p>Answer\. (True|False)/g, (_, answer) => `<p>Answer. <span class="${answer.toLowerCase()}">${answer}</span>`)
         .replace(/<blockquote>[\s\S]*?<\/blockquote>/g, (card) => card.replace(/<p>(\([a-z]\)) /g, '<p class="part"><span class="mark">$1</span>'))
         .replace(/<p>\[(\d+)\] /g, '<p class="part" id="ref-$1"><span class="mark">[$1]</span>')
-        .replace(/ ?∎/g, '<span class="qed" role="img" aria-label="End of the proof"></span>');
+        .replace(/ ?∎/g, '<span class="qed" role="img" aria-label="End of the proof"></span>')
+        // Each numbered part is a section, so the browser can leave the parts
+        // out of view undrawn. The math in a paper is thousands of elements.
+        .replace(/<h2[\s\S]*?(?=<h2|$)/g, (part) => `<section>\n${part.trim()}\n</section>\n`);
 
 const posts = fs
     .readdirSync(POSTS)

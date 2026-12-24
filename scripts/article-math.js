@@ -26,6 +26,13 @@ const takeMath = (text) => {
         // stays on its line.
         .replace(/\$([^$\n]+)\$([.,;:)]*)/g, (_, source, after) => {
             if (/^\d+$/.test(source)) return `${source}${after}`;
+            // A letter alone is one element in KaTeX's own face, since a
+            // paper has about a hundred and KaTeX draws each with fourteen.
+            // It keeps the space KaTeX leaves after a letter that leans.
+            if (/^[A-Za-z]$/.test(source)) {
+                const lean = tex(source).match(/margin-right:[\d.]+em/);
+                return keep(`<span class="whole"><i class="letter"${lean ? ` style="${lean[0]}"` : ''}>${source}</i>${after}</span>`);
+            }
             if (signs(source) <= 20) return keep(`<span class="whole">${tex(source)}${after}</span>`);
             return `${keep(tex(source))}${after && `\u2060${after}`}`;
         });
