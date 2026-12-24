@@ -47,7 +47,7 @@ const divisorFigure = (p, rows) => {
 ${rs
     .map(
         (r, i) =>
-            `  <button type="button" role="tab" id="demo-tab-r${r}" aria-controls="demo-r${r}" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'}>${tex(`r=${r}`)}</button>`
+            `  <button type="button" role="tab" id="demo-tab-r${r}" aria-controls="demo-r${r}" aria-label="r = ${r}" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'}>${tex(`r=${r}`)}</button>`
     )
     .join('\n')}
 </div>
