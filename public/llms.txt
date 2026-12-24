@@ -8,7 +8,8 @@
 - [Projects](https://sohanbhat.me/projects/): every project with the tools used and links to the site and code
 - [Contributions](https://sohanbhat.me/contributions/): every merged and open pull request to open source projects, by project
 - [Competitions](https://sohanbhat.me/competitions/): FRC Team 2714 with the code written for Team 2714 and Team 2728 and the team's awards, NASA Space Apps, NASA Dream with Us with the numbers for the Meridian 26 cargo airplane, the Presidential SI Challenge with EOLwall, the Frisco Cup and every certificate
-- [Research](https://sohanbhat.me/research/): LHD, a library that finds silent training failures in neural networks
+- [Research](https://sohanbhat.me/research/): LHD, a library that finds silent training failures in neural networks, and a paper that settles four conjectures of Merca on the number of divisors
+- [Four conjectures of Merca on the number of divisors modulo 4](https://sohanbhat.me/research/merca): the full paper with every proof, the Lean files and the PDF
 - [Photos](https://sohanbhat.me/photos/): photos of Sohan Bhat
 
 ## Projects
