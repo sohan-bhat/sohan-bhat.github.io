@@ -1,4 +1,6 @@
 import { contests, districtWins, placements } from './awards';
+import builds from './robotics';
+import meridian from './meridian';
 import data from './open-source.json';
 import media from './media.json';
 
@@ -32,9 +34,9 @@ import media from './media.json';
 //   the right that opens at full size. `media` is a row of up to two
 //   short videos under the links, from a folder of public such as
 //   public/arc, which scripts/list-media.js lists before each build, and
-//   an empty folder shows no row.
-// - `tiles: true` shows the four robotics builds marked `top` under the
-//   block on the home page.
+//   an empty folder shows no row. `pictures` are larger pictures under the
+//   block, two across, each with a title and a line.
+// - `tiles` are pictures in a row under the block on the home page.
 
 // The album of the team's practice launches for the American Rocketry
 // Challenge, which the block and the highlights under the intro link to.
@@ -72,7 +74,7 @@ const competitions = [
             },
         ],
         details: { builds: true, awards: true },
-        tiles: true,
+        tiles: builds.filter((build) => build.top),
     },
     {
         id: 'nasa-space-apps',
@@ -97,6 +99,82 @@ const competitions = [
         details: {
             rows: [{ name: nasa.challenge, note: 'Challenge' }],
             certificate: nasa.certificate,
+        },
+    },
+    {
+        id: 'nasa-dream-with-us',
+        name: 'NASA Dream with Us',
+        short: 'Dream with Us',
+        when: '2026-27',
+        mark: { src: '/logos/848102.png', width: 72, height: 72, tile: true, alt: 'NASA’s logo' },
+        role: '',
+        result: {
+            text: 'Submitted',
+            rows: [
+                { name: '125,000 lb of cargo', note: '26 containers through one door' },
+                { name: '3,121 nautical miles', note: 'Estimated range in calm air' },
+                { name: 'Liquefied natural gas', note: 'Fuel for three engines' },
+            ],
+        },
+        links: [
+            {
+                label: 'The challenge',
+                href: 'https://www.nasa.gov/directorates/armd/dream-with-us-high-school-design-challenge/',
+                name: 'NASA’s page for the Dream with Us High School Engineering Design Challenge',
+            },
+        ],
+        // Every number is from the team's engineering notebook, and the
+        // range, runway and cost are the notebook's own estimates.
+        details: {
+            rows: [
+                { name: '116,000 lb of fuel', note: 'Four tanks above the containers' },
+                { name: 'Mach 0.80 at 35,000 ft', note: 'Cruise' },
+                { name: '7.07 hours', note: 'One 3,000 nautical mile delivery' },
+                { name: '11,127 ft takeoff, 4,841 ft landing', note: 'Estimated runway' },
+                { name: 'One trip for 26 intact pallets', note: 'Two on a Boeing 767-300F' },
+                { name: 'Estimated $1,209.82 per tonne', note: '$1,175.63 on a Boeing 767-300F' },
+                { name: '5 layouts and 41 wing shapes', note: 'Compared in OpenVSP' },
+                { name: '80 page engineering notebook', note: 'December 21, 2026' },
+            ],
+            pictures: meridian,
+        },
+        tiles: meridian,
+    },
+    {
+        id: 'presidential-si-challenge',
+        name: 'Presidential SI Challenge',
+        short: 'Presidential',
+        when: '2026-27',
+        mark: {
+            src: '/imgs/eolwall-logo.svg',
+            width: 64,
+            height: 64,
+            tile: true,
+            alt: 'The logo of EOLwall, one orange brick',
+        },
+        role: 'Data pipeline and website',
+        result: {
+            text: 'Submitted',
+            rows: [
+                { name: '640 school districts', note: 'Last filed for an unsupported firewall' },
+                { name: '6,247 districts', note: 'Matched to a firewall model' },
+                { name: '37,758 purchase lines', note: '10 years of E-rate filings' },
+            ],
+        },
+        links: [
+            {
+                label: 'EOLwall',
+                href: 'https://eolwall.netlify.app',
+                name: 'EOLwall, the project entered in the Presidential SI Challenge',
+            },
+        ],
+        // The numbers are from the report the team submitted on December 23,
+        // 2026.
+        details: {
+            rows: [
+                { name: '203 more districts', note: 'Lose vendor support within a year' },
+                { name: '$271 million', note: 'E-rate budget left in 620 of the 640 districts' },
+            ],
         },
     },
     {

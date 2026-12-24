@@ -33,7 +33,7 @@ export const pages = [
         path: '/competitions/',
         Page: CompetitionsPage,
         title: 'Competitions by Sohan Bhat',
-        description: 'FRC Team 2714 with its robots and awards, NASA Space Apps 2026 and the Frisco Cup, then every certificate Sohan Bhat has earned.',
+        description: 'FRC Team 2714, NASA Space Apps 2026, NASA Dream with Us, the Presidential SI Challenge and every certificate Sohan Bhat has earned.',
     },
     {
         path: '/contributions/',

@@ -1,0 +1,2 @@
+<!-- One EOLwall brick in isometric view, drawn as three flat faces -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M23.77 10.15 L56.68 29.15 L40.23 38.65 L7.32 19.65Z" fill="#f0674b" stroke="#f0674b" stroke-width="2.4" stroke-linejoin="round"/><path d="M7.32 19.65 L40.23 38.65 L40.23 53.85 L7.32 34.85Z" fill="#d5381a" stroke="#d5381a" stroke-width="2.4" stroke-linejoin="round"/><path d="M56.68 29.15 L56.68 44.35 L40.23 53.85 L40.23 38.65Z" fill="#a3270f" stroke="#a3270f" stroke-width="2.4" stroke-linejoin="round"/></svg>
