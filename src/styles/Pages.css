@@ -297,29 +297,149 @@
     }
 }
 
-/* The Photos page: the photos two across, each square with the portrait's
-   edge and hard shadow, and one under the other on phones. */
-.photo-wall {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5rem;
-}
-
-.photo-wall img {
+/* The Photos page: the photos in two columns of the same height, each
+   photo in its own shape with the portrait's edge and hard shadow, over a
+   few words. A photo opens its own page. The words turn orange when it is
+   pointed at, and a press pushes it down onto its shadow, as with the
+   portrait. Phones have one column. */
+.photo {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: var(--radius);
     border: 1px solid var(--edge);
+    border-radius: var(--radius);
+}
+
+/* A photo's name may take two lines on a phone. */
+.photo-page .page-head .section-title {
+    height: auto;
+    text-wrap: balance;
+}
+
+.photo-wall {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.photo-wall ul {
+    list-style: none;
+    display: grid;
+    gap: 2.5rem;
+}
+
+.photo-wall a {
+    display: block;
+    color: var(--ink-soft);
+    text-decoration: none;
+}
+
+.photo-wall .photo,
+.photo-large .photo {
     box-shadow: var(--shadow-hard);
+}
+
+.photo-wall a:active .photo {
+    box-shadow: none;
+    transform: translate(var(--shadow-offset), var(--shadow-offset));
+}
+
+.photo-words {
+    display: block;
+    margin-top: 0.8rem;
+    font-size: var(--size-small);
+    transition: color var(--fade) ease;
+}
+
+.photo-wall a:focus-visible .photo-words {
+    color: var(--accent-bright);
+}
+
+@media (hover: hover) {
+    .photo-wall a:hover .photo-words {
+        color: var(--accent-bright);
+    }
+}
+
+/* One photo's page: the photo as large as the window has room for under the
+   heading, with the others beside it, or under it where fewer than 18rem
+   are left beside. Each of the others is as wide as its shape asks, so a
+   row of them is one height and full. */
+.photo-all {
+    font-size: var(--size-small);
+}
+
+.photo-view {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--room-item) 2.5rem;
+}
+
+.photo-large {
+    min-width: min(100%, 20rem);
+    width: min(100%, calc((100vh - 14rem) * var(--shape)));
+    width: min(100%, calc((100dvh - 14rem) * var(--shape)));
+}
+
+.photo-others {
+    flex: 1 1 18rem;
+    container-type: inline-size;
+}
+
+.photo-row {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.photo-row li {
+    flex: var(--shape) 1 calc(var(--shape) * 5.5rem);
+}
+
+/* Too narrow for all five in one row: three, then two. */
+@container (max-width: 600px) {
+    .photo-row {
+        gap: 0.75rem;
+    }
+
+    .photo-row li {
+        flex-basis: calc(var(--shape) * 30cqw);
+    }
+}
+
+.photo-row a {
+    display: block;
+}
+
+.photo-row .photo {
+    opacity: 0.9;
+    transition: opacity 0.2s ease-out;
+}
+
+.photo-row a:hover .photo,
+.photo-row a:focus-visible .photo {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .photo-wall .photo {
+        transition:
+            transform var(--settle) var(--spring),
+            box-shadow var(--settle) var(--spring);
+    }
+
+    .photo-wall a:active .photo {
+        transition:
+            transform calc(var(--settle) * 0.67) var(--spring),
+            box-shadow var(--press) var(--ease-out);
+    }
 }
 
 @media (max-width: 600px) {
     .photo-wall {
-        grid-template-columns: 1fr;
-        gap: 2rem;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
