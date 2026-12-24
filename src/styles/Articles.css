@@ -1,22 +1,22 @@
-/* Write-ups in the intro, the twin of Certificates beside it: each entry is
+/* Articles in the intro, the twin of Certificates beside it: each entry is
    marked with the orange line, its title with its date after it. Where an
    entry has a result, the line turns under the title and ends in an arrow
    that points at the result. */
-.hero-write-ups {
+.hero-articles {
     max-width: 30rem;
 }
 
-.write-up-list {
+.article-list {
     list-style: none;
     display: grid;
     gap: 2.5rem;
 }
 
-.write-up {
+.article {
     padding-left: 1.25rem;
 }
 
-.write-up-title {
+.article-title {
     position: relative;
     font-family: var(--font-display);
     font-size: var(--size-title);
@@ -25,7 +25,7 @@
 }
 
 /* The orange line, as tall as the title and at the entry's left edge. */
-.write-up-title::before {
+.article-title::before {
     content: '';
     position: absolute;
     top: 0;
@@ -38,7 +38,7 @@
 /* The main result, small and gray so it stays on one line. Its row starts
    straight under the title, so the arrow joins the line above with no
    break, and the words start after the arrow's head. */
-.write-up-result {
+.article-result {
     position: relative;
     padding: 0.3rem 0 0 1.95rem;
     font-size: var(--size-small);
@@ -48,7 +48,7 @@
 
 /* The arrow: down from the line, round the corner, and along to the middle
    of the result's row. */
-.write-up-arrow {
+.article-arrow {
     top: 0;
     left: -1.25rem;
     width: 2.8125rem;

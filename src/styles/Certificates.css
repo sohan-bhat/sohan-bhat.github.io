@@ -25,7 +25,7 @@
 }
 
 
-/* Smaller than a write-up's title, so each fits its column on one line
+/* Smaller than an article's title, so each fits its column on one line
    where there is room. */
 .cert-title {
     font-family: var(--font-display);

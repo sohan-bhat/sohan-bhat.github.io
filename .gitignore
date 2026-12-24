@@ -28,10 +28,12 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# the write-ups' pages and the list of them, built from write-ups/*.md by
-# scripts/build-write-ups.js before each build and start
-/public/write-ups
-/src/data/write-ups.json
+# the articles' pages and the list of them, built from articles/*.md by
+# scripts/build-articles.js before each build and start, with the LHD PDF at
+# its old address
+/public/articles
+/public/lhd-paper.pdf
+/src/data/articles.json
 
 # the videos in public/arc, listed by scripts/list-media.js before each
 # build and start

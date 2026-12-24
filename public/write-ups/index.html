@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- The Articles page was at this address until Write-ups became
+         Articles. It only sends visitors and search engines on to the
+         Articles page, keeping any #part of the address. -->
+    <title>Articles by Sohan Bhat</title>
+    <link rel="canonical" href="https://sohanbhat.me/articles/" />
+    <script>
+      location.replace('/articles/' + (location.hash || ''));
+    </script>
+    <meta http-equiv="refresh" content="0; url=/articles/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <style>
+      body {
+        margin: 3rem 1.5rem;
+        background: #f4f0e2;
+        color: #000000;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+      a {
+        color: #0048a6;
+      }
+    </style>
+  </head>
+  <body>
+    <p>This page moved to <a href="/articles/">its new address</a>.</p>
+  </body>
+</html>

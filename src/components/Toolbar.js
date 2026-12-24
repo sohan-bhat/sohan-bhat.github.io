@@ -13,10 +13,10 @@ import '../styles/Toolbar.css';
 // one side, the row fades out at that side under a chevron, and a tap on the
 // chevron slides the row that way. Away from the home page a phone's row
 // starts with Home, since the S is gone. `current` names the page being
-// shown. Each write-up carries the same bar (see scripts/build-write-ups.js).
+// shown. Each article carries the same bar (see scripts/build-articles.js).
 const LINKS = [
     ['projects', 'Projects', '/projects/'],
-    ['write-ups', 'Write-ups', '/write-ups/'],
+    ['articles', 'Articles', '/articles/'],
     ['competitions', 'Competitions', '/competitions/'],
     ['contributions', 'Contributions', '/contributions/'],
 ];

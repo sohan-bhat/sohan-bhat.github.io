@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The portfolio, the write-up, and the project sites under sohanbhat.me that
+<!-- The portfolio, the article, and the project sites under sohanbhat.me that
      have no sitemap of their own. OpenHAL and wobbl have theirs, listed in
      robots.txt. The image entries point image search at the home page photo
      and at both photos on the Photos page, which no link points to. -->
@@ -15,8 +15,8 @@
     <image:image><image:loc>https://sohanbhat.me/imgs/sohan-1200.webp</image:loc></image:image>
   </url>
   <url><loc>https://sohanbhat.me/projects/</loc></url>
-  <url><loc>https://sohanbhat.me/write-ups/</loc></url>
-  <url><loc>https://sohanbhat.me/write-ups/lhd/</loc></url>
+  <url><loc>https://sohanbhat.me/articles/</loc></url>
+  <url><loc>https://sohanbhat.me/articles/lhd</loc></url>
   <url><loc>https://sohanbhat.me/competitions/</loc></url>
   <url><loc>https://sohanbhat.me/contributions/</loc></url>
   <url><loc>https://sohanbhat.me/agent-ctx/</loc></url>

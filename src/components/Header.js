@@ -9,7 +9,7 @@ import '../styles/Header.css';
 // what I build under it. The honor
 // is one link to the Competitions page: NASA Space Apps' own Global Nominee tag
 // with the contest and year beside it.
-// Write-ups and Certificates follow it in src/pages/Home.js.
+// Articles and Certificates follow it in src/pages/Home.js.
 //
 // The photo is a button: a click or a tap opens it larger in a dialog over
 // the page, which closes on its cross, on Escape, or on a click outside the

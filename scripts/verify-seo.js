@@ -1,6 +1,6 @@
 // Runs after the prerender and fails the build if anything search engines
 // rely on goes missing: the title, h1, description, canonical link,
-// structured data, robots.txt, the sitemap, the write-ups and the three pages. It reads the built files only.
+// structured data, robots.txt, the sitemap, the articles and the three pages. It reads the built files only.
 
 const fs = require('fs');
 const path = require('path');
@@ -63,26 +63,56 @@ expect(robots.includes(`Sitemap: ${HOME}sitemap.xml`), 'robots.txt pointing at t
 expect(!/^Disallow:\s*\/\s*$/m.test(robots), 'robots.txt not blocking the site');
 expect(sitemap.includes(`<loc>${HOME}</loc>`), 'the home page in the sitemap');
 
-// The write-ups: every post in write-ups/ has its page, the page has its
+// The articles: every post in articles/ has its page, the page has its
 // canonical link, links home and is in the sitemap, and the home page links
-// to it.
-for (const file of fs.readdirSync(path.resolve(__dirname, '../write-ups')).filter((f) => f.endsWith('.md'))) {
+// to it. The same page answers the address with a closing slash. An article
+// with a PDF serves the PDF beside its page, links to it and has the tags
+// Google Scholar reads.
+const ARTICLES = path.resolve(__dirname, '../articles');
+for (const file of fs.readdirSync(ARTICLES).filter((f) => f.endsWith('.md'))) {
     const name = path.basename(file, '.md');
-    const url = `${HOME}write-ups/${name}/`;
-    const postFile = path.join(BUILD, 'write-ups', name, 'index.html');
+    const url = `${HOME}articles/${name}`;
+    const postFile = path.join(BUILD, 'articles', `${name}.html`);
+    const slashFile = path.join(BUILD, 'articles', name, 'index.html');
     const post = fs.existsSync(postFile) ? fs.readFileSync(postFile, 'utf8') : '';
-    expect(post, `the write-up's page at write-ups/${name}/`);
-    expect(post.includes(`<link rel="canonical" href="${url}"`), `the write-up's canonical link to ${url}`);
-    expect(post.includes('href="/" aria-label="Sohan Bhat, home"'), `a link home from write-ups/${name}/`);
-    expect(!/noindex/i.test(post), `no noindex on write-ups/${name}/`);
-    expect(sitemap.includes(`<loc>${url}</loc>`), `write-ups/${name}/ in the sitemap`);
-    expect(html.includes(`<a href="/write-ups/${name}/">`), `a link from the home page to write-ups/${name}/`);
+    expect(post, `the article's page at articles/${name}`);
+    expect(fs.existsSync(slashFile) && fs.readFileSync(slashFile, 'utf8') === post, `the same page at articles/${name}/`);
+    expect(post.includes(`<link rel="canonical" href="${url}"`), `the article's canonical link to ${url}`);
+    expect(post.includes('href="/" aria-label="Sohan Bhat, home"'), `a link home from articles/${name}`);
+    expect(!/noindex/i.test(post), `no noindex on articles/${name}`);
+    expect(!/src="(?!\/|https:)/.test(post), `only pictures with a full path on articles/${name}`);
+    expect(sitemap.includes(`<loc>${url}</loc>`), `articles/${name} in the sitemap`);
+    expect(html.includes(`<a href="/articles/${name}">`), `a link from the home page to articles/${name}`);
+    const pdfFile = path.join(ARTICLES, 'pdf', `${name}.pdf`);
+    if (fs.existsSync(pdfFile)) {
+        const pdf = fs.readFileSync(pdfFile);
+        const served = (at) => fs.existsSync(path.join(BUILD, at)) && pdf.equals(fs.readFileSync(path.join(BUILD, at)));
+        expect(served(`articles/${name}.pdf`), `the PDF at articles/${name}.pdf`);
+        if (name === 'lhd') expect(served('lhd-paper.pdf'), 'the LHD PDF at lhd-paper.pdf, where Google Scholar links');
+        expect(post.includes(`href="/articles/${name}.pdf"`), `a link to the PDF on articles/${name}`);
+        for (const tag of ['title', 'author', 'publication_date']) {
+            expect(new RegExp(`<meta name="citation_${tag}" content="[^"]+"`).test(post), `citation_${tag} on articles/${name}`);
+        }
+        expect(post.includes(`<meta name="citation_pdf_url" content="${url}.pdf"`), `citation_pdf_url on articles/${name}`);
+    }
 }
 
-// The pages for Projects, Write-ups, Competitions and Contributions: each has its own file with
+// The addresses the articles had before send visitors on.
+for (const [from, to] of [
+    ['write-ups', 'articles/'],
+    ['write-ups/lhd', 'articles/lhd'],
+    ['blog/lhd', 'articles/lhd'],
+]) {
+    const file = path.join(BUILD, from, 'index.html');
+    const page = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+    expect(page.includes(`content="0; url=/${to}"`), `${from}/ sending visitors to ${to}`);
+    expect(page.includes(`<link rel="canonical" href="${HOME}${to}"`), `${from}/ with the canonical link to ${to}`);
+}
+
+// The pages for Projects, Articles, Competitions and Contributions: each has its own file with
 // one h1, its own description and canonical link, is in the sitemap and is
 // linked from the home page.
-for (const name of ['projects', 'write-ups', 'competitions', 'contributions']) {
+for (const name of ['projects', 'articles', 'competitions', 'contributions']) {
     const url = `${HOME}${name}/`;
     const file = path.join(BUILD, name, 'index.html');
     const page = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';

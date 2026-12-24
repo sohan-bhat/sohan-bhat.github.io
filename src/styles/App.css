@@ -10,7 +10,7 @@
      the same shape, edge and corner, and sits a little dimmed until its
      card is pointed at.
    - Blue is for links (--accent). Orange (--accent-bright) is for the line
-     beside a write-up or a certificate and for whatever turns orange when
+     beside an article or a certificate and for whatever turns orange when
      pointed at. The same blue (--blue) fills the push button (.push), a
      retro button with a hard shadow that presses in on a click. One is
      filled: the CV in the intro, the place to look. Whatever else opens
@@ -20,7 +20,7 @@
      and presses in too; it opens larger.
    - A few arrows, each a thin line with an open head, in the orange or
      the blue. Each is in a different kind of place and no two are alike:
-     one runs on from the line beside a write-up to its result, one is
+     one runs on from the line beside an article to its result, one is
      drawn as if by hand, with a wave and a loop, from beside my photo to
      the CV button (on a phone a short one loops down to it), and one
      drops from the awards heading onto the robot's photo. They are drawn,
@@ -51,7 +51,7 @@
     /* --accent is the link blue, 7.4:1 on --bg. --accent-bright is a burnt
        orange, 3.7:1 on --bg, which is enough for large bold words and for
        anything drawn: a title that is pointed at, an icon that is pointed
-       at, the lines beside write-ups and certificates, and the orange
+       at, the lines beside articles and certificates, and the orange
        arrow. */
     --accent: #0048a6;
     --accent-bright: #d4500b;
@@ -353,7 +353,7 @@ section {
     pointer-events: none;
 }
 
-/* The date a write-up was published: small gray numbers straight after its
+/* The date an article was published: small gray numbers straight after its
    title, on the title's own line and not under it. They are raised so the
    middle of the numbers is at the middle of the title's capital letters. */
 .post-date {
@@ -367,15 +367,15 @@ section {
     vertical-align: calc(var(--size-title) * var(--cap-display) / 2 - 1em * var(--cap-body) / 2);
 }
 
-/* Titles that open a page: the Write-ups heading on the home page, which
-   has no View all link beside it, a write-up's title, a competition's name
+/* Titles that open a page: the Articles heading on the home page, which
+   has no View all link beside it, an article's title, a competition's name
    on the home page, and a
    repo on the Contributions page. They keep the ink
    and carry a thin, soft underline that steps round the tails of letters,
    so they read as links but sit below the blue text links. Pointed at,
    the words and the line turn orange, and nothing moves. */
 .section-title a,
-.write-up-title a,
+.article-title a,
 .show-title a,
 .competition-name a,
 .pull-repo {
@@ -391,7 +391,7 @@ section {
 }
 
 .section-title a:focus-visible,
-.write-up-title a:focus-visible,
+.article-title a:focus-visible,
 .show-title a:focus-visible,
 .competition-name a:focus-visible,
 .pull-repo:focus-visible {
@@ -401,7 +401,7 @@ section {
 
 @media (hover: hover) and (pointer: fine) {
     .section-title a:hover,
-    .write-up-title a:hover,
+    .article-title a:hover,
     .show-title a:hover,
     .competition-name a:hover,
     .pull-repo:hover {
@@ -447,7 +447,7 @@ section {
 
 .toolbar-links a:active,
 .section-title a:active,
-.write-up-title a:active,
+.article-title a:active,
 .show-title a:active,
 .competition-name a:active,
 .pull-repo:active {

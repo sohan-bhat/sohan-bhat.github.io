@@ -1,42 +1,47 @@
-// Builds the write-ups from the Markdown posts in write-ups/. For each post
-// it writes a page to public/write-ups/<name>/ and copies the pictures it
-// uses, and it writes the list the home page and the Write-ups page read,
-// src/data/write-ups.json. All of that is generated and gitignored, so this
-// runs before every build and every start.
+// Builds the articles from the Markdown posts in articles/. For each post
+// it writes a page, served at /articles/<name>, copies the pictures it uses
+// to public/articles/img and its PDF, if articles/pdf/<name>.pdf exists, to
+// public/articles/<name>.pdf, and it writes the list the home page and the
+// Articles page read, src/data/articles.json. All of that is generated and
+// gitignored, so this runs before every build and every start.
 //
 // A post is written the way blog/lhd.md is in sohan-bhat/lhd, which
-// write-ups/lhd.md here began as a copy of and has since been reworded: a
+// articles/lhd.md here began as a copy of and has since been reworded: a
 // `# Title`, then `### Author` and `### Published`, each followed by a line
 // with its value, then the post itself. Published is the day the post was
-// finished, written as in "November 25, 2026". Pictures sit in write-ups/img and are
+// finished, written as in "November 25, 2026". Pictures sit in articles/img and are
 // linked as img/<file>. A PNG is taken to be a chart on a white page, and its
 // white is let through to the site's paper; a JPG or WebP is shown as it is.
 //
 // The opening paragraph, which starts with TL;DR, is set in a card. A figure
 // between `<!-- figure -->` and `<!-- /figure -->` is a still picture and its
-// caption, which is what GitHub shows. When write-ups/data/<name>.json
+// caption, which is what GitHub shows. When articles/data/<name>.json
 // exists, the page shows the runs in that file in its place, one per tab,
-// drawn by scripts/write-up-figure.js. Nothing in a post is bold. The
-// Write-ups page previews a post with its line in write-ups/synopses.json,
+// drawn by scripts/article-figure.js. Nothing in a post is bold. The
+// Articles page previews a post with its line in articles/synopses.json,
 // or with its opening paragraph when it has none.
 
 const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
-const { figure, script } = require('./write-up-figure');
+const { figure, script } = require('./article-figure');
 
-// The site's bar in each write-up is the site's own: the same styles and
+// The site's bar in each article is the site's own: the same styles and
 // the same function, read from src.
 const src = (file) => fs.readFileSync(path.join(__dirname, '..', 'src', file), 'utf8');
 const barStyles = src('styles/Toolbar.css');
 const watchBar = src('components/bar.js').replace(/^\/\/.*\n/gm, '').replace('export function', 'function');
 
 const ROOT = path.resolve(__dirname, '..');
-const POSTS = path.join(ROOT, 'write-ups');
-const OUT = path.join(ROOT, 'public', 'write-ups');
-const LIST = path.join(ROOT, 'src', 'data', 'write-ups.json');
-// A write-up's preview on the Write-ups page, by the name of its file,
-// for a write-up whose first paragraph is too long to be one.
+const POSTS = path.join(ROOT, 'articles');
+const PUBLIC = path.join(ROOT, 'public');
+const OUT = path.join(PUBLIC, 'articles');
+// Addresses a PDF had before, by the name of its article. Google Scholar
+// still links to the LHD one, so the PDF is served there too.
+const OLD_PDFS = { lhd: 'lhd-paper.pdf' };
+const LIST = path.join(ROOT, 'src', 'data', 'articles.json');
+// An article's preview on the Articles page, by the name of its file,
+// for an article whose first paragraph is too long to be one.
 // Marks every cell of a table column that holds words: a column after the
 // first where some body cell has no digit in it.
 const wordColumns = (table) => {
@@ -81,11 +86,28 @@ const pngSize = (file) => {
     return [head.readUInt32BE(0), head.readUInt32BE(4)];
 };
 
-const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOCTYPE html>
+// What Google Scholar reads: the title, the author with the last name first,
+// the date, and the PDF, which has to sit in the same folder as the page.
+const citation = ({ name, title, author, published }) => {
+    const names = author.split(' ');
+    const last = names.pop();
+    return [
+        ['title', title],
+        ['author', `${last}, ${names.join(' ')}`],
+        ['publication_date', isoOf(published).replace(/-/g, '/')],
+        ['language', 'en'],
+        ['pdf_url', `${SITE}/articles/${name}.pdf`],
+        ['abstract_html_url', `${SITE}/articles/${name}`],
+    ]
+        .map(([key, value]) => `\n    <meta name="citation_${key}" content="${escape(value)}" />`)
+        .join('');
+};
+
+const page = ({ name, title, author, published, summary, html, tabs, pdf }) => `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <!-- Built by scripts/build-write-ups.js from write-ups/${name}.md. Edit that file, not this one. -->
+    <!-- Built by scripts/build-articles.js from articles/${name}.md. Edit that file, not this one. -->
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -95,15 +117,15 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
     <meta name="color-scheme" content="light" />
     <title>${escape(title)}</title>
     <meta name="description" content="${escape(summary)}" />
-    <link rel="canonical" href="${SITE}/write-ups/${name}/" />
-    <meta name="author" content="${escape(author)}" />
+    <link rel="canonical" href="${SITE}/articles/${name}" />
+    <meta name="author" content="${escape(author)}" />${pdf ? citation({ name, title, author, published }) : ''}
     <meta name="robots" content="max-image-preview:large" />
     <script type="application/ld+json">
       ${JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'Article',
           headline: title,
-          url: `${SITE}/write-ups/${name}/`,
+          url: `${SITE}/articles/${name}`,
           datePublished: isoOf(published),
           inLanguage: 'en',
           author: { '@type': 'Person', '@id': `${SITE}/#person`, name: author, url: `${SITE}/` },
@@ -111,7 +133,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
       })}
     </script>
     <meta property="og:type" content="article" />
-    <meta property="og:url" content="${SITE}/write-ups/${name}/" />
+    <meta property="og:url" content="${SITE}/articles/${name}" />
     <meta property="og:title" content="${escape(title)}" />
     <meta property="og:description" content="${escape(summary)}" />
     <meta property="og:image" content="${SITE}/og-image.jpg" />
@@ -161,6 +183,7 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         color-scheme: light;
         --bg: #f4f0e2;
         --raised: #ebe6d6;
+        --radius: 3px;
         --ink: #000000;
         --ink-soft: #615d52;
         --line: #dbd5c3;
@@ -177,6 +200,8 @@ const page = ({ name, title, author, published, summary, html, tabs }) => `<!DOC
         --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
         --spring: var(--ease-out);
         --settle: 200ms;
+        --fade: 150ms;
+        --press: 100ms;
       }
       @supports (transition-timing-function: linear(0, 1)) {
         :root {
@@ -298,10 +323,62 @@ ${barStyles}
         line-height: 1.15;
         text-wrap: balance;
       }
+      /* The byline, with the PDF's button at the far end of the same row. On
+         a phone too narrow for both, the button goes under the byline. */
       .byline {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
         margin: 0.9rem 0 2.5rem;
+      }
+      .byline p {
+        margin: 0;
         font-size: 0.9375rem;
         color: var(--ink-soft);
+      }
+      /* The site's quiet push button, from .push in src/styles/App.css. */
+      .push {
+        --push: 3px;
+        display: inline-flex;
+        align-items: center;
+        height: 34px;
+        margin-right: var(--push);
+        padding: 0 0.8rem;
+        border: 1px solid var(--edge);
+        border-radius: var(--radius);
+        background: var(--bg);
+        box-shadow: var(--push) var(--push) 0 var(--edge);
+        color: var(--accent);
+        font-family: var(--font-display);
+        font-size: var(--size-small);
+        font-weight: 600;
+        line-height: 1.5;
+        white-space: nowrap;
+        text-decoration: none;
+        transition: background-color var(--fade) ease;
+      }
+      .push:hover {
+        background: var(--raised);
+      }
+      .push:active {
+        box-shadow: none;
+        transform: translate(var(--push), var(--push));
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .push {
+          transition:
+            background-color var(--fade) ease,
+            transform var(--settle) var(--spring),
+            box-shadow var(--settle) var(--spring);
+        }
+        .push:active {
+          transition:
+            background-color var(--fade) ease,
+            transform calc(var(--settle) * 0.67) var(--spring),
+            box-shadow var(--press) var(--ease-out);
+        }
       }
       article h2 {
         margin: 2.75rem 0 0.8rem;
@@ -574,12 +651,17 @@ ${barStyles}
         "prerender": [
           {
             "where": {
-              "or": [
-                { "href_matches": "/" },
-                { "href_matches": "/projects/" },
-                { "href_matches": "/write-ups/*" },
-                { "href_matches": "/competitions/" },
-                { "href_matches": "/contributions/" }
+              "and": [
+                {
+                  "or": [
+                    { "href_matches": "/" },
+                    { "href_matches": "/projects/" },
+                    { "href_matches": "/articles/*" },
+                    { "href_matches": "/competitions/" },
+                    { "href_matches": "/contributions/" }
+                  ]
+                },
+                { "not": { "href_matches": "/*.pdf" } }
               ]
             },
             "eagerness": "moderate"
@@ -598,7 +680,7 @@ ${barStyles}
       <div class="toolbar-links">
         <a class="toolbar-phone-home" href="/">Home</a>
         <a href="/projects/">Projects</a>
-        <a href="/write-ups/" aria-current="true">Write-ups</a>
+        <a href="/articles/" aria-current="true">Articles</a>
         <a href="/competitions/">Competitions</a>
         <a href="/contributions/">Contributions</a>
       </div>
@@ -636,7 +718,9 @@ ${barStyles}
     <main>
       <article>
         <h1>${escape(title)}</h1>
-        <p class="byline">${escape(author)}, ${escape(published)}</p>
+        <div class="byline">
+          <p>${escape(author)}, ${escape(published)}</p>${pdf ? `\n          <a class="push" href="/articles/${name}.pdf" download>Download PDF</a>` : ''}
+        </div>
 ${html}
       </article>
     </main>${tabs ? `\n    ${script}` : ''}
@@ -652,7 +736,7 @@ const posts = fs
         let text = fs.readFileSync(path.join(POSTS, file), 'utf8');
 
         const heading = text.match(/^# (.+)\n/m);
-        if (!heading) throw new Error(`No "# Title" in write-ups/${file}`);
+        if (!heading) throw new Error(`No "# Title" in articles/${file}`);
         const title = heading[1].trim();
         text = text.replace(heading[0], '');
         let author;
@@ -660,8 +744,8 @@ const posts = fs
         [author, text] = take(text, 'Author');
         [published, text] = take(text, 'Published');
 
-        // The write-up's preview on the Write-ups page: the one written for
-        // it in write-ups/synopses.json, or else its first paragraph
+        // The article's preview on the Articles page: the one written for
+        // it in articles/synopses.json, or else its first paragraph
         // without the TL;DR label. The page's description is as many whole
         // sentences of that preview as a search result shows.
         const first = synopses[name] || plain(text.trim().split(/\n\s*\n/)[0]).replace(/\s+/g, ' ').replace(/^TL;DR\s*/, '');
@@ -673,7 +757,14 @@ const posts = fs
         summary = summary.trim();
 
         const dir = path.join(OUT, name);
-        fs.mkdirSync(path.join(dir, 'img'), { recursive: true });
+        fs.mkdirSync(dir, { recursive: true });
+
+        const source = path.join(POSTS, 'pdf', `${name}.pdf`);
+        const pdf = fs.existsSync(source);
+        if (pdf) {
+            fs.copyFileSync(source, path.join(OUT, `${name}.pdf`));
+            if (OLD_PDFS[name]) fs.copyFileSync(source, path.join(PUBLIC, OLD_PDFS[name]));
+        }
 
         // The still figure gives way to the runs in the post's data file.
         const data = path.join(POSTS, 'data', `${name}.json`);
@@ -692,15 +783,16 @@ const posts = fs
             .replace('<p>FIGUREGOESHERE</p>', () => drawn)
             // The summary's card, with its label on a line of its own.
             .replace(/<p>TL;DR ([\s\S]*?)<\/p>/, '<div class="tldr">\n<p class="tldr-label">TL;DR</p>\n<p>$1</p>\n</div>')
-            // Each picture is copied beside the page, given its size so the
-            // page does not jump as it loads, and marked if it is a chart.
+            // Each picture is copied to public/articles/img, given its size so
+            // the page does not jump as it loads, and marked if it is a chart.
             .replace(/<img src="(img\/[^"]+)"([^>]*)>/g, (_, src, rest) => {
                 const from = path.join(POSTS, src);
-                fs.copyFileSync(from, path.join(dir, src));
+                fs.mkdirSync(path.join(OUT, 'img'), { recursive: true });
+                fs.copyFileSync(from, path.join(OUT, src));
                 const chart = src.endsWith('.png');
                 const [width, height] = chart ? pngSize(from) : [];
                 const size = chart ? ` width="${width}" height="${height}"` : '';
-                return `<img src="${src}"${rest.replace(/\s*\/?$/, '')}${size}${chart ? ' class="chart"' : ''} loading="lazy" decoding="async">`;
+                return `<img src="/articles/${src}"${rest.replace(/\s*\/?$/, '')}${size}${chart ? ' class="chart"' : ''} loading="lazy" decoding="async">`;
             })
             // The line under a figure is its caption.
             .replace(/<p>(Figure \d+\.)/g, '<p class="caption">$1')
@@ -713,11 +805,15 @@ const posts = fs
             .trim()
             .replace(/^/gm, '        ');
 
-        fs.writeFileSync(path.join(dir, 'index.html'), page({ name, title, author, published, summary, html, tabs }));
-        return { name, title, published, date: isoOf(published), url: `/write-ups/${name}/`, opening: first };
+        // GitHub Pages serves <name>.html at /articles/<name>. The copy in a
+        // folder of its own answers the same address with a closing slash.
+        const built = page({ name, title, author, published, summary, html, tabs, pdf });
+        fs.writeFileSync(path.join(OUT, `${name}.html`), built);
+        fs.writeFileSync(path.join(dir, 'index.html'), built);
+        return { name, title, published, date: isoOf(published), url: `/articles/${name}`, opening: first };
     })
     // Newest first.
     .sort((a, b) => dateOf(b.published) - dateOf(a.published));
 
 fs.writeFileSync(LIST, `${JSON.stringify(posts, null, 4)}\n`);
-console.log(`Built ${posts.length} write-up${posts.length === 1 ? '' : 's'} into public/write-ups.`);
+console.log(`Built ${posts.length} article${posts.length === 1 ? '' : 's'} into public/articles.`);

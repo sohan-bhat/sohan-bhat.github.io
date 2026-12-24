@@ -3,22 +3,22 @@ import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
 import PageHead from '../components/PageHead';
 import PostDate from '../components/PostDate';
-import writeUps from '../data/write-ups.json';
+import articles from '../data/articles.json';
 import '../styles/Cards.css';
 import '../styles/Pages.css';
 
-// The Write-ups page: every write-up, newest first, with its title, the
+// The Articles page: every article, newest first, with its title, the
 // date it was published straight after the title, and its opening
 // paragraph. The title opens it. The list is
-// built from the Markdown files in write-ups/ by scripts/build-write-ups.js.
-const WriteUpsPage = () => (
+// built from the Markdown files in articles/ by scripts/build-articles.js.
+const ArticlesPage = () => (
     <>
-        <Toolbar current="write-ups" />
+        <Toolbar current="articles" />
         <main className="page">
             <div className="container">
-                <PageHead title="Write-ups" />
+                <PageHead title="Articles" />
                 <ul className="posts">
-                    {writeUps.map((post) => (
+                    {articles.map((post) => (
                         <li className="post" key={post.name}>
                             <h2 className="show-title">
                                 <a href={post.url}>{post.title}</a>
@@ -34,4 +34,4 @@ const WriteUpsPage = () => (
     </>
 );
 
-export default WriteUpsPage;
+export default ArticlesPage;

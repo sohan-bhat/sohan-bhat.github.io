@@ -1,8 +1,8 @@
 import React from 'react';
 
-// When a write-up was published, as numbers: 11/25/2026, or 11/2026 where
+// When an article was published, as numbers: 11/25/2026, or 11/2026 where
 // only the month is known. `date` is 2026-11-25 or 2026-11, as
-// scripts/build-write-ups.js writes it. Goes straight after a write-up's
+// scripts/build-articles.js writes it. Goes straight after an article's
 // title, on the title's own line. The space before the date is one that a
 // line cannot break at, so the date never drops to a line by itself: the
 // title's last word goes down with it.
