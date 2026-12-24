@@ -54,14 +54,15 @@
     color: var(--accent-bright);
 }
 
-/* Closer together on phones, so the email, the CV and the icons stay on
-   one line. */
-@media (max-width: 600px) {
+/* Phones: the email and the CV on one row, and the icons on the next, their
+   left edge in line with the email's. */
+@media (max-width: 480px) {
     .footer-links {
         gap: 1rem;
     }
 
     .footer-icons {
-        gap: 0.5rem;
+        flex-basis: 100%;
+        margin-left: -4px;
     }
 }

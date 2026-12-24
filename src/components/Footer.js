@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { FaGithub, FaXTwitter, FaInstagram } from 'react-icons/fa6';
 import EmailLink from './EmailLink';
+import Profiles from './Profiles';
 import '../styles/Footer.css';
 
 // The copyright mark, drawn: a C in a ring.
@@ -43,33 +43,7 @@ const Footer = () => (
                     CV
                 </a>
                 <div className="footer-icons">
-                    <a
-                        href="https://github.com/sohan-bhat"
-                        target="_blank"
-                        rel="me noreferrer"
-                        className="footer-icon"
-                        aria-label="Sohan on GitHub"
-                    >
-                        <FaGithub />
-                    </a>
-                    <a
-                        href="https://x.com/The_Sohan_Bhat"
-                        target="_blank"
-                        rel="me noreferrer"
-                        className="footer-icon"
-                        aria-label="Sohan on X"
-                    >
-                        <FaXTwitter />
-                    </a>
-                    <a
-                        href="https://www.instagram.com/thesohanbhat"
-                        target="_blank"
-                        rel="me noreferrer"
-                        className="footer-icon"
-                        aria-label="Sohan on Instagram"
-                    >
-                        <FaInstagram />
-                    </a>
+                    <Profiles className="footer-icon" />
                 </div>
             </div>
         </div>
