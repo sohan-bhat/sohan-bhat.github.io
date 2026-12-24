@@ -10,9 +10,9 @@ import '../styles/Tally.css';
 // leads with what happened in plain words, and never starts with a number:
 // the heading, then who it was with, as a small picture and a name, then
 // one ribbon of a few words that says how far it went, in a calm colour of
-// its own. The contest's heading is the contest's own tag. A
-// heading of words has a gray wavy line under it, and pointed at, a heading
-// turns orange and the tag gets an orange edge.
+// its own. The contest's heading is the contest's own tag. A heading of
+// words is a quiet push button, and the tag stands up the same way, so both
+// look like something to press. Pointed at, either turns orange.
 //
 // The proof comes first, at the top left where people look first, since the
 // proof is the rarest thing here.
@@ -54,7 +54,7 @@ const Tally = () => (
         <ul className="container tally-list">
             <li>
                 <a href={proof.code} target="_blank" rel="noreferrer">
-                    <strong>{proof.name}</strong>
+                    <strong className="tally-key">{proof.name}</strong>
                 </a>
                 {/* The paper's own title, word for word. */}
                 <span className="tally-title">Four conjectures of Merca on the number of divisors modulo 4</span>
@@ -78,7 +78,7 @@ const Tally = () => (
             {projects.length > 0 && (
                 <li>
                     <a href="/contributions/#merged">
-                        <strong>Open-source contributor</strong>
+                        <strong className="tally-key">Open-source contributor</strong>
                     </a>
                     <span className="tally-names">
                         {named.map((project) => (
@@ -104,7 +104,7 @@ const Tally = () => (
             )}
             <li>
                 <a href="/competitions/#frc-team-2714">
-                    <strong>Lead robotics programmer</strong>
+                    <strong className="tally-key">Lead robotics programmer</strong>
                     <span className="tally-names">
                         <Name src={ownerPicture(team[0].owner)}>{frc.name}</Name>
                     </span>
