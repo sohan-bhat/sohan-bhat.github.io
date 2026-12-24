@@ -1,5 +1,5 @@
 {
-    "read": "2026-12-23",
+    "read": "2026-12-24",
     "review": [
         {
             "repo": "n8n-io/n8n",
@@ -8,7 +8,7 @@
             "url": "https://github.com/n8n-io/n8n/pull/47427",
             "opened": "2026-12-14",
             "owner": 45487711,
-            "stars": 215001
+            "stars": 215393
         },
         {
             "repo": "supabase/supabase",
@@ -17,7 +17,7 @@
             "url": "https://github.com/supabase/supabase/pull/55178",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116325
+            "stars": 116308
         },
         {
             "repo": "supabase/supabase",
@@ -26,7 +26,7 @@
             "url": "https://github.com/supabase/supabase/pull/55176",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116325
+            "stars": 116308
         },
         {
             "repo": "supabase/supabase",
@@ -35,7 +35,7 @@
             "url": "https://github.com/supabase/supabase/pull/55174",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116325
+            "stars": 116308
         },
         {
             "repo": "sveltejs/svelte",
@@ -44,7 +44,7 @@
             "url": "https://github.com/sveltejs/svelte/pull/19664",
             "opened": "2026-12-12",
             "owner": 23617963,
-            "stars": 90339
+            "stars": 90344
         },
         {
             "repo": "python/cpython",
@@ -53,7 +53,7 @@
             "url": "https://github.com/python/cpython/pull/164200",
             "opened": "2026-12-21",
             "owner": 1525981,
-            "stars": 76938
+            "stars": 76839
         },
         {
             "repo": "psf/black",
@@ -62,7 +62,7 @@
             "url": "https://github.com/psf/black/pull/5853",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42348
+            "stars": 42351
         },
         {
             "repo": "psf/black",
@@ -71,27 +71,7 @@
             "url": "https://github.com/psf/black/pull/5852",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42348
-        },
-        {
-            "repo": "nicolargo/glances",
-            "number": 3962,
-            "title": "fix(ports): skip a default route without a gateway",
-            "url": "https://github.com/nicolargo/glances/pull/3962",
-            "opened": "2026-12-21",
-            "owner": 776747,
-            "person": true,
-            "stars": 34129
-        },
-        {
-            "repo": "valyala/fasthttp",
-            "number": 2727,
-            "title": "fix(fasthttpadaptor): ignore WriteHeader after the first Write",
-            "url": "https://github.com/valyala/fasthttp/pull/2727",
-            "opened": "2026-12-21",
-            "owner": 283442,
-            "person": true,
-            "stars": 23532
+            "stars": 42351
         },
         {
             "repo": "go-chi/chi",
@@ -100,7 +80,7 @@
             "url": "https://github.com/go-chi/chi/pull/1291",
             "opened": "2026-12-13",
             "owner": 29575368,
-            "stars": 23335
+            "stars": 23342
         },
         {
             "repo": "modelcontextprotocol/typescript-sdk",
@@ -109,43 +89,7 @@
             "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/3308",
             "opened": "2026-12-11",
             "owner": 182288589,
-            "stars": 13960
-        },
-        {
-            "repo": "sshuttle/sshuttle",
-            "number": 1378,
-            "title": "fix: skip the header lines of the netsh route table",
-            "url": "https://github.com/sshuttle/sshuttle/pull/1378",
-            "opened": "2026-12-21",
-            "owner": 8774006,
-            "stars": 13717
-        },
-        {
-            "repo": "sshuttle/sshuttle",
-            "number": 1377,
-            "title": "fix: keep the server alive when a UDP recvfrom fails",
-            "url": "https://github.com/sshuttle/sshuttle/pull/1377",
-            "opened": "2026-12-21",
-            "owner": 8774006,
-            "stars": 13717
-        },
-        {
-            "repo": "sshuttle/sshuttle",
-            "number": 1376,
-            "title": "fix: drop a DNS request or UDP packet when no channel is free",
-            "url": "https://github.com/sshuttle/sshuttle/pull/1376",
-            "opened": "2026-12-21",
-            "owner": 8774006,
-            "stars": 13717
-        },
-        {
-            "repo": "sshuttle/sshuttle",
-            "number": 1375,
-            "title": "fix: ignore empty entries in --ns-hosts",
-            "url": "https://github.com/sshuttle/sshuttle/pull/1375",
-            "opened": "2026-12-21",
-            "owner": 8774006,
-            "stars": 13717
+            "stars": 13985
         },
         {
             "repo": "rubocop/rubocop",
@@ -154,7 +98,7 @@
             "url": "https://github.com/rubocop/rubocop/pull/16709",
             "opened": "2026-12-21",
             "owner": 10871348,
-            "stars": 12935
+            "stars": 12933
         },
         {
             "repo": "rubocop/rubocop",
@@ -163,7 +107,7 @@
             "url": "https://github.com/rubocop/rubocop/pull/16708",
             "opened": "2026-12-21",
             "owner": 10871348,
-            "stars": 12935
+            "stars": 12933
         },
         {
             "repo": "rubocop/rubocop",
@@ -172,7 +116,7 @@
             "url": "https://github.com/rubocop/rubocop/pull/16707",
             "opened": "2026-12-21",
             "owner": 10871348,
-            "stars": 12935
+            "stars": 12933
         },
         {
             "repo": "rubocop/rubocop",
@@ -181,7 +125,7 @@
             "url": "https://github.com/rubocop/rubocop/pull/16706",
             "opened": "2026-12-21",
             "owner": 10871348,
-            "stars": 12935
+            "stars": 12933
         },
         {
             "repo": "anthropics/claude-agent-sdk-python",
@@ -190,7 +134,7 @@
             "url": "https://github.com/anthropics/claude-agent-sdk-python/pull/1687",
             "opened": "2026-12-19",
             "owner": 76263028,
-            "stars": 8843
+            "stars": 8858
         },
         {
             "repo": "go-co-op/gocron",
@@ -199,7 +143,7 @@
             "url": "https://github.com/go-co-op/gocron/pull/1029",
             "opened": "2026-12-13",
             "owner": 62412798,
-            "stars": 7203
+            "stars": 7205
         },
         {
             "repo": "pry/pry",
@@ -230,21 +174,12 @@
         },
         {
             "repo": "buildbot/buildbot",
-            "number": 9432,
-            "title": "data/resultspec: fix contains with several values on string fields",
-            "url": "https://github.com/buildbot/buildbot/pull/9432",
-            "opened": "2026-12-21",
-            "owner": 324515,
-            "stars": 5496
-        },
-        {
-            "repo": "buildbot/buildbot",
             "number": 9431,
             "title": "changes/p4poller: honor ticket_login_interval",
             "url": "https://github.com/buildbot/buildbot/pull/9431",
             "opened": "2026-12-21",
             "owner": 324515,
-            "stars": 5496
+            "stars": 5497
         },
         {
             "repo": "duke-git/lancet",
@@ -255,7 +190,7 @@
             "owner": 5037603,
             "approved": true,
             "person": true,
-            "stars": 5304
+            "stars": 5303
         },
         {
             "repo": "duke-git/lancet",
@@ -266,7 +201,7 @@
             "owner": 5037603,
             "approved": true,
             "person": true,
-            "stars": 5304
+            "stars": 5303
         },
         {
             "repo": "duke-git/lancet",
@@ -277,7 +212,7 @@
             "owner": 5037603,
             "approved": true,
             "person": true,
-            "stars": 5304
+            "stars": 5303
         },
         {
             "repo": "duke-git/lancet",
@@ -288,25 +223,16 @@
             "owner": 5037603,
             "approved": true,
             "person": true,
-            "stars": 5304
+            "stars": 5303
         },
         {
-            "repo": "dromara/carbon",
-            "number": 440,
-            "title": "fix(setter): keep the second occurrence of a repeated hour in SetMinute and the smaller setters",
-            "url": "https://github.com/dromara/carbon/pull/440",
-            "opened": "2026-12-21",
-            "owner": 41095225,
-            "stars": 5223
-        },
-        {
-            "repo": "dromara/carbon",
-            "number": 439,
-            "title": "fix(traveler): find the month end from the calendar date in AddMonthsNoOverflow",
-            "url": "https://github.com/dromara/carbon/pull/439",
-            "opened": "2026-12-21",
-            "owner": 41095225,
-            "stars": 5223
+            "repo": "leanprover-community/mathlib4",
+            "number": 47746,
+            "title": "feat(NumberTheory/ArithmeticFunction): add `Nat.odd_card_divisors_iff_isSquare`",
+            "url": "https://github.com/leanprover-community/mathlib4/pull/47746",
+            "opened": "2026-12-23",
+            "owner": 41703605,
+            "stars": 4911
         },
         {
             "repo": "bazelbuild/bazelisk",
@@ -365,7 +291,7 @@
             "url": "https://github.com/zed-industries/zed/pull/68179",
             "opened": "2026-12-12",
             "owner": 79345384,
-            "stars": 97416,
+            "stars": 97557,
             "release": {
                 "version": "v1.34.0-pre",
                 "url": "https://github.com/zed-industries/zed/releases/tag/v1.34.0-pre",
@@ -379,7 +305,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5102",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41172
+            "stars": 41189
         },
         {
             "repo": "gofiber/fiber",
@@ -388,7 +314,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5101",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41172
+            "stars": 41189
         },
         {
             "repo": "gofiber/fiber",
@@ -397,7 +323,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5100",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41172
+            "stars": 41189
         },
         {
             "repo": "gofiber/fiber",
@@ -406,7 +332,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5099",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41172
+            "stars": 41189
         },
         {
             "repo": "gofiber/fiber",
@@ -415,7 +341,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5098",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41172
+            "stars": 41189
         },
         {
             "repo": "gofiber/fiber",
@@ -424,7 +350,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5024",
             "opened": "2026-12-13",
             "owner": 59947262,
-            "stars": 41172,
+            "stars": 41189,
             "release": {
                 "version": "v3.8.0",
                 "url": "https://github.com/gofiber/fiber/releases/tag/v3.8.0"
@@ -437,10 +363,24 @@
             "url": "https://github.com/markedjs/marked/pull/4392",
             "opened": "2026-12-13",
             "owner": 19886934,
-            "stars": 37377,
+            "stars": 37378,
             "release": {
                 "version": "v18.4.4",
                 "url": "https://github.com/markedjs/marked/releases/tag/v18.4.4"
+            }
+        },
+        {
+            "repo": "nicolargo/glances",
+            "number": 3962,
+            "title": "fix(ports): skip a default route without a gateway",
+            "url": "https://github.com/nicolargo/glances/pull/3962",
+            "opened": "2026-12-21",
+            "owner": 776747,
+            "person": true,
+            "stars": 34133,
+            "release": {
+                "version": "v5.0.1",
+                "url": "https://github.com/nicolargo/glances/releases/tag/v5.0.1"
             }
         },
         {
@@ -451,7 +391,11 @@
             "opened": "2026-12-21",
             "owner": 776747,
             "person": true,
-            "stars": 34129
+            "stars": 34133,
+            "release": {
+                "version": "v5.0.1",
+                "url": "https://github.com/nicolargo/glances/releases/tag/v5.0.1"
+            }
         },
         {
             "repo": "nicolargo/glances",
@@ -461,7 +405,11 @@
             "opened": "2026-12-21",
             "owner": 776747,
             "person": true,
-            "stars": 34129
+            "stars": 34133,
+            "release": {
+                "version": "v5.0.1",
+                "url": "https://github.com/nicolargo/glances/releases/tag/v5.0.1"
+            }
         },
         {
             "repo": "nicolargo/glances",
@@ -471,7 +419,11 @@
             "opened": "2026-12-13",
             "owner": 776747,
             "person": true,
-            "stars": 34129
+            "stars": 34133,
+            "release": {
+                "version": "v5.0.1",
+                "url": "https://github.com/nicolargo/glances/releases/tag/v5.0.1"
+            }
         },
         {
             "repo": "mobxjs/mobx",
@@ -480,7 +432,7 @@
             "url": "https://github.com/mobxjs/mobx/pull/4804",
             "opened": "2026-12-13",
             "owner": 17475736,
-            "stars": 28204
+            "stars": 28202
         },
         {
             "repo": "rollup/rollup",
@@ -489,7 +441,7 @@
             "url": "https://github.com/rollup/rollup/pull/6803",
             "opened": "2026-12-21",
             "owner": 12554859,
-            "stars": 26344,
+            "stars": 26346,
             "release": {
                 "version": "v5.2.1",
                 "url": "https://github.com/rollup/rollup/releases/tag/v5.2.1"
@@ -502,7 +454,7 @@
             "url": "https://github.com/rollup/rollup/pull/6802",
             "opened": "2026-12-21",
             "owner": 12554859,
-            "stars": 26344,
+            "stars": 26346,
             "release": {
                 "version": "v5.2.1",
                 "url": "https://github.com/rollup/rollup/releases/tag/v5.2.1"
@@ -515,7 +467,7 @@
             "url": "https://github.com/rollup/rollup/pull/6801",
             "opened": "2026-12-21",
             "owner": 12554859,
-            "stars": 26344,
+            "stars": 26346,
             "release": {
                 "version": "v5.2.1",
                 "url": "https://github.com/rollup/rollup/releases/tag/v5.2.1"
@@ -528,7 +480,7 @@
             "url": "https://github.com/rollup/rollup/pull/6800",
             "opened": "2026-12-21",
             "owner": 12554859,
-            "stars": 26344,
+            "stars": 26346,
             "release": {
                 "version": "v5.2.1",
                 "url": "https://github.com/rollup/rollup/releases/tag/v5.2.1"
@@ -541,7 +493,7 @@
             "url": "https://github.com/rollup/rollup/pull/6742",
             "opened": "2026-12-13",
             "owner": 12554859,
-            "stars": 26344,
+            "stars": 26346,
             "release": {
                 "version": "v4.71.1",
                 "url": "https://github.com/rollup/rollup/releases/tag/v4.71.1"
@@ -554,7 +506,7 @@
             "url": "https://github.com/rollup/rollup/pull/6739",
             "opened": "2026-12-11",
             "owner": 12554859,
-            "stars": 26344,
+            "stars": 26346,
             "release": {
                 "version": "v4.71.0",
                 "url": "https://github.com/rollup/rollup/releases/tag/v4.71.0"
@@ -567,7 +519,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6949",
             "opened": "2026-12-21",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25015,
             "release": {
                 "version": "v2026.14.4",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
@@ -580,7 +532,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6948",
             "opened": "2026-12-21",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25015,
             "release": {
                 "version": "v2026.14.4",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
@@ -593,7 +545,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6947",
             "opened": "2026-12-21",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25015,
             "release": {
                 "version": "v2026.14.4",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
@@ -606,7 +558,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6946",
             "opened": "2026-12-21",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25015,
             "release": {
                 "version": "v2026.14.4",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
@@ -619,7 +571,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6945",
             "opened": "2026-12-21",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25015,
             "release": {
                 "version": "v2026.14.4",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
@@ -632,7 +584,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6866",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25015,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
@@ -645,7 +597,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6863",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25015,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
@@ -658,7 +610,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6861",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25015,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
@@ -671,7 +623,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6860",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25015,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
@@ -685,7 +637,17 @@
             "opened": "2026-12-21",
             "owner": 283442,
             "person": true,
-            "stars": 23532
+            "stars": 23531
+        },
+        {
+            "repo": "valyala/fasthttp",
+            "number": 2727,
+            "title": "fix(fasthttpadaptor): ignore WriteHeader after the first Write",
+            "url": "https://github.com/valyala/fasthttp/pull/2727",
+            "opened": "2026-12-21",
+            "owner": 283442,
+            "person": true,
+            "stars": 23531
         },
         {
             "repo": "valyala/fasthttp",
@@ -695,7 +657,7 @@
             "opened": "2026-12-21",
             "owner": 283442,
             "person": true,
-            "stars": 23532
+            "stars": 23531
         },
         {
             "repo": "valyala/fasthttp",
@@ -705,7 +667,7 @@
             "opened": "2026-12-13",
             "owner": 283442,
             "person": true,
-            "stars": 23532,
+            "stars": 23531,
             "release": {
                 "version": "v1.84.0",
                 "url": "https://github.com/valyala/fasthttp/releases/tag/v1.84.0"
@@ -722,12 +684,48 @@
         },
         {
             "repo": "sshuttle/sshuttle",
+            "number": 1378,
+            "title": "fix: skip the header lines of the netsh route table",
+            "url": "https://github.com/sshuttle/sshuttle/pull/1378",
+            "opened": "2026-12-21",
+            "owner": 8774006,
+            "stars": 13722
+        },
+        {
+            "repo": "sshuttle/sshuttle",
+            "number": 1377,
+            "title": "fix: keep the server alive when a UDP recvfrom fails",
+            "url": "https://github.com/sshuttle/sshuttle/pull/1377",
+            "opened": "2026-12-21",
+            "owner": 8774006,
+            "stars": 13722
+        },
+        {
+            "repo": "sshuttle/sshuttle",
+            "number": 1376,
+            "title": "fix: drop a DNS request or UDP packet when no channel is free",
+            "url": "https://github.com/sshuttle/sshuttle/pull/1376",
+            "opened": "2026-12-21",
+            "owner": 8774006,
+            "stars": 13722
+        },
+        {
+            "repo": "sshuttle/sshuttle",
+            "number": 1375,
+            "title": "fix: ignore empty entries in --ns-hosts",
+            "url": "https://github.com/sshuttle/sshuttle/pull/1375",
+            "opened": "2026-12-21",
+            "owner": 8774006,
+            "stars": 13722
+        },
+        {
+            "repo": "sshuttle/sshuttle",
             "number": 1360,
             "title": "fix: forward IPv6 UDP through a server that isn't Linux",
             "url": "https://github.com/sshuttle/sshuttle/pull/1360",
             "opened": "2026-12-13",
             "owner": 8774006,
-            "stars": 13717,
+            "stars": 13722,
             "release": {
                 "version": "v2.1.0",
                 "url": "https://github.com/sshuttle/sshuttle/releases/tag/v2.1.0"
@@ -740,7 +738,7 @@
             "url": "https://github.com/rubocop/rubocop/pull/16638",
             "opened": "2026-12-13",
             "owner": 10871348,
-            "stars": 12935
+            "stars": 12933
         },
         {
             "repo": "rhaiscript/rhai",
@@ -749,7 +747,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1264",
             "opened": "2026-12-21",
             "owner": 77088405,
-            "stars": 5911
+            "stars": 5919
         },
         {
             "repo": "rhaiscript/rhai",
@@ -758,7 +756,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1263",
             "opened": "2026-12-21",
             "owner": 77088405,
-            "stars": 5911
+            "stars": 5919
         },
         {
             "repo": "rhaiscript/rhai",
@@ -767,7 +765,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1262",
             "opened": "2026-12-21",
             "owner": 77088405,
-            "stars": 5911
+            "stars": 5919
         },
         {
             "repo": "rhaiscript/rhai",
@@ -776,7 +774,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1261",
             "opened": "2026-12-21",
             "owner": 77088405,
-            "stars": 5911
+            "stars": 5919
         },
         {
             "repo": "rhaiscript/rhai",
@@ -785,7 +783,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1260",
             "opened": "2026-12-21",
             "owner": 77088405,
-            "stars": 5911
+            "stars": 5919
         },
         {
             "repo": "rhaiscript/rhai",
@@ -794,7 +792,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1246",
             "opened": "2026-12-13",
             "owner": 77088405,
-            "stars": 5911
+            "stars": 5919
         },
         {
             "repo": "pylint-dev/pylint",
@@ -811,12 +809,21 @@
         },
         {
             "repo": "buildbot/buildbot",
+            "number": 9432,
+            "title": "data/resultspec: fix contains with several values on string fields",
+            "url": "https://github.com/buildbot/buildbot/pull/9432",
+            "opened": "2026-12-21",
+            "owner": 324515,
+            "stars": 5497
+        },
+        {
+            "repo": "buildbot/buildbot",
             "number": 9394,
             "title": "www/oauth2: honor the redirect after login",
             "url": "https://github.com/buildbot/buildbot/pull/9394",
             "opened": "2026-12-13",
             "owner": 324515,
-            "stars": 5496
+            "stars": 5497
         },
         {
             "repo": "duke-git/lancet",
@@ -826,7 +833,33 @@
             "opened": "2026-12-13",
             "owner": 5037603,
             "person": true,
-            "stars": 5304
+            "stars": 5303
+        },
+        {
+            "repo": "dromara/carbon",
+            "number": 440,
+            "title": "fix(setter): keep the second occurrence of a repeated hour in SetMinute and the smaller setters",
+            "url": "https://github.com/dromara/carbon/pull/440",
+            "opened": "2026-12-21",
+            "owner": 41095225,
+            "stars": 5224,
+            "release": {
+                "version": "v2.7.3",
+                "url": "https://github.com/dromara/carbon/releases/tag/v2.7.3"
+            }
+        },
+        {
+            "repo": "dromara/carbon",
+            "number": 439,
+            "title": "fix(traveler): find the month end from the calendar date in AddMonthsNoOverflow",
+            "url": "https://github.com/dromara/carbon/pull/439",
+            "opened": "2026-12-21",
+            "owner": 41095225,
+            "stars": 5224,
+            "release": {
+                "version": "v2.7.3",
+                "url": "https://github.com/dromara/carbon/releases/tag/v2.7.3"
+            }
         },
         {
             "repo": "dromara/carbon",
@@ -835,7 +868,11 @@
             "url": "https://github.com/dromara/carbon/pull/426",
             "opened": "2026-12-13",
             "owner": 41095225,
-            "stars": 5223
+            "stars": 5224,
+            "release": {
+                "version": "v2.7.3",
+                "url": "https://github.com/dromara/carbon/releases/tag/v2.7.3"
+            }
         },
         {
             "repo": "TensorBlock/awesome-mcp-servers",
