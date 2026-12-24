@@ -13,11 +13,19 @@
 // linked as img/<file>. A PNG is taken to be a chart on a white page, and its
 // white is let through to the site's paper; a JPG or WebP is shown as it is.
 //
-// The opening paragraph, which starts with TL;DR, is set in a card. A figure
+// The opening paragraph, which starts with TL;DR or Abstract, is set in a
+// card. A figure
 // between `<!-- figure -->` and `<!-- /figure -->` is a still picture and its
 // caption, which is what GitHub shows. When research/data/<name>.json
 // exists, the page shows the runs in that file in its place, one per tab,
-// drawn by scripts/article-figure.js. Nothing in a post is bold. The
+// drawn by scripts/article-figure.js. Nothing in a post is bold. A line
+// under the byline shows a badge for each place in research/links.json.
+//
+// A paper in mathematics, as research/merca.md is, writes its math between
+// dollar signs (scripts/article-math.js). Each lemma, theorem or conjecture is
+// a quote that starts with a ### heading and is set in a card, ∎ ends a
+// proof, and `[1] ` starts an entry of the references. A line
+// `<!-- divisors p=3 rows=8 -->` draws scripts/divisor-figure.js. The
 // Research page previews a post with its line in research/synopses.json,
 // or with its opening paragraph when it has none.
 
@@ -25,11 +33,15 @@ const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
 const { figure, script } = require('./article-figure');
+const { takeMath, copyStyles } = require('./article-math');
+const { divisorFigure } = require('./divisor-figure');
+const { badges } = require('./article-badges');
 
 // The site's bar in each article is the site's own: the same styles and
 // the same function, read from src.
 const src = (file) => fs.readFileSync(path.join(__dirname, '..', 'src', file), 'utf8');
 const barStyles = src('styles/Toolbar.css');
+const badgeStyles = src('styles/Badge.css');
 const watchBar = src('components/bar.js').replace(/^\/\/.*\n/gm, '').replace('export function', 'function');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -60,6 +72,7 @@ const wordColumns = (table) => {
 
 const SYNOPSES = path.join(POSTS, 'synopses.json');
 const synopses = fs.existsSync(SYNOPSES) ? JSON.parse(fs.readFileSync(SYNOPSES, 'utf8')) : {};
+const LINKS = JSON.parse(fs.readFileSync(path.join(POSTS, 'links.json'), 'utf8'));
 const SITE = 'https://sohanbhat.me';
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -88,13 +101,14 @@ const pngSize = (file) => {
 
 // What Google Scholar reads: the title, the author with the last name first,
 // the date, and the PDF, which has to sit in the same folder as the page.
-const citation = ({ name, title, author, published }) => {
+const citation = ({ name, title, author, published, doi }) => {
     const names = author.split(' ');
     const last = names.pop();
     return [
         ['title', title],
         ['author', `${last}, ${names.join(' ')}`],
         ['publication_date', isoOf(published).replace(/-/g, '/')],
+        ...(doi ? [['doi', doi]] : []),
         ['language', 'en'],
         ['pdf_url', `${SITE}/research/${name}.pdf`],
         ['abstract_html_url', `${SITE}/research/${name}`],
@@ -103,7 +117,7 @@ const citation = ({ name, title, author, published }) => {
         .join('');
 };
 
-const page = ({ name, title, author, published, summary, html, tabs, pdf }) => `<!DOCTYPE html>
+const page = ({ name, title, author, published, summary, html, tabs, pdf, math, links, doi }) => `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -118,7 +132,7 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf }) => `
     <title>${escape(title)}</title>
     <meta name="description" content="${escape(summary)}" />
     <link rel="canonical" href="${SITE}/research/${name}" />
-    <meta name="author" content="${escape(author)}" />${pdf ? citation({ name, title, author, published }) : ''}
+    <meta name="author" content="${escape(author)}" />${pdf ? citation({ name, title, author, published, doi }) : ''}
     <meta name="robots" content="max-image-preview:large" />
     <script type="application/ld+json">
       ${JSON.stringify({
@@ -141,7 +155,13 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf }) => `
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@The_Sohan_Bhat" />
     <link rel="preload" href="/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/source-sans-3-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-sans-3-variable.woff2" as="font" type="font/woff2" crossorigin />${
+        math
+            ? ['Main-Regular', 'Math-Italic']
+                  .map((font) => `\n    <link rel="preload" href="/research/katex/fonts/KaTeX_${font}.woff2" as="font" type="font/woff2" crossorigin />`)
+                  .join('') + '\n    <link rel="stylesheet" href="/research/katex/katex.css" />'
+            : ''
+    }
     <script>
       (function () {
         var d = document;
@@ -171,6 +191,13 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf }) => `
         font-weight: 300 900;
         font-display: swap;
         src: url('/fonts/figtree-variable.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Figtree';
+        font-style: italic;
+        font-weight: 300 900;
+        font-display: swap;
+        src: url('/fonts/figtree-italic-variable.woff2') format('woff2');
       }
       @font-face {
         font-family: 'Source Sans 3';
@@ -380,7 +407,18 @@ ${barStyles}
             box-shadow var(--press) var(--ease-out);
         }
       }
-      article h2 {
+${links ? `${badgeStyles.replace(/^(?=.)/gm, '      ')}      /* The places a paper can be found, under its byline. A place that has
+         not answered yet has a gray mark and a gray edge. */
+      .byline + .badges {
+        margin: -1.4rem 0 2.5rem;
+      }
+      .badge-open {
+        border-color: var(--edge);
+      }
+      .badge-open .badge-mark {
+        background: var(--ink-soft);
+      }
+` : ''}      article h2 {
         margin: 2.75rem 0 0.8rem;
         font-family: var(--font-display);
         font-size: 1.6rem;
@@ -501,7 +539,124 @@ ${barStyles}
         letter-spacing: 0.14em;
         color: var(--ink-soft);
       }
-      /* The figure: a tab for each run, two charts, and what was reported. */
+${math ? `      /* A paper in mathematics. The math is a little larger than the text, so
+         its small letters are as tall as the text's. */
+      .katex {
+        font-size: 1.13em;
+      }
+      article h2 .katex {
+        font-size: 1.05em;
+      }
+      article .equation {
+        margin-top: 1.25rem;
+        text-align: center;
+        line-height: 2;
+      }
+      article .equation + p {
+        margin-top: 1.25rem;
+      }
+      /* On a small phone an equation is set smaller, so it fits its card. */
+      @media (max-width: 389px) {
+        .equation .katex {
+          font-size: 0.93em;
+        }
+      }
+      /* A conjecture, a lemma or a theorem, on the summary's darker cream. */
+      blockquote {
+        margin-top: 1.5rem;
+        padding: 1rem 1.25rem 1.15rem;
+        border-radius: 3px;
+        background: var(--raised);
+      }
+      blockquote + p {
+        margin-top: 1.5rem;
+      }
+      article h3 {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      blockquote h3 + p {
+        margin-top: 0.35rem;
+      }
+      article [id] {
+        scroll-margin-top: 5.5rem;
+      }
+      /* Parts (a), (b) and (c), and the references, with the mark outside. */
+      article .part {
+        padding-left: 1.9rem;
+        text-indent: -1.9rem;
+      }
+      article .part .mark {
+        display: inline-block;
+        width: 1.9rem;
+        text-indent: 0;
+      }
+      .true {
+        color: var(--good);
+      }
+      .false {
+        color: var(--bad);
+      }
+      .whole {
+        white-space: nowrap;
+      }
+      /* The square at the end of a proof, at the end of its last line, or on
+         a line of its own where that line is full. */
+      p:has(> .qed) {
+        display: flow-root;
+      }
+      .qed {
+        float: right;
+        width: 0.7em;
+        height: 0.7em;
+        margin: 0.6em 0 0 1em;
+        border: 1px solid var(--ink-soft);
+      }
+      article .equation .qed {
+        margin-top: 1.1em;
+      }
+      /* A link inside the paper is a plain line, not a wave, since a proof
+         has many. */
+      article a[href^='#'] {
+        text-decoration-style: solid;
+        text-underline-offset: 3px;
+      }
+      /* The smallest examples, in even columns that stay close together. */
+      .table table {
+        width: min(100%, 30rem);
+        table-layout: fixed;
+      }
+      .table th,
+      .table td {
+        padding-right: 0;
+      }
+      /* The divisor figure. A column's edges take the outline's place. */
+      .demo-tabs .katex {
+        font-size: 1.1em;
+      }
+      table.grid {
+        table-layout: fixed;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+      .grid th,
+      .grid td,
+      .grid th:not(:first-child),
+      .grid td:not(:first-child) {
+        padding: 0.3rem 0;
+        border: 1px solid var(--raised);
+        text-align: center;
+        white-space: nowrap;
+      }
+      .grid .four {
+        background: #d3cbb4;
+      }
+      .grid col.in {
+        border: 2px solid var(--accent-bright);
+      }
+` : ''}      /* The figure: a tab for each run, two charts, and what was reported. */
       .demo {
         margin-top: 1.75rem;
       }
@@ -720,13 +875,27 @@ ${barStyles}
         <h1>${escape(title)}</h1>
         <div class="byline">
           <p>${escape(author)}, ${escape(published)}</p>${pdf ? `\n          <a class="push" href="/research/${name}.pdf" download>Download PDF</a>` : ''}
-        </div>
+        </div>${links ? `\n${badges(links).replace(/^/gm, '        ')}` : ''}
 ${html}
       </article>
     </main>${tabs ? `\n    ${script}` : ''}
   </body>
 </html>
 `;
+
+// The parts of a paper in mathematics that Markdown has no sign for.
+const asPaper = (html) =>
+    html
+        // Each heading can be linked to: "Lemma 1" is #lemma-1.
+        .replace(/<h([23])>(.*?)<\/h\1>/g, (_, level, words) => {
+            const id = words.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            return `<h${level} id="${id}">${words}</h${level}>`;
+        })
+        .replace(/<p>(Proof|Example)\./g, '<p><em>$1.</em>')
+        .replace(/<p>Answer\. (True|False)/g, (_, answer) => `<p>Answer. <span class="${answer.toLowerCase()}">${answer}</span>`)
+        .replace(/<blockquote>[\s\S]*?<\/blockquote>/g, (card) => card.replace(/<p>(\([a-z]\)) /g, '<p class="part"><span class="mark">$1</span>'))
+        .replace(/<p>\[(\d+)\] /g, '<p class="part" id="ref-$1"><span class="mark">[$1]</span>')
+        .replace(/ ?∎/g, '<span class="qed" role="img" aria-label="End of the proof"></span>');
 
 const posts = fs
     .readdirSync(POSTS)
@@ -778,11 +947,16 @@ const posts = fs
             text = text.replace(still, 'FIGUREGOESHERE');
         }
 
+        // The math comes out before the Markdown is read and goes back in last.
+        const math = takeMath(text);
+        if (math.any) copyStyles(path.join(OUT, 'katex'));
+        const grid = math.text.match(/<!-- divisors p=(\d+) rows=(\d+) -->/);
+
         const html = marked
-            .parse(text, { gfm: true })
+            .parse(math.text, { gfm: true })
             .replace('<p>FIGUREGOESHERE</p>', () => drawn)
             // The summary's card, with its label on a line of its own.
-            .replace(/<p>TL;DR ([\s\S]*?)<\/p>/, '<div class="tldr">\n<p class="tldr-label">TL;DR</p>\n<p>$1</p>\n</div>')
+            .replace(/<p>(TL;DR|Abstract) ([\s\S]*?)<\/p>/, '<div class="tldr">\n<p class="tldr-label">$1</p>\n<p>$2</p>\n</div>')
             // Each picture is copied to public/research/img, given its size so
             // the page does not jump as it loads, and marked if it is a chart.
             .replace(/<img src="(img\/[^"]+)"([^>]*)>/g, (_, src, rest) => {
@@ -802,15 +976,32 @@ const posts = fs
             // A wide table scrolls inside its own box on a phone.
             .replace(/<table>/g, '<div class="table"><table>')
             .replace(/<\/table>/g, '</table></div>')
+            .replace(/<!-- divisors [^>]*-->/, () => divisorFigure(Number(grid[1]), Number(grid[2])))
+            .replace(/^[\s\S]*$/, (body) => (math.any ? asPaper(body) : body))
             .trim()
             .replace(/^/gm, '        ');
 
         // GitHub Pages serves <name>.html at /research/<name>. The copy in a
         // folder of its own answers the same address with a closing slash.
-        const built = page({ name, title, author, published, summary, html, tabs, pdf });
+        const built = page({
+            name,
+            title,
+            author,
+            published,
+            summary,
+            html: math.putBack(html),
+            tabs: tabs || Boolean(grid),
+            pdf,
+            math: math.any,
+            links: LINKS[name],
+            doi: (LINKS[name] || []).map(({ url }) => url.split('https://doi.org/')[1]).find(Boolean),
+        });
         fs.writeFileSync(path.join(OUT, `${name}.html`), built);
         fs.writeFileSync(path.join(dir, 'index.html'), built);
-        return { name, title, published, date: isoOf(published), url: `/research/${name}`, opening: first };
+        // In the lists a title never leaves a last word of a letter or two,
+        // such as the 4 of "modulo 4", alone on a line.
+        const listed = title.replace(/ (\S{1,2})$/, '\u00a0$1');
+        return { name, title: listed, published, date: isoOf(published), url: `/research/${name}`, opening: first };
     })
     // Newest first.
     .sort((a, b) => dateOf(b.published) - dateOf(a.published));

@@ -1,0 +1,36 @@
+{
+    "merca": [
+        {
+            "mark": "palomar",
+            "name": "Palomar registry",
+            "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000021",
+            "words": "Registered on December 23, 2026 in Palomar, a registry of results verified in Lean"
+        },
+        {
+            "mark": "zenodo",
+            "name": "Zenodo preprint",
+            "url": "https://doi.org/10.5281/zenodo.25513189",
+            "words": "The preprint on Zenodo, doi 10.5281/zenodo.25513189"
+        },
+        {
+            "mark": "github",
+            "name": "Lean proof",
+            "url": "https://github.com/sohan-bhat/merca-divisor-conjectures-lean",
+            "words": "The Lean files on GitHub"
+        },
+        {
+            "mark": "github",
+            "name": "Mathlib pull request, open",
+            "url": "https://github.com/leanprover-community/mathlib4/pull/47746",
+            "words": "Lemma 1(a) as an open pull request to Mathlib, the math library for Lean",
+            "open": true
+        },
+        {
+            "mark": "github",
+            "name": "Google DeepMind issue, open",
+            "url": "https://github.com/google-deepmind/formal-conjectures/issues/11428",
+            "words": "An open issue that proposes the four conjectures for Formal Conjectures by Google DeepMind",
+            "open": true
+        }
+    ]
+}
