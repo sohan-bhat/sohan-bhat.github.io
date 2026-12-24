@@ -1,6 +1,8 @@
 import React, { useRef } from 'react';
-import { FaGithub, FaXTwitter, FaInstagram } from 'react-icons/fa6';
 import EmailLink from './EmailLink';
+import Profiles from './Profiles';
+import Photo from './Photo';
+import photos from '../data/photos';
 import '../styles/Header.css';
 
 // The intro: the name, one line, my top honor, a tag for my first merged
@@ -11,9 +13,9 @@ import '../styles/Header.css';
 // with the contest and year beside it.
 // Research and Certificates follow it in src/pages/Home.js.
 //
-// The photo is a button: a click or a tap opens it larger in a dialog over
-// the page, which closes on its cross, on Escape, or on a click outside the
-// photo.
+// The photo is a button: a click or a tap opens the whole photo in a dialog
+// over the page, with a link to the Photos page, which closes on its cross,
+// on Escape, or on a click outside the photo.
 const Header = () => {
     const dialog = useRef(null);
 
@@ -26,33 +28,7 @@ const Header = () => {
 
                 <div className="social-links">
                     <EmailLink address="sohanrambhat@gmail.com" className="social-email text-link" />
-                    <a
-                        href="https://github.com/sohan-bhat"
-                        target="_blank"
-                        rel="me noreferrer"
-                        className="social-link"
-                        aria-label="Sohan on GitHub"
-                    >
-                        <FaGithub />
-                    </a>
-                    <a
-                        href="https://x.com/The_Sohan_Bhat"
-                        target="_blank"
-                        rel="me noreferrer"
-                        className="social-link"
-                        aria-label="Sohan on X"
-                    >
-                        <FaXTwitter />
-                    </a>
-                    <a
-                        href="https://www.instagram.com/thesohanbhat"
-                        target="_blank"
-                        rel="me noreferrer"
-                        className="social-link"
-                        aria-label="Sohan on Instagram"
-                    >
-                        <FaInstagram />
-                    </a>
+                    <Profiles className="social-link" />
                     <span className="cv-spot">
                         <a className="hero-cv push" href="/sohan-bhat-cv.pdf" target="_blank" rel="noreferrer">
                             CV
@@ -69,7 +45,7 @@ const Header = () => {
                                     <path d="M11.5 20.5 4 27l8 5.5" />
                                 </svg>
                                 <svg className="cv-from-photo-mid" viewBox="0 0 100 44" height="44" preserveAspectRatio="none" focusable="false">
-                                    <path vectorEffect="non-scaling-stroke" d="M100 28C85 28 82 33 68 32S45 22 30 23.5S12 28 0 28" />
+                                    <path vectorEffect="non-scaling-stroke" d="M100 28C84 28 80 30.6 66 30.1S45 25 30 25.6S13 28 0 28" />
                                 </svg>
                                 <svg viewBox="0 0 40 44" width="40" height="44" focusable="false">
                                     <path d="M35 28H0" />
@@ -99,16 +75,24 @@ const Header = () => {
                 aria-haspopup="dialog"
                 onClick={() => dialog.current.showModal()}
             >
-                <img
-                    className="hero-photo"
-                    src="/imgs/sohan-bhat-320.webp"
-                    srcSet="/imgs/sohan-bhat-320.webp 320w, /imgs/sohan-bhat-600.webp 600w, /imgs/sohan-bhat-960.webp 960w"
-                    sizes="(max-width: 600px) 76px, 270px"
-                    width="230"
-                    height="230"
-                    fetchPriority="high"
-                    alt="Sohan Bhat"
-                />
+                {/* A phone shows the photo at 76px, so it gets a closer
+                    crop. Image search reads the widest one, in src. */}
+                <picture>
+                    <source
+                        media="(max-width: 600px)"
+                        srcSet="/imgs/sohan-bhat-portrait-close-152.webp 2x, /imgs/sohan-bhat-portrait-close-228.webp 3x"
+                    />
+                    <img
+                        className="hero-photo"
+                        src="/imgs/sohan-bhat-portrait-1200.webp"
+                        srcSet="/imgs/sohan-bhat-portrait-320.webp 320w, /imgs/sohan-bhat-portrait-600.webp 600w, /imgs/sohan-bhat-portrait-1200.webp 1200w"
+                        sizes="270px"
+                        width="230"
+                        height="230"
+                        fetchPriority="high"
+                        alt="Sohan Bhat"
+                    />
+                </picture>
             </button>
 
             <p className="hero-bio">
@@ -116,24 +100,19 @@ const Header = () => {
                 agents, neural networks, and robots.
             </p>
 
-            {/* The photo, larger. A click on the dark around it lands on
-                the dialog itself and closes it. */}
+            {/* The whole photo, larger, over a link to the others. A click
+                on the dark around it lands on the dialog itself and closes
+                it. */}
             <dialog
                 ref={dialog}
                 className="photo-dialog"
                 aria-label="Photo of Sohan Bhat"
                 onClick={(event) => event.target === dialog.current && dialog.current.close()}
             >
-                <img
-                    src="/imgs/sohan-bhat-600.webp"
-                    srcSet="/imgs/sohan-bhat-600.webp 600w, /imgs/sohan-bhat-960.webp 960w"
-                    sizes="(max-width: 600px) 92vw, 560px"
-                    width="560"
-                    height="560"
-                    loading="lazy"
-                    decoding="async"
-                    alt="Sohan Bhat"
-                />
+                <Photo photo={photos[0]} sizes="(max-width: 600px) 92vw, 560px" loading="lazy" decoding="async" />
+                <a className="photo-more text-link" href="/photos/">
+                    More photos
+                </a>
                 <button type="button" className="photo-close" aria-label="Close" onClick={() => dialog.current.close()}>
                     <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                         <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />

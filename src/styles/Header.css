@@ -63,6 +63,10 @@
 /* The photo is a button that opens it larger (see .photo-dialog below). It
    looks as it did, and a press pushes it down onto its shadow, as the CV
    button goes down. */
+.hero-photo-button picture {
+    display: block;
+}
+
 .hero-photo-button {
     grid-area: photo;
     display: block;
@@ -92,10 +96,12 @@
     }
 }
 
-/* The photo, larger, in a dialog over the page: the photo with the tiles'
-   edge and a hard shadow on a dark veil, and a cross in its corner. It is
-   as wide as a phone allows, 560px at most, and never taller than the
-   window. It fades in and grows a little, in a fifth of a second. */
+/* The whole photo, larger, in a dialog over the page: a sheet of paper
+   with the tiles' edge and a hard shadow on a dark veil, the photo on it in
+   its own shape, a cross in its corner and one link under it. The photo is
+   as wide as a phone allows, 560px at most, and the sheet is never taller
+   than the window. It fades in and grows a little, in a fifth of a
+   second. */
 .photo-dialog {
     width: fit-content;
     max-width: none;
@@ -115,12 +121,18 @@
 
 .photo-dialog img {
     display: block;
-    width: min(92vw, 560px, 80vh);
-    width: min(92vw, 560px, 80dvh);
+    width: min(92vw, 560px, 62vh);
+    width: min(92vw, 560px, 62dvh);
     height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 2px;
+    border: 0;
+    border-radius: 2px 2px 0 0;
+}
+
+.photo-more {
+    display: block;
+    width: fit-content;
+    padding: 0.7rem 1rem 0.85rem;
+    font-size: var(--size-small);
 }
 
 .photo-close {
@@ -215,7 +227,7 @@ html:has(.photo-dialog[open]) {
     margin-bottom: 1.75rem;
 }
 
-/* The email, the three icons and the CV button: everything centred on one
+/* The email, the four icons and the CV button: everything centred on one
    line, with the same 32px between each. */
 .social-links {
     display: flex;
@@ -388,11 +400,14 @@ html:has(.photo-dialog[open]) {
         font-size: 1.0625rem;
     }
 
-    /* The email has a row to itself, and the icons and the CV button share
-       the next, 26px apart, each icon with 44px to tap. */
+    /* The email has a row to itself, and the icons, the CV button and its
+       arrow share the next, 26px apart, or closer on a phone under 366px
+       wide, where the row would not fit. Each icon is 44px tall to tap and
+       reaches halfway to the next. */
     .social-links {
+        --gap: clamp(14px, calc((100vw - 262px) / 4), 26px);
         grid-area: links;
-        gap: 1.1rem 1.625rem;
+        gap: 1.1rem var(--gap);
         margin-top: 1.5rem;
     }
 
@@ -401,7 +416,7 @@ html:has(.photo-dialog[open]) {
     }
 
     .social-link::after {
-        inset: -11px;
+        inset: -11px calc(var(--gap) / -2);
     }
 
     /* The row has room past the CV button, so the arrow points at it here
@@ -450,8 +465,8 @@ html:has(.photo-dialog[open]) {
 
 /* Wider than a phone, where the browser can measure the column the links
    sit in, their gaps are as wide as that column allows, from 5px up to
-   32px, so the row keeps to one line with room for it. The row is 288px
-   wide without its four gaps. The fixed 32px above is for older
+   32px, so the row keeps to one line with room for it. The row is 310px
+   wide without its five gaps. The fixed 32px above is for older
    browsers. */
 @supports (width: 1cqw) {
     @media (min-width: 601px) {
@@ -460,13 +475,13 @@ html:has(.photo-dialog[open]) {
         }
 
         .social-links {
-            gap: clamp(5px, calc((100cqw - 291px) / 4), 32px);
+            gap: clamp(5px, calc((100cqw - 313px) / 5), 32px);
         }
 
-        /* Where the column is 565px wide or more, the row has room past
+        /* Where the column is 620px wide or more, the row has room past
            the button for the arrow from the photo, whose two fixed pieces
            are 150px together. */
-        @container (min-width: 565px) {
+        @container (min-width: 620px) {
             .cv-spot {
                 flex: 1;
             }
