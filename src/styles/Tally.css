@@ -27,53 +27,34 @@
     max-width: 100%;
 }
 
-/* The heading's row is as tall as the contest's tag, so the names under
-   two headings start level. */
+/* The heading is as tall as the contest's tag, so the three rows of names
+   start level. */
 .tally-list strong {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem 0.6rem;
-    min-height: 38px;
+    min-height: 34px;
     font-family: var(--font-display);
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.2;
-}
-
-/* A heading of words is the quiet push button (App.css) at a heading's
-   size, with its words in the ink: a paper face, an edge, and a hard
-   shadow that is the side of the button. The contest's tag has a face and
-   an edge of its own, so the tag only gets the side. */
-.tally-list .tally-key,
-.tally-list .nominee-tag {
-    --push: 3px;
-    --side: var(--edge);
-    box-shadow: var(--push) var(--push) 0 var(--side);
+    /* A straight line in the ink that breaks round the tails of letters,
+       so the heading reads as a link: flat, not blue and not wavy. */
+    text-decoration: underline solid var(--ink);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-skip-ink: auto;
     transition:
         color var(--fade) ease,
-        border-color var(--fade) ease,
-        box-shadow var(--fade) ease;
-}
-
-.tally-list .tally-key {
-    width: fit-content;
-    /* The words sit 1px lower, so their capitals are at the middle. */
-    padding: 0.2rem 0.75rem 0.05rem;
-    border: 1px solid var(--side);
-    border-radius: var(--radius);
-    background-color: var(--bg);
-    text-wrap: balance;
-}
-
-.tally-list .nominee-tag {
-    border-radius: 4px;
+        text-decoration-color var(--fade) ease,
+        text-decoration-thickness var(--fade) ease;
 }
 
 .tally-list .nominee-tag svg {
     display: block;
     width: auto;
-    height: 38px;
+    height: 34px;
 }
 
 /* The contest's logo beside its tag, nearly as tall as the tag so its
@@ -93,6 +74,10 @@
 .tally-list a.ribbon {
     display: inline-block;
     color: var(--words);
+}
+
+.tally-list a.ribbon:active {
+    opacity: 1;
 }
 
 /* Where the proof can be read, in the page's text links. The title and
@@ -117,7 +102,7 @@
 /* The paper's title, straight under the proof's heading. */
 .tally-title {
     display: block;
-    margin-top: 1.25rem;
+    margin-top: 1.1rem;
     font-family: var(--font-display);
     line-height: 1.3;
     text-wrap: balance;
@@ -130,7 +115,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 1rem;
-    margin-top: 1.25rem;
+    margin-top: 1.1rem;
 }
 
 .tally-names > span,
@@ -151,17 +136,27 @@
     object-fit: contain;
 }
 
-/* Pointed at, a heading's words, edge and side turn orange, and so do the
-   edge and the side of the contest's tag. Pressed, either sinks onto its
-   shadow, on the push button's spring. */
+/* Pointed at, a heading turns orange, and its line with it, which also
+   grows to 3px. The
+   contest's tag is a picture and cannot change colour, so its black edge
+   turns orange and grows to 3px. */
+.tally-list .nominee-tag {
+    border-radius: 4px;
+    transition: box-shadow var(--fade) ease;
+}
+
 .tally-list .nominee-tag rect {
     transition: stroke var(--fade) ease;
 }
 
-.tally-list a:focus-visible .tally-key,
-.tally-list a:focus-visible .nominee-tag {
-    --side: var(--accent-bright);
+.tally-list a:focus-visible strong {
     color: var(--accent-bright);
+    text-decoration-color: var(--accent-bright);
+    text-decoration-thickness: 3px;
+}
+
+.tally-list a:focus-visible .nominee-tag {
+    box-shadow: 0 0 0 2px var(--accent-bright);
 }
 
 .tally-list a:focus-visible .nominee-tag rect {
@@ -169,38 +164,18 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .tally-list a:hover .tally-key,
-    .tally-list a:hover .nominee-tag {
-        --side: var(--accent-bright);
+    .tally-list a:hover strong {
         color: var(--accent-bright);
+        text-decoration-color: var(--accent-bright);
+        text-decoration-thickness: 3px;
+    }
+
+    .tally-list a:hover .nominee-tag {
+        box-shadow: 0 0 0 2px var(--accent-bright);
     }
 
     .tally-list a:hover .nominee-tag rect {
         stroke: var(--accent-bright);
-    }
-}
-
-.tally-list a:active .tally-key,
-.tally-list a:active .nominee-tag {
-    box-shadow: none;
-    transform: translate(var(--push), var(--push));
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .tally-list .tally-key,
-    .tally-list .nominee-tag {
-        transition:
-            color var(--fade) ease,
-            border-color var(--fade) ease,
-            box-shadow var(--settle) var(--spring),
-            transform var(--settle) var(--spring);
-    }
-
-    .tally-list a:active .tally-key,
-    .tally-list a:active .nominee-tag {
-        transition:
-            box-shadow var(--press) var(--ease-out),
-            transform calc(var(--settle) * 0.67) var(--spring);
     }
 }
 
@@ -245,9 +220,7 @@
     }
 }
 
-/* A name or a text link dims when pressed. A heading sinks instead. */
-.tally-list .tally-names > a:active,
-.tally-list .text-link:active {
+.tally-list a:active {
     opacity: 0.6;
 }
 
@@ -267,21 +240,9 @@
     }
 }
 
-/* The longest heading stays on one line inside its button where two columns
-   are narrow, and on a phone, where the contest's tag also leaves room for
-   the logo beside it. */
-@media (min-width: 761px) and (max-width: 810px) {
-    .tally-list .tally-key {
-        font-size: 1.35rem;
-    }
-}
-
-@media (max-width: 430px) {
-    .tally-list .tally-key {
-        font-size: clamp(1.0625rem, 5.4vw, 1.5rem);
-    }
-
-    .tally-list .nominee-tag svg {
-        height: 34px;
+/* On a narrow phone the longest heading still fits on one line. */
+@media (max-width: 389px) {
+    .tally-list strong {
+        font-size: 6vw;
     }
 }
