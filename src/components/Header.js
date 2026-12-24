@@ -1,17 +1,14 @@
 import React, { useRef } from 'react';
 import EmailLink from './EmailLink';
-import Profiles from './Profiles';
+import Profiles, { SCHOLAR } from './Profiles';
+import Badge from './Badge';
 import Photo from './Photo';
 import photos from '../data/photos';
 import '../styles/Header.css';
 
-// The intro: the name, one line, my top honor, a tag for my first merged
-// fix in another project, and the links, beside my
-// photo, which has my town and my school year in one small row above it and one sentence about
-// what I build under it. The honor
-// is one link to the Competitions page: NASA Space Apps' own Global Nominee tag
-// with the contest and year beside it.
-// Research and Certificates follow it in src/pages/Home.js.
+// The intro: the name, one line and the links, then one sentence about what
+// I build over a badge for my Google Scholar profile, all beside my photo,
+// which has my town and my school year in one small row above it.
 //
 // The photo is a button: a click or a tap opens the whole photo in a dialog
 // over the page, with a link to the Photos page, which closes on its cross,
@@ -45,7 +42,7 @@ const Header = () => {
                                     <path d="M11.5 20.5 4 27l8 5.5" />
                                 </svg>
                                 <svg className="cv-from-photo-mid" viewBox="0 0 100 44" height="44" preserveAspectRatio="none" focusable="false">
-                                    <path vectorEffect="non-scaling-stroke" d="M100 28C84 28 80 30.6 66 30.1S45 25 30 25.6S13 28 0 28" />
+                                    <path vectorEffect="non-scaling-stroke" d="M100 28C85 28 82 33 68 32S45 22 30 23.5S12 28 0 28" />
                                 </svg>
                                 <svg viewBox="0 0 40 44" width="40" height="44" focusable="false">
                                     <path d="M35 28H0" />
@@ -89,10 +86,13 @@ const Header = () => {
                 />
             </button>
 
-            <p className="hero-bio">
-                I build software from first principles, including tools for AI
-                agents, neural networks, and robots.
-            </p>
+            <div className="hero-bio">
+                <p>
+                    I build software from first principles, including tools for AI
+                    agents, neural networks, and robots.
+                </p>
+                <Badge mark="scholar" name="Google Scholar" url={SCHOLAR} words="Sohan Bhat on Google Scholar" me />
+            </div>
 
             {/* The whole photo, larger, over a link to the others. A click
                 on the dark around it lands on the dialog itself and closes

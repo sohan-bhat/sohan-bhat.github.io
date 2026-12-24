@@ -195,15 +195,39 @@ html:has(.photo-dialog[open]) {
     color: var(--ink-soft);
 }
 
-/* What I build, a little under the links and far from the highlights, so
-   the sentence reads as the end of the intro. The words are the size and
-   gray of the line under the name. */
+/* What I build, a little under the links and far from the highlights, over
+   the badge for my Google Scholar profile, so the two read as the end of
+   the intro. The words are the size and gray of the line under the name. */
 .hero-bio {
     grid-area: bio;
     margin-top: 1.5rem;
+}
+
+.hero-bio p {
     max-width: 34rem;
+    margin-bottom: 1.25rem;
     font-size: var(--size-body);
     color: var(--ink-soft);
+}
+
+/* As tall as the CV button, so the profile stands out more than the icons
+   and less than the one blue button. */
+.hero-bio .badge {
+    min-height: 2.125rem;
+    font-size: var(--size-small);
+}
+
+.hero-bio .badge-mark {
+    width: 2.125rem;
+}
+
+.hero-bio .badge-mark svg {
+    width: 18px;
+    height: 18px;
+}
+
+.hero-bio .badge-name {
+    padding: 0.2rem 0.75rem;
 }
 
 .title {
@@ -223,7 +247,7 @@ html:has(.photo-dialog[open]) {
     margin-bottom: 1.75rem;
 }
 
-/* The email, the four icons and the CV button: everything centred on one
+/* The email, the three icons and the CV button: everything centred on one
    line, with the same 32px between each. */
 .social-links {
     display: flex;
@@ -390,20 +414,15 @@ html:has(.photo-dialog[open]) {
         display: none;
     }
 
-    .hero-bio {
-        max-width: 34rem;
-        margin-top: 1.5rem;
+    .hero-bio p {
         font-size: 1.0625rem;
     }
 
-    /* The email has a row to itself, and the icons, the CV button and its
-       arrow share the next, 26px apart, or closer on a phone under 366px
-       wide, where the row would not fit. Each icon is 44px tall to tap and
-       reaches halfway to the next. */
+    /* The email has a row to itself, and the icons and the CV button share
+       the next, 26px apart, each icon with 44px to tap. */
     .social-links {
-        --gap: clamp(14px, calc((100vw - 262px) / 4), 26px);
         grid-area: links;
-        gap: 1.1rem var(--gap);
+        gap: 1.1rem 1.625rem;
         margin-top: 1.5rem;
     }
 
@@ -412,7 +431,7 @@ html:has(.photo-dialog[open]) {
     }
 
     .social-link::after {
-        inset: -11px calc(var(--gap) / -2);
+        inset: -11px;
     }
 
     /* The row has room past the CV button, so the arrow points at it here
@@ -461,8 +480,8 @@ html:has(.photo-dialog[open]) {
 
 /* Wider than a phone, where the browser can measure the column the links
    sit in, their gaps are as wide as that column allows, from 5px up to
-   32px, so the row keeps to one line with room for it. The row is 310px
-   wide without its five gaps. The fixed 32px above is for older
+   32px, so the row keeps to one line with room for it. The row is 288px
+   wide without its four gaps. The fixed 32px above is for older
    browsers. */
 @supports (width: 1cqw) {
     @media (min-width: 601px) {
@@ -471,13 +490,13 @@ html:has(.photo-dialog[open]) {
         }
 
         .social-links {
-            gap: clamp(5px, calc((100cqw - 313px) / 5), 32px);
+            gap: clamp(5px, calc((100cqw - 291px) / 4), 32px);
         }
 
-        /* Where the column is 620px wide or more, the row has room past
+        /* Where the column is 565px wide or more, the row has room past
            the button for the arrow from the photo, whose two fixed pieces
            are 150px together. */
-        @container (min-width: 620px) {
+        @container (min-width: 565px) {
             .cv-spot {
                 flex: 1;
             }

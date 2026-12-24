@@ -43,7 +43,7 @@ const Footer = () => (
                     CV
                 </a>
                 <div className="footer-icons">
-                    <Profiles className="footer-icon" />
+                    <Profiles className="footer-icon" scholar />
                 </div>
             </div>
         </div>
