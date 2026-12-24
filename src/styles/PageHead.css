@@ -76,6 +76,30 @@
     pointer-events: none;
 }
 
+/* A head with more tabs than fit beside the name. The tabs go in a row
+   under the name, which scrolls away, and the tabs alone stay. */
+@media (min-width: 941px) {
+    .page-head.many {
+        display: block;
+    }
+
+    .page .page-head.many .section-title {
+        height: 3.75rem;
+    }
+
+    .page-head.many.stays {
+        top: -3rem;
+    }
+
+    .page-head.many.stays::before {
+        inset: 3.75rem -1rem 0;
+    }
+
+    .page-head.many.floating .section-title {
+        transform: none;
+    }
+}
+
 /* A click on a tab scrolls the page to its part, and the mark slides. */
 @media (prefers-reduced-motion: no-preference) {
     html:has(.page-head.stays) {
@@ -195,6 +219,12 @@
 @media (max-width: 1279px) {
     .bar-back .page-head.stays {
         top: calc(0.75rem + var(--bar));
+    }
+}
+
+@media (min-width: 941px) and (max-width: 1279px) {
+    .bar-back .page-head.many.stays {
+        top: calc(-3rem + var(--bar));
     }
 }
 
