@@ -1,6 +1,6 @@
 # Sohan Bhat
 
-> Sohan Bhat is a high school sophomore in Frisco, Texas who builds software from first principles, including tools for AI agents, neural networks and robots. Sohan Bhat has bug fixes merged into open source projects such as Zed, Spotify's luigi, Rollup and pipenv, is the lead programmer of FRC Team 2714 and was a NASA Space Apps 2026 Global Nominee for hullo.
+> Sohan Bhat is a high school sophomore in Frisco, Texas who builds software from first principles, including tools for AI agents, neural networks and robots. Sohan Bhat has bug fixes merged into open source projects such as Zed, Spotify's luigi, Rollup and pipenv, wrote a paper that settles four conjectures of Merca on the number of divisors, is the lead programmer of FRC Team 2714 and was a NASA Space Apps 2026 Global Nominee for hullo.
 
 ## Pages
 
@@ -10,7 +10,7 @@
 - [Competitions](https://sohanbhat.me/competitions/): FRC Team 2714 with the code written for Team 2714 and Team 2728 and the team's awards, NASA Space Apps, NASA Dream with Us with the numbers for the Meridian 26 cargo airplane, the Presidential SI Challenge with EOLwall, the Frisco Cup and every certificate
 - [Research](https://sohanbhat.me/research/): LHD, a library that finds silent training failures in neural networks, and a paper that settles four conjectures of Merca on the number of divisors
 - [Four conjectures of Merca on the number of divisors modulo 4](https://sohanbhat.me/research/merca): the full paper with every proof, the Lean files and the PDF
-- [Photos](https://sohanbhat.me/photos/): photos of Sohan Bhat
+- [Photos](https://sohanbhat.me/photos/): six photos of Sohan Bhat, each with a page of its own
 
 ## Projects
 
@@ -22,6 +22,7 @@
 ## Profiles
 
 - [GitHub](https://github.com/sohan-bhat)
+- [Google Scholar](https://scholar.google.com/citations?user=lNri_-cAAAAJ&hl=en): the research articles by Sohan Bhat
 - [YouTube](https://www.youtube.com/@thesohanbhat)
 - [Hugging Face](https://huggingface.co/sohanbhat)
 - [Devpost](https://devpost.com/sohanrambhat)

@@ -25,7 +25,9 @@
     <!-- Structured data, so search engines read this page as Sohan Bhat's
          profile and connect the profiles below to one person. The article's
          Article and date sit on the article's own page only, so the home page
-         carries no publish date. Only facts already on the page. -->
+         carries no publish date. dateModified is the day my photo, my
+         profiles or what this says about me last changed. Only facts
+         already on the site. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -47,7 +49,9 @@
             "inLanguage": "en",
             "isPartOf": { "@id": "https://sohanbhat.me/#website" },
             "mainEntity": { "@id": "https://sohanbhat.me/#person" },
-            "primaryImageOfPage": { "@id": "https://sohanbhat.me/#portrait" }
+            "primaryImageOfPage": { "@id": "https://sohanbhat.me/#portrait" },
+            "dateCreated": "2026-11-06T00:00:00-06:00",
+            "dateModified": "2026-12-24T17:00:00-06:00"
           },
           {
             "@type": "Person",
@@ -57,26 +61,71 @@
             "familyName": "Bhat",
             "alternateName": ["Sohan", "sohan-bhat"],
             "url": "https://sohanbhat.me/",
-            "description": "Sohan Bhat builds software from first principles, including tools for AI agents, neural networks, and robots. Sohan Bhat has bug fixes merged into open source projects such as Zed, Spotify's luigi, Rollup and pipenv, is the lead programmer of FRC Team 2714 and was a NASA Space Apps 2026 Global Nominee.",
+            "description": "Sohan Bhat builds software from first principles, including tools for AI agents, neural networks, and robots. Sohan Bhat has bug fixes merged into open source projects such as Zed, Spotify's luigi, Rollup and pipenv, wrote a paper that settles four conjectures of Merca on the number of divisors, is the lead programmer of FRC Team 2714 and was a NASA Space Apps 2026 Global Nominee.",
             "award": "Global Nominee, NASA Space Apps Challenge 2026",
             "image": [
               {
                 "@type": "ImageObject",
                 "@id": "https://sohanbhat.me/#portrait",
-                "url": "https://sohanbhat.me/imgs/sohan-bhat-960.webp",
-                "contentUrl": "https://sohanbhat.me/imgs/sohan-bhat-960.webp",
-                "width": 960,
-                "height": 960,
+                "url": "https://sohanbhat.me/imgs/sohan-bhat-portrait-1200.webp",
+                "contentUrl": "https://sohanbhat.me/imgs/sohan-bhat-portrait-1200.webp",
+                "width": 1200,
+                "height": 1200,
                 "caption": "Sohan Bhat"
               },
               {
                 "@type": "ImageObject",
-                "@id": "https://sohanbhat.me/photos/#rocky-mountains",
+                "@id": "https://sohanbhat.me/imgs/sohan-bhat-koi-pond-1200.webp",
+                "url": "https://sohanbhat.me/imgs/sohan-bhat-koi-pond-1200.webp",
+                "contentUrl": "https://sohanbhat.me/imgs/sohan-bhat-koi-pond-1200.webp",
+                "width": 1200,
+                "height": 1600,
+                "caption": "Sohan Bhat beside a koi pond"
+              },
+              {
+                "@type": "ImageObject",
+                "@id": "https://sohanbhat.me/imgs/sohan-1200.webp",
                 "url": "https://sohanbhat.me/imgs/sohan-1200.webp",
                 "contentUrl": "https://sohanbhat.me/imgs/sohan-1200.webp",
                 "width": 1200,
                 "height": 1200,
                 "caption": "Sohan Bhat in the Rocky Mountains"
+              },
+              {
+                "@type": "ImageObject",
+                "@id": "https://sohanbhat.me/imgs/sohan-bhat-960.webp",
+                "url": "https://sohanbhat.me/imgs/sohan-bhat-960.webp",
+                "contentUrl": "https://sohanbhat.me/imgs/sohan-bhat-960.webp",
+                "width": 960,
+                "height": 960,
+                "caption": "Sohan Bhat in a red NY cap"
+              },
+              {
+                "@type": "ImageObject",
+                "@id": "https://sohanbhat.me/imgs/sohan-bhat-headshot-1200.webp",
+                "url": "https://sohanbhat.me/imgs/sohan-bhat-headshot-1200.webp",
+                "contentUrl": "https://sohanbhat.me/imgs/sohan-bhat-headshot-1200.webp",
+                "width": 1200,
+                "height": 1600,
+                "caption": "Sohan Bhat smiling in a garden"
+              },
+              {
+                "@type": "ImageObject",
+                "@id": "https://sohanbhat.me/imgs/sohan-bhat-watching-koi-1200.webp",
+                "url": "https://sohanbhat.me/imgs/sohan-bhat-watching-koi-1200.webp",
+                "contentUrl": "https://sohanbhat.me/imgs/sohan-bhat-watching-koi-1200.webp",
+                "width": 1200,
+                "height": 900,
+                "caption": "Sohan Bhat watching koi swim"
+              },
+              {
+                "@type": "ImageObject",
+                "@id": "https://sohanbhat.me/imgs/sohan-bhat-koi-fish-1200.webp",
+                "url": "https://sohanbhat.me/imgs/sohan-bhat-koi-fish-1200.webp",
+                "contentUrl": "https://sohanbhat.me/imgs/sohan-bhat-koi-fish-1200.webp",
+                "width": 1200,
+                "height": 900,
+                "caption": "Sohan Bhat in front of a school of koi"
               }
             ],
             "address": {
@@ -85,7 +134,7 @@
               "addressRegion": "TX",
               "addressCountry": "US"
             },
-            "knowsAbout": ["Machine learning", "Neural networks", "Robotics", "Web development"],
+            "knowsAbout": ["Machine learning", "Neural networks", "Robotics", "Number theory", "Formal verification", "Web development"],
             "hasCredential": [
               {
                 "@type": "EducationalOccupationalCredential",
@@ -161,6 +210,7 @@
             },
             "sameAs": [
               "https://github.com/sohan-bhat",
+              "https://scholar.google.com/citations?user=lNri_-cAAAAJ&hl=en",
               "https://x.com/The_Sohan_Bhat",
               "https://www.instagram.com/thesohanbhat",
               "https://www.youtube.com/@thesohanbhat",
@@ -181,9 +231,9 @@
     <meta property="og:url" content="https://sohanbhat.me/" />
     <meta property="og:title" content="Sohan Bhat" />
     <meta property="og:description" content="15-year-old in Frisco, Texas building agent tools and FRC robots, with bugs fixed in Zed and Spotify's luigi. NASA Space Apps 2026 Global Nominee." />
-    <meta property="og:image" content="https://sohanbhat.me/imgs/sohan-bhat.jpg" />
-    <meta property="og:image:width" content="960" />
-    <meta property="og:image:height" content="960" />
+    <meta property="og:image" content="https://sohanbhat.me/imgs/sohan-bhat-portrait.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
     <meta property="og:image:alt" content="Sohan Bhat" />
     <meta property="og:site_name" content="Sohan Bhat" />
     <meta property="og:locale" content="en_US" />
@@ -287,7 +337,8 @@
                 { "href_matches": "/projects/" },
                 { "href_matches": "/research/*" },
                 { "href_matches": "/competitions/" },
-                { "href_matches": "/contributions/" }
+                { "href_matches": "/contributions/" },
+                { "href_matches": "/photos/*" }
               ]
             },
             "eagerness": "moderate"
@@ -301,7 +352,8 @@
                 { "href_matches": "/projects/" },
                 { "href_matches": "/research/*" },
                 { "href_matches": "/competitions/" },
-                { "href_matches": "/contributions/" }
+                { "href_matches": "/contributions/" },
+                { "href_matches": "/photos/*" }
               ]
             },
             "eagerness": "conservative"

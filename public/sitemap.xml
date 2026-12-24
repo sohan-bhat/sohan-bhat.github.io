@@ -2,17 +2,47 @@
 <!-- The portfolio, the article, and the project sites under sohanbhat.me that
      have no sitemap of their own. OpenHAL and wobbl have theirs, listed in
      robots.txt. The image entries point image search at the home page photo
-     and at both photos on the Photos page, which no link points to. -->
+     and at every photo in src/data/photos.js, each on the Photos page and on
+     a page of its own. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://sohanbhat.me/</loc>
-    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-portrait-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-koi-pond-1200.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://sohanbhat.me/photos/</loc>
-    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-koi-pond-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://sohanbhat.me/imgs/sohan-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-headshot-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-watching-koi-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-koi-fish-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sohanbhat.me/photos/koi-pond/</loc>
+    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-koi-pond-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sohanbhat.me/photos/rocky-mountains/</loc>
+    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sohanbhat.me/photos/ny-cap/</loc>
+    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-960.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sohanbhat.me/photos/headshot/</loc>
+    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-headshot-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sohanbhat.me/photos/watching-koi/</loc>
+    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-watching-koi-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sohanbhat.me/photos/koi-fish/</loc>
+    <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-koi-fish-1200.webp</image:loc></image:image>
   </url>
   <url><loc>https://sohanbhat.me/projects/</loc></url>
   <url><loc>https://sohanbhat.me/research/</loc></url>
