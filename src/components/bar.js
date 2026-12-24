@@ -5,7 +5,7 @@
 // A link to a part of the same page scrolls with no bar, so the bar never
 // covers the part it opens.
 //
-// scripts/build-articles.js copies this function into each article as it
+// scripts/build-research.js copies this function into each article as it
 // is written here, so it is plain browser JavaScript and imports nothing.
 export function watchBar() {
     const root = document.documentElement;

@@ -2,7 +2,7 @@ import React from 'react';
 import Toolbar from '../components/Toolbar';
 import Header from '../components/Header';
 import Tally from '../components/Tally';
-import Articles from '../components/Articles';
+import Research from '../components/Research';
 import Projects from '../components/Projects';
 import Competitions from '../components/Competitions';
 import Footer from '../components/Footer';
@@ -22,7 +22,7 @@ const Home = () => (
             <Tally />
             <Projects />
             <div className="container intro-more">
-                <Articles />
+                <Research />
             </div>
             <Competitions />
         </main>

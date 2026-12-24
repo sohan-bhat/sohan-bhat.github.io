@@ -3,20 +3,20 @@ import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
 import PageHead from '../components/PageHead';
 import PostDate from '../components/PostDate';
-import articles from '../data/articles.json';
+import articles from '../data/research.json';
 import '../styles/Cards.css';
 import '../styles/Pages.css';
 
-// The Articles page: every article, newest first, with its title, the
+// The Research page: every article, newest first, with its title, the
 // date it was published straight after the title, and its opening
 // paragraph. The title opens it. The list is
-// built from the Markdown files in articles/ by scripts/build-articles.js.
-const ArticlesPage = () => (
+// built from the Markdown files in research/ by scripts/build-research.js.
+const ResearchPage = () => (
     <>
-        <Toolbar current="articles" />
+        <Toolbar current="research" />
         <main className="page">
             <div className="container">
-                <PageHead title="Articles" />
+                <PageHead title="Research" />
                 <ul className="posts">
                     {articles.map((post) => (
                         <li className="post" key={post.name}>
@@ -34,4 +34,4 @@ const ArticlesPage = () => (
     </>
 );
 
-export default ArticlesPage;
+export default ResearchPage;

@@ -11,7 +11,7 @@
 
 /* The name and links beside the photo, which has my town in a row above it
    and a sentence under it, then, in a second block with the same two
-   columns, Articles beside Certificates.
+   columns, Research beside Certificates.
    The photo fills the right column, so its right edge, the certificates'
    and the toolbar's all line up with the right edge of the page, as the
    left edges line up with the name. */
@@ -45,7 +45,7 @@
     min-width: 0;
 }
 
-.hero-articles {
+.hero-research {
     min-width: 0;
 }
 
@@ -412,7 +412,7 @@ html:has(.photo-dialog[open]) {
 
     /* A phone shows one column, and a visitor should not have to scroll
        past two lists of words to reach the work. So the projects come
-       straight after the intro, and Articles and Certificates each become
+       straight after the intro, and Research and Certificates each become
        a part of the page in their own right: articles after the projects,
        certificates after the competitions. The page reads pictures, words,
        pictures, words. The parts of a page are laid out in a column by
@@ -421,7 +421,7 @@ html:has(.photo-dialog[open]) {
         display: contents;
     }
 
-    .hero-articles,
+    .hero-research,
     .hero-certs {
         max-width: none;
         padding: var(--room-part) 1.5rem;
@@ -431,7 +431,7 @@ html:has(.photo-dialog[open]) {
         order: 1;
     }
 
-    .hero-articles {
+    .hero-research {
         order: 2;
     }
 

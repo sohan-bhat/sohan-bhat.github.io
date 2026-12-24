@@ -1,24 +1,24 @@
-// Builds the articles from the Markdown posts in articles/. For each post
-// it writes a page, served at /articles/<name>, copies the pictures it uses
-// to public/articles/img and its PDF, if articles/pdf/<name>.pdf exists, to
-// public/articles/<name>.pdf, and it writes the list the home page and the
-// Articles page read, src/data/articles.json. All of that is generated and
+// Builds the articles from the Markdown posts in research/. For each post
+// it writes a page, served at /research/<name>, copies the pictures it uses
+// to public/research/img and its PDF, if research/pdf/<name>.pdf exists, to
+// public/research/<name>.pdf, and it writes the list the home page and the
+// Research page read, src/data/research.json. All of that is generated and
 // gitignored, so this runs before every build and every start.
 //
 // A post is written the way blog/lhd.md is in sohan-bhat/lhd, which
-// articles/lhd.md here began as a copy of and has since been reworded: a
+// research/lhd.md here began as a copy of and has since been reworded: a
 // `# Title`, then `### Author` and `### Published`, each followed by a line
 // with its value, then the post itself. Published is the day the post was
-// finished, written as in "November 25, 2026". Pictures sit in articles/img and are
+// finished, written as in "November 25, 2026". Pictures sit in research/img and are
 // linked as img/<file>. A PNG is taken to be a chart on a white page, and its
 // white is let through to the site's paper; a JPG or WebP is shown as it is.
 //
 // The opening paragraph, which starts with TL;DR, is set in a card. A figure
 // between `<!-- figure -->` and `<!-- /figure -->` is a still picture and its
-// caption, which is what GitHub shows. When articles/data/<name>.json
+// caption, which is what GitHub shows. When research/data/<name>.json
 // exists, the page shows the runs in that file in its place, one per tab,
 // drawn by scripts/article-figure.js. Nothing in a post is bold. The
-// Articles page previews a post with its line in articles/synopses.json,
+// Research page previews a post with its line in research/synopses.json,
 // or with its opening paragraph when it has none.
 
 const fs = require('fs');
@@ -33,14 +33,14 @@ const barStyles = src('styles/Toolbar.css');
 const watchBar = src('components/bar.js').replace(/^\/\/.*\n/gm, '').replace('export function', 'function');
 
 const ROOT = path.resolve(__dirname, '..');
-const POSTS = path.join(ROOT, 'articles');
+const POSTS = path.join(ROOT, 'research');
 const PUBLIC = path.join(ROOT, 'public');
-const OUT = path.join(PUBLIC, 'articles');
+const OUT = path.join(PUBLIC, 'research');
 // Addresses a PDF had before, by the name of its article. Google Scholar
-// still links to the LHD one, so the PDF is served there too.
-const OLD_PDFS = { lhd: 'lhd-paper.pdf' };
-const LIST = path.join(ROOT, 'src', 'data', 'articles.json');
-// An article's preview on the Articles page, by the name of its file,
+// still links to lhd-paper.pdf, so the PDF is served at each of them too.
+const OLD_PDFS = { lhd: ['lhd-paper.pdf', 'articles/lhd.pdf'] };
+const LIST = path.join(ROOT, 'src', 'data', 'research.json');
+// An article's preview on the Research page, by the name of its file,
 // for an article whose first paragraph is too long to be one.
 // Marks every cell of a table column that holds words: a column after the
 // first where some body cell has no digit in it.
@@ -96,8 +96,8 @@ const citation = ({ name, title, author, published }) => {
         ['author', `${last}, ${names.join(' ')}`],
         ['publication_date', isoOf(published).replace(/-/g, '/')],
         ['language', 'en'],
-        ['pdf_url', `${SITE}/articles/${name}.pdf`],
-        ['abstract_html_url', `${SITE}/articles/${name}`],
+        ['pdf_url', `${SITE}/research/${name}.pdf`],
+        ['abstract_html_url', `${SITE}/research/${name}`],
     ]
         .map(([key, value]) => `\n    <meta name="citation_${key}" content="${escape(value)}" />`)
         .join('');
@@ -107,7 +107,7 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf }) => `
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <!-- Built by scripts/build-articles.js from articles/${name}.md. Edit that file, not this one. -->
+    <!-- Built by scripts/build-research.js from research/${name}.md. Edit that file, not this one. -->
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -117,7 +117,7 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf }) => `
     <meta name="color-scheme" content="light" />
     <title>${escape(title)}</title>
     <meta name="description" content="${escape(summary)}" />
-    <link rel="canonical" href="${SITE}/articles/${name}" />
+    <link rel="canonical" href="${SITE}/research/${name}" />
     <meta name="author" content="${escape(author)}" />${pdf ? citation({ name, title, author, published }) : ''}
     <meta name="robots" content="max-image-preview:large" />
     <script type="application/ld+json">
@@ -125,7 +125,7 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf }) => `
           '@context': 'https://schema.org',
           '@type': 'Article',
           headline: title,
-          url: `${SITE}/articles/${name}`,
+          url: `${SITE}/research/${name}`,
           datePublished: isoOf(published),
           inLanguage: 'en',
           author: { '@type': 'Person', '@id': `${SITE}/#person`, name: author, url: `${SITE}/` },
@@ -133,7 +133,7 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf }) => `
       })}
     </script>
     <meta property="og:type" content="article" />
-    <meta property="og:url" content="${SITE}/articles/${name}" />
+    <meta property="og:url" content="${SITE}/research/${name}" />
     <meta property="og:title" content="${escape(title)}" />
     <meta property="og:description" content="${escape(summary)}" />
     <meta property="og:image" content="${SITE}/og-image.jpg" />
@@ -656,7 +656,7 @@ ${barStyles}
                   "or": [
                     { "href_matches": "/" },
                     { "href_matches": "/projects/" },
-                    { "href_matches": "/articles/*" },
+                    { "href_matches": "/research/*" },
                     { "href_matches": "/competitions/" },
                     { "href_matches": "/contributions/" }
                   ]
@@ -680,7 +680,7 @@ ${barStyles}
       <div class="toolbar-links">
         <a class="toolbar-phone-home" href="/">Home</a>
         <a href="/projects/">Projects</a>
-        <a href="/articles/" aria-current="true">Articles</a>
+        <a href="/research/" aria-current="true">Research</a>
         <a href="/competitions/">Competitions</a>
         <a href="/contributions/">Contributions</a>
       </div>
@@ -719,7 +719,7 @@ ${barStyles}
       <article>
         <h1>${escape(title)}</h1>
         <div class="byline">
-          <p>${escape(author)}, ${escape(published)}</p>${pdf ? `\n          <a class="push" href="/articles/${name}.pdf" download>Download PDF</a>` : ''}
+          <p>${escape(author)}, ${escape(published)}</p>${pdf ? `\n          <a class="push" href="/research/${name}.pdf" download>Download PDF</a>` : ''}
         </div>
 ${html}
       </article>
@@ -736,7 +736,7 @@ const posts = fs
         let text = fs.readFileSync(path.join(POSTS, file), 'utf8');
 
         const heading = text.match(/^# (.+)\n/m);
-        if (!heading) throw new Error(`No "# Title" in articles/${file}`);
+        if (!heading) throw new Error(`No "# Title" in research/${file}`);
         const title = heading[1].trim();
         text = text.replace(heading[0], '');
         let author;
@@ -744,8 +744,8 @@ const posts = fs
         [author, text] = take(text, 'Author');
         [published, text] = take(text, 'Published');
 
-        // The article's preview on the Articles page: the one written for
-        // it in articles/synopses.json, or else its first paragraph
+        // The article's preview on the Research page: the one written for
+        // it in research/synopses.json, or else its first paragraph
         // without the TL;DR label. The page's description is as many whole
         // sentences of that preview as a search result shows.
         const first = synopses[name] || plain(text.trim().split(/\n\s*\n/)[0]).replace(/\s+/g, ' ').replace(/^TL;DR\s*/, '');
@@ -763,7 +763,7 @@ const posts = fs
         const pdf = fs.existsSync(source);
         if (pdf) {
             fs.copyFileSync(source, path.join(OUT, `${name}.pdf`));
-            if (OLD_PDFS[name]) fs.copyFileSync(source, path.join(PUBLIC, OLD_PDFS[name]));
+            for (const old of OLD_PDFS[name] || []) fs.copyFileSync(source, path.join(PUBLIC, old));
         }
 
         // The still figure gives way to the runs in the post's data file.
@@ -783,7 +783,7 @@ const posts = fs
             .replace('<p>FIGUREGOESHERE</p>', () => drawn)
             // The summary's card, with its label on a line of its own.
             .replace(/<p>TL;DR ([\s\S]*?)<\/p>/, '<div class="tldr">\n<p class="tldr-label">TL;DR</p>\n<p>$1</p>\n</div>')
-            // Each picture is copied to public/articles/img, given its size so
+            // Each picture is copied to public/research/img, given its size so
             // the page does not jump as it loads, and marked if it is a chart.
             .replace(/<img src="(img\/[^"]+)"([^>]*)>/g, (_, src, rest) => {
                 const from = path.join(POSTS, src);
@@ -792,7 +792,7 @@ const posts = fs
                 const chart = src.endsWith('.png');
                 const [width, height] = chart ? pngSize(from) : [];
                 const size = chart ? ` width="${width}" height="${height}"` : '';
-                return `<img src="/articles/${src}"${rest.replace(/\s*\/?$/, '')}${size}${chart ? ' class="chart"' : ''} loading="lazy" decoding="async">`;
+                return `<img src="/research/${src}"${rest.replace(/\s*\/?$/, '')}${size}${chart ? ' class="chart"' : ''} loading="lazy" decoding="async">`;
             })
             // The line under a figure is its caption.
             .replace(/<p>(Figure \d+\.)/g, '<p class="caption">$1')
@@ -805,15 +805,15 @@ const posts = fs
             .trim()
             .replace(/^/gm, '        ');
 
-        // GitHub Pages serves <name>.html at /articles/<name>. The copy in a
+        // GitHub Pages serves <name>.html at /research/<name>. The copy in a
         // folder of its own answers the same address with a closing slash.
         const built = page({ name, title, author, published, summary, html, tabs, pdf });
         fs.writeFileSync(path.join(OUT, `${name}.html`), built);
         fs.writeFileSync(path.join(dir, 'index.html'), built);
-        return { name, title, published, date: isoOf(published), url: `/articles/${name}`, opening: first };
+        return { name, title, published, date: isoOf(published), url: `/research/${name}`, opening: first };
     })
     // Newest first.
     .sort((a, b) => dateOf(b.published) - dateOf(a.published));
 
 fs.writeFileSync(LIST, `${JSON.stringify(posts, null, 4)}\n`);
-console.log(`Built ${posts.length} article${posts.length === 1 ? '' : 's'} into public/articles.`);
+console.log(`Built ${posts.length} article${posts.length === 1 ? '' : 's'} into public/research.`);

@@ -1,6 +1,6 @@
 // Draws an article's interactive figure: a few saved runs, one per tab, each
 // with two charts and what was reported for it. The runs come from
-// articles/data/<name>.json, which is blog/demo.json in sohan-bhat/lhd,
+// research/data/<name>.json, which is blog/demo.json in sohan-bhat/lhd,
 // written there by src/experiments/blog_demo.py. Everything is drawn here at
 // build time, so the page's own script only switches tabs.
 

@@ -1,18 +1,18 @@
 import Home from './Home';
 import ProjectsPage from './ProjectsPage';
-import ArticlesPage from './ArticlesPage';
+import ResearchPage from './ResearchPage';
 import CompetitionsPage from './CompetitionsPage';
 import ContributionsPage from './ContributionsPage';
 import PhotosPage from './PhotosPage';
 
 // Every page of the site besides the articles themselves, which
-// scripts/build-articles.js writes. Each has its address and its component, and
+// scripts/build-research.js writes. Each has its address and its component, and
 // every page but the home page has the title and description its HTML is
 // given by scripts/prerender.js (the home page's are in public/index.html).
 //
 // The project sites share this domain, each at /<its repo's name>/, and a
 // repo's site wins over a page here with the same address. So no repo with a
-// site may be named projects, articles, competitions, contributions, photos,
+// site may be named projects, research, articles, competitions, contributions, photos,
 // open-source, robotics, honors or certificates, the last four of which send
 // visitors on to the page that holds them now.
 export const pages = [
@@ -24,10 +24,10 @@ export const pages = [
         description: 'Every project by Sohan Bhat, each with a short description, the tools used and links to the site and code.',
     },
     {
-        path: '/articles/',
-        Page: ArticlesPage,
-        title: 'Articles by Sohan Bhat',
-        description: 'Articles by Sohan Bhat on machine learning research and the tools I build.',
+        path: '/research/',
+        Page: ResearchPage,
+        title: 'Research by Sohan Bhat',
+        description: 'Research by Sohan Bhat on machine learning and the tools I build.',
     },
     {
         path: '/competitions/',

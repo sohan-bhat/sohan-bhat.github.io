@@ -1,5 +1,5 @@
 /* The three pages that show one part of the work in full: Projects,
-   Articles and Robotics. Each is the toolbar, a heading, and its list.
+   Research and Robotics. Each is the toolbar, a heading, and its list.
    Projects is a compact grid, so ten projects are a short scroll. Robotics
    is a list of rows, a picture with its text beside it. */
 .page {

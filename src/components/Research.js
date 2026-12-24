@@ -1,18 +1,18 @@
 import React from 'react';
-import articles from '../data/articles.json';
+import articles from '../data/research.json';
 import results from '../data/article-results';
 import PostDate from './PostDate';
-import '../styles/Articles.css';
+import '../styles/Research.css';
 
-// Articles, under the intro's name and links, beside Certificates.
+// Research, under the intro's name and links, beside Certificates.
 // Each is its title, which opens it, with the date it was published straight
 // after the title, and its main result in a few words. The heading opens
-// the Articles page. The list is built from the Markdown files in
-// articles/ by scripts/build-articles.js, newest first.
-const Articles = () => (
-    <div className="hero-articles" id="articles">
+// the Research page. The list is built from the Markdown files in
+// research/ by scripts/build-research.js, newest first.
+const Research = () => (
+    <div className="hero-research" id="research">
         <h2 className="section-title">
-            <a href="/articles/">Articles</a>
+            <a href="/research/">Research</a>
         </h2>
         <ul className="article-list">
             {articles.map((post) => (
@@ -38,4 +38,4 @@ const Articles = () => (
     </div>
 );
 
-export default Articles;
+export default Research;

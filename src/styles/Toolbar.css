@@ -1,6 +1,6 @@
 /* The way around the site, as plain as it can be: the S, and four quiet
    links that brighten when pointed at. A phone has the links only.
-   scripts/build-articles.js puts this whole file in each article too. */
+   scripts/build-research.js puts this whole file in each article too. */
 
 /* The bar across the top. It scrolls away with the page, and --bar is its
    height. `bar-back` is on <html> after the page is scrolled up: the bar is
