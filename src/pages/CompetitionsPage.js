@@ -2,7 +2,7 @@ import React from 'react';
 import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
 import PageHead from '../components/PageHead';
-import CompetitionBlock, { Rows } from '../components/CompetitionBlock';
+import CompetitionBlock from '../components/CompetitionBlock';
 import MediaRow from '../components/MediaRow';
 import Builds from '../components/Builds';
 import Awards from '../components/Awards';
@@ -18,7 +18,8 @@ import '../styles/Competitions.css';
 // one's words under it. Under FRC Team 2714 are the builds team by team and
 // the team's awards. Beside NASA Space Apps is my certificate, which opens
 // at full size, and under its result is the challenge entered. Under the
-// American Rocketry Challenge's links are its practice launch videos.
+// American Rocketry Challenge's links are its practice launch videos, and
+// under NASA Dream with Us are pictures of the airplane.
 const Certificate = ({ certificate }) => (
     <a
         className="contest-certificate"
@@ -40,8 +41,33 @@ const Certificate = ({ certificate }) => (
     </a>
 );
 
+const Pictures = ({ pictures }) => (
+    <ul className="builds">
+        {pictures.map((picture) => (
+            <li className="build" key={picture.title}>
+                <img
+                    className="build-shot"
+                    src={picture.src}
+                    srcSet={picture.srcSet}
+                    sizes="(max-width: 600px) calc(100vw - 3rem), (max-width: 1000px) 40vw, 404px"
+                    width="560"
+                    height="350"
+                    alt={picture.alt}
+                    loading="lazy"
+                    decoding="async"
+                />
+                <div className="show-head">
+                    <h3 className="show-title">{picture.title}</h3>
+                </div>
+                <p className="show-line">{picture.fact}</p>
+            </li>
+        ))}
+    </ul>
+);
+
 const Details = ({ details }) => (
     <>
+        {details.pictures && <Pictures pictures={details.pictures} />}
         {details.builds && <Builds />}
         {details.awards && <Awards />}
     </>
@@ -62,11 +88,11 @@ const CompetitionsPage = () => (
                         <CompetitionBlock
                             key={c.id}
                             competition={c}
-                            extra={d.rows && <Rows rows={d.rows} />}
+                            extra={d.rows}
                             media={d.media && d.media.length > 0 && <MediaRow videos={d.media} />}
                             aside={d.certificate && <Certificate certificate={d.certificate} />}
                         >
-                            {(d.builds || d.awards) && <Details details={d} />}
+                            {(d.builds || d.awards || d.pictures) && <Details details={d} />}
                         </CompetitionBlock>
                     );
                 })}

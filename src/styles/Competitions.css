@@ -57,9 +57,8 @@ section.competition-certificates {
     }
 }
 
-/* What came of it: the contest's own tag, the banners, a ribbon, or
-   rows in the form of an award's, in one row where
-   they fit. */
+/* What came of it: the contest's own tag, the banners or a ribbon, in one
+   row where they fit. Rows in the form of an award's go under them. */
 .competition-result {
     display: flex;
     flex-wrap: wrap;
@@ -72,11 +71,6 @@ section.competition-certificates {
     display: block;
     width: auto;
     height: 34px;
-}
-
-.competition-rows {
-    flex: 1 1 100%;
-    max-width: 36rem;
 }
 
 /* The team's blue banners, side by side like the banners hung in a gym,
@@ -181,9 +175,9 @@ section.competition-certificates {
     margin-top: 3rem;
 }
 
-/* Rows under the result on the Competitions page, such as the challenge
-   entered at NASA Space Apps. */
-.competition-body > .competition-rows {
+/* Rows under the name and the result, such as the numbers of an entry or
+   the challenge entered at NASA Space Apps. */
+.competition-rows {
     max-width: 36rem;
     margin-top: 1.25rem;
 }

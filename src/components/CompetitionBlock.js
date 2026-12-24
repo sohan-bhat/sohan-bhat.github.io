@@ -9,8 +9,8 @@ import '../styles/Competitions.css';
 // name with my role in gray after a thin slash, what came of it, and the
 // links to check it. A slot with nothing in it shows nothing. On the home
 // page (`compact`) the name links to the competition's place on the
-// Competitions page. On the Competitions page `extra` is more rows under
-// the result, `media` is a row of videos under the links, and `aside` is
+// Competitions page. On the Competitions page `extra` is more rows after
+// the result's own, `media` is a row of videos under the links, and `aside` is
 // a picture in a third column, at the right.
 // Whatever is passed inside the block, tiles or the longer parts, runs
 // under it. The blocks are
@@ -64,13 +64,12 @@ const Result = ({ result, compact }) => (
             </ul>
         )}
         {result.text && <Ribbon color={result.ribbon}>{result.text}</Ribbon>}
-        {result.rows && <Rows rows={result.rows} />}
     </div>
 );
 
 // Rows in the form of an award's: the win in bold, then a gray note at the
 // row's end, under a hairline.
-export const Rows = ({ rows }) => (
+const Rows = ({ rows }) => (
     <ul className="award-list competition-rows">
         {rows.map((row) => (
             <li key={row.name}>
@@ -81,10 +80,11 @@ export const Rows = ({ rows }) => (
     </ul>
 );
 
-const hasResult = (result) => result && (result.tag || result.text || (result.rows && result.rows.length));
+const hasResult = (result) => result.tag || result.text;
 
-const CompetitionBlock = ({ competition: c, compact = false, Heading = 'h2', extra, media, aside, children }) => {
+const CompetitionBlock = ({ competition: c, compact = false, Heading = 'h2', extra = [], media, aside, children }) => {
     const Block = compact ? 'div' : 'section';
+    const rows = [...(c.result.rows || []), ...extra];
     return (
         <Block
             className={`competition${compact ? ' compact' : ''}${aside ? ' has-aside' : ''}`}
@@ -103,7 +103,7 @@ const CompetitionBlock = ({ competition: c, compact = false, Heading = 'h2', ext
                     {c.role && <p className="section-role">{c.role}</p>}
                 </div>
                 {hasResult(c.result) && <Result result={c.result} compact={compact} />}
-                {extra}
+                {rows.length > 0 && <Rows rows={rows} />}
                 {c.links.length > 0 && (
                     <p className="competition-links">
                         {c.links.map((link) => (
