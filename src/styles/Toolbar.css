@@ -53,11 +53,13 @@
     display: flex;
 }
 
-/* The S is on cream, close to the paper, so a thin outline sets it off. */
+/* The S in the site's orange on a white tile, with no outline around the
+   tile. The letter is the S of the links' own face at its heaviest but one,
+   kept as a drawn shape in public/favicon.svg, so every computer shows the
+   same one. The icons for browser tabs, phones and search results in public
+   are the same picture. */
 .toolbar-home img {
     display: block;
-    border: 1px solid var(--edge);
-    border-radius: 5px;
 }
 
 .toolbar-links {
