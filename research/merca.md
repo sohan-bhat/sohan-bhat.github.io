@@ -8,13 +8,13 @@ Sohan Bhat
 
 December 22, 2026
 
-Abstract In 2022 Merca published seven conjectures about when the number of divisors of an integer is divisible by $4$ or by a higher power of $2$. Three of them were proved by Craig and Merca. We settle the other four. Two are true, and two are false. For one of the false conjectures we prove a corrected statement.
+Abstract In 2022 Merca published seven conjectures about when the number of divisors of an integer is divisible by $4$ or by a higher power of $2$. Three of them were proved by Craig and Merca. This paper settles the other four and shows that two are true and two are false. A corrected statement is also proved for one of the false conjectures.
 
 ## 1. The conjectures
 
 Let $\sigma_0(N)$ be the number of positive divisors of $N$. For example, $\sigma_0(12)=6$.
 
-Sometimes $\sigma_0(N)$ is divisible by $4$ for every $N$ in a whole sequence. Take the numbers $72n+33$ for $n=0,1,2,3$, which are $33$, $105$, $177$ and $249$. They have $4$, $8$, $4$ and $4$ divisors, and we will see that the pattern never breaks.
+Sometimes $\sigma_0(N)$ is divisible by $4$ for every $N$ in a whole sequence. Take the numbers $72n+33$ for $n=0,1,2,3$, which are $33$, $105$, $177$ and $249$. They have $4$, $8$, $4$ and $4$ divisors, and the pattern never breaks, as shown below.
 
 Merca [\[2\]](#ref-2) looked for sequences of this kind. Let $r$ be $1$, $3$, $5$ or $7$, and let $p$ be an odd prime. Definition 1 of [\[2\]](#ref-2) calls $B_{r,p}$ the set of integers $\beta$ with $0\le\beta<p^2$ such that
 
@@ -54,11 +54,11 @@ Craig and Merca [\[1\]](#ref-1) proved Conjecture 7 of [\[2\]](#ref-2), which co
 >
 > Answer. True, by [Theorem 3](#theorem-3).
 
-Two words need a precise meaning. *Cubefree* means not divisible by the cube of any prime. In Conjecture 5, *difference* means a triangular number minus a square, and we count $0$ as both a triangular number and a square. The end of [Section 6](#6-conjecture-5) shows that leaving out $0$ would change nothing.
+Two words need a precise meaning. *Cubefree* means not divisible by the cube of any prime. In Conjecture 5, *difference* means a triangular number minus a square, and $0$ counts as both a triangular number and a square. The end of [Section 6](#6-conjecture-5) shows that leaving out $0$ would change nothing.
 
 ## 2. Counting divisors
 
-If $N$ is a product of prime powers $q^e$ for different primes $q$, then $\sigma_0(N)$ is the product of the numbers $e+1$. Everything we need about $\sigma_0$ follows from this formula.
+If $N$ is a product of prime powers $q^e$ for different primes $q$, then $\sigma_0(N)$ is the product of the numbers $e+1$. Everything needed about $\sigma_0$ follows from this formula.
 
 > ### Lemma 1
 >
@@ -78,7 +78,7 @@ Proof. (a) A product of numbers $e+1$ is odd exactly when every $e$ is even, whi
 
 ## 3. Which numbers belong to $B_{r,p}$
 
-We use Dirichlet’s theorem, which says that if $a$ and $b$ have no common factor, then the sequence $an+b$ with $n=0,1,2,\dots$ contains infinitely many primes. We call $m$ a square modulo $p$ if $m\equiv s^2\pmod p$ for some integer $s$.
+The proofs use Dirichlet’s theorem, which says that if $a$ and $b$ have no common factor, then the sequence $an+b$ with $n=0,1,2,\dots$ contains infinitely many primes. The number $m$ is called a square modulo $p$ if $m\equiv s^2\pmod p$ for some integer $s$.
 
 > ### Lemma 2
 >
@@ -94,13 +94,13 @@ Proof. The definition of $B_{r,p}$ is about the numbers $8p^2n+(8\beta+r)$ for $
 
 Suppose instead that $8\beta+r=p^2m$. Then the numbers are $p^2(8n+m)$, and $m$ is odd. By Dirichlet’s theorem, $8n+m$ is a prime $q$ different from $p$ for some $n$. The number $p^2q$ has $3\cdot2=6$ divisors, so $\beta$ is not in $B_{r,p}$.
 
-(b) Now the numbers are $p(8pn+m)$, and $p$ does not divide $8pn+m$. By [Lemma 1](#lemma-1)(b), $\beta$ fails to belong to $B_{r,p}$ exactly when $8pn+m$ is a square for some $n\ge0$. We show that this happens exactly when $m\equiv1\pmod8$ and $m$ is a square modulo $p$.
+(b) Now the numbers are $p(8pn+m)$, and $p$ does not divide $8pn+m$. By [Lemma 1](#lemma-1)(b), $\beta$ fails to belong to $B_{r,p}$ exactly when $8pn+m$ is a square for some $n\ge0$. This happens exactly when $m\equiv1\pmod8$ and $m$ is a square modulo $p$, as shown next.
 
 If $8pn+m=t^2$, then $t$ is odd, and every odd square is $1$ modulo $8$. So $m\equiv t^2\equiv1\pmod8$, and also $m\equiv t^2\pmod p$.
 
-For the other direction, let $m\equiv1\pmod8$ and $m\equiv s^2\pmod p$. By the Chinese remainder theorem there is an integer $t$ with $t\equiv1\pmod8$ and $t\equiv s\pmod p$, and we can take $t$ so large that $t^2\ge m$. Then $t^2-m$ is divisible by $8$ and by $p$, so $t^2=8pn+m$ for some $n\ge0$. ∎
+For the other direction, let $m\equiv1\pmod8$ and $m\equiv s^2\pmod p$. By the Chinese remainder theorem there is an integer $t$ with $t\equiv1\pmod8$ and $t\equiv s\pmod p$, and $t$ can be taken so large that $t^2\ge m$. Then $t^2-m$ is divisible by $8$ and by $p$, so $t^2=8pn+m$ for some $n\ge0$. ∎
 
-[Lemma 2](#lemma-2) is not new. It also follows from a general theorem of Craig and Merca [\[1, Theorem 1.1\]](#ref-1). We gave a direct proof because it is short.
+[Lemma 2](#lemma-2) is not new. It also follows from a general theorem of Craig and Merca [\[1, Theorem 1.1\]](#ref-1). The direct proof is given here because it is short.
 
 Example. Let $r=1$ and $p=3$. For $\beta=0,1,\dots,8$, the number $8\beta+1$ is divisible by $3$ when $\beta$ is $1$, $4$ or $7$, and its values are $9$, $33$ and $57$. The first is divisible by $3^2$, so $1$ is not in $B_{1,3}$. The others are $3\cdot11$ and $3\cdot19$. Since $11$ and $19$ are both $3$ modulo $8$, part (b) says that $4$ and $7$ are in $B_{1,3}$. So $B_{1,3}=\{4,7\}$, and the pattern for $72n+33$ holds for every $n$.
 
@@ -112,11 +112,11 @@ Example. Let $r=1$ and $p=3$. For $\beta=0,1,\dots,8$, the number $8\beta+1$ is 
 >
 > Let $p$ be an odd prime and let $r$ be $1$, $3$, $5$ or $7$. The set $B_{r,p}$ has $(p-1)/2$ elements if $p\equiv r\pmod8$, and $p-1$ elements otherwise.
 
-Proof. By [Lemma 2](#lemma-2)(a), we only need the values of $\beta$ for which $p$ divides $8\beta+r$. Since $p$ does not divide $8$, these $\beta$ form one residue class modulo $p$, so there are exactly $p$ of them between $0$ and $p^2-1$. For each one, write $8\beta+r=pm$.
+Proof. By [Lemma 2](#lemma-2)(a), only the values of $\beta$ for which $p$ divides $8\beta+r$ are needed. Since $p$ does not divide $8$, these $\beta$ form one residue class modulo $p$, so there are exactly $p$ of them between $0$ and $p^2-1$. For each one, write $8\beta+r=pm$.
 
 When $\beta$ goes up by $p$, the number $m$ goes up by $8$. So the $p$ values of $m$ all have the same remainder modulo $8$, and they give every remainder modulo $p$ exactly once. One of them is divisible by $p$, and its $\beta$ is not in $B_{r,p}$ by [Lemma 2](#lemma-2)(a). That leaves $p-1$ values.
 
-Next we find the remainder of $m$ modulo $8$. The square of an odd number is $1$ modulo $8$, so multiplying $pm\equiv r$ by $p$ gives $m\equiv pr\pmod8$. In the same way, $pr\equiv1$ holds exactly when $p\equiv r\pmod8$.
+Next comes the remainder of $m$ modulo $8$. The square of an odd number is $1$ modulo $8$, so multiplying $pm\equiv r$ by $p$ gives $m\equiv pr\pmod8$. In the same way, $pr\equiv1$ holds exactly when $p\equiv r\pmod8$.
 
 If $p\not\equiv r\pmod8$, then $m\not\equiv1\pmod 8$, and [Lemma 2](#lemma-2)(b) says that all $p-1$ remaining values of $\beta$ are in $B_{r,p}$.
 
@@ -136,7 +136,7 @@ The cube of a prime gives a counterexample.
 >
 > Let $r$ be $1$, $3$, $5$ or $7$, let $p$ be a prime with $p\equiv r\pmod8$, and let $n=(p^3-r)/8$. Then $n$ is an integer, $\sigma_0(8n+r)=4$, and $n$ does not belong to $B_{r,q}$ for any odd prime $q$.
 
-Proof. Since $p^2\equiv1\pmod8$, we have $p^3\equiv p\equiv r\pmod8$, so $n$ is an integer. The number $8n+r=p^3$ has the four divisors $1,p,p^2,p^3$. If $n$ belonged to $B_{r,q}$, then by [Lemma 2](#lemma-2)(a) the number $p^3$ would be divisible by $q$ but not by $q^2$. The first condition forces $q=p$, and then the second one fails. ∎
+Proof. The congruence $p^2\equiv1\pmod8$ gives $p^3\equiv p\equiv r\pmod8$, so $n$ is an integer. The number $8n+r=p^3$ has the four divisors $1,p,p^2,p^3$. If $n$ belonged to $B_{r,q}$, then by [Lemma 2](#lemma-2)(a) the number $p^3$ would be divisible by $q$ but not by $q^2$. The first condition forces $q=p$, and then the second one fails. ∎
 
 The smallest examples are the following.
 
@@ -152,13 +152,13 @@ The case $n=3$ is the one exception that Conjecture 4 allows. The other rows sho
 
 ## 6. Conjecture 5
 
-A triangular number is a number of the form $k(k+1)/2$ with $k\ge0$. We first need a fact about primes.
+A triangular number is a number of the form $k(k+1)/2$ with $k\ge0$. The proof starts with a fact about primes.
 
 > ### Lemma 3
 >
 > If $q$ is a prime with $q\equiv1\pmod8$, then $q=u^2-8w^2$ for some integers $u$ and $w$.
 
-Proof. First we find integers $X$ and $Y$ with $2Y^2-X^2=q$. Because $q\equiv1\pmod8$, the number $2$ is a square modulo $q$, so $a^2\equiv2\pmod q$ for some $a$. Let $k$ be the largest integer below $\sqrt q$, and look at the numbers $x-ay$ with $0\le x\le k$ and $0\le y\le k$. There are $(k+1)^2>q$ pairs $(x,y)$ but only $q$ remainders modulo $q$, so two different pairs give the same remainder. Let $X$ and $Y$ be the differences of their $x$ values and their $y$ values. Then $X\equiv aY$, so $X^2\equiv2Y^2\pmod q$, and $X^2-2Y^2$ is a multiple of $q$.
+Proof. The first step is to find integers $X$ and $Y$ with $2Y^2-X^2=q$. Because $q\equiv1\pmod8$, the number $2$ is a square modulo $q$, so $a^2\equiv2\pmod q$ for some $a$. Let $k$ be the largest integer below $\sqrt q$, and look at the numbers $x-ay$ with $0\le x\le k$ and $0\le y\le k$. There are $(k+1)^2>q$ pairs $(x,y)$ but only $q$ remainders modulo $q$, so two different pairs give the same remainder. Let $X$ and $Y$ be the differences of their $x$ values and their $y$ values. Then $X\equiv aY$, so $X^2\equiv2Y^2\pmod q$, and $X^2-2Y^2$ is a multiple of $q$.
 
 Both $X^2$ and $Y^2$ are smaller than $q$, so $X^2-2Y^2$ lies strictly between $-2q$ and $q$. The only multiples of $q$ in that range are $0$ and $-q$. The value $0$ is impossible, because $X$ and $Y$ are not both $0$ and $\sqrt2$ is irrational. So $2Y^2-X^2=q$.
 
@@ -168,7 +168,7 @@ Now let $u=X+2Y$ and $v=X+Y$. Expanding the squares gives $u^2-2v^2=2Y^2-X^2=q$.
 >
 > If $n\ge0$ is not a triangular number minus a square, then $\sigma_0(8n+1)$ is divisible by $4$.
 
-Proof. We show that if $\sigma_0(8n+1)$ is *not* divisible by $4$, then $n$ is a triangular number minus a square. By [Lemma 1](#lemma-1)(c), $8n+1$ is a square or a prime times a square. We claim that in both cases
+Proof. The goal is to show that if $\sigma_0(8n+1)$ is *not* divisible by $4$, then $n$ is a triangular number minus a square. By [Lemma 1](#lemma-1)(c), $8n+1$ is a square or a prime times a square. The claim is that in both cases
 
 $$8n+1=U^2-8W^2\quad\text{for some integers } U\ge0 \text{ and } W.$$
 

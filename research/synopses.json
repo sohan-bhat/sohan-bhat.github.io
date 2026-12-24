@@ -1,4 +1,4 @@
 {
     "lhd": "As models advance, the compute needed for training increases exponentially. Many runs are also experimental, which makes one kind of bug expensive to deal with, namely the silent failure. For instance, a layer in a convolutional neural network may stop learning while the outputs look normal. Layer Health Diagnostics, or LHD, checks each layer during training and stops a run when a layer breaks.",
-    "merca": "We settle four conjectures that Merca published in 2022 about when the number of divisors of an integer is divisible by 4. Two are true and two are false, and for one of the false conjectures we prove a corrected statement."
+    "merca": "This paper settles four conjectures that Merca published in 2022 about when the number of divisors of an integer is divisible by 4. Two are true and two are false, and a corrected statement is proved for one of the false conjectures."
 }
