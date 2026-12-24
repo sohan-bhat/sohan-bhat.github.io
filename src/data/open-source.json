@@ -8,7 +8,7 @@
             "url": "https://github.com/n8n-io/n8n/pull/47427",
             "opened": "2026-12-14",
             "owner": 45487711,
-            "stars": 215393
+            "stars": 215410
         },
         {
             "repo": "supabase/supabase",
@@ -17,7 +17,7 @@
             "url": "https://github.com/supabase/supabase/pull/55178",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116308
+            "stars": 116312
         },
         {
             "repo": "supabase/supabase",
@@ -26,7 +26,7 @@
             "url": "https://github.com/supabase/supabase/pull/55176",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116308
+            "stars": 116312
         },
         {
             "repo": "supabase/supabase",
@@ -35,7 +35,7 @@
             "url": "https://github.com/supabase/supabase/pull/55174",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116308
+            "stars": 116312
         },
         {
             "repo": "sveltejs/svelte",
@@ -44,7 +44,7 @@
             "url": "https://github.com/sveltejs/svelte/pull/19664",
             "opened": "2026-12-12",
             "owner": 23617963,
-            "stars": 90344
+            "stars": 90350
         },
         {
             "repo": "python/cpython",
@@ -53,7 +53,7 @@
             "url": "https://github.com/python/cpython/pull/164200",
             "opened": "2026-12-21",
             "owner": 1525981,
-            "stars": 76839
+            "stars": 76843
         },
         {
             "repo": "psf/black",
@@ -62,7 +62,7 @@
             "url": "https://github.com/psf/black/pull/5853",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42351
+            "stars": 42353
         },
         {
             "repo": "psf/black",
@@ -71,7 +71,7 @@
             "url": "https://github.com/psf/black/pull/5852",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42351
+            "stars": 42353
         },
         {
             "repo": "go-chi/chi",
@@ -89,7 +89,7 @@
             "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/3308",
             "opened": "2026-12-11",
             "owner": 182288589,
-            "stars": 13985
+            "stars": 13987
         },
         {
             "repo": "rubocop/rubocop",
@@ -291,7 +291,7 @@
             "url": "https://github.com/zed-industries/zed/pull/68179",
             "opened": "2026-12-12",
             "owner": 79345384,
-            "stars": 97557,
+            "stars": 97567,
             "release": {
                 "version": "v1.34.0-pre",
                 "url": "https://github.com/zed-industries/zed/releases/tag/v1.34.0-pre",
@@ -305,7 +305,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5102",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41189
+            "stars": 41190
         },
         {
             "repo": "gofiber/fiber",
@@ -314,7 +314,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5101",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41189
+            "stars": 41190
         },
         {
             "repo": "gofiber/fiber",
@@ -323,7 +323,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5100",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41189
+            "stars": 41190
         },
         {
             "repo": "gofiber/fiber",
@@ -332,7 +332,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5099",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41189
+            "stars": 41190
         },
         {
             "repo": "gofiber/fiber",
@@ -341,7 +341,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5098",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41189
+            "stars": 41190
         },
         {
             "repo": "gofiber/fiber",
@@ -350,7 +350,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5024",
             "opened": "2026-12-13",
             "owner": 59947262,
-            "stars": 41189,
+            "stars": 41190,
             "release": {
                 "version": "v3.8.0",
                 "url": "https://github.com/gofiber/fiber/releases/tag/v3.8.0"
@@ -637,7 +637,7 @@
             "opened": "2026-12-21",
             "owner": 283442,
             "person": true,
-            "stars": 23531
+            "stars": 23532
         },
         {
             "repo": "valyala/fasthttp",
@@ -647,7 +647,7 @@
             "opened": "2026-12-21",
             "owner": 283442,
             "person": true,
-            "stars": 23531
+            "stars": 23532
         },
         {
             "repo": "valyala/fasthttp",
@@ -657,7 +657,7 @@
             "opened": "2026-12-21",
             "owner": 283442,
             "person": true,
-            "stars": 23531
+            "stars": 23532
         },
         {
             "repo": "valyala/fasthttp",
@@ -667,7 +667,7 @@
             "opened": "2026-12-13",
             "owner": 283442,
             "person": true,
-            "stars": 23531,
+            "stars": 23532,
             "release": {
                 "version": "v1.84.0",
                 "url": "https://github.com/valyala/fasthttp/releases/tag/v1.84.0"
@@ -689,7 +689,7 @@
             "url": "https://github.com/sshuttle/sshuttle/pull/1378",
             "opened": "2026-12-21",
             "owner": 8774006,
-            "stars": 13722
+            "stars": 13723
         },
         {
             "repo": "sshuttle/sshuttle",
@@ -698,7 +698,7 @@
             "url": "https://github.com/sshuttle/sshuttle/pull/1377",
             "opened": "2026-12-21",
             "owner": 8774006,
-            "stars": 13722
+            "stars": 13723
         },
         {
             "repo": "sshuttle/sshuttle",
@@ -707,7 +707,7 @@
             "url": "https://github.com/sshuttle/sshuttle/pull/1376",
             "opened": "2026-12-21",
             "owner": 8774006,
-            "stars": 13722
+            "stars": 13723
         },
         {
             "repo": "sshuttle/sshuttle",
@@ -716,7 +716,7 @@
             "url": "https://github.com/sshuttle/sshuttle/pull/1375",
             "opened": "2026-12-21",
             "owner": 8774006,
-            "stars": 13722
+            "stars": 13723
         },
         {
             "repo": "sshuttle/sshuttle",
@@ -725,7 +725,7 @@
             "url": "https://github.com/sshuttle/sshuttle/pull/1360",
             "opened": "2026-12-13",
             "owner": 8774006,
-            "stars": 13722,
+            "stars": 13723,
             "release": {
                 "version": "v2.1.0",
                 "url": "https://github.com/sshuttle/sshuttle/releases/tag/v2.1.0"
