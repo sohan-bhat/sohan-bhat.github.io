@@ -1,0 +1,49 @@
+/* The button for my profile on Google Scholar, as tall as the CV button, so
+   the profile stands out more than the icons and less than the one blue
+   button. The white and the gray of the name are Google Scholar's own. */
+.scholar-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    height: 2.125rem;
+    padding: 0 13px 0 10px;
+    border: 1px solid #c9c3b0;
+    border-radius: var(--radius);
+    background: #fff;
+    font-family: var(--font-display);
+    font-size: var(--size-small);
+    font-weight: 600;
+    line-height: 1;
+    color: #3c4043;
+    text-decoration: none;
+    transition:
+        border-color var(--fade) ease,
+        color var(--fade) ease;
+}
+
+.scholar-button svg {
+    flex: none;
+}
+
+.scholar-button:focus-visible {
+    border-color: var(--accent-bright);
+    color: var(--accent-bright);
+}
+
+.scholar-button:active {
+    transform: translateY(1px);
+}
+
+@media (hover: hover) {
+    .scholar-button:hover {
+        border-color: var(--accent-bright);
+        color: var(--accent-bright);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scholar-button {
+        transition: none;
+    }
+}

@@ -1,13 +1,13 @@
 import React, { useRef } from 'react';
 import EmailLink from './EmailLink';
-import Profiles, { SCHOLAR } from './Profiles';
-import Badge from './Badge';
+import Profiles from './Profiles';
+import ScholarButton from './ScholarButton';
 import Photo from './Photo';
 import photos from '../data/photos';
 import '../styles/Header.css';
 
 // The intro: the name, one line and the links, then one sentence about what
-// I build over a badge for my Google Scholar profile, all beside my photo,
+// I build over a button for my Google Scholar profile, all beside my photo,
 // which has my town and my school year in one small row above it.
 //
 // The photo is a button: a click or a tap opens the whole photo in a dialog
@@ -91,7 +91,7 @@ const Header = () => {
                     I build software from first principles, including tools for AI
                     agents, neural networks, and robots.
                 </p>
-                <Badge mark="scholar" name="Google Scholar" url={SCHOLAR} words="Sohan Bhat on Google Scholar" me />
+                <ScholarButton />
             </div>
 
             {/* The whole photo, larger, over a link to the others. A click

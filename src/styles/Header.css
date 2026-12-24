@@ -196,7 +196,7 @@ html:has(.photo-dialog[open]) {
 }
 
 /* What I build, a little under the links and far from the highlights, over
-   the badge for my Google Scholar profile, so the two read as the end of
+   the button for my Google Scholar profile, so the two read as the end of
    the intro. The words are the size and gray of the line under the name. */
 .hero-bio {
     grid-area: bio;
@@ -208,26 +208,6 @@ html:has(.photo-dialog[open]) {
     margin-bottom: 1.25rem;
     font-size: var(--size-body);
     color: var(--ink-soft);
-}
-
-/* As tall as the CV button, so the profile stands out more than the icons
-   and less than the one blue button. */
-.hero-bio .badge {
-    min-height: 2.125rem;
-    font-size: var(--size-small);
-}
-
-.hero-bio .badge-mark {
-    width: 2.125rem;
-}
-
-.hero-bio .badge-mark svg {
-    width: 18px;
-    height: 18px;
-}
-
-.hero-bio .badge-name {
-    padding: 0.2rem 0.75rem;
 }
 
 .title {
