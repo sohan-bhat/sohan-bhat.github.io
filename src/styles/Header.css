@@ -63,10 +63,6 @@
 /* The photo is a button that opens it larger (see .photo-dialog below). It
    looks as it did, and a press pushes it down onto its shadow, as the CV
    button goes down. */
-.hero-photo-button picture {
-    display: block;
-}
-
 .hero-photo-button {
     grid-area: photo;
     display: block;

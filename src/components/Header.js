@@ -75,24 +75,18 @@ const Header = () => {
                 aria-haspopup="dialog"
                 onClick={() => dialog.current.showModal()}
             >
-                {/* A phone shows the photo at 76px, so it gets a closer
-                    crop. Image search reads the widest one, in src. */}
-                <picture>
-                    <source
-                        media="(max-width: 600px)"
-                        srcSet="/imgs/sohan-bhat-portrait-close-152.webp 2x, /imgs/sohan-bhat-portrait-close-228.webp 3x"
-                    />
-                    <img
-                        className="hero-photo"
-                        src="/imgs/sohan-bhat-portrait-1200.webp"
-                        srcSet="/imgs/sohan-bhat-portrait-320.webp 320w, /imgs/sohan-bhat-portrait-600.webp 600w, /imgs/sohan-bhat-portrait-1200.webp 1200w"
-                        sizes="270px"
-                        width="230"
-                        height="230"
-                        fetchPriority="high"
-                        alt="Sohan Bhat"
-                    />
-                </picture>
+                {/* The smallest two are for phones, which show the photo at
+                    76px. Image search reads the widest one, in src. */}
+                <img
+                    className="hero-photo"
+                    src="/imgs/sohan-bhat-portrait-1200.webp"
+                    srcSet={[160, 240, 320, 600, 1200].map((w) => `/imgs/sohan-bhat-portrait-${w}.webp ${w}w`).join(', ')}
+                    sizes="(max-width: 600px) 76px, 270px"
+                    width="230"
+                    height="230"
+                    fetchPriority="high"
+                    alt="Sohan Bhat"
+                />
             </button>
 
             <p className="hero-bio">
