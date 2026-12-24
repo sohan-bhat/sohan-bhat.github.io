@@ -124,7 +124,7 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf, math, 
     <meta charset="utf-8" />
     <!-- Built by scripts/build-research.js from research/${name}.md. Edit that file, not this one. -->
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -845,7 +845,7 @@ ${math ? `      /* A paper in mathematics. The math is a little larger than the 
     <nav class="toolbar" aria-label="Site">
       <div class="container toolbar-inner">
       <a class="toolbar-home" href="/" aria-label="Sohan Bhat, home">
-        <img src="/favicon.svg?v=2" alt="" width="26" height="26" />
+        <img src="/favicon.svg?v=3" alt="" width="26" height="26" />
       </a>
       <div class="toolbar-row more-right">
       <div class="toolbar-links">
