@@ -13,6 +13,12 @@
             "words": "The preprint on Zenodo, doi 10.5281/zenodo.25513189"
         },
         {
+            "mark": "scholar",
+            "name": "Google Scholar",
+            "url": "https://scholar.google.com/citations?user=lNri_-cAAAAJ&hl=en",
+            "words": "Sohan Bhat on Google Scholar"
+        },
+        {
             "mark": "github",
             "name": "Lean proof",
             "url": "https://github.com/sohan-bhat/merca-divisor-conjectures-lean",
@@ -31,6 +37,14 @@
             "url": "https://github.com/google-deepmind/formal-conjectures/issues/11428",
             "words": "An open issue that proposes the four conjectures for Formal Conjectures by Google DeepMind",
             "open": true
+        }
+    ],
+    "lhd": [
+        {
+            "mark": "scholar",
+            "name": "Google Scholar",
+            "url": "https://scholar.google.com/citations?user=lNri_-cAAAAJ&hl=en",
+            "words": "Sohan Bhat on Google Scholar"
         }
     ]
 }

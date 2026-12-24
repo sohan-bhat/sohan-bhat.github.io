@@ -74,6 +74,7 @@ const SYNOPSES = path.join(POSTS, 'synopses.json');
 const synopses = fs.existsSync(SYNOPSES) ? JSON.parse(fs.readFileSync(SYNOPSES, 'utf8')) : {};
 const LINKS = JSON.parse(fs.readFileSync(path.join(POSTS, 'links.json'), 'utf8'));
 const SITE = 'https://sohanbhat.me';
+const SCHOLAR = 'https://scholar.google.com/citations?user=lNri_-cAAAAJ&hl=en';
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = (s) => s.replace(/\*\*|__|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
@@ -142,7 +143,8 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf, math, 
           url: `${SITE}/research/${name}`,
           datePublished: isoOf(published),
           inLanguage: 'en',
-          author: { '@type': 'Person', '@id': `${SITE}/#person`, name: author, url: `${SITE}/` },
+          author: { '@type': 'Person', '@id': `${SITE}/#person`, name: author, url: `${SITE}/`, sameAs: [SCHOLAR, 'https://github.com/sohan-bhat'] },
+          ...(doi ? { sameAs: `https://doi.org/${doi}` } : {}),
           isPartOf: { '@id': `${SITE}/#website` },
       })}
     </script>
