@@ -1,6 +1,8 @@
 // Runs after the prerender and fails the build if anything search engines
 // rely on goes missing: the title, h1, description, canonical link,
-// structured data, robots.txt, the sitemap, the articles and the three pages. It reads the built files only.
+// structured data, robots.txt, the sitemap, the articles, the pages, the
+// photos and the links to Google Scholar. It reads the built files, and the
+// lists in src/data and research they are made from.
 
 const fs = require('fs');
 const path = require('path');
@@ -11,9 +13,14 @@ const robots = fs.readFileSync(path.join(BUILD, 'robots.txt'), 'utf8');
 const sitemap = fs.readFileSync(path.join(BUILD, 'sitemap.xml'), 'utf8');
 const projectsSrc = fs.readFileSync(path.resolve(__dirname, '../src/data/projects.js'), 'utf8');
 const certificatesSrc = fs.readFileSync(path.resolve(__dirname, '../src/data/certificates.js'), 'utf8');
+const photosSrc = fs.readFileSync(path.resolve(__dirname, '../src/data/photos.js'), 'utf8');
+const deploy = fs.readFileSync(path.resolve(__dirname, '../.github/workflows/deploy.yml'), 'utf8');
 
 const NAME = 'Sohan Bhat';
 const HOME = 'https://sohanbhat.me/';
+// Google Scholar lets search engines read a profile at this address only.
+const SCHOLAR = 'https://scholar.google.com/citations?user=lNri_-cAAAAJ&hl=en';
+const SCHOLAR_LINK = `href="${SCHOLAR.replace('&', '&amp;')}"`;
 const problems = [];
 const expect = (ok, message) => ok || problems.push(message);
 const text = (s) => s.replace(/<[^>]+>/g, '').trim();
@@ -54,7 +61,17 @@ try {
     const person = graph.find((node) => node['@type'] === 'Person');
     expect(person && person.name === NAME, 'a Person named Sohan Bhat in the JSON-LD');
     expect(person && person.sameAs && person.sameAs.length >= 3, 'the Person links to the three profiles');
-    expect(graph.some((node) => node['@type'] === 'ProfilePage'), 'a ProfilePage in the JSON-LD');
+    expect(person && person.sameAs && person.sameAs.includes(SCHOLAR), 'the Person linked to Google Scholar');
+    const profile = graph.find((node) => node['@type'] === 'ProfilePage');
+    expect(profile, 'a ProfilePage in the JSON-LD');
+    expect(profile && !Number.isNaN(Date.parse(profile.dateModified)), 'the day the profile last changed');
+    const [portrait] = person.image;
+    expect(profile.primaryImageOfPage['@id'] === portrait['@id'], 'the portrait as the picture for the home page');
+    expect(html.includes(`src="${portrait.url.replace(HOME, '/')}"`), 'the portrait in the src of the home page photo');
+    expect(sitemap.includes(portrait.url), 'the portrait in the sitemap');
+    for (const { url } of person.image) {
+        expect(fs.existsSync(path.join(BUILD, url.replace(HOME, ''))), `the picture ${url}`);
+    }
 } catch (err) {
     problems.push(`JSON-LD that parses (${err.message})`);
 }
@@ -83,6 +100,7 @@ for (const file of fs.readdirSync(ARTICLES).filter((f) => f.endsWith('.md'))) {
     expect(!/src="(?!\/|https:)/.test(post), `only pictures with a full path on research/${name}`);
     expect(sitemap.includes(`<loc>${url}</loc>`), `research/${name} in the sitemap`);
     expect(html.includes(`<a href="/research/${name}">`), `a link from the home page to research/${name}`);
+    expect(post.includes(SCHOLAR_LINK), `a link to Google Scholar on research/${name}`);
     const pdfFile = path.join(ARTICLES, 'pdf', `${name}.pdf`);
     if (fs.existsSync(pdfFile)) {
         const pdf = fs.readFileSync(pdfFile);
@@ -131,25 +149,55 @@ for (const name of ['projects', 'research', 'competitions', 'contributions']) {
     expect(!/noindex/i.test(page), `no noindex on ${name}/`);
     expect(sitemap.includes(`<loc>${url}</loc>`), `${name}/ in the sitemap`);
     expect(html.includes(`href="/${name}/"`), `a link from the home page to ${name}/`);
+    expect(page.includes(SCHOLAR_LINK), `a link to Google Scholar on ${name}/`);
+}
+expect(html.includes(SCHOLAR_LINK), 'a link to Google Scholar on the home page');
+
+// The photos in src/data/photos.js. The home page links to the Photos page,
+// which shows every photo and links to the photo's own page. That page has
+// one h1 and a title that say what the photo shows, a description, a
+// canonical link and the photo as its picture for search and for shared
+// links. The sitemap has every page with its photos.
+const read = (at) => (fs.existsSync(path.join(BUILD, at)) ? fs.readFileSync(path.join(BUILD, at), 'utf8') : '');
+const wall = read('photos/index.html');
+expect(html.includes('href="/photos/"'), 'a link from the home page to photos/');
+expect((wall.match(/<h1[ >]/g) || []).length === 1, 'one h1 on photos/');
+expect(wall.includes(`<link rel="canonical" href="${HOME}photos/"`), 'the canonical link on photos/');
+expect(sitemap.includes(`<loc>${HOME}photos/</loc>`), 'photos/ in the sitemap');
+const photos = [...photosSrc.matchAll(/name: '([^']+)',\s+file: '([^']+)',\s+widths: \[([\d, ]+)\],[\s\S]*?alt: '([^']+)'/g)];
+expect(photos.length >= 6 && photos.length === (photosSrc.match(/^ {8}name:/gm) || []).length, `every photo read from src/data/photos.js, found ${photos.length}`);
+for (const [, name, file, widths, alt] of photos) {
+    const url = `${HOME}photos/${name}/`;
+    const image = `${HOME}imgs/${file}-${widths.split(', ').pop()}.webp`;
+    const page = read(`photos/${name}/index.html`);
+    const at = `photos/${name}/`;
+    expect(page, `the page at ${at}`);
+    expect([...page.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => text(m[1])).join() === alt, `one h1 reading "${alt}" on ${at}`);
+    expect(page.includes(`<title>${alt}</title>`), `the title "${alt}" on ${at}`);
+    expect(alt.includes(NAME), `the name in the words for ${at}`);
+    const about = (page.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+    expect(about.length >= 50 && about.length <= 160 && about.includes(NAME) && !/[:\u2013\u2014\u00b7]/.test(about), `a description of 50 to 160 characters with the name on ${at}`);
+    expect(page.includes(`<link rel="canonical" href="${url}"`), `the canonical link to ${url}`);
+    expect(!/noindex/i.test(page), `no noindex on ${at}`);
+    expect(page.includes(`<meta property="og:image" content="${image}"`), `the photo as the preview of ${at}`);
+    const data = JSON.parse((page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1] || '{}');
+    expect((data.primaryImageOfPage || {}).contentUrl === image, `the photo as the picture for ${at}`);
+    expect(wall.includes(`href="/${at}"`) && wall.includes(`src="${image.replace(HOME, '/')}"`), `the photo and a link to ${at} on photos/`);
+    expect(sitemap.includes(`<loc>${url}</loc>`) && sitemap.includes(`<image:loc>${image}</image:loc>`), `${at} and the photo in the sitemap`);
 }
 
-// The Photos page, which no link points to: its own file with one h1 and
-// its canonical link, both photos, and the page in the sitemap with both.
-// The home page shows the newer photo.
-{
-    const url = `${HOME}photos/`;
-    const file = path.join(BUILD, 'photos', 'index.html');
-    const page = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-    expect(page, 'the page at photos/');
-    expect((page.match(/<h1[ >]/g) || []).length === 1, 'one h1 on photos/');
-    expect(page.includes(`<link rel="canonical" href="${url}"`), `the canonical link to ${url}`);
-    expect(!/noindex/i.test(page), 'no noindex on photos/');
-    expect(sitemap.includes(`<loc>${url}</loc>`), 'photos/ in the sitemap');
-    for (const photo of ['sohan-bhat-960.webp', 'sohan-1200.webp']) {
-        expect(page.includes(`/imgs/${photo}`), `${photo} on photos/`);
-        expect(sitemap.includes(`${HOME}imgs/${photo}`), `${photo} in the sitemap`);
-    }
-    expect(html.includes('/imgs/sohan-bhat-960.webp'), 'the newer photo on the home page');
+// A photo from a phone holds the place it was taken, so no photo of me may
+// be served with its camera data.
+for (const file of fs.readdirSync(path.join(BUILD, 'imgs')).filter((f) => f.startsWith('sohan'))) {
+    const bytes = fs.readFileSync(path.join(BUILD, 'imgs', file));
+    const found = ['EXIF', 'Exif\0', 'XMP ', 'ns.adobe.com/xap'].filter((mark) => bytes.includes(mark));
+    expect(!found.length, `no camera data in imgs/${file}, found ${found.join()}`);
+}
+
+// Every page of this site in the sitemap is sent to IndexNow on a deploy.
+for (const [, page] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const own = page === HOME || /\/(projects|research|competitions|contributions|photos)\//.test(page);
+    expect(!own || deploy.includes(`"${page}"`), `${page} in the IndexNow list in deploy.yml`);
 }
 
 if (problems.length) {
