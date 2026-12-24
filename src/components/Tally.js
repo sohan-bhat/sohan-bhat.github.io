@@ -13,6 +13,9 @@ import '../styles/Tally.css';
 // thing already has. The contest's heading is the contest's own tag. A
 // heading of words has a gray wavy line under it, and pointed at, a heading
 // turns orange and the tag gets an orange edge.
+//
+// The proof comes first, at the top left where people look first, since the
+// proof is the rarest thing here.
 const contest = contests[0];
 const NASA = 848102;
 // The contest's own logo, which stands beside its tag.
@@ -49,6 +52,29 @@ const Name = ({ src, href, children }) => {
 const Tally = () => (
     <section className="tally" aria-label="Highlights">
         <ul className="container tally-list">
+            <li>
+                <a href={proof.code} target="_blank" rel="noreferrer">
+                    <strong>{proof.name}</strong>
+                </a>
+                {/* The paper's own title, word for word. */}
+                <span className="tally-title">Four conjectures of Merca on the number of divisors modulo 4</span>
+                <span className="tally-links">
+                    <a className="text-link" href={proof.preprint} target="_blank" rel="noreferrer">
+                        Preprint
+                    </a>
+                    <a className="text-link" href={proof.registry} target="_blank" rel="noreferrer">
+                        Palomar registry
+                    </a>
+                    <a className="text-link" href={proof.source} target="_blank" rel="noreferrer">
+                        Merca’s paper
+                    </a>
+                </span>
+                <span className="ribbon-row">
+                    <Ribbon color="proof" href={proof.file}>
+                        Proved in Lean
+                    </Ribbon>
+                </span>
+            </li>
             {projects.length > 0 && (
                 <li>
                     <a href="/contributions/#merged">
@@ -76,29 +102,6 @@ const Tally = () => (
                     )}
                 </li>
             )}
-            <li>
-                <a href={proof.code} target="_blank" rel="noreferrer">
-                    <strong>{proof.name}</strong>
-                </a>
-                {/* The paper's own title, word for word. */}
-                <span className="tally-title">Four conjectures of Merca on the number of divisors modulo 4</span>
-                <span className="tally-links">
-                    <a className="text-link" href={proof.preprint} target="_blank" rel="noreferrer">
-                        Preprint
-                    </a>
-                    <a className="text-link" href={proof.registry} target="_blank" rel="noreferrer">
-                        Palomar registry
-                    </a>
-                    <a className="text-link" href={proof.source} target="_blank" rel="noreferrer">
-                        Merca’s paper
-                    </a>
-                </span>
-                <span className="ribbon-row">
-                    <Ribbon color="proof" href={proof.file}>
-                        Proved in Lean
-                    </Ribbon>
-                </span>
-            </li>
             <li>
                 <a href="/competitions/#frc-team-2714">
                     <strong>Lead robotics programmer</strong>
