@@ -68,7 +68,7 @@ const Toolbar = ({ current }) => {
         <nav className="toolbar" aria-label="Site">
             <div className="container toolbar-inner">
                 <a className="toolbar-home" href="/" aria-label="Sohan Bhat, home">
-                    <img src="/favicon.svg?v=3" alt="" width="26" height="26" />
+                    <img src="/favicon.svg?v=4" alt="" width="28" height="28" />
                 </a>
                 <div className={`toolbar-row${more.left ? ' more-left' : ''}${more.right ? ' more-right' : ''}`}>
                     <div className="toolbar-links" ref={row}>
