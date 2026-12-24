@@ -64,7 +64,7 @@ try {
     expect(person && person.sameAs && person.sameAs.includes(SCHOLAR), 'the Person linked to Google Scholar');
     const profile = graph.find((node) => node['@type'] === 'ProfilePage');
     expect(profile, 'a ProfilePage in the JSON-LD');
-    expect(profile && !Number.isNaN(Date.parse(profile.dateModified)), 'the day the profile last changed');
+    expect(profile && Date.parse(profile.dateModified) <= Date.now(), 'the day the profile last changed, not one still to come');
     const [portrait] = person.image;
     expect(profile.primaryImageOfPage['@id'] === portrait['@id'], 'the portrait as the picture for the home page');
     expect(html.includes(`src="${portrait.url.replace(HOME, '/')}"`), 'the portrait in the src of the home page photo');
