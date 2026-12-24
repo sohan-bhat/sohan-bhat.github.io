@@ -186,10 +186,11 @@
 
 /* A screen with room beside the page: the S and the links are a column to
    the left of the page, halfway down the screen, and stay in place, so
-   every page is one click away from anywhere. The words start under the S, and an orange mark like the
-   one under the page tabs hangs to the left of the page being shown. The
-   column stands 56px from the page, or 24px from the edge of the screen
-   where that is less. 476px is half the page without its padding. */
+   every page is one click away from anywhere. The words start under the S,
+   and an orange mark like the one under the page tabs hangs to the left of
+   the page being shown. The column stands in the middle of the room between
+   the edge of the screen and the page. That room is half the screen less
+   476px, which is half the page without its padding. */
 @media (min-width: 1280px) {
     /* A page too short to scroll keeps room for the scrollbar, so the
        column is in the same place on every page. */
@@ -200,10 +201,10 @@
     .toolbar {
         position: fixed;
         top: 50%;
-        left: max(1.5rem, calc(50% - 476px - 9.5rem));
+        left: calc((50% - 476px) / 2);
         display: block;
         height: auto;
-        transform: translateY(-50%);
+        transform: translate(-50%, -50%);
         background: none;
         box-shadow: none;
         transition: none;
