@@ -65,6 +65,9 @@ const Tally = () => (
                     <a className="text-link" href={proof.registry} target="_blank" rel="noreferrer">
                         Palomar registry
                     </a>
+                    <a className="text-link" href={proof.pool} target="_blank" rel="noreferrer">
+                        Lean Pool
+                    </a>
                     <a className="text-link" href={proof.source} target="_blank" rel="noreferrer">
                         Merca’s paper
                     </a>
