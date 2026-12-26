@@ -7,6 +7,12 @@
             "words": "Registered on December 23, 2026 in Palomar, a registry of results verified in Lean"
         },
         {
+            "mark": "leanpool",
+            "name": "Lean Pool",
+            "url": "https://github.com/LeanPool/lean-pool/tree/main/LeanPool/MercaConjectures",
+            "words": "Included on December 25, 2026 in Lean Pool, a public collection of Lean proofs"
+        },
+        {
             "mark": "zenodo",
             "name": "Zenodo preprint",
             "url": "https://doi.org/10.5281/zenodo.25513189",
