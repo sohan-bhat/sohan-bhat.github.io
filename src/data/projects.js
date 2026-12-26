@@ -1,3 +1,5 @@
+import { manas, shiven } from './people';
+
 // `best: N` makes a project one of the large cards on the home page, in that
 // order. Every project, best or not, is on the Projects page, newest first
 // (`date` is when each project started), with its `kind` and `stack`.
@@ -9,8 +11,8 @@
 // picture is clicked: `file` names public/videos/<file>.mp4, `seconds` is its
 // length, and `bars` is the colour above and under it where its own edges
 // are one colour (dark by default). Its `Video` link still opens YouTube.
-// `team` lists the people a project was built with; each is credited as
-// @name, linked to their profile.
+// `team` lists the people a project was built with (people.js); each is
+// credited as @name, linked to the person's own page.
 // `listed` names the registries and lists, kept by other people, that a
 // project is in, each linked to the page that shows it and drawn as a badge
 // with the place's `mark` (see Badge.js; `the` puts "the" before a name
@@ -128,10 +130,7 @@ const projects = [
         title: 'hullo',
         date: '2026-11-14',
         line: 'What NASA left in space',
-        team: [
-            { name: 'Manas Agarwal', url: 'https://manasagarwal.me/' },
-            { name: 'Shiven Garisa', url: 'https://www.linkedin.com/in/shiven-garisa-2b10b0286' },
-        ],
+        team: [manas, shiven],
         stack: ['Astro', 'React', 'Python'],
         links: [{ label: 'Site', url: 'https://sayhullo.netlify.app/' }],
         honor: { name: 'NASA Space Apps 2026', url: '/competitions/#nasa-space-apps' },

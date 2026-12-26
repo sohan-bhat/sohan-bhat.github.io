@@ -1,6 +1,7 @@
 import React from 'react';
 import Badge from './Badge';
 import NomineeTag from './NomineeTag';
+import Teammates from './Teammates';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -29,16 +30,11 @@ export const clip = (p) => p.video && { src: `/videos/${p.video.file}.mp4`, seco
 export const ProjectLine = ({ project, className }) => (
     <p className={className}>
         {project.line}
-        {project.team && ', with '}
-        {project.team &&
-            project.team.map((person, i) => (
-                <React.Fragment key={person.name}>
-                    {i > 0 && ' and '}
-                    <a className="card-person text-link" href={person.url} target="_blank" rel="noreferrer">
-                        @{person.name}
-                    </a>
-                </React.Fragment>
-            ))}
+        {project.team && (
+            <>
+                , with <Teammates people={project.team} />
+            </>
+        )}
     </p>
 );
 
