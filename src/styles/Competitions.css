@@ -57,6 +57,14 @@ section.competition-certificates {
     }
 }
 
+/* Who it was built with, straight under the name and as large as the links,
+   since a credit is never small gray text. */
+.competition-team {
+    margin-top: 0.4rem;
+    font-size: var(--size-body);
+    line-height: 1.5;
+}
+
 /* What came of it: the contest's own tag, the banners or a ribbon, in one
    row where they fit. Rows in the form of an award's go under them. */
 .competition-result {
@@ -328,6 +336,12 @@ section.competition-certificates {
 
     .page .competition-name {
         font-size: 1.5rem;
+    }
+
+    /* A size smaller, like a project's line on a phone, so two names stay
+       on one line. */
+    .competition-team {
+        font-size: 1rem;
     }
 
     .competition-logo {

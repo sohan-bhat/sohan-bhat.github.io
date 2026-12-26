@@ -1,20 +1,20 @@
 import React from 'react';
 import NomineeTag from './NomineeTag';
 import Ribbon from './Ribbon';
+import Teammates from './Teammates';
 import seasons from '../data/awards';
 import '../styles/Competitions.css';
 
 // One competition, the same on the home page and the Competitions page, so
 // every competition reads the same way: its mark on the left, then its
-// name with my role in gray after a thin slash, what came of it, and the
-// links to check it. A slot with nothing in it shows nothing. On the home
-// page (`compact`) the name links to the competition's place on the
-// Competitions page. On the Competitions page `extra` is more rows after
-// the result's own, `media` is a row of videos under the links, and `aside` is
-// a picture in a third column, at the right.
+// name with my role in gray after a thin slash, who it was built with, what
+// came of it, and the links to check it. A slot with nothing in it shows
+// nothing. On the home page (`compact`) the name links to the competition's
+// place on the Competitions page. On the Competitions page `extra` is more
+// rows after the result's own, `media` is a row of videos under the links,
+// and `aside` is a picture in a third column, at the right.
 // Whatever is passed inside the block, tiles or the longer parts, runs
-// under it. The blocks are
-// src/data/competitions.js.
+// under it. The blocks are src/data/competitions.js.
 
 // The seasons with a blue banner, oldest first.
 const banners = seasons.filter((season) => season.banner).sort((a, b) => a.year - b.year);
@@ -102,6 +102,11 @@ const CompetitionBlock = ({ competition: c, compact = false, Heading = 'h2', ext
                     {c.when && <span className="competition-when">{c.when}</span>}
                     {c.role && <p className="section-role">{c.role}</p>}
                 </div>
+                {c.team && (
+                    <p className="competition-team">
+                        With <Teammates people={c.team} />
+                    </p>
+                )}
                 {hasResult(c.result) && <Result result={c.result} compact={compact} />}
                 {rows.length > 0 && <Rows rows={rows} />}
                 {c.links.length > 0 && (

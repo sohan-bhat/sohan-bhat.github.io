@@ -3,6 +3,7 @@ import builds from './robotics';
 import meridian from './meridian';
 import data from './open-source.json';
 import media from './media.json';
+import { manas, shiven } from './people';
 
 // Every competition, in the order the home page and the Competitions page
 // show them. Each one is a block with the same four slots, then its own
@@ -19,6 +20,8 @@ import media from './media.json';
 //   tile with a thin edge, `round: true` for a round logo, or `pictures`
 //   for two pictures that lean apart.
 // - `role` is my role, or '' where the site has no words for it yet.
+// - `team` lists the people an entry was built with (people.js), credited
+//   under the name. Left out where nobody is named.
 // - `result` is what came of it. `tag: 'nominee'` shows NASA's Global
 //   Nominee tag, `text` is a few words on a ribbon, `ribbon` is the
 //   ribbon's colour where something was won (components/Ribbon.js),
@@ -88,6 +91,7 @@ const competitions = [
             alt: 'NASA International Space Apps Challenge',
         },
         role: '',
+        team: [manas, shiven],
         result: { tag: 'nominee', text: `${nasa.top} ${nasa.of}`, ribbon: 'nasa' },
         links: [
             {
@@ -108,6 +112,7 @@ const competitions = [
         when: '2026-27',
         mark: { src: '/logos/848102.png', width: 72, height: 72, tile: true, alt: 'NASA’s logo' },
         role: '',
+        team: [manas, shiven],
         result: {
             text: 'Submitted',
             rows: [
@@ -153,6 +158,7 @@ const competitions = [
             alt: 'The logo of EOLwall, one orange brick',
         },
         role: 'Data pipeline and website',
+        team: [manas, shiven],
         result: {
             text: 'Submitted',
             rows: [
@@ -250,6 +256,7 @@ const competitions = [
             alt: 'The Samsung Solve for Tomorrow logo, four coloured blocks that lock together',
         },
         role: '',
+        team: [manas, shiven],
         result: { text: 'Submitted' },
         links: [
             {
