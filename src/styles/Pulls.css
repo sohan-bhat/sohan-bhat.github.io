@@ -175,12 +175,13 @@
 
 /* At the top of the page, two columns on the bare page: the logos of the
    projects whose stable releases carry a fix of mine over how many fixes
-   there are, and Python's logo over the membership. The columns are one
-   over the other where the screen is narrow, and the logos shrink together
-   to stay on one row. */
+   there are, and Python's logo over the membership. The membership's
+   column is as wide as the words, which leaves the logos room to be as
+   tall as Python's. The columns are one over the other where the screen
+   is narrow, and on a phone the logos are six to a row. */
 .page-proof {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 3rem 4rem;
     margin-bottom: 6rem;
 }
@@ -235,14 +236,26 @@
     }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 999px) {
     .page-proof {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .page-proof {
         margin-bottom: 4.5rem;
     }
 
     .proof-logos {
         gap: 0.6rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .proof-logos {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 44px));
     }
 }
 
