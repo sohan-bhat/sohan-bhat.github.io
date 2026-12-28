@@ -194,6 +194,6 @@ This paper has not been peer reviewed. How the proofs were found and written is 
 
 ## References
 
-[1] W. Craig and M. Merca, *On Ramanujan-type congruences for multiplicative functions*, Rev. R. Acad. Cienc. Exactas Fís. Nat. Ser. A Mat. 116 (2022), no. 3, article 128. [doi:10.1007/s13398-022-01272-y](https://doi.org/10.1007/s13398-022-01272-y), [arXiv:2112.05649](https://arxiv.org/abs/2112.05649).
+[1] W. Craig and M. Merca, *On Ramanujan-type congruences for multiplicative functions*, Rev. R. Acad. Cienc. Exactas Fís. Nat. Ser. A Mat. 116 (2022), no. 3, article 128. [arXiv:2112.05649](https://arxiv.org/abs/2112.05649), [doi:10.1007/s13398-022-01272-y](https://doi.org/10.1007/s13398-022-01272-y), though Springer’s servers are down as of December&nbsp;28,&nbsp;2026.
 
 [2] M. Merca, *Families of Ramanujan-type congruences modulo 4 for the number of divisors*, Axioms 11 (2022), no. 7, article 342. [doi:10.3390/axioms11070342](https://doi.org/10.3390/axioms11070342).
