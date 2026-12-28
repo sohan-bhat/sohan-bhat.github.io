@@ -71,6 +71,7 @@ const wordColumns = (table) => {
 const SYNOPSES = path.join(POSTS, 'synopses.json');
 const synopses = fs.existsSync(SYNOPSES) ? JSON.parse(fs.readFileSync(SYNOPSES, 'utf8')) : {};
 const LINKS = JSON.parse(fs.readFileSync(path.join(POSTS, 'links.json'), 'utf8'));
+const MARKS = require('../src/data/marks.json');
 const SITE = 'https://sohanbhat.me';
 const SCHOLAR = 'https://scholar.google.com/citations?user=lNri_-cAAAAJ&hl=en';
 
@@ -116,10 +117,15 @@ const citation = ({ name, title, author, published, doi }) => {
         .join('');
 };
 
-// The places an article's work can be found, one link to each. My profile on
-// Google Scholar is one of the places.
+// The places an article's work can be found, one link to each, with the mark
+// of the place, as src/components/TextLink.js draws the links on the rest of
+// the site. My profile on Google Scholar is one of the places.
+const mark = (url) => {
+    const { box, d, size = 1 } = MARKS.find(({ opens }) => new RegExp(opens).test(url));
+    return `<svg viewBox="${box}" height="${size}em" aria-hidden="true" focusable="false"><path d="${d}" /></svg>`;
+};
 const places = (links) => `<p class="places">
-${links.map(({ name, url, words }) => `  <a href="${url.replace(/&/g, '&amp;')}" target="_blank" rel="noreferrer" title="${words}">${name}</a>`).join('\n')}
+${links.map(({ name, url, words }) => `  <a href="${url.replace(/&/g, '&amp;')}" target="_blank" rel="noreferrer" title="${words}">${mark(url)}${name}</a>`).join('\n')}
 </p>`;
 
 const page = ({ name, title, author, published, summary, html, tabs, pdf, math, links, doi }) => `<!DOCTYPE html>
@@ -408,27 +414,32 @@ ${barStyles}
         flex-wrap: wrap;
         gap: 0.35rem 1.5rem;
         margin: -1.4rem 0 2.5rem;
-        font-size: 1rem;
+        font-size: 1.0625rem;
       }
-      /* In the ink with a solid black line, as text links are on the rest
-         of the site. Blue is kept for the links inside the article's
-         sentences. */
+      /* The mark of each place and then the words, with no line, as text
+         links are on the rest of the site. Blue is kept for the links
+         inside the article's sentences. */
       .byline + .places a {
+        font-family: var(--font-display);
+        font-weight: 500;
         color: var(--ink);
-        text-decoration: underline;
-        text-decoration-color: currentColor;
-        text-decoration-thickness: 1.5px;
-        text-underline-offset: 0.22em;
-        transition: color 150ms ease, text-decoration-color 150ms ease, opacity 150ms ease;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: color 150ms ease, opacity 150ms ease;
+      }
+      .byline + .places svg {
+        position: relative;
+        top: -0.06em;
+        margin-right: 0.38em;
+        vertical-align: middle;
+        fill: currentColor;
       }
       .byline + .places a:focus-visible {
         color: var(--accent-bright);
-        text-decoration-color: currentColor;
       }
       @media (hover: hover) and (pointer: fine) {
         .byline + .places a:hover {
           color: var(--accent-bright);
-          text-decoration-color: currentColor;
         }
       }
       .byline + .places a:active {
