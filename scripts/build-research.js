@@ -18,8 +18,8 @@
 // between `<!-- figure -->` and `<!-- /figure -->` is a still picture and its
 // caption, which is what GitHub shows. When research/data/<name>.json
 // exists, the page shows the runs in that file in its place, one per tab,
-// drawn by scripts/article-figure.js. Nothing in a post is bold. A line
-// under the byline shows a badge for each place in research/links.json.
+// drawn by scripts/article-figure.js. Nothing in a post is bold. A row of
+// links under the byline has each place in research/links.json.
 //
 // A paper in mathematics, as research/merca.md is, writes its math between
 // dollar signs (scripts/article-math.js). Each lemma, theorem or conjecture is
@@ -35,13 +35,11 @@ const { marked } = require('marked');
 const { figure, script } = require('./article-figure');
 const { takeMath, copyStyles } = require('./article-math');
 const { divisorFigure } = require('./divisor-figure');
-const { badges } = require('./article-badges');
 
 // The site's bar in each article is the site's own: the same styles and
 // the same function, read from src.
 const src = (file) => fs.readFileSync(path.join(__dirname, '..', 'src', file), 'utf8');
 const barStyles = src('styles/Toolbar.css');
-const badgeStyles = src('styles/Badge.css');
 const watchBar = src('components/bar.js').replace(/^\/\/.*\n/gm, '').replace('export function', 'function');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -117,6 +115,12 @@ const citation = ({ name, title, author, published, doi }) => {
         .map(([key, value]) => `\n    <meta name="citation_${key}" content="${escape(value)}" />`)
         .join('');
 };
+
+// The places an article's work can be found, one link to each. My profile on
+// Google Scholar is one of the places.
+const places = (links) => `<p class="places">
+${links.map(({ name, url, words }) => `  <a href="${url.replace(/&/g, '&amp;')}" target="_blank" rel="noreferrer" title="${words}">${name}</a>`).join('\n')}
+</p>`;
 
 const page = ({ name, title, author, published, summary, html, tabs, pdf, math, links, doi }) => `<!DOCTYPE html>
 <html lang="en">
@@ -397,18 +401,16 @@ ${barStyles}
             box-shadow var(--press) var(--ease-out);
         }
       }
-${links ? `${badgeStyles.replace(/^(?=.)/gm, '      ')}      /* The places a paper can be found, under its byline. A place that has
-         not answered yet has a gray mark and a gray edge. */
-      .byline + .badges {
+      /* The places the work can be found, closer to the byline than to the
+         opening paragraph. */
+      .byline + .places {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1.5rem;
         margin: -1.4rem 0 2.5rem;
+        font-size: 1rem;
       }
-      .badge-open {
-        border-color: var(--edge);
-      }
-      .badge-open .badge-mark {
-        background: var(--ink-soft);
-      }
-` : ''}      article h2 {
+      article h2 {
         margin: 2.75rem 0 0.8rem;
         font-family: var(--font-display);
         font-size: 1.6rem;
@@ -876,7 +878,7 @@ ${math ? `      /* A paper in mathematics. The math is a little larger than the 
         <h1>${escape(title)}</h1>
         <div class="byline">
           <p>${escape(author)}, ${escape(published)}</p>${pdf ? `\n          <a class="push" href="/research/${name}.pdf" download>Download PDF</a>` : ''}
-        </div>${links ? `\n${badges(links).replace(/^/gm, '        ')}` : ''}
+        </div>${links ? `\n${places(links).replace(/^/gm, '        ')}` : ''}
 ${html}
       </article>
     </main>${tabs ? `\n    ${script}` : ''}
