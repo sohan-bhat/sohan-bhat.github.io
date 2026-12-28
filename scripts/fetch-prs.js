@@ -74,6 +74,9 @@ const all = (list, work) => Promise.all(list.map(work));
 
     // The release that shipped a merged pull request: the oldest published
     // release whose tag holds the merge commit, a stable one before a preview.
+    // A repo with several packages publishes each on its own from one commit,
+    // as mobx does, so a release whose notes name the pull request comes
+    // before the others.
     // A fix that a project copied onto an older branch has another commit
     // there, so the release that carried the copy is named here by hand.
     const BACKPORTS = { 'pylint-dev/pylint#11979': 'v4.2.1' };
@@ -92,13 +95,17 @@ const all = (list, work) => Promise.all(list.map(work));
             const compared = await attempt(['api', `repos/${repo}/compare/${pull.merge_commit_sha}...${encodeURIComponent(release.tag_name)}`]);
             return Boolean(compared) && ['ahead', 'identical'].includes(compared.status);
         };
+        const names = (release) => new RegExp(`(#|/pull/)${number}\\b`).test(release.body);
         const first = async (list) => {
-            for (const release of list) if (await holds(release)) return release;
+            const order = [...list.filter(names), ...list.filter((release) => !names(release))];
+            for (const release of order) if (await holds(release)) return release;
             return null;
         };
         const release = (await first(later.filter((r) => !r.prerelease))) || (await first(later.filter((r) => r.prerelease)));
         if (!release) return pr;
-        return { ...pr, release: { version: release.tag_name, url: release.html_url, ...(release.prerelease ? { preview: true } : {}) } };
+        // The tag mobx@7.1.9 is shown as v7.1.9, under the project's own name.
+        const version = release.tag_name.replace(new RegExp(`^${repo.split('/')[1]}@(?=\\d)`), 'v');
+        return { ...pr, release: { version, url: release.html_url, ...(release.prerelease ? { preview: true } : {}) } };
     };
 
     const data = {
