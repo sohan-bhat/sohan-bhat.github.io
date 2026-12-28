@@ -1,12 +1,10 @@
 // Certificates. `earned` is when each was earned, and lists are newest
-// first, so a new one slots in by its date. The Honors page shows them all,
-// each with its picture. The home page shows the newest five, leaving out
-// any marked `home: false`.
+// first, so a new one slots in by its date. The Competitions page shows
+// all of them, each with its picture.
 // `verify` is the issuer's own page for a certificate, the Verify link.
 // `file` is a copy of the PDF in public/certificates, opened by the icon.
-// `about` is one line on what a certificate is for, shown on the Honors
-// page. One with no issuer page has only the icon. `short` is the title the home
-// page uses where the full one does not fit its column on one line.
+// `about` is one line on what a certificate is for. One with no issuer
+// page has only the icon.
 // `picture` is the width and height of the PDF's first page as a picture,
 // which is public/imgs/cert-<id>-1120.webp with a 560 wide copy beside it.
 // To add one, add an entry here, its two pictures, and a hasCredential item
@@ -19,7 +17,6 @@ const certificates = [
         id: 'congressional-app-challenge',
         title: 'Congressional App Challenge certificate',
         about: 'For taro, my entry, as an open source and deployed project',
-        home: false,
         issuer: 'Hack Club',
         earned: '2026-12-07',
         file: '/certificates/congressional-app-challenge.pdf',
@@ -37,7 +34,6 @@ const certificates = [
     {
         id: 'hackerrank-software-engineer',
         title: 'HackerRank Software Engineer certificate',
-        home: false,
         issuer: 'HackerRank',
         earned: '2026-11-21',
         verify: 'https://www.hackerrank.com/certificates/afa5ebe6b947',
@@ -47,7 +43,6 @@ const certificates = [
     {
         id: 'hackerrank-problem-solving-intermediate',
         title: 'Problem Solving (Intermediate)',
-        home: false,
         issuer: 'HackerRank',
         earned: '2026-11-21',
         verify: 'https://www.hackerrank.com/certificates/ed6512f46484',
@@ -68,8 +63,6 @@ const certificates = [
     {
         id: 'cs50x',
         title: 'CS50x, Introduction to Computer Science',
-        // The home page's column fits this on one line; Harvard is under it.
-        short: 'CS50x',
         issuer: 'Harvard',
         earned: '2026-11-15',
         verify: 'https://cs50.harvard.edu/certificates/c745d590-91f5-4cb1-8738-9e5aeda49f3b',

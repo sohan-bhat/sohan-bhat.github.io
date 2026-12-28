@@ -1,29 +1,8 @@
-/* One under the next, in the column under the photo. */
-.cert-list {
-    list-style: none;
-    display: grid;
-    gap: 20px;
-}
-
-/* A certificate's words with an orange line at their left, as in the Honors
-   page's gallery. */
+/* A certificate's words with an orange line at their left. */
 .cert-entry {
     border-left: 2px solid var(--accent-bright);
     padding-left: 1.25rem;
 }
-
-/* On the home page the list has nothing at its sides, no line and no
-   brace, so each certificate's words start under the heading. */
-.cert-list .cert-entry {
-    padding-left: 0;
-    border-left: 0;
-}
-
-/* The home page's titles are 18px, a little under the gallery's. */
-.cert-list .cert-title {
-    font-size: 1.125rem;
-}
-
 
 /* Smaller than an article's title, so each fits its column on one line
    where there is room. */
@@ -55,14 +34,6 @@
 
 .cert-link {
     font-size: var(--size-small);
-}
-
-/* The heading's row in the intro: the View all link at its far end, under
-   the photo's right edge. */
-.hero-certs .section-head {
-    /* A smaller gap than elsewhere, so the two fit the column on tablets. */
-    gap: 0.5rem;
-    margin-bottom: 1rem;
 }
 
 /* The Honors page: a gallery, three pictures to a row with each one's

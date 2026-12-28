@@ -1,6 +1,4 @@
 import React from 'react';
-import More from './More';
-import certificates from '../data/certificates';
 import '../styles/Certificates.css';
 
 // A sheet of paper with a folded corner and two lines of text.
@@ -13,21 +11,16 @@ const PdfIcon = () => (
     </svg>
 );
 
-// The home page's certificates: the newest five of those not kept to the
-// Competitions page.
-const onHome = certificates.filter((c) => c.home !== false).slice(0, 5);
-
 // A certificate's words: its title, then one line with who gave it and the
 // year and at most two links, which stay together where the line wraps.
 // Verify opens the issuer's own page for it. The icon opens our copy of
 // the PDF. Both open in a new tab, and a certificate
-// with no issuer page has only the icon. `short` shows the short title
-// where a certificate has one, to stay on one line.
-const Words = ({ certificate: c, short, Title }) => (
+// with no issuer page has only the icon.
+const Words = ({ certificate: c }) => (
     <>
-        <Title className="cert-title" id={`cert-${c.id}`}>
-            {(short && c.short) || c.title}
-        </Title>
+        <h3 className="cert-title" id={`cert-${c.id}`}>
+            {c.title}
+        </h3>
         <p className="cert-meta">
             <span>
                 {c.issuer}, {c.earned.slice(0, 4)}
@@ -56,13 +49,6 @@ const Words = ({ certificate: c, short, Title }) => (
     </>
 );
 
-// One certificate as a compact row, as on the home page.
-export const Certificate = ({ certificate, short, Title = 'h3' }) => (
-    <li className="cert-entry">
-        <Words certificate={certificate} short={short} Title={Title} />
-    </li>
-);
-
 // One certificate in the Competitions page's gallery: a picture of it in a frame,
 // every frame the same shape, and its words underneath, or beside it on a
 // phone. `eager` is for the pictures a visitor sees first; the rest load
@@ -82,32 +68,8 @@ export const CertificateShot = ({ certificate: c, eager }) => (
             />
         </div>
         <div className="cert-entry">
-            <Words certificate={c} Title="h3" />
+            <Words certificate={c} />
             {c.about && <p className="cert-about">{c.about}</p>}
         </div>
     </li>
 );
-
-// Certificates on the home page, under my photo. The View all
-// link at the end of the heading's row opens the Competitions page at its
-// certificates, where every one has its picture. The list is src/data/certificates.js.
-const Certificates = () => (
-    <div className="hero-certs" id="certificates">
-        <div className="section-head">
-            <h2 className="section-title">Certificates</h2>
-            <More href="/competitions/#certificates" place="head" rest="certificates">
-                View all
-            </More>
-        </div>
-        <ul className="cert-list">
-            {onHome.map((c) => (
-                <Certificate key={c.id} certificate={c} short />
-            ))}
-        </ul>
-        <More href="/competitions/#certificates" place="foot" rest="certificates">
-            View all
-        </More>
-    </div>
-);
-
-export default Certificates;
