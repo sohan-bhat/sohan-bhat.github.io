@@ -1,41 +1,55 @@
 import React from 'react';
 import articles from '../data/research.json';
-import results from '../data/article-results';
+import tiles from '../data/article-tiles';
 import PostDate from './PostDate';
+import Ribbon from './Ribbon';
 import '../styles/Research.css';
 
-// Research, under the intro's name and links, beside Certificates.
-// Each is its title, which opens it, with the date it was published straight
-// after the title, and its main result in a few words. The heading opens
-// the Research page. The list is built from the Markdown files in
-// research/ by scripts/build-research.js, newest first.
+// Research on the home page: a tile for each article, on the same two
+// columns as the projects above. A tile is the article's own figure, the
+// title that opens the article with its date straight after, the main
+// result on a ribbon, and links to the files behind the article. The
+// heading opens the Research page. Titles and dates come from the Markdown
+// files in research/, newest first, by scripts/build-research.js, and the
+// rest from src/data/article-tiles.js.
+const Article = ({ post, tile }) => (
+    <li className="article">
+        {tile && <img className="article-figure" src={tile.figure} width="480" height="300" alt={tile.alt} loading="lazy" decoding="async" />}
+        {/* The link reaches over the figure too (styles/Research.css). */}
+        <h3 className="article-title">
+            <a href={post.url}>{post.title}</a>
+            <PostDate date={post.date} />
+        </h3>
+        {tile && (
+            <>
+                <p className="article-result">
+                    <Ribbon color={tile.color}>{tile.result}</Ribbon>
+                </p>
+                <p className="article-links">
+                    {tile.links.map(({ label, url }) => (
+                        <a key={label} className="text-link" href={url} target="_blank" rel="noreferrer" aria-label={`${label}, ${post.title}`}>
+                            {label}
+                        </a>
+                    ))}
+                </p>
+            </>
+        )}
+    </li>
+);
+
 const Research = () => (
-    <div className="hero-research" id="research">
-        <h2 className="section-title">
-            <a href="/research/">Research</a>
-        </h2>
-        <ul className="article-list">
-            {articles.map((post) => (
-                <li className="article" key={post.name}>
-                    <h3 className="article-title">
-                        <a href={post.url}>{post.title}</a>
-                        <PostDate date={post.date} />
-                    </h3>
-                    {results[post.name] && (
-                        <p className="article-result">
-                            {/* The line beside the title carries on down, turns,
-                                and ends in an arrow at the result. */}
-                            <svg className="arrow article-arrow" viewBox="0 0 45 29" aria-hidden="true" focusable="false">
-                                <path d="M1 0V5Q1 16.8 12.8 16.8H43" />
-                                <path d="M37.5 11.3 43 16.8l-5.5 5.5" />
-                            </svg>
-                            {results[post.name]}
-                        </p>
-                    )}
-                </li>
-            ))}
-        </ul>
-    </div>
+    <section className="research" id="research">
+        <div className="container">
+            <h2 className="section-title">
+                <a href="/research/">Research</a>
+            </h2>
+            <ul className="article-list">
+                {articles.map((post) => (
+                    <Article key={post.name} post={post} tile={tiles[post.name]} />
+                ))}
+            </ul>
+        </div>
+    </section>
 );
 
 export default Research;

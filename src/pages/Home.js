@@ -7,13 +7,9 @@ import Projects from '../components/Projects';
 import Competitions from '../components/Competitions';
 import Footer from '../components/Footer';
 
-// The home page: the intro, four things I have done, a short look at the projects, the
-// articles, then the competitions. The certificates are on the Competitions page only. Each part has its own page
-// that shows it in full.
-//
-// On a phone the order is set in src/styles/Header.css: the projects come
-// straight after the intro too, then the articles, the competitions and the
-// certificates, a block of words between two blocks of pictures.
+// The home page: the intro, four things I have done, a short look at the
+// projects, the articles, then the competitions. The certificates are on the
+// Competitions page only. Each part has its own page that shows it in full.
 const Home = () => (
     <>
         <Toolbar />
@@ -21,9 +17,7 @@ const Home = () => (
             <Header />
             <Tally />
             <Projects />
-            <div className="container intro-more">
-                <Research />
-            </div>
+            <Research />
             <Competitions />
         </main>
         <Footer />

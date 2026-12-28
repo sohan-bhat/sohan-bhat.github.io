@@ -1,57 +1,69 @@
-/* Research in the intro, the twin of Certificates beside it: each entry is
-   marked with the orange line, its title with its date after it. Where an
-   entry has a result, the line turns under the title and ends in an arrow
-   that points at the result. */
-.hero-research {
-    max-width: 30rem;
-}
-
+/* Research on the home page: two articles to a row on the projects'
+   columns, and one under the next on a phone. */
 .article-list {
     list-style: none;
     display: grid;
-    gap: 2.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--room-item) 2.25rem;
 }
 
 .article {
-    padding-left: 1.25rem;
+    position: relative;
+    min-width: 0;
+}
+
+/* A figure is drawn on the darker cream the figures in the articles stand
+   on, with the tiles' shape and corner and no line around it. */
+.article-figure {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius);
 }
 
 .article-title {
-    position: relative;
+    margin-top: 1.25rem;
     font-family: var(--font-display);
     font-size: var(--size-title);
     font-weight: 700;
     line-height: 1.2;
 }
 
-/* The orange line, as tall as the title and at the entry's left edge. */
-.article-title::before {
+/* The title's link reaches over the figure, so the figure opens the article
+   too, and pointing at the figure turns the title orange. */
+.article-figure + .article-title a::after {
     content: '';
     position: absolute;
     top: 0;
-    bottom: 0;
-    left: -1.25rem;
-    width: 2px;
-    background: var(--accent-bright);
+    right: 0;
+    left: 0;
+    aspect-ratio: 16 / 10;
 }
 
-/* The main result, small and gray so it stays on one line. Its row starts
-   straight under the title, so the arrow joins the line above with no
-   break, and the words start after the arrow's head. */
 .article-result {
-    position: relative;
-    padding: 0.3rem 0 0 1.95rem;
-    font-size: var(--size-small);
-    line-height: 1.5rem;
-    color: var(--ink-soft);
+    margin-top: 1rem;
+    line-height: 1;
 }
 
-/* The arrow: down from the line, round the corner, and along to the middle
-   of the result's row. */
-.article-arrow {
-    top: 0;
-    left: -1.25rem;
-    width: 2.8125rem;
-    height: 1.8125rem;
-    color: var(--accent-bright);
+.article-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.5rem;
+    margin-top: 1rem;
+    font-size: var(--size-body);
+}
+
+@media (max-width: 600px) {
+    .article-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Where a column is narrower than the longest ribbon, two across on a small
+   tablet and on the smallest phones, the ribbon is a size smaller. */
+@media (min-width: 601px) and (max-width: 640px), (max-width: 340px) {
+    .article-result .ribbon {
+        font-size: 0.9375rem;
+    }
 }
