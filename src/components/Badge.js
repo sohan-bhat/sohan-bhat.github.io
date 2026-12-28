@@ -1,14 +1,10 @@
 import React from 'react';
 import '../styles/Badge.css';
 
-// A badge for a place that lists a project or my research: the place's own
-// mark in an ink square, then the place's name. Each mark is the outline
-// the place itself uses, in one colour.
+// A badge for a place that lists a project: the place's own mark in an ink
+// square, then the place's name. Each mark is the outline the place itself
+// uses, in one colour. Badges are for projects and nothing else on the site.
 const MARKS = {
-    scholar: {
-        box: '0 0 24 24',
-        d: 'M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z',
-    },
     // Model Context Protocol.
     mcp: {
         box: '0 0 24 24',
@@ -32,12 +28,11 @@ const MARKS = {
 };
 
 // `words` is what a screen reader says and what shows when the badge is
-// pointed at, such as "Listed in the MCP Registry". `me` marks a profile of
-// my own, which search engines read from the link.
-const Badge = ({ mark, name, url, words, me }) => {
+// pointed at, such as "Listed in the MCP Registry".
+const Badge = ({ mark, name, url, words }) => {
     const { box, d, crisp, outline } = MARKS[mark];
     return (
-        <a className="badge" href={url} target="_blank" rel={me ? 'me noreferrer' : 'noreferrer'} aria-label={words} title={words}>
+        <a className="badge" href={url} target="_blank" rel="noreferrer" aria-label={words} title={words}>
             <span className="badge-mark">
                 <svg viewBox={box} width="14" height="14" fill="currentColor" shapeRendering={crisp ? 'crispEdges' : undefined} aria-hidden="true" focusable="false">
                     <path d={d} stroke={outline ? 'currentColor' : undefined} strokeWidth={outline} />

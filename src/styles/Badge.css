@@ -1,6 +1,5 @@
-/* A badge for a place that lists a project or this site: the place's mark
-   in an ink square, then the place's name on raised paper, with the tiles'
-   corner. A row of badges wraps, and a name too long for a narrow tile
+/* A badge for a place that lists a project: the place's mark in an ink
+   square, then the place's name on raised paper, with the tiles' corner. A row of badges wraps, and a name too long for a narrow tile
    breaks inside its badge. */
 .badges {
     display: flex;
