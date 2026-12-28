@@ -80,7 +80,7 @@
     line-height: 1.4;
 }
 
-.work-lines a {
+.work-lines a:not(.text-link) {
     color: inherit;
     text-decoration: none;
     transition: color var(--fade) ease;
@@ -94,13 +94,13 @@
 }
 
 .work-name:focus-visible,
-.work-lines a:focus-visible {
+.work-lines a:not(.text-link):focus-visible {
     color: var(--accent-bright);
 }
 
 @media (hover: hover) and (pointer: fine) {
     a.work-name:hover,
-    .work-lines a:hover {
+    .work-lines a:not(.text-link):hover {
         color: var(--accent-bright);
         text-decoration: underline;
         text-decoration-thickness: 1px;
@@ -133,7 +133,7 @@
 .work-lines li.shipped {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
+    align-items: baseline;
     justify-content: space-between;
     gap: 0.4rem 1.25rem;
 }
@@ -143,35 +143,9 @@
     min-width: 0;
 }
 
-.work-lines .badge {
+.work-release {
     flex: none;
-}
-
-.badge-mark svg {
-    width: 0.8125rem;
-    height: 0.8125rem;
-}
-
-/* A preview release is a step quieter: an ink tag on the paper, with a
-   line between the tag and the version. */
-.badge.preview .badge-mark {
-    border-right: 1px solid var(--ink);
-    background: transparent;
-    color: var(--ink);
-}
-
-.work-lines .badge.preview:focus-visible .badge-mark {
-    border-color: var(--accent-bright);
-    background: transparent;
-    color: var(--accent-bright);
-}
-
-@media (hover: hover) {
-    .work-lines .badge.preview:hover .badge-mark {
-        border-color: var(--accent-bright);
-        background: transparent;
-        color: var(--accent-bright);
-    }
+    font-size: var(--size-small);
 }
 
 /* What a maintainer wrote about a fix, under the fix: the orange line of

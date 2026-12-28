@@ -1,7 +1,6 @@
 import React from 'react';
-import { FaStar, FaTag } from 'react-icons/fa6';
+import { FaStar } from 'react-icons/fa6';
 import data from '../data/open-source.json';
-import '../styles/Badge.css';
 import '../styles/Pulls.css';
 
 // My pull requests to other people's repos, read from GitHub by
@@ -99,23 +98,14 @@ const plain = (title) => {
     return words.charAt(0).toUpperCase() + words.slice(1);
 };
 
-// The mark of a release, a tag in an ink square, as GitHub marks one.
-export const ReleaseMark = () => (
-    <span className="badge-mark">
-        <FaTag aria-hidden="true" focusable="false" />
-    </span>
-);
-
-// The release that carries a fix: the tag, then the version, which opens
-// the release notes. A preview release has a paper square with an ink tag
-// and says preview after the version.
+// The release that carries a fix: the version, which opens the release
+// notes. A preview release says preview after the version.
 const Release = ({ release, project }) => {
     const version = release.preview ? `${release.version.replace(/-pre$/, '')} preview` : release.version;
     const words = `Released in ${project} ${version}`;
     return (
-        <a className={`badge release${release.preview ? ' preview' : ''}`} href={release.url} target="_blank" rel="noreferrer" aria-label={words} title={words}>
-            <ReleaseMark />
-            <span className="badge-name">{version}</span>
+        <a className="work-release text-link" href={release.url} target="_blank" rel="noreferrer" aria-label={words} title={words}>
+            {version}
         </a>
     );
 };
