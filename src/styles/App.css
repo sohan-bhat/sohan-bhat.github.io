@@ -9,22 +9,21 @@
    - Projects and Robotics share one card (Cards.css), so every picture has
      the same shape, edge and corner, and sits a little dimmed until its
      card is pointed at.
-   - Blue is for links (--accent). Orange (--accent-bright) is for the line
-     beside an article or a certificate and for whatever turns orange when
-     pointed at. The same blue (--blue) fills the push button (.push), a
-     retro button with a hard shadow that presses in on a click. One is
-     filled: the CV in the intro, the place to look. Whatever else opens
-     more of my work is the quiet one (.push.quiet), paper with a gray
-     shadow and blue words: the CV in the footer and the link from each
-     part of the home page to its own page. My photo is made the same way
-     and presses in too; it opens larger.
-   - A few arrows, each a thin line with an open head, in the orange or
-     the blue. Each is in a different kind of place and no two are alike:
-     one runs on from the line beside an article to its result, one is
-     drawn as if by hand, with a wave and a loop, from beside my photo to
-     the CV button (on a phone a short one loops down to it), and one
-     drops from the awards heading onto the robot's photo. They are drawn,
-     never typed, and nothing reads them out.
+   - Blue is for links (--accent). Orange (--accent-bright) is for the
+     lines drawn in an article's figure, the line beside a certificate and
+     whatever turns orange when pointed at. The same blue (--blue) fills
+     the push button (.push), a retro button with a hard shadow that
+     presses in on a click. One is filled: the CV in the intro, the place
+     to look. Whatever else opens more of my work is the quiet one
+     (.push.quiet), paper with a gray shadow and blue words: the CV in the
+     footer and the link from each part of the home page to its own page.
+     My photo is made the same way and presses in too; it opens larger.
+   - Two arrows, each a thin blue line with an open head. They are in
+     different kinds of place and not alike: one is drawn as if by hand,
+     with a wave and a loop, from beside my photo to the CV button (on a
+     phone a short one loops down to it), and one drops from the awards
+     heading onto the robot's photo. They are drawn, never typed, and
+     nothing reads them out.
    - One shadow, --shadow-hard, for the portrait. No soft shadows anywhere.
      One corner radius, --radius.
    - No all-caps headings, and no italics except in quotes.
@@ -52,8 +51,8 @@
     /* --accent is the link blue, 7.4:1 on --bg. --accent-bright is a burnt
        orange, 3.7:1 on --bg, which is enough for large bold words and for
        anything drawn: a title that is pointed at, an icon that is pointed
-       at, the lines beside articles and certificates, and the orange
-       arrow. */
+       at, and the lines in the articles' figures and beside
+       certificates. */
     --accent: #0048a6;
     --accent-bright: #d4500b;
     /* The link blue again, for the push buttons, and a darker blue for
@@ -88,9 +87,8 @@
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --spring: var(--ease-out);
     --settle: 200ms;
-    /* The width of the home page's right column, which holds the photo and
-       the certificates, so the two share both their edges. The toolbar's
-       links end at the same right edge. */
+    /* The width of the home page's right column, which holds the photo. The
+       toolbar's links end at the same right edge. */
     --side: clamp(240px, 26vw, 270px);
     /* The four text styles' sizes: section headings 28px, item titles
        22px, body text 18px, and dates, issuers and labels 15px. */
@@ -529,10 +527,4 @@ section {
 
 .App > main {
     flex: 1 0 auto;
-}
-
-/* The home page's parts stay direct items of .App, since a phone puts the
-   parts in another order (src/styles/Header.css). */
-.App > .home {
-    display: contents;
 }

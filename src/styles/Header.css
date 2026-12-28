@@ -10,20 +10,14 @@
 }
 
 /* The name and links beside the photo, which has my town in a row above it
-   and a sentence under it, then, in a second block with the same two
-   columns, Research beside Certificates.
-   The photo fills the right column, so its right edge, the certificates'
-   and the toolbar's all line up with the right edge of the page, as the
-   left edges line up with the name. */
-.hero-layout,
-.intro-more {
+   and a sentence under it. The photo fills the right column, so its right
+   edge lines up with the right edge of the page, as the left edges line up
+   with the name. */
+.hero-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--side);
     column-gap: 3rem;
     align-items: start;
-}
-
-.hero-layout {
     grid-template-areas:
         'text facts'
         'text photo'
@@ -32,20 +26,8 @@
     row-gap: 0.6rem;
 }
 
-/* The block is a part of the page in .App's column, where a centred box
-   is only as wide as its contents unless told otherwise. */
-.container.intro-more {
-    width: 100%;
-    padding-top: var(--room-part);
-    padding-bottom: var(--room-part);
-}
-
 .hero-text {
     grid-area: text;
-    min-width: 0;
-}
-
-.hero-research {
     min-width: 0;
 }
 
@@ -418,43 +400,6 @@ html:has(.photo-dialog[open]) {
        too. */
     .cv-arrow {
         display: block;
-    }
-
-    /* A phone shows one column, and a visitor should not have to scroll
-       past two lists of words to reach the work. So the projects come
-       straight after the intro, and Research and Certificates each become
-       a part of the page in their own right: articles after the projects,
-       certificates after the competitions. The page reads pictures, words,
-       pictures, words. The parts of a page are laid out in a column by
-       .App, so `order` moves them. */
-    .intro-more {
-        display: contents;
-    }
-
-    .hero-research,
-    .hero-certs {
-        max-width: none;
-        padding: var(--room-part) 1.5rem;
-    }
-
-    .header ~ .projects {
-        order: 1;
-    }
-
-    .hero-research {
-        order: 2;
-    }
-
-    .header ~ .competitions {
-        order: 3;
-    }
-
-    .hero-certs {
-        order: 4;
-    }
-
-    .home ~ .footer {
-        order: 5;
     }
 }
 
