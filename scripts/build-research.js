@@ -562,7 +562,7 @@ ${barStyles}
       }
       .tldr .tldr-label {
         margin-top: 0;
-        font-size: 0.8125rem;
+        font-size: 1rem;
         letter-spacing: 0.14em;
         color: var(--ink-soft);
       }
