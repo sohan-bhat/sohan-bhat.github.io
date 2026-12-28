@@ -2,18 +2,19 @@ import React, { useEffect, useRef, useState } from 'react';
 import { watchBar } from './bar';
 import '../styles/Toolbar.css';
 
-// The way around the site, on every page: the S, back to the home page, and
-// one link to each of the four pages. Where the screen has room beside the
-// page this is a column in that room, which stays in place while the page
-// scrolls. On a narrower screen it is a bar across the top, which comes back
-// when the page is scrolled up (see bar.js).
+// The way around the site, on every page: one link to each of the four
+// pages, and my name first, back to the home page. The home page has my name
+// as its heading, so its bar goes without. Where the screen has room beside
+// the page this is a column in that room, which stays in place while the
+// page scrolls. On a narrower screen it is a bar across the top, which comes
+// back when the page is scrolled up (see bar.js).
 //
-// A phone has no S. The links are one row there at a size easy to read, and
-// the row slides sideways under a finger. While links are off the screen to
-// one side, the row fades out at that side under a chevron, and a tap on the
-// chevron slides the row that way. Away from the home page a phone's row
-// starts with Home, since the S is gone. `current` names the page being
-// shown. Each article carries the same bar (see scripts/build-research.js).
+// On a phone the links are one row at a size easy to read, and the row
+// slides sideways under a finger, beside the name, which stays put. While
+// links are off the screen to one side, the row fades out at that side under
+// a chevron, and a tap on the chevron slides the row that way. `current`
+// names the page being shown, and the home page gives none. Each article
+// carries the same bar (see scripts/build-research.js).
 const LINKS = [
     ['projects', 'Projects', '/projects/'],
     ['research', 'Research', '/research/'],
@@ -67,16 +68,13 @@ const Toolbar = ({ current }) => {
     return (
         <nav className="toolbar" aria-label="Site">
             <div className="container toolbar-inner">
-                <a className="toolbar-home" href="/" aria-label="Sohan Bhat, home">
-                    <img src="/favicon.svg?v=4" alt="" width="28" height="28" />
-                </a>
+                {current && (
+                    <a className="toolbar-home" href="/" aria-label="Sohan Bhat, home">
+                        <b>Sohan</b> Bhat
+                    </a>
+                )}
                 <div className={`toolbar-row${more.left ? ' more-left' : ''}${more.right ? ' more-right' : ''}`}>
                     <div className="toolbar-links" ref={row}>
-                        {current && (
-                            <a className="toolbar-phone-home" href="/">
-                                Home
-                            </a>
-                        )}
                         {LINKS.map(([name, label, url]) => (
                             <a key={name} href={url} aria-current={name === current ? 'page' : undefined}>
                                 {label}

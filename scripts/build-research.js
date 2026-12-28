@@ -303,29 +303,17 @@ ${barStyles}
          whatever is pressed gives a little and springs back a hair past
          where it rests, a pressed text link dims, and going to another
          page the browser cross-fades the two together. */
-      .toolbar-home {
-        transition: color 150ms ease;
-      }
+      .toolbar-home,
       .toolbar-links a {
         transition:
           color 150ms ease,
           opacity 150ms ease;
       }
+      .toolbar-home:active,
       .toolbar-links a:active {
         opacity: 0.6;
       }
       @media (prefers-reduced-motion: no-preference) {
-        .toolbar-home {
-          transition:
-            color 150ms ease,
-            transform var(--settle) var(--spring);
-        }
-        .toolbar-home:active {
-          transform: scale(0.9);
-          transition:
-            color 150ms ease,
-            transform 100ms var(--ease-out);
-        }
         @view-transition {
           navigation: auto;
         }
@@ -459,7 +447,7 @@ ${links ? `${badgeStyles.replace(/^(?=.)/gm, '      ')}      /* The places a pap
       }
       /* A skeleton where a picture is still loading (see SKELETONS in
          src/styles/App.css). */
-      html[data-skeleton] img:not([data-loaded]):not([src*='favicon']) {
+      html[data-skeleton] img:not([data-loaded]) {
         background-color: #e4decd;
         background-image: linear-gradient(100deg, transparent 35%, var(--bg) 50%, transparent 65%);
         background-size: 250% 100%;
@@ -468,7 +456,7 @@ ${links ? `${badgeStyles.replace(/^(?=.)/gm, '      ')}      /* The places a pap
         color: transparent;
       }
       @media (prefers-reduced-motion: no-preference) {
-        html[data-skeleton] img:not([data-loaded]):not([src*='favicon']) {
+        html[data-skeleton] img:not([data-loaded]) {
           animation: skeleton 1.5s linear infinite;
         }
       }
@@ -844,12 +832,9 @@ ${math ? `      /* A paper in mathematics. The math is a little larger than the 
   <body>
     <nav class="toolbar" aria-label="Site">
       <div class="container toolbar-inner">
-      <a class="toolbar-home" href="/" aria-label="Sohan Bhat, home">
-        <img src="/favicon.svg?v=4" alt="" width="28" height="28" />
-      </a>
+      <a class="toolbar-home" href="/" aria-label="Sohan Bhat, home"><b>Sohan</b> Bhat</a>
       <div class="toolbar-row more-right">
       <div class="toolbar-links">
-        <a class="toolbar-phone-home" href="/">Home</a>
         <a href="/projects/">Projects</a>
         <a href="/research/" aria-current="true">Research</a>
         <a href="/competitions/">Competitions</a>
