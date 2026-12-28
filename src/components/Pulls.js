@@ -113,7 +113,7 @@ const Release = ({ release, project }) => {
 const Quote = ({ quote }) => (
     <blockquote className="work-quote">
         <p>“{quote.words}”</p>
-        <a href={quote.url} target="_blank" rel="noreferrer">
+        <a className="text-link" href={quote.url} target="_blank" rel="noreferrer">
             {quote.from}
         </a>
     </blockquote>
