@@ -832,7 +832,7 @@ ${math ? `      /* A paper in mathematics. The math is a little larger than the 
   <body>
     <nav class="toolbar" aria-label="Site">
       <div class="container toolbar-inner">
-      <a class="toolbar-home" href="/" aria-label="Sohan Bhat, home"><b>Sohan</b> Bhat</a>
+      <a class="toolbar-home" href="/" aria-label="Sohan Bhat, home">Sohan Bhat</a>
       <div class="toolbar-row more-right">
       <div class="toolbar-links">
         <a href="/projects/">Projects</a>

@@ -48,8 +48,8 @@
     gap: 1.5rem;
 }
 
-/* My name, the first name bold and the last name not, which opens the home
-   page and turns orange when pointed at. */
+/* My name, in one regular weight, which opens the home page and turns
+   orange when pointed at. */
 .toolbar-home {
     flex: none;
     padding: 0.35rem 0;
@@ -60,10 +60,6 @@
     white-space: nowrap;
     color: var(--ink);
     text-decoration: none;
-}
-
-.toolbar-home b {
-    font-weight: 700;
 }
 
 .toolbar-home:focus-visible {

@@ -70,7 +70,7 @@ const Toolbar = ({ current }) => {
             <div className="container toolbar-inner">
                 {current && (
                     <a className="toolbar-home" href="/" aria-label="Sohan Bhat, home">
-                        <b>Sohan</b> Bhat
+                        Sohan Bhat
                     </a>
                 )}
                 <div className={`toolbar-row${more.left ? ' more-left' : ''}${more.right ? ' more-right' : ''}`}>
