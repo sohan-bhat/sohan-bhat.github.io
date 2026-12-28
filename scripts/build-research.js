@@ -410,14 +410,15 @@ ${barStyles}
         margin: -1.4rem 0 2.5rem;
         font-size: 1rem;
       }
-      /* Gray with a thin line, as text links are on the rest of the site.
-         Blue is kept for the links inside the article's sentences. */
+      /* In the ink with a solid black line, as text links are on the rest
+         of the site. Blue is kept for the links inside the article's
+         sentences. */
       .byline + .places a {
-        color: var(--ink-soft);
+        color: var(--ink);
         text-decoration: underline;
-        text-decoration-color: rgb(0 0 0 / 0.3);
-        text-decoration-thickness: 1px;
-        text-underline-offset: 0.2em;
+        text-decoration-color: currentColor;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 0.22em;
         transition: color 150ms ease, text-decoration-color 150ms ease, opacity 150ms ease;
       }
       .byline + .places a:focus-visible {

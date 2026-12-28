@@ -144,7 +144,6 @@
 }
 
 .work-release {
-    --link: var(--ink);
     flex: none;
     font-size: var(--size-small);
 }

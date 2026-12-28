@@ -30,11 +30,10 @@
    - One shadow, --shadow-hard, for the portrait. No soft shadows anywhere.
      One corner radius, --radius.
    - No all-caps headings, and no italics except in quotes.
-   - Three kinds of link, loudest first. Push buttons. Titles that open a
-     page, which keep the ink and carry a thin soft underline, or a
-     stronger black one in the headings of the highlights. Text links,
-     gray with the same thin line, or in the ink for a person's name and a
-     release. Titles and text links turn orange when pointed at.
+   - Three kinds of link. Push buttons. Text links and the headings of
+     the highlights, in the ink with a solid black line. Titles that open
+     a page, which are large enough to need only a thin soft line. Titles
+     and text links turn orange when pointed at.
      Icons get a hover and a focus state instead.
    - Motion is small and calm (see MOTION below): colours fade, whatever is
      pressed gives a little and springs back a hair past where it rests,
@@ -359,9 +358,7 @@ section {
    on the home page, and a
    repo on the Contributions page. They keep the ink
    and carry a thin, soft underline that steps round the tails of letters.
-   Text links have the same line under gray words, so a row of links is
-   quieter than the title over the row. Pointed at, the words and the line
-   turn orange, and nothing moves. */
+   Pointed at, the words and the line turn orange, and nothing moves. */
 .section-title a,
 .article-title a,
 .show-title a,
@@ -379,10 +376,14 @@ section {
         opacity var(--fade) ease;
 }
 
-/* A person's name and a release set --link to the ink, since small gray
-   words would hide them. */
+/* Text links are small, so their line is black and a little thicker, as
+   under the headings of the highlights. Gray words over the thin line
+   looked like plain text. */
 .text-link {
-    color: var(--link, var(--ink-soft));
+    color: var(--ink);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
 }
 
 .section-title a:focus-visible,

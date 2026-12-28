@@ -292,7 +292,6 @@ button.card-shot:focus-visible {
 /* A person a project was built with, as @name. A name never breaks across
    two lines. */
 .card-person {
-    --link: var(--ink);
     white-space: nowrap;
 }
 
