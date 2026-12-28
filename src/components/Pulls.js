@@ -1,5 +1,6 @@
 import React from 'react';
 import { FaStar } from 'react-icons/fa6';
+import TextLink from './TextLink';
 import data from '../data/open-source.json';
 import '../styles/Pulls.css';
 
@@ -104,18 +105,16 @@ const Release = ({ release, project }) => {
     const version = release.preview ? `${release.version.replace(/-pre$/, '')} preview` : release.version;
     const words = `Released in ${project} ${version}`;
     return (
-        <a className="work-release text-link" href={release.url} target="_blank" rel="noreferrer" aria-label={words} title={words}>
+        <TextLink className="work-release" href={release.url} aria-label={words} title={words}>
             {version}
-        </a>
+        </TextLink>
     );
 };
 
 const Quote = ({ quote }) => (
     <blockquote className="work-quote">
         <p>“{quote.words}”</p>
-        <a className="text-link" href={quote.url} target="_blank" rel="noreferrer">
-            {quote.from}
-        </a>
+        <TextLink href={quote.url}>{quote.from}</TextLink>
     </blockquote>
 );
 

@@ -239,14 +239,15 @@
 
 /* A narrow tile has no room for a strip that tall over a playing video, so
    there the line goes once the video has started, and the strip is one row:
-   the links and the controls. On the narrowest, the time shows without the
-   video's length. */
+   the words of the links and the controls. On the narrowest, the time shows
+   without the video's length. */
 .card-frame.video-frame {
     container-type: inline-size;
 }
 
 @container (max-width: 420px) {
-    .video-frame.is-started .card-line {
+    .video-frame.is-started .card-line,
+    .video-frame.is-started .card-links svg {
         display: none;
     }
 

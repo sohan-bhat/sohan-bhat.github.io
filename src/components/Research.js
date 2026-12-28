@@ -3,6 +3,7 @@ import articles from '../data/research.json';
 import tiles from '../data/article-tiles';
 import PostDate from './PostDate';
 import Ribbon from './Ribbon';
+import TextLink from './TextLink';
 import '../styles/Research.css';
 
 // Research on the home page: a tile for each article, on the same two
@@ -27,9 +28,9 @@ const Article = ({ post, tile }) => (
                 </p>
                 <p className="article-links">
                     {tile.links.map(({ label, url }) => (
-                        <a key={label} className="text-link" href={url} target="_blank" rel="noreferrer" aria-label={`${label}, ${post.title}`}>
+                        <TextLink key={label} href={url} aria-label={`${label}, ${post.title}`}>
                             {label}
-                        </a>
+                        </TextLink>
                     ))}
                 </p>
             </>

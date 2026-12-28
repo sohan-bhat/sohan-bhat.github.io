@@ -3,6 +3,7 @@ import EmailLink from './EmailLink';
 import Profiles from './Profiles';
 import ScholarButton from './ScholarButton';
 import Photo from './Photo';
+import TextLink from './TextLink';
 import photos from '../data/photos';
 import '../styles/Header.css';
 
@@ -104,9 +105,9 @@ const Header = () => {
                 onClick={(event) => event.target === dialog.current && dialog.current.close()}
             >
                 <Photo photo={photos[0]} sizes="(max-width: 600px) 92vw, 560px" loading="lazy" decoding="async" />
-                <a className="photo-more text-link" href="/photos/">
+                <TextLink className="photo-more" href="/photos/">
                     More photos
-                </a>
+                </TextLink>
                 <button type="button" className="photo-close" aria-label="Close" onClick={() => dialog.current.close()}>
                     <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                         <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />

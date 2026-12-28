@@ -39,7 +39,7 @@ const Projects = () => {
                                     <ProjectProof project={p} />
                                 </>
                             }
-                            about={<ProjectLinks project={p} />}
+                            about={<ProjectLinks project={p} className="card-links" />}
                             open={p.id === openId}
                             onToggle={() => toggle(p.id)}
                             onClose={close}

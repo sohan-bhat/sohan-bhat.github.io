@@ -2,6 +2,7 @@ import React from 'react';
 import Card, { useOpenCard } from './Card';
 import More from './More';
 import CompetitionBlock from './CompetitionBlock';
+import TextLink from './TextLink';
 import competitions from '../data/competitions';
 import '../styles/Competitions.css';
 
@@ -12,7 +13,6 @@ import '../styles/Competitions.css';
 // under the next on a phone), a picture and a title each. A tile's link
 // slides up when it is pointed at or tapped.
 const idOf = (tile) => tile.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-const outside = { target: '_blank', rel: 'noreferrer' };
 
 const Competitions = () => {
     const { openId, toggle, close } = useOpenCard();
@@ -33,9 +33,9 @@ const Competitions = () => {
                     title={tile.title}
                     about={
                         <p className="card-links">
-                            <a className="text-link" href={tile.link.href} {...(tile.link.href.startsWith('/') ? {} : outside)} aria-label={tile.link.name}>
+                            <TextLink href={tile.link.href} aria-label={tile.link.name}>
                                 {tile.link.label}
-                            </a>
+                            </TextLink>
                         </p>
                     }
                     open={idOf(tile) === openId}

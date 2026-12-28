@@ -289,10 +289,11 @@ button.card-shot:focus-visible {
     }
 }
 
-/* A person a project was built with, as @name. A name never breaks across
-   two lines. */
-.card-person {
-    white-space: nowrap;
+/* A person a project was built with, as @name, in the face and the weight
+   of the sentence around the name. */
+.text-link.card-person {
+    font-family: inherit;
+    font-weight: 400;
 }
 
 .card-links {

@@ -2,6 +2,7 @@ import React from 'react';
 import Badge from './Badge';
 import NomineeTag from './NomineeTag';
 import Teammates from './Teammates';
+import TextLink from './TextLink';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -38,20 +39,12 @@ export const ProjectLine = ({ project, className }) => (
     </p>
 );
 
-export const ProjectLinks = ({ project }) => (
-    <p className="card-links">
+export const ProjectLinks = ({ project, className }) => (
+    <p className={className}>
         {project.links.map((link) => (
-            <a
-                key={link.label}
-                className="text-link"
-                href={link.url}
-                target="_blank"
-                rel="noreferrer"
-                title={link.title}
-                aria-label={`${project.title} ${link.title || link.label}`}
-            >
+            <TextLink key={link.label} href={link.url} title={link.title} aria-label={`${project.title} ${link.title || link.label}`}>
                 {link.label}
-            </a>
+            </TextLink>
         ))}
     </p>
 );

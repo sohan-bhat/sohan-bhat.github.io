@@ -3,6 +3,7 @@ import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
 import PageHead from '../components/PageHead';
 import Photo from '../components/Photo';
+import TextLink from '../components/TextLink';
 import photos from '../data/photos';
 import '../styles/Pages.css';
 
@@ -17,9 +18,9 @@ const PhotoPage = ({ photo }) => (
         <main className="page photo-page">
             <div className="container">
                 <PageHead title={photo.alt}>
-                    <a className="photo-all text-link" href="/photos/">
+                    <TextLink className="photo-all" href="/photos/">
                         All photos
-                    </a>
+                    </TextLink>
                 </PageHead>
                 <div className="photo-view">
                     <div className="photo-large" style={shape(photo)}>

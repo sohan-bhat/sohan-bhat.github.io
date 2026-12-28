@@ -1,4 +1,5 @@
 import React from 'react';
+import TextLink from './TextLink';
 import builds from '../data/robotics';
 import '../styles/Cards.css';
 import '../styles/Pages.css';
@@ -28,9 +29,9 @@ const Build = ({ build }) => (
         <div className="show-head">
             <h4 className="show-title">{build.title}</h4>
             {build.link && (
-                <a className="show-aside text-link" href={build.link.href} target="_blank" rel="noreferrer" aria-label={build.link.name}>
+                <TextLink className="show-aside" href={build.link.href} aria-label={build.link.name}>
                     {build.link.label}
-                </a>
+                </TextLink>
             )}
         </div>
         {build.fact && <p className="show-line">{build.fact}</p>}

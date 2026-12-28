@@ -3,6 +3,7 @@ import { team as frc, contests, districtWins } from '../data/awards';
 import { projects, released, team, ownerPicture } from './Pulls';
 import NomineeTag from './NomineeTag';
 import Ribbon from './Ribbon';
+import TextLink from './TextLink';
 import proof from '../data/proof';
 import '../styles/Tally.css';
 
@@ -10,9 +11,9 @@ import '../styles/Tally.css';
 // leads with what happened in plain words, and never starts with a number:
 // the heading, then who it was with, as a small picture and a name, then
 // one ribbon of a few words that says how far it went, in a calm colour of
-// its own. The contest's heading is the contest's own tag. A
-// heading of words has a straight black line under it, as a link does, and
-// pointed at, a heading turns orange and the tag gets an orange edge.
+// its own. The contest's heading is the contest's own tag. A heading of
+// words has a straight black line under the words, and pointed at, a heading
+// turns orange and the tag gets an orange edge.
 //
 // The proof comes first, at the top left where people look first, since the
 // proof is the rarest thing here.
@@ -59,18 +60,10 @@ const Tally = () => (
                 {/* The paper's own title, word for word. */}
                 <span className="tally-title">Four conjectures of Merca on the number of divisors modulo 4</span>
                 <span className="tally-links">
-                    <a className="text-link" href={proof.preprint} target="_blank" rel="noreferrer">
-                        Preprint
-                    </a>
-                    <a className="text-link" href={proof.registry} target="_blank" rel="noreferrer">
-                        Palomar registry
-                    </a>
-                    <a className="text-link" href={proof.pool} target="_blank" rel="noreferrer">
-                        Lean Pool
-                    </a>
-                    <a className="text-link" href={proof.source} target="_blank" rel="noreferrer">
-                        Merca’s paper
-                    </a>
+                    <TextLink href={proof.preprint}>Preprint</TextLink>
+                    <TextLink href={proof.registry}>Palomar registry</TextLink>
+                    <TextLink href={proof.pool}>Lean Pool</TextLink>
+                    <TextLink href={proof.source}>Merca’s paper</TextLink>
                 </span>
                 <span className="ribbon-row">
                     <Ribbon color="proof" href={proof.file}>

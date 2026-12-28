@@ -30,11 +30,11 @@
    - One shadow, --shadow-hard, for the portrait. No soft shadows anywhere.
      One corner radius, --radius.
    - No all-caps headings, and no italics except in quotes.
-   - Three kinds of link. Push buttons. Text links and the headings of
-     the highlights, in the ink with a solid black line. Titles that open
-     a page, which are large enough to need only a thin soft line. Titles
-     and text links turn orange when pointed at.
-     Icons get a hover and a focus state instead.
+   - Three kinds of link. Push buttons. Text links (TextLink.js), which
+     are the mark of the place a link opens and then the words, with no
+     line. Titles that open a page, over a thin soft line, or a solid
+     black one under the headings of the highlights. Titles, text links
+     and icons turn orange when pointed at.
    - Motion is small and calm (see MOTION below): colours fade, whatever is
      pressed gives a little and springs back a hair past where it rests,
      and pages cross-fade.
@@ -363,8 +363,7 @@ section {
 .article-title a,
 .show-title a,
 .competition-name a,
-.pull-repo,
-.text-link {
+.pull-repo {
     color: inherit;
     text-decoration: underline;
     text-decoration-color: rgb(0 0 0 / 0.3);
@@ -376,14 +375,27 @@ section {
         opacity var(--fade) ease;
 }
 
-/* Text links are small, so their line is black and a little thicker, as
-   under the headings of the highlights. Gray words over the thin line
-   looked like plain text. */
+/* A text link is the mark of the place the link opens and then the words,
+   in the headings' face at a medium weight. The mark says that the words
+   open something, so no line runs under the words. A mark is about as tall
+   as the text and stands at the middle of the words. */
 .text-link {
+    font-family: var(--font-display);
+    font-weight: 500;
     color: var(--ink);
-    text-decoration-color: currentColor;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.22em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        color var(--fade) ease,
+        opacity var(--fade) ease;
+}
+
+.text-link svg {
+    position: relative;
+    top: -0.06em;
+    margin-right: 0.38em;
+    vertical-align: middle;
+    fill: currentColor;
 }
 
 .section-title a:focus-visible,

@@ -2,6 +2,7 @@ import React from 'react';
 import NomineeTag from './NomineeTag';
 import Ribbon from './Ribbon';
 import Teammates from './Teammates';
+import TextLink from './TextLink';
 import seasons from '../data/awards';
 import '../styles/Competitions.css';
 
@@ -18,8 +19,6 @@ import '../styles/Competitions.css';
 
 // The seasons with a blue banner, oldest first.
 const banners = seasons.filter((season) => season.banner).sort((a, b) => a.year - b.year);
-
-const isOutside = (href) => /^https?:/.test(href) || href.startsWith('/imgs/');
 
 const Mark = ({ mark }) => {
     if (mark.pictures) {
@@ -112,16 +111,9 @@ const CompetitionBlock = ({ competition: c, compact = false, Heading = 'h2', ext
                 {c.links.length > 0 && (
                     <p className="competition-links">
                         {c.links.map((link) => (
-                            <a
-                                key={link.href}
-                                className="text-link"
-                                href={link.href}
-                                target={isOutside(link.href) ? '_blank' : undefined}
-                                rel={isOutside(link.href) ? 'noreferrer' : undefined}
-                                aria-label={link.name}
-                            >
+                            <TextLink key={link.href} href={link.href} aria-label={link.name}>
                                 {link.label}
-                            </a>
+                            </TextLink>
                         ))}
                     </p>
                 )}

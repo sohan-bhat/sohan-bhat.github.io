@@ -1,4 +1,5 @@
 import React from 'react';
+import TextLink from './TextLink';
 import '../styles/Certificates.css';
 
 // A sheet of paper with a folded corner and two lines of text.
@@ -27,9 +28,9 @@ const Words = ({ certificate: c }) => (
             </span>
             <span className="cert-links">
                 {c.verify && (
-                    <a className="cert-link text-link" href={c.verify} target="_blank" rel="noreferrer" aria-label={`Verify the ${c.title.replace(/ certificate$/, '')} certificate`}>
+                    <TextLink className="cert-link" href={c.verify} aria-label={`Verify the ${c.title.replace(/ certificate$/, '')} certificate`}>
                         Verify
-                    </a>
+                    </TextLink>
                 )}
                 {c.file && (
                     <a

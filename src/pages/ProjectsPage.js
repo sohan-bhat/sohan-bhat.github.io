@@ -3,7 +3,7 @@ import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
 import PageHead, { Tabs } from '../components/PageHead';
 import VideoFrame from '../components/Video';
-import { picture, clip, ProjectLine, ProjectProof } from '../components/ProjectParts';
+import { picture, clip, ProjectLine, ProjectLinks, ProjectProof } from '../components/ProjectParts';
 import projects from '../data/projects';
 import '../styles/Cards.css';
 import '../styles/Pages.css';
@@ -80,21 +80,7 @@ const ProjectsPage = () => {
                                                     <div className="tile-body">
                                                         <h3 className="tile-title">{p.title}</h3>
                                                         <ProjectLine project={p} className="show-line" />
-                                                        <p className="tile-links">
-                                                            {p.links.map((link) => (
-                                                                <a
-                                                                    key={link.label}
-                                                                    className="text-link"
-                                                                    href={link.url}
-                                                                    target="_blank"
-                                                                    rel="noreferrer"
-                                                                    title={link.title}
-                                                                    aria-label={`${p.title} ${link.title || link.label}`}
-                                                                >
-                                                                    {link.label}
-                                                                </a>
-                                                            ))}
-                                                        </p>
+                                                        <ProjectLinks project={p} className="tile-links" />
                                                         <ProjectProof project={p} />
                                                     </div>
                                                 </li>
