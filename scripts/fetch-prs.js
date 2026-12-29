@@ -1,6 +1,7 @@
 // Writes src/data/open-source.json, the pull requests the Contributions page
-// shows. Run it by hand with `node scripts/fetch-prs.js` when one is opened
-// or merged, then commit the file. It needs the GitHub CLI, signed in.
+// shows. .github/workflows/refresh.yml runs it every morning and commits the
+// file. To run it by hand, use `node scripts/fetch-prs.js` with the GitHub CLI
+// signed in, then commit the file.
 //
 // It keeps every pull request of mine to someone else's public repo that
 // is merged or still open. One that was closed without a merge is left
@@ -10,6 +11,9 @@
 // `list`, goes after the code, and carries no star count, since the stars
 // are the list's. A merged pull request that a published release holds
 // carries that release: its version, its notes and whether it is a preview.
+//
+// Star counts move every day, so the file is written once a week for the
+// stars alone, and at once when a pull request or a release changed.
 
 const { execFile, execFileSync } = require('child_process');
 const fs = require('fs');
@@ -19,6 +23,7 @@ const { promisify } = require('util');
 const AUTHOR = 'sohan-bhat';
 const TEAM = 'FRC2714';
 const OUT = path.resolve(__dirname, '../src/data/open-source.json');
+const before = JSON.parse(fs.readFileSync(OUT, 'utf8'));
 
 // GitHub is read a few requests at a time: each request waits for one of
 // eight places, since hundreds of requests one by one take minutes.
@@ -80,11 +85,14 @@ const all = (list, work) => Promise.all(list.map(work));
     // A fix that a project copied onto an older branch has another commit
     // there, so the release that carried the copy is named here by hand.
     const BACKPORTS = { 'pylint-dev/pylint#11979': 'v4.2.1' };
+    // A stable release never changes, so one found before is kept.
+    const known = new Map(before.merged.filter((pr) => pr.release && !pr.release.preview).map((pr) => [pr.url, pr.release]));
     const attempt = (args) => gh(args).catch(() => null);
     const releases = {};
     const shipped = async (pr) => {
         const { repo, number } = pr;
         if (pr.list) return pr;
+        if (known.has(pr.url)) return { ...pr, release: known.get(pr.url) };
         const pull = await gh(['api', `repos/${repo}/pulls/${number}`]);
         releases[repo] = releases[repo] || attempt(['api', `repos/${repo}/releases?per_page=50`]);
         const later = ((await releases[repo]) || [])
@@ -115,6 +123,16 @@ const all = (list, work) => Promise.all(list.map(work));
         team: Object.values(team).sort((a, b) => b.latest.localeCompare(a.latest)),
     };
 
+    // A merge can't be undone, so a shorter list means GitHub left some out.
+    if (data.merged.length < before.merged.length) {
+        throw new Error(`GitHub returned ${data.merged.length} merged pull requests, and the file has ${before.merged.length}, so the file was left alone. Run the script again.`);
+    }
+    const facts = ({ review, merged, team }) => JSON.stringify([review, merged, team].map((list) => list.map(({ stars, ...pr }) => JSON.stringify(pr)).sort()));
+    if (facts(data) === facts(before) && Date.parse(data.read) - Date.parse(before.read) < 7 * 86400000) {
+        console.log('No pull request or release changed, so the file was left alone.');
+        return;
+    }
+
     fs.writeFileSync(OUT, `${JSON.stringify(data, null, 4)}\n`);
     console.log(`${data.review.length} in review, ${data.merged.length} merged, ${data.team.reduce((n, r) => n + r.merged, 0)} merged for the team.`);
 
@@ -138,4 +156,7 @@ const all = (list, work) => Promise.all(list.map(work));
             console.log(`Saved public/logos/${owner}.png, so commit it.`);
         }
     }
-})();
+})().catch((err) => {
+    console.error(err.stderr || err.message);
+    process.exit(1);
+});
