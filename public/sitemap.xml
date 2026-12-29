@@ -3,16 +3,19 @@
      have no sitemap of their own. OpenHAL and wobbl have theirs, listed in
      robots.txt. The image entries point image search at the home page photo
      and at every photo in src/data/photos.js, each on the Photos page and on
-     a page of its own. -->
+     a page of its own. A date here is only a start. On a deploy,
+     scripts/date-pages.js writes the real one for each page. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://sohanbhat.me/</loc>
+    <lastmod>2026-12-28T16:07:24Z</lastmod>
     <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-portrait-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-koi-pond-1200.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://sohanbhat.me/photos/</loc>
+    <lastmod>2026-12-24T20:46:13Z</lastmod>
     <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-koi-pond-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://sohanbhat.me/imgs/sohan-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-960.webp</image:loc></image:image>
@@ -22,34 +25,40 @@
   </url>
   <url>
     <loc>https://sohanbhat.me/photos/koi-pond/</loc>
+    <lastmod>2026-12-24T20:46:13Z</lastmod>
     <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-koi-pond-1200.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://sohanbhat.me/photos/rocky-mountains/</loc>
+    <lastmod>2026-12-24T20:46:13Z</lastmod>
     <image:image><image:loc>https://sohanbhat.me/imgs/sohan-1200.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://sohanbhat.me/photos/ny-cap/</loc>
+    <lastmod>2026-12-24T20:46:13Z</lastmod>
     <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-960.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://sohanbhat.me/photos/headshot/</loc>
+    <lastmod>2026-12-24T20:46:13Z</lastmod>
     <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-headshot-1200.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://sohanbhat.me/photos/watching-koi/</loc>
+    <lastmod>2026-12-24T20:46:13Z</lastmod>
     <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-watching-koi-1200.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://sohanbhat.me/photos/koi-fish/</loc>
+    <lastmod>2026-12-24T20:46:13Z</lastmod>
     <image:image><image:loc>https://sohanbhat.me/imgs/sohan-bhat-koi-fish-1200.webp</image:loc></image:image>
   </url>
-  <url><loc>https://sohanbhat.me/projects/</loc></url>
-  <url><loc>https://sohanbhat.me/research/</loc></url>
-  <url><loc>https://sohanbhat.me/research/lhd</loc></url>
-  <url><loc>https://sohanbhat.me/research/merca</loc></url>
-  <url><loc>https://sohanbhat.me/competitions/</loc></url>
-  <url><loc>https://sohanbhat.me/contributions/</loc></url>
+  <url><loc>https://sohanbhat.me/projects/</loc><lastmod>2026-12-19T06:04:03Z</lastmod></url>
+  <url><loc>https://sohanbhat.me/research/</loc><lastmod>2026-12-28T15:53:34Z</lastmod></url>
+  <url><loc>https://sohanbhat.me/research/lhd</loc><lastmod>2026-12-24T18:46:04Z</lastmod></url>
+  <url><loc>https://sohanbhat.me/research/merca</loc><lastmod>2026-12-28T16:34:24Z</lastmod></url>
+  <url><loc>https://sohanbhat.me/competitions/</loc><lastmod>2026-12-26T21:39:47Z</lastmod></url>
+  <url><loc>https://sohanbhat.me/contributions/</loc><lastmod>2026-12-28T16:07:24Z</lastmod></url>
   <url><loc>https://sohanbhat.me/agent-ctx/</loc></url>
   <url><loc>https://sohanbhat.me/oopsy/</loc></url>
   <url><loc>https://sohanbhat.me/scooch/</loc></url>
