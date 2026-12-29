@@ -1,0 +1,68 @@
+name: Daily refresh
+
+# Reads my pull requests on GitHub every morning. When one is opened, merged
+# or shipped in a release, the new list is committed and the site is deployed,
+# so the numbers on the site stay right with nobody at a keyboard.
+on:
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: refresh
+
+jobs:
+  pull-requests:
+    # macOS has sips, which sizes the logo of a new project.
+    runs-on: macos-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Read my pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/fetch-prs.js || { sleep 60; node scripts/fetch-prs.js; }
+      - name: Look for a change
+        id: data
+        run: |
+          git status --short
+          [ -z "$(git status --porcelain)" ] || echo 'changed=true' >> "$GITHUB_OUTPUT"
+      # Builds before the commit, so a list the site can't show never lands.
+      - name: Build the site
+        if: steps.data.outputs.changed
+        run: npm ci && npm run build
+      - name: Commit and deploy
+        if: steps.data.outputs.changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add src/data/open-source.json public/logos
+          git -c user.name=sohan-bhat -c user.email=64918912+sohan-bhat@users.noreply.github.com \
+            commit -m 'Refresh merged pull requests'
+          gh auth setup-git
+          git push origin HEAD:main
+          gh workflow run deploy.yml
+
+  projects:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Send new project sites to search engines
+        run: node scripts/tell-search.js --projects
+      # pkg.go.dev lists a new version of oopsy once someone requests it.
+      - name: List the newest oopsy on pkg.go.dev
+        if: always()
+        run: curl -sSf https://proxy.golang.org/github.com/sohan-bhat/oopsy/@latest
