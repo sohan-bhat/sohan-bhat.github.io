@@ -8,7 +8,7 @@
             "url": "https://github.com/n8n-io/n8n/pull/47427",
             "opened": "2026-12-14",
             "owner": 45487711,
-            "stars": 215873
+            "stars": 215953
         },
         {
             "repo": "supabase/supabase",
@@ -17,7 +17,7 @@
             "url": "https://github.com/supabase/supabase/pull/55178",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116571
+            "stars": 116593
         },
         {
             "repo": "supabase/supabase",
@@ -26,7 +26,7 @@
             "url": "https://github.com/supabase/supabase/pull/55176",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116571
+            "stars": 116593
         },
         {
             "repo": "supabase/supabase",
@@ -35,7 +35,7 @@
             "url": "https://github.com/supabase/supabase/pull/55174",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116571
+            "stars": 116593
         },
         {
             "repo": "sveltejs/svelte",
@@ -44,7 +44,7 @@
             "url": "https://github.com/sveltejs/svelte/pull/19664",
             "opened": "2026-12-12",
             "owner": 23617963,
-            "stars": 90523
+            "stars": 90540
         },
         {
             "repo": "python/cpython",
@@ -53,7 +53,7 @@
             "url": "https://github.com/python/cpython/pull/164200",
             "opened": "2026-12-21",
             "owner": 1525981,
-            "stars": 77018
+            "stars": 77034
         },
         {
             "repo": "psf/black",
@@ -62,7 +62,7 @@
             "url": "https://github.com/psf/black/pull/5853",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42358
+            "stars": 42361
         },
         {
             "repo": "psf/black",
@@ -71,7 +71,7 @@
             "url": "https://github.com/psf/black/pull/5852",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42358
+            "stars": 42361
         },
         {
             "repo": "go-chi/chi",
@@ -80,7 +80,7 @@
             "url": "https://github.com/go-chi/chi/pull/1291",
             "opened": "2026-12-13",
             "owner": 29575368,
-            "stars": 23358
+            "stars": 23354
         },
         {
             "repo": "modelcontextprotocol/typescript-sdk",
@@ -89,7 +89,7 @@
             "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/3308",
             "opened": "2026-12-11",
             "owner": 182288589,
-            "stars": 14021
+            "stars": 14024
         },
         {
             "repo": "rubocop/rubocop",
@@ -134,7 +134,7 @@
             "url": "https://github.com/anthropics/claude-agent-sdk-python/pull/1687",
             "opened": "2026-12-19",
             "owner": 76263028,
-            "stars": 8899
+            "stars": 8910
         },
         {
             "repo": "go-co-op/gocron",
@@ -143,7 +143,7 @@
             "url": "https://github.com/go-co-op/gocron/pull/1029",
             "opened": "2026-12-13",
             "owner": 62412798,
-            "stars": 7205
+            "stars": 7207
         },
         {
             "repo": "pry/pry",
@@ -171,26 +171,6 @@
             "opened": "2026-12-15",
             "owner": 121692054,
             "stars": 5760
-        },
-        {
-            "repo": "duke-git/lancet",
-            "number": 473,
-            "title": "fix(package): [iterator] return the last element after Prev at the end",
-            "url": "https://github.com/duke-git/lancet/pull/473",
-            "opened": "2026-12-21",
-            "owner": 5037603,
-            "approved": true,
-            "person": true,
-            "stars": 5305
-        },
-        {
-            "repo": "leanprover-community/mathlib4",
-            "number": 47746,
-            "title": "feat(NumberTheory/ArithmeticFunction): add `Nat.odd_card_divisors_iff_isSquare`",
-            "url": "https://github.com/leanprover-community/mathlib4/pull/47746",
-            "opened": "2026-12-23",
-            "owner": 41703605,
-            "stars": 4939
         },
         {
             "repo": "bazelbuild/bazelisk",
@@ -249,7 +229,7 @@
             "url": "https://github.com/zed-industries/zed/pull/68179",
             "opened": "2026-12-12",
             "owner": 79345384,
-            "stars": 97768,
+            "stars": 97827,
             "release": {
                 "version": "v1.34.0-pre",
                 "url": "https://github.com/zed-industries/zed/releases/tag/v1.34.0-pre",
@@ -263,7 +243,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5102",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41230
+            "stars": 41237
         },
         {
             "repo": "gofiber/fiber",
@@ -272,7 +252,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5101",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41230
+            "stars": 41237
         },
         {
             "repo": "gofiber/fiber",
@@ -281,7 +261,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5100",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41230
+            "stars": 41237
         },
         {
             "repo": "gofiber/fiber",
@@ -290,7 +270,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5099",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41230
+            "stars": 41237
         },
         {
             "repo": "gofiber/fiber",
@@ -299,7 +279,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5098",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41230
+            "stars": 41237
         },
         {
             "repo": "gofiber/fiber",
@@ -308,7 +288,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5024",
             "opened": "2026-12-13",
             "owner": 59947262,
-            "stars": 41230,
+            "stars": 41237,
             "release": {
                 "version": "v3.8.0",
                 "url": "https://github.com/gofiber/fiber/releases/tag/v3.8.0"
@@ -321,7 +301,7 @@
             "url": "https://github.com/markedjs/marked/pull/4392",
             "opened": "2026-12-13",
             "owner": 19886934,
-            "stars": 37387,
+            "stars": 37391,
             "release": {
                 "version": "v18.4.4",
                 "url": "https://github.com/markedjs/marked/releases/tag/v18.4.4"
@@ -335,7 +315,7 @@
             "opened": "2026-12-21",
             "owner": 776747,
             "person": true,
-            "stars": 34154,
+            "stars": 34160,
             "release": {
                 "version": "v5.0.1",
                 "url": "https://github.com/nicolargo/glances/releases/tag/v5.0.1"
@@ -349,7 +329,7 @@
             "opened": "2026-12-21",
             "owner": 776747,
             "person": true,
-            "stars": 34154,
+            "stars": 34160,
             "release": {
                 "version": "v5.0.1",
                 "url": "https://github.com/nicolargo/glances/releases/tag/v5.0.1"
@@ -363,7 +343,7 @@
             "opened": "2026-12-21",
             "owner": 776747,
             "person": true,
-            "stars": 34154,
+            "stars": 34160,
             "release": {
                 "version": "v5.0.1",
                 "url": "https://github.com/nicolargo/glances/releases/tag/v5.0.1"
@@ -377,7 +357,7 @@
             "opened": "2026-12-13",
             "owner": 776747,
             "person": true,
-            "stars": 34154,
+            "stars": 34160,
             "release": {
                 "version": "v5.0.1",
                 "url": "https://github.com/nicolargo/glances/releases/tag/v5.0.1"
@@ -390,7 +370,7 @@
             "url": "https://github.com/mobxjs/mobx/pull/4804",
             "opened": "2026-12-13",
             "owner": 17475736,
-            "stars": 28203,
+            "stars": 28201,
             "release": {
                 "version": "v7.1.9",
                 "url": "https://github.com/mobxjs/mobx/releases/tag/mobx%407.1.9"
@@ -403,7 +383,7 @@
             "url": "https://github.com/rollup/rollup/pull/6803",
             "opened": "2026-12-21",
             "owner": 12554859,
-            "stars": 26348,
+            "stars": 26338,
             "release": {
                 "version": "v5.2.1",
                 "url": "https://github.com/rollup/rollup/releases/tag/v5.2.1"
@@ -416,7 +396,7 @@
             "url": "https://github.com/rollup/rollup/pull/6802",
             "opened": "2026-12-21",
             "owner": 12554859,
-            "stars": 26348,
+            "stars": 26338,
             "release": {
                 "version": "v5.2.1",
                 "url": "https://github.com/rollup/rollup/releases/tag/v5.2.1"
@@ -429,7 +409,7 @@
             "url": "https://github.com/rollup/rollup/pull/6801",
             "opened": "2026-12-21",
             "owner": 12554859,
-            "stars": 26348,
+            "stars": 26338,
             "release": {
                 "version": "v5.2.1",
                 "url": "https://github.com/rollup/rollup/releases/tag/v5.2.1"
@@ -442,7 +422,7 @@
             "url": "https://github.com/rollup/rollup/pull/6800",
             "opened": "2026-12-21",
             "owner": 12554859,
-            "stars": 26348,
+            "stars": 26338,
             "release": {
                 "version": "v5.2.1",
                 "url": "https://github.com/rollup/rollup/releases/tag/v5.2.1"
@@ -455,7 +435,7 @@
             "url": "https://github.com/rollup/rollup/pull/6742",
             "opened": "2026-12-13",
             "owner": 12554859,
-            "stars": 26348,
+            "stars": 26338,
             "release": {
                 "version": "v4.71.1",
                 "url": "https://github.com/rollup/rollup/releases/tag/v4.71.1"
@@ -468,7 +448,7 @@
             "url": "https://github.com/rollup/rollup/pull/6739",
             "opened": "2026-12-11",
             "owner": 12554859,
-            "stars": 26348,
+            "stars": 26338,
             "release": {
                 "version": "v4.71.0",
                 "url": "https://github.com/rollup/rollup/releases/tag/v4.71.0"
@@ -481,7 +461,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6949",
             "opened": "2026-12-21",
             "owner": 647025,
-            "stars": 25016,
+            "stars": 25015,
             "release": {
                 "version": "v2026.14.4",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
@@ -494,7 +474,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6948",
             "opened": "2026-12-21",
             "owner": 647025,
-            "stars": 25016,
+            "stars": 25015,
             "release": {
                 "version": "v2026.14.4",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
@@ -507,7 +487,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6947",
             "opened": "2026-12-21",
             "owner": 647025,
-            "stars": 25016,
+            "stars": 25015,
             "release": {
                 "version": "v2026.14.4",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
@@ -520,7 +500,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6946",
             "opened": "2026-12-21",
             "owner": 647025,
-            "stars": 25016,
+            "stars": 25015,
             "release": {
                 "version": "v2026.14.4",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
@@ -533,7 +513,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6945",
             "opened": "2026-12-21",
             "owner": 647025,
-            "stars": 25016,
+            "stars": 25015,
             "release": {
                 "version": "v2026.14.4",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
@@ -546,7 +526,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6866",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25016,
+            "stars": 25015,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
@@ -559,7 +539,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6863",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25016,
+            "stars": 25015,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
@@ -572,7 +552,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6861",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25016,
+            "stars": 25015,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
@@ -585,7 +565,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6860",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25016,
+            "stars": 25015,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
@@ -654,7 +634,7 @@
             "url": "https://github.com/spotify/luigi/pull/3507",
             "opened": "2026-12-13",
             "owner": 251374,
-            "stars": 18814
+            "stars": 18815
         },
         {
             "repo": "sshuttle/sshuttle",
@@ -721,7 +701,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1264",
             "opened": "2026-12-21",
             "owner": 77088405,
-            "stars": 5927,
+            "stars": 5929,
             "release": {
                 "version": "v1.28.0",
                 "url": "https://github.com/rhaiscript/rhai/releases/tag/v1.28.0"
@@ -734,7 +714,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1263",
             "opened": "2026-12-21",
             "owner": 77088405,
-            "stars": 5927,
+            "stars": 5929,
             "release": {
                 "version": "v1.28.0",
                 "url": "https://github.com/rhaiscript/rhai/releases/tag/v1.28.0"
@@ -747,7 +727,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1262",
             "opened": "2026-12-21",
             "owner": 77088405,
-            "stars": 5927,
+            "stars": 5929,
             "release": {
                 "version": "v1.28.0",
                 "url": "https://github.com/rhaiscript/rhai/releases/tag/v1.28.0"
@@ -760,7 +740,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1261",
             "opened": "2026-12-21",
             "owner": 77088405,
-            "stars": 5927,
+            "stars": 5929,
             "release": {
                 "version": "v1.28.0",
                 "url": "https://github.com/rhaiscript/rhai/releases/tag/v1.28.0"
@@ -773,7 +753,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1260",
             "opened": "2026-12-21",
             "owner": 77088405,
-            "stars": 5927,
+            "stars": 5929,
             "release": {
                 "version": "v1.28.0",
                 "url": "https://github.com/rhaiscript/rhai/releases/tag/v1.28.0"
@@ -786,7 +766,7 @@
             "url": "https://github.com/rhaiscript/rhai/pull/1246",
             "opened": "2026-12-13",
             "owner": 77088405,
-            "stars": 5927,
+            "stars": 5929,
             "release": {
                 "version": "v1.28.0",
                 "url": "https://github.com/rhaiscript/rhai/releases/tag/v1.28.0"
@@ -812,7 +792,7 @@
             "url": "https://github.com/buildbot/buildbot/pull/9432",
             "opened": "2026-12-21",
             "owner": 324515,
-            "stars": 5497
+            "stars": 5499
         },
         {
             "repo": "buildbot/buildbot",
@@ -821,7 +801,7 @@
             "url": "https://github.com/buildbot/buildbot/pull/9431",
             "opened": "2026-12-21",
             "owner": 324515,
-            "stars": 5497
+            "stars": 5499
         },
         {
             "repo": "buildbot/buildbot",
@@ -830,13 +810,23 @@
             "url": "https://github.com/buildbot/buildbot/pull/9394",
             "opened": "2026-12-13",
             "owner": 324515,
-            "stars": 5497
+            "stars": 5499
         },
         {
             "repo": "duke-git/lancet",
             "number": 474,
             "title": "fix(package): [iterator] stop RangeIterator when adding step overflows",
             "url": "https://github.com/duke-git/lancet/pull/474",
+            "opened": "2026-12-21",
+            "owner": 5037603,
+            "person": true,
+            "stars": 5305
+        },
+        {
+            "repo": "duke-git/lancet",
+            "number": 473,
+            "title": "fix(package): [iterator] return the last element after Prev at the end",
+            "url": "https://github.com/duke-git/lancet/pull/473",
             "opened": "2026-12-21",
             "owner": 5037603,
             "person": true,
@@ -879,7 +869,7 @@
             "url": "https://github.com/dromara/carbon/pull/440",
             "opened": "2026-12-21",
             "owner": 41095225,
-            "stars": 5222,
+            "stars": 5224,
             "release": {
                 "version": "v2.7.3",
                 "url": "https://github.com/dromara/carbon/releases/tag/v2.7.3"
@@ -892,7 +882,7 @@
             "url": "https://github.com/dromara/carbon/pull/439",
             "opened": "2026-12-21",
             "owner": 41095225,
-            "stars": 5222,
+            "stars": 5224,
             "release": {
                 "version": "v2.7.3",
                 "url": "https://github.com/dromara/carbon/releases/tag/v2.7.3"
@@ -905,7 +895,7 @@
             "url": "https://github.com/dromara/carbon/pull/426",
             "opened": "2026-12-13",
             "owner": 41095225,
-            "stars": 5222,
+            "stars": 5224,
             "release": {
                 "version": "v2.7.3",
                 "url": "https://github.com/dromara/carbon/releases/tag/v2.7.3"
