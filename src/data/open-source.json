@@ -1,5 +1,5 @@
 {
-    "read": "2026-12-28",
+    "read": "2026-12-29",
     "review": [
         {
             "repo": "n8n-io/n8n",
@@ -8,7 +8,7 @@
             "url": "https://github.com/n8n-io/n8n/pull/47427",
             "opened": "2026-12-14",
             "owner": 45487711,
-            "stars": 215829
+            "stars": 215873
         },
         {
             "repo": "supabase/supabase",
@@ -17,7 +17,7 @@
             "url": "https://github.com/supabase/supabase/pull/55178",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116554
+            "stars": 116571
         },
         {
             "repo": "supabase/supabase",
@@ -26,7 +26,7 @@
             "url": "https://github.com/supabase/supabase/pull/55176",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116554
+            "stars": 116571
         },
         {
             "repo": "supabase/supabase",
@@ -35,7 +35,7 @@
             "url": "https://github.com/supabase/supabase/pull/55174",
             "opened": "2026-12-14",
             "owner": 54469796,
-            "stars": 116554
+            "stars": 116571
         },
         {
             "repo": "sveltejs/svelte",
@@ -44,7 +44,7 @@
             "url": "https://github.com/sveltejs/svelte/pull/19664",
             "opened": "2026-12-12",
             "owner": 23617963,
-            "stars": 90502
+            "stars": 90523
         },
         {
             "repo": "python/cpython",
@@ -53,7 +53,7 @@
             "url": "https://github.com/python/cpython/pull/164200",
             "opened": "2026-12-21",
             "owner": 1525981,
-            "stars": 77016
+            "stars": 77018
         },
         {
             "repo": "psf/black",
@@ -62,7 +62,7 @@
             "url": "https://github.com/psf/black/pull/5853",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42356
+            "stars": 42358
         },
         {
             "repo": "psf/black",
@@ -71,7 +71,7 @@
             "url": "https://github.com/psf/black/pull/5852",
             "opened": "2026-12-11",
             "owner": 50630501,
-            "stars": 42356
+            "stars": 42358
         },
         {
             "repo": "go-chi/chi",
@@ -80,7 +80,7 @@
             "url": "https://github.com/go-chi/chi/pull/1291",
             "opened": "2026-12-13",
             "owner": 29575368,
-            "stars": 23357
+            "stars": 23358
         },
         {
             "repo": "modelcontextprotocol/typescript-sdk",
@@ -89,7 +89,7 @@
             "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/3308",
             "opened": "2026-12-11",
             "owner": 182288589,
-            "stars": 14016
+            "stars": 14021
         },
         {
             "repo": "rubocop/rubocop",
@@ -134,7 +134,7 @@
             "url": "https://github.com/anthropics/claude-agent-sdk-python/pull/1687",
             "opened": "2026-12-19",
             "owner": 76263028,
-            "stars": 8895
+            "stars": 8899
         },
         {
             "repo": "go-co-op/gocron",
@@ -152,7 +152,7 @@
             "url": "https://github.com/pry/pry/pull/2377",
             "opened": "2026-12-13",
             "owner": 845682,
-            "stars": 6837
+            "stars": 6838
         },
         {
             "repo": "pylint-dev/pylint",
@@ -161,7 +161,7 @@
             "url": "https://github.com/pylint-dev/pylint/pull/12081",
             "opened": "2026-12-18",
             "owner": 121692054,
-            "stars": 5759
+            "stars": 5760
         },
         {
             "repo": "pylint-dev/pylint",
@@ -170,7 +170,7 @@
             "url": "https://github.com/pylint-dev/pylint/pull/12028",
             "opened": "2026-12-15",
             "owner": 121692054,
-            "stars": 5759
+            "stars": 5760
         },
         {
             "repo": "duke-git/lancet",
@@ -190,7 +190,7 @@
             "url": "https://github.com/leanprover-community/mathlib4/pull/47746",
             "opened": "2026-12-23",
             "owner": 41703605,
-            "stars": 4940
+            "stars": 4939
         },
         {
             "repo": "bazelbuild/bazelisk",
@@ -249,7 +249,7 @@
             "url": "https://github.com/zed-industries/zed/pull/68179",
             "opened": "2026-12-12",
             "owner": 79345384,
-            "stars": 97746,
+            "stars": 97768,
             "release": {
                 "version": "v1.34.0-pre",
                 "url": "https://github.com/zed-industries/zed/releases/tag/v1.34.0-pre",
@@ -263,7 +263,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5102",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41229
+            "stars": 41230
         },
         {
             "repo": "gofiber/fiber",
@@ -272,7 +272,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5101",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41229
+            "stars": 41230
         },
         {
             "repo": "gofiber/fiber",
@@ -281,7 +281,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5100",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41229
+            "stars": 41230
         },
         {
             "repo": "gofiber/fiber",
@@ -290,7 +290,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5099",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41229
+            "stars": 41230
         },
         {
             "repo": "gofiber/fiber",
@@ -299,7 +299,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5098",
             "opened": "2026-12-21",
             "owner": 59947262,
-            "stars": 41229
+            "stars": 41230
         },
         {
             "repo": "gofiber/fiber",
@@ -308,7 +308,7 @@
             "url": "https://github.com/gofiber/fiber/pull/5024",
             "opened": "2026-12-13",
             "owner": 59947262,
-            "stars": 41229,
+            "stars": 41230,
             "release": {
                 "version": "v3.8.0",
                 "url": "https://github.com/gofiber/fiber/releases/tag/v3.8.0"
@@ -321,7 +321,7 @@
             "url": "https://github.com/markedjs/marked/pull/4392",
             "opened": "2026-12-13",
             "owner": 19886934,
-            "stars": 37385,
+            "stars": 37387,
             "release": {
                 "version": "v18.4.4",
                 "url": "https://github.com/markedjs/marked/releases/tag/v18.4.4"
@@ -335,7 +335,7 @@
             "opened": "2026-12-21",
             "owner": 776747,
             "person": true,
-            "stars": 34150,
+            "stars": 34154,
             "release": {
                 "version": "v5.0.1",
                 "url": "https://github.com/nicolargo/glances/releases/tag/v5.0.1"
@@ -349,7 +349,7 @@
             "opened": "2026-12-21",
             "owner": 776747,
             "person": true,
-            "stars": 34150,
+            "stars": 34154,
             "release": {
                 "version": "v5.0.1",
                 "url": "https://github.com/nicolargo/glances/releases/tag/v5.0.1"
@@ -363,7 +363,7 @@
             "opened": "2026-12-21",
             "owner": 776747,
             "person": true,
-            "stars": 34150,
+            "stars": 34154,
             "release": {
                 "version": "v5.0.1",
                 "url": "https://github.com/nicolargo/glances/releases/tag/v5.0.1"
@@ -377,7 +377,7 @@
             "opened": "2026-12-13",
             "owner": 776747,
             "person": true,
-            "stars": 34150,
+            "stars": 34154,
             "release": {
                 "version": "v5.0.1",
                 "url": "https://github.com/nicolargo/glances/releases/tag/v5.0.1"
@@ -481,7 +481,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6949",
             "opened": "2026-12-21",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25016,
             "release": {
                 "version": "v2026.14.4",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
@@ -494,7 +494,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6948",
             "opened": "2026-12-21",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25016,
             "release": {
                 "version": "v2026.14.4",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
@@ -507,7 +507,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6947",
             "opened": "2026-12-21",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25016,
             "release": {
                 "version": "v2026.14.4",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
@@ -520,7 +520,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6946",
             "opened": "2026-12-21",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25016,
             "release": {
                 "version": "v2026.14.4",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
@@ -533,7 +533,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6945",
             "opened": "2026-12-21",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25016,
             "release": {
                 "version": "v2026.14.4",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.14.4"
@@ -546,7 +546,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6866",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25016,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
@@ -559,7 +559,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6863",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25016,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
@@ -572,7 +572,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6861",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25016,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
@@ -585,7 +585,7 @@
             "url": "https://github.com/pypa/pipenv/pull/6860",
             "opened": "2026-12-13",
             "owner": 647025,
-            "stars": 25017,
+            "stars": 25016,
             "release": {
                 "version": "v2026.13.0",
                 "url": "https://github.com/pypa/pipenv/releases/tag/v2026.13.0"
@@ -599,7 +599,7 @@
             "opened": "2026-12-21",
             "owner": 283442,
             "person": true,
-            "stars": 23534,
+            "stars": 23536,
             "release": {
                 "version": "v1.85.0",
                 "url": "https://github.com/valyala/fasthttp/releases/tag/v1.85.0"
@@ -613,7 +613,7 @@
             "opened": "2026-12-21",
             "owner": 283442,
             "person": true,
-            "stars": 23534,
+            "stars": 23536,
             "release": {
                 "version": "v1.85.0",
                 "url": "https://github.com/valyala/fasthttp/releases/tag/v1.85.0"
@@ -627,7 +627,7 @@
             "opened": "2026-12-21",
             "owner": 283442,
             "person": true,
-            "stars": 23534,
+            "stars": 23536,
             "release": {
                 "version": "v1.85.0",
                 "url": "https://github.com/valyala/fasthttp/releases/tag/v1.85.0"
@@ -641,7 +641,7 @@
             "opened": "2026-12-13",
             "owner": 283442,
             "person": true,
-            "stars": 23534,
+            "stars": 23536,
             "release": {
                 "version": "v1.84.0",
                 "url": "https://github.com/valyala/fasthttp/releases/tag/v1.84.0"
@@ -663,7 +663,7 @@
             "url": "https://github.com/sshuttle/sshuttle/pull/1378",
             "opened": "2026-12-21",
             "owner": 8774006,
-            "stars": 13724
+            "stars": 13725
         },
         {
             "repo": "sshuttle/sshuttle",
@@ -672,7 +672,7 @@
             "url": "https://github.com/sshuttle/sshuttle/pull/1377",
             "opened": "2026-12-21",
             "owner": 8774006,
-            "stars": 13724
+            "stars": 13725
         },
         {
             "repo": "sshuttle/sshuttle",
@@ -681,7 +681,7 @@
             "url": "https://github.com/sshuttle/sshuttle/pull/1376",
             "opened": "2026-12-21",
             "owner": 8774006,
-            "stars": 13724
+            "stars": 13725
         },
         {
             "repo": "sshuttle/sshuttle",
@@ -690,7 +690,7 @@
             "url": "https://github.com/sshuttle/sshuttle/pull/1375",
             "opened": "2026-12-21",
             "owner": 8774006,
-            "stars": 13724
+            "stars": 13725
         },
         {
             "repo": "sshuttle/sshuttle",
@@ -699,7 +699,7 @@
             "url": "https://github.com/sshuttle/sshuttle/pull/1360",
             "opened": "2026-12-13",
             "owner": 8774006,
-            "stars": 13724,
+            "stars": 13725,
             "release": {
                 "version": "v2.1.0",
                 "url": "https://github.com/sshuttle/sshuttle/releases/tag/v2.1.0"
@@ -799,7 +799,7 @@
             "url": "https://github.com/pylint-dev/pylint/pull/11979",
             "opened": "2026-12-12",
             "owner": 121692054,
-            "stars": 5759,
+            "stars": 5760,
             "release": {
                 "version": "v4.2.1",
                 "url": "https://github.com/pylint-dev/pylint/releases/tag/v4.2.1"
