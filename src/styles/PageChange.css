@@ -1,0 +1,155 @@
+/* GOING TO ANOTHER PAGE. The page that is left disperses like ink on wet
+   paper and the next page comes up through the paper, while my name glides
+   between the intro and the corner and changes size on the way. The links
+   stay where they are. All of it takes 0.6s.
+
+   The browser takes a picture of each page and changes one into the other,
+   a view transition. From the bottom up there are the two pictures, the
+   wash, which src/components/pageChange.js draws on a canvas, and then the
+   links and my name. That script also puts `washing` on <html> and sets the
+   --wash times and the spot the wash starts from. It is in the head of every
+   page with the rule that turns view transitions on (scripts/page-change.js).
+   If the script stops, the two pages fade into each other over 0.2s. A
+   browser with no view transitions just opens the next page, and so does
+   everyone who asked for less motion. scripts/build-research.js puts this
+   whole file in each article too. */
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 0.2s;
+    }
+
+    /* The new page can be clicked before the change is over. */
+    ::view-transition {
+        pointer-events: none;
+    }
+
+    .title,
+    .toolbar-home {
+        view-transition-name: name;
+    }
+
+    /* On a phone the row of links starts further right once my name is in
+       front, so the row washes away with the page. */
+    @media (min-width: 601px) {
+        .toolbar-links {
+            view-transition-name: links;
+        }
+    }
+
+    .wash {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        view-transition-name: wash;
+    }
+
+    /* The old page spreads a little from the click as the wash runs over
+       the page, and the new one takes its place behind the paper. The two
+       change over by opacity, since Safari never shows a page that was
+       hidden with visibility here. Nothing is blurred, because a blur as
+       large as the screen makes a laptop skip frames. */
+    .washing::view-transition-old(root) {
+        transform-origin: var(--wash-x) var(--wash-y);
+        mix-blend-mode: normal;
+        animation:
+            disperse var(--wash-swap) linear both,
+            goes var(--wash-swap) step-end both;
+    }
+
+    .washing::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation: comes var(--wash-swap) step-end both;
+    }
+
+    .washing::view-transition-image-pair(root) {
+        isolation: auto;
+    }
+
+    ::view-transition-group(wash) {
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        animation: wash var(--wash-end) linear;
+    }
+
+    ::view-transition-new(wash) {
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        mix-blend-mode: normal;
+        animation: none;
+    }
+
+    ::view-transition-group(links),
+    ::view-transition-group(name) {
+        z-index: 2;
+    }
+
+    /* My name, which grows and shrinks from its top left corner. The larger
+       of its two pictures is the one to see, since the smaller one is soft
+       when stretched, so on the way to the corner the small one takes over
+       late, and on the way home the large one does early. */
+    :root {
+        --name-swap: 0.22s;
+    }
+
+    :root:has(.title) {
+        --name-swap: 0.02s;
+    }
+
+    ::view-transition-group(name) {
+        transform-origin: 0 0;
+        animation-duration: 0.48s;
+        animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1);
+    }
+
+    ::view-transition-old(name),
+    ::view-transition-new(name) {
+        mix-blend-mode: plus-lighter;
+        animation: goes 0.13s linear var(--name-swap) both;
+    }
+
+    ::view-transition-new(name) {
+        animation-name: comes;
+    }
+}
+
+/* Changes nothing, and keeps the time for the script. */
+@keyframes wash {
+    from,
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes disperse {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.015);
+    }
+}
+
+@keyframes goes {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes comes {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

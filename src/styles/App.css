@@ -37,9 +37,11 @@
      line. Titles that open a page, over a thin soft line, or a solid
      black one under the headings of the highlights. Titles, text links
      and icons turn orange when pointed at.
-   - Motion is small and calm (see MOTION below): colours fade, whatever is
-     pressed gives a little and springs back a hair past where it rests,
-     and pages cross-fade.
+   - Motion is small and calm (see MOTION below): colours fade, and whatever
+     is pressed gives a little and springs back a hair past where it rests.
+     One change is larger: going to another page, the page that is left
+     disperses like ink on wet paper and my name glides between the intro
+     and the corner (PageChange.css). It adds no colour to the site's own.
 
    A cream theme: a page of pale cream, #f4f0e2 from Color Hunt's light
    palettes, which is warm without leaning orange, black ink, the link
@@ -451,14 +453,14 @@ section {
      and settles. That overshoot is the bounce, and it is under 1.5px
      everywhere. The CV button goes down on the spring too.
    - Words are never scaled. A pressed text link dims and comes back.
-   - Going to another page of the site, the browser cross-fades the two
-     pages together over 0.2s. Fading one out before the other in makes
-     everything they share blink, and nothing slides. The pages a visitor
-     is about to open are loaded ahead (see the speculation rules in
-     public/index.html), so the fade starts at once.
+   - Going to another page of the site has styles of its own, in
+     PageChange.css. The pages a visitor is about to open are loaded ahead
+     (see the speculation rules in public/index.html), so the change starts
+     at once.
 
-   Colour fades are for everyone. The size changes and the page fade are
-   only for visitors who have not asked for reduced motion. */
+   Colour fades are for everyone. The size changes and the change to
+   another page are only for visitors who have not asked for reduced
+   motion. */
 .social-link,
 .footer-icon,
 .cert-pdf {
@@ -499,15 +501,6 @@ section {
         transition:
             color var(--fade) ease,
             transform var(--press) var(--ease-out);
-    }
-
-    @view-transition {
-        navigation: auto;
-    }
-
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-        animation-duration: 0.2s;
     }
 }
 
