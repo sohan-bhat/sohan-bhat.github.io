@@ -192,7 +192,10 @@ html:has(.photo-dialog[open]) {
     color: var(--ink-soft);
 }
 
+/* My name, as wide as its words, because the browser turns this box into
+   the one in the corner on the way to another page (PageChange.css). */
 .title {
+    width: fit-content;
     font-family: var(--font-display);
     font-size: clamp(2.75rem, 8vw, 4.25rem);
     font-weight: 700;

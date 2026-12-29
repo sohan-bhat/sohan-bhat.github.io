@@ -48,16 +48,27 @@
     gap: 1.5rem;
 }
 
-/* My name, in the face and the weight of the links, which opens the home
-   page and turns orange when pointed at. */
+/* My name, which is the heading of the home page made small. It opens the
+   home page and turns orange when pointed at. The box is as tight around
+   the words as the heading's is, so the two line up as one turns into the
+   other (PageChange.css), and a taller box over it takes the clicks. */
 .toolbar-home {
+    position: relative;
     flex: none;
-    padding: 0.35rem 0;
-    font-size: 1.125rem;
-    line-height: 1.2;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
     white-space: nowrap;
     color: var(--ink);
     text-decoration: none;
+}
+
+.toolbar-home::after {
+    content: '';
+    position: absolute;
+    inset: -0.72rem 0;
 }
 
 .toolbar-home:focus-visible {
@@ -95,7 +106,7 @@
    of the chevron. */
 @media (max-width: 600px) {
     .toolbar-home {
-        padding: 0.7rem 0;
+        font-size: 1.25rem;
     }
 
     .toolbar-row {
@@ -224,11 +235,13 @@
 
     /* 6.125rem down is the middle of the page's heading. The bar stops
        3.75rem above the screen, which leaves the name level with the
-       card. */
+       card. The name is 18px where the room is narrowest, so it stays well
+       clear of the heading, and grows to 22px with the room. */
     .toolbar-home {
         position: absolute;
         top: 6.125rem;
         left: var(--start);
+        font-size: clamp(1.125rem, 2.5vw - 0.875rem, 1.375rem);
         transform: translateY(-50%);
     }
 
