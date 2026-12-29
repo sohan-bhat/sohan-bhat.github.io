@@ -143,6 +143,7 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf, math, 
     <title>${escape(title)}</title>
     <meta name="description" content="${escape(summary)}" />
     <link rel="canonical" href="${SITE}/research/${name}" />
+    <link rel="alternate" type="application/atom+xml" title="Sohan Bhat" href="${SITE}/feed.xml" />
     <meta name="author" content="${escape(author)}" />${pdf ? citation({ name, title, author, published, doi }) : ''}
     <meta name="robots" content="max-image-preview:large" />
     <script type="application/ld+json">

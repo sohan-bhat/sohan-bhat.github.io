@@ -11,6 +11,7 @@
 - [Research](https://sohanbhat.me/research/): LHD, a library that finds silent training failures in neural networks, and a paper that settles four conjectures of Merca on the number of divisors
 - [Four conjectures of Merca on the number of divisors modulo 4](https://sohanbhat.me/research/merca): the full paper with every proof, the Lean files and the PDF
 - [Photos](https://sohanbhat.me/photos/): six photos of Sohan Bhat, each with a page of its own
+- [Feed](https://sohanbhat.me/feed.xml): every page above, latest change first
 
 ## Projects
 

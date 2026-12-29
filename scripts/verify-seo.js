@@ -1,11 +1,12 @@
 // Runs after the prerender and fails the build if anything search engines
 // rely on goes missing: the title, h1, description, canonical link,
 // structured data, robots.txt, the sitemap, the articles, the pages, the
-// photos and the links to Google Scholar. It reads the built files, and the
-// lists in src/data and research they are made from.
+// photos and the links to the feed and to Google Scholar. It reads the built
+// files, and the lists in src/data and research they are made from.
 
 const fs = require('fs');
 const path = require('path');
+const { fileOf } = require('./date-pages');
 
 const BUILD = path.resolve(__dirname, '../build');
 const html = fs.readFileSync(path.join(BUILD, 'index.html'), 'utf8');
@@ -14,7 +15,6 @@ const sitemap = fs.readFileSync(path.join(BUILD, 'sitemap.xml'), 'utf8');
 const projectsSrc = fs.readFileSync(path.resolve(__dirname, '../src/data/projects.js'), 'utf8');
 const certificatesSrc = fs.readFileSync(path.resolve(__dirname, '../src/data/certificates.js'), 'utf8');
 const photosSrc = fs.readFileSync(path.resolve(__dirname, '../src/data/photos.js'), 'utf8');
-const deploy = fs.readFileSync(path.resolve(__dirname, '../.github/workflows/deploy.yml'), 'utf8');
 
 const NAME = 'Sohan Bhat';
 const HOME = 'https://sohanbhat.me/';
@@ -194,11 +194,14 @@ for (const file of fs.readdirSync(path.join(BUILD, 'imgs')).filter((f) => f.star
     expect(!found.length, `no camera data in imgs/${file}, found ${found.join()}`);
 }
 
-// Every page of this site in the sitemap is sent to IndexNow on a deploy.
+// Every page names the feed, which scripts/date-pages.js writes on a deploy,
+// so a browser and a search engine can follow the site.
+const FEED = `<link rel="alternate" type="application/atom+xml" title="${NAME}" href="${HOME}feed.xml"`;
 for (const [, page] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-    const own = page === HOME || /\/(projects|research|competitions|contributions|photos)\//.test(page);
-    expect(!own || deploy.includes(`"${page}"`), `${page} in the IndexNow list in deploy.yml`);
+    const built = read(fileOf(page.slice(HOME.length)));
+    expect(!built || built.includes(FEED), `a link to the feed on ${page}`);
 }
+expect(robots.includes(`Sitemap: ${HOME}feed.xml`), 'the feed in robots.txt');
 
 if (problems.length) {
     console.error(`SEO check failed. Expected:\n${problems.map((p) => `  - ${p}`).join('\n')}`);
