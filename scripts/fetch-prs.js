@@ -13,7 +13,8 @@
 // carries that release: its version, its notes and whether it is a preview.
 //
 // Star counts move every day, so the file is written once a week for the
-// stars alone, and at once when a pull request or a release changed.
+// stars alone, and at once when a pull request or a release changed. With
+// --stars, which a refresh started by hand uses, it is always written.
 
 const { execFile, execFileSync } = require('child_process');
 const fs = require('fs');
@@ -128,7 +129,7 @@ const all = (list, work) => Promise.all(list.map(work));
         throw new Error(`GitHub returned ${data.merged.length} merged pull requests, and the file has ${before.merged.length}, so the file was left alone. Run the script again.`);
     }
     const facts = ({ review, merged, team }) => JSON.stringify([review, merged, team].map((list) => list.map(({ stars, ...pr }) => JSON.stringify(pr)).sort()));
-    if (facts(data) === facts(before) && Date.parse(data.read) - Date.parse(before.read) < 7 * 86400000) {
+    if (!process.argv.includes('--stars') && facts(data) === facts(before) && Date.parse(data.read) - Date.parse(before.read) < 7 * 86400000) {
         console.log('No pull request or release changed, so the file was left alone.');
         return;
     }
