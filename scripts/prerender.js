@@ -38,12 +38,17 @@ const React = require('react');
 const { renderToString } = require('react-dom/server');
 const App = require(path.join(SRC, 'App.js')).default;
 const { pages } = require(path.join(SRC, 'pages/index.js'));
+const pageChange = require('./page-change');
 
-const template = fs.readFileSync(BUILD_HTML, 'utf8');
+const built = fs.readFileSync(BUILD_HTML, 'utf8');
 const emptyRoot = '<div id="root"></div>';
-if (!template.includes(emptyRoot)) {
-    throw new Error(`prerender: ${emptyRoot} not found in build/index.html`);
+const rules = '<script type="speculationrules">';
+for (const piece of [emptyRoot, rules]) {
+    if (!built.includes(piece)) throw new Error(`prerender: ${piece} not found in build/index.html`);
 }
+// What draws the change to another page goes ahead of the stylesheet, which
+// its script would have to wait for otherwise.
+const template = built.replace(rules, () => pageChange + rules);
 
 // Swaps one piece of the home page's head for a page's own, and fails the
 // build if the piece is not there to swap.

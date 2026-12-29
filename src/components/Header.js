@@ -21,7 +21,11 @@ const Header = () => {
     <header className="header" id="intro">
         <div className="container hero-layout">
             <div className="hero-text">
-                <h1 className="title">Sohan Bhat</h1>
+                {/* No page is shown before the browser has read as far as
+                    first-paint (scripts/page-change.js). */}
+                <h1 className="title" id="first-paint">
+                    Sohan Bhat
+                </h1>
                 <p className="subtitle">Passionate about teaching machines to think.</p>
 
                 <div className="social-links">

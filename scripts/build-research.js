@@ -36,10 +36,12 @@ const { figure, script } = require('./article-figure');
 const { takeMath, copyStyles } = require('./article-math');
 const { divisorFigure } = require('./divisor-figure');
 
-// The site's bar in each article is the site's own: the same styles and
-// the same function, read from src.
+// The site's bar and the change to another page are the site's own in each
+// article: the same styles and the same functions, read from src.
 const src = (file) => fs.readFileSync(path.join(__dirname, '..', 'src', file), 'utf8');
+const pageChange = require('./page-change');
 const barStyles = src('styles/Toolbar.css');
+const changeStyles = src('styles/PageChange.css');
 const watchBar = src('components/bar.js').replace(/^\/\/.*\n/gm, '').replace('export function', 'function');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -167,6 +169,7 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf, math, 
     <meta property="og:site_name" content="Sohan Bhat" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@The_Sohan_Bhat" />
+    ${pageChange}
     <link rel="preload" href="/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/source-sans-3-variable.woff2" as="font" type="font/woff2" crossorigin />${
         math
@@ -310,10 +313,10 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf, math, 
         padding: 0 1.5rem;
       }
 ${barStyles}
+${changeStyles}
       /* The site's motion, from MOTION in src/styles/App.css: colours fade,
          whatever is pressed gives a little and springs back a hair past
-         where it rests, a pressed text link dims, and going to another
-         page the browser cross-fades the two together. */
+         where it rests, and a pressed text link dims. */
       .toolbar-home,
       .toolbar-links a {
         transition:
@@ -323,15 +326,6 @@ ${barStyles}
       .toolbar-home:active,
       .toolbar-links a:active {
         opacity: 0.6;
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        @view-transition {
-          navigation: auto;
-        }
-        ::view-transition-old(root),
-        ::view-transition-new(root) {
-          animation-duration: 0.2s;
-        }
       }
       /* The post: one column at a width that reads well. */
       main {
@@ -841,7 +835,7 @@ ${math ? `      /* A paper in mathematics. The math is a little larger than the 
     </style>
     <!-- Loads one of the site's own pages ahead when a link to it is about
          to be followed (pointed at for a moment, or pressed), so the page
-         is there at once and the cross-fade starts without a wait. A
+         is there at once and the change to it starts without a wait. A
          browser without speculation rules skips this. The project sites
          and the PDFs are left out. -->
     <script type="speculationrules">
@@ -869,7 +863,7 @@ ${math ? `      /* A paper in mathematics. The math is a little larger than the 
     </script>
   </head>
   <body>
-    <nav class="toolbar" aria-label="Site">
+    <nav class="toolbar" id="first-paint" aria-label="Site">
       <div class="container toolbar-inner">
       <a class="toolbar-home" href="/" aria-label="Sohan Bhat, home">Sohan Bhat</a>
       <div class="toolbar-row more-right">
