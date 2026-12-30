@@ -42,8 +42,10 @@
     font-weight: 700;
     line-height: 1.2;
     /* A straight line in the ink that breaks round the tails of letters,
-       so the heading reads as a link: flat, not blue and not wavy. */
-    text-decoration: underline solid var(--ink);
+       so the heading reads as a link: flat, not blue and not wavy. Safari
+       draws no line when these are written as one. */
+    text-decoration-line: underline;
+    text-decoration-color: var(--ink);
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
     text-decoration-skip-ink: auto;
