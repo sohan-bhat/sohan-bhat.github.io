@@ -339,9 +339,10 @@ ${barStyles}
         margin: 0 auto;
         padding: 3rem 1.5rem 6rem;
       }
+      /* The first line of the title is level with my name in the corner. */
       @media (min-width: 1280px) {
         main {
-          padding-top: 4.5rem;
+          padding-top: 4.675rem;
         }
       }
       h1 {

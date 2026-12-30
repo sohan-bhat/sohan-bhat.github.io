@@ -83,8 +83,10 @@
         display: block;
     }
 
+    /* The words stand at the height of every other page's heading. */
     .page .page-head.many .section-title {
         height: 3.75rem;
+        padding-top: 0.33rem;
     }
 
     .page-head.many.stays {

@@ -5,9 +5,10 @@ import '../styles/Toolbar.css';
 // The way around the site, on every page: one link to each of the four
 // pages, and my name first, back to the home page. The home page has my name
 // as its heading, so its bar goes without. Where the screen has room beside
-// the page this is a column in that room, which stays in place while the
-// page scrolls. On a narrower screen it is a bar across the top, which comes
-// back when the page is scrolled up (see bar.js).
+// the page the name is in the top left corner and the links are a column in
+// that room, which stays in place while the page scrolls. On a narrower
+// screen it is a bar across the top, which comes back when the page is
+// scrolled up (see bar.js).
 //
 // On a phone the links are one row at a size easy to read, and the row
 // slides sideways under a finger, beside the name, which stays put. While
