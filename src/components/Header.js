@@ -21,11 +21,7 @@ const Header = () => {
     <header className="header" id="intro">
         <div className="container hero-layout">
             <div className="hero-text">
-                {/* No page is shown before the browser has read as far as
-                    first-paint (scripts/page-change.js). */}
-                <h1 className="title" id="first-paint">
-                    Sohan Bhat
-                </h1>
+                <h1 className="title">Sohan Bhat</h1>
                 <p className="subtitle">Passionate about teaching machines to think.</p>
 
                 <div className="social-links">
@@ -101,9 +97,14 @@ const Header = () => {
 
             {/* The whole photo, larger, over a link to the others. A click
                 on the dark around it lands on the dialog itself and closes
-                it. */}
+                it. The dialog is the last piece of the intro and carries the
+                id first-paint, so no page is shown before the browser has
+                read the whole intro (scripts/page-change.js). On a phone the
+                photo and the sentence stand above the links, and a page shown
+                sooner would push the links down. */}
             <dialog
                 ref={dialog}
+                id="first-paint"
                 className="photo-dialog"
                 aria-label="Photo of Sohan Bhat"
                 onClick={(event) => event.target === dialog.current && dialog.current.close()}
