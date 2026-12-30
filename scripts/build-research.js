@@ -40,6 +40,11 @@ const { divisorFigure } = require('./divisor-figure');
 // article: the same styles and the same functions, read from src.
 const src = (file) => fs.readFileSync(path.join(__dirname, '..', 'src', file), 'utf8');
 const pageChange = require('./page-change');
+// The fonts are the ones public/index.html names. Figtree has an italic too,
+// which only the articles use.
+const faces = fs.readFileSync(path.join(__dirname, '../public/index.html'), 'utf8').replace(/%PUBLIC_URL%/g, '').match(/^ *@font-face \{[\s\S]*?\}\n/gm);
+const italics = faces.filter((face) => face.includes('Figtree')).map((face) => face.replace(/figtree/g, 'figtree-italic').replace('font-display', 'font-style: italic;\n        font-display'));
+const fontFaces = [...faces, ...italics].join('').trimEnd();
 const barStyles = src('styles/Toolbar.css');
 const changeStyles = src('styles/PageChange.css');
 const watchBar = src('components/bar.js').replace(/^\/\/.*\n/gm, '').replace('export function', 'function');
@@ -174,14 +179,9 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf, math, 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@The_Sohan_Bhat" />
     ${pageChange}
-    <link rel="preload" href="/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/source-sans-3-variable.woff2" as="font" type="font/woff2" crossorigin />${
-        math
-            ? ['Main-Regular', 'Math-Italic']
-                  .map((font) => `\n    <link rel="preload" href="/research/katex/fonts/KaTeX_${font}.woff2" as="font" type="font/woff2" crossorigin />`)
-                  .join('') + '\n    <link rel="stylesheet" href="/research/katex/katex.css" />'
-            : ''
-    }
+    ${['figtree', 'source-sans-3', ...(math ? ['KaTeX_Main-Regular', 'KaTeX_Math-Italic'] : [])]
+        .map((font) => `<link rel="preload" href="/fonts/${font}.woff2" as="font" type="font/woff2" crossorigin />`)
+        .join('\n    ')}${math ? '\n    <link rel="stylesheet" href="/research/katex/katex.css" />' : ''}
     <script>
       (function () {
         var d = document;
@@ -206,25 +206,7 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf, math, 
           --cursor-point: image-set(url('/cursors/point.png') 1x, url('/cursors/point@2x.png') 2x) 8 1, pointer;
         }
       }
-      @font-face {
-        font-family: 'Figtree';
-        font-weight: 300 900;
-        font-display: swap;
-        src: url('/fonts/figtree-variable.woff2') format('woff2');
-      }
-      @font-face {
-        font-family: 'Figtree';
-        font-style: italic;
-        font-weight: 300 900;
-        font-display: swap;
-        src: url('/fonts/figtree-italic-variable.woff2') format('woff2');
-      }
-      @font-face {
-        font-family: 'Source Sans 3';
-        font-weight: 200 900;
-        font-display: swap;
-        src: url('/fonts/source-sans-3-variable.woff2') format('woff2');
-      }
+${fontFaces}
       /* The site's tokens, from src/styles/App.css. */
       :root {
         color-scheme: light;

@@ -43,12 +43,23 @@ const takeMath = (text) => {
     return { text: out, putBack, any: drawn.length > 0 };
 };
 
+// The signs that the small copy of each of KaTeX's fonts has (fonts/make.py).
+const SIGNS = require('../fonts/signs.json');
+const range = (signs) => [...signs].map((sign) => `U+${sign.codePointAt(0).toString(16)}`).join(',');
+
 // Puts KaTeX's styles and fonts in a folder, for the pages with math. Every
 // browser the site is built for reads WOFF2, so the older formats are left out.
+// A font with a small copy is named twice, and the browser fetches the full
+// one only for a sign that the small one lacks.
 const copyStyles = (to) => {
     const dist = path.dirname(require.resolve('katex/dist/katex.min.css'));
     fs.mkdirSync(path.join(to, 'fonts'), { recursive: true });
-    const css = fs.readFileSync(path.join(dist, 'katex.min.css'), 'utf8').replace(/,url\([^)]+\) format\("(?:woff|truetype)"\)/g, '');
+    const css = fs
+        .readFileSync(path.join(dist, 'katex.min.css'), 'utf8')
+        .replace(/,url\([^)]+\) format\("(?:woff|truetype)"\)/g, '')
+        .replace(/@font-face\{[^}]*fonts\/([\w-]+)\.woff2[^}]*\}/g, (face, font) =>
+            SIGNS[font] ? `${face}${face.replace('fonts/', '/fonts/').replace(/\}$/, `;unicode-range:${range(SIGNS[font])}}`)}` : face
+        );
     fs.writeFileSync(path.join(to, 'katex.css'), css);
     for (const font of css.match(/fonts\/[\w-]+\.woff2/g)) fs.copyFileSync(path.join(dist, font), path.join(to, font));
 };

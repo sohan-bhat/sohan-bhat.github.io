@@ -255,22 +255,40 @@
     <meta name="twitter:creator" content="@The_Sohan_Bhat" />
     <!-- The site's two fonts, Figtree for regular text and Source Sans 3
          for the name, headings and titles, self-hosted and preloaded so
-         they start downloading right away. scripts/fetch-fonts.js puts the
-         files in public/fonts. -->
-    <link rel="preload" href="%PUBLIC_URL%/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="%PUBLIC_URL%/fonts/source-sans-3-variable.woff2" as="font" type="font/woff2" crossorigin />
+         they start downloading right away. Each is two files. The small one
+         has the plain letters, digits and signs in the last unicode-range,
+         which is all that most pages have (fonts/make.py). The full one is
+         fetched only by a page with some other letter. -->
+    <link rel="preload" href="%PUBLIC_URL%/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%PUBLIC_URL%/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       @font-face {
         font-family: 'Figtree';
-        font-weight: 300 900;
+        font-weight: 300 600;
         font-display: swap;
         src: url('%PUBLIC_URL%/fonts/figtree-variable.woff2') format('woff2');
+        unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+      }
+      @font-face {
+        font-family: 'Figtree';
+        font-weight: 300 600;
+        font-display: swap;
+        src: url('%PUBLIC_URL%/fonts/figtree.woff2') format('woff2');
+        unicode-range: U+20-7E, U+A0, U+A9, U+B0, U+D7, U+E9, U+ED, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2060, U+2212;
       }
       @font-face {
         font-family: 'Source Sans 3';
-        font-weight: 200 900;
+        font-weight: 300 700;
         font-display: swap;
         src: url('%PUBLIC_URL%/fonts/source-sans-3-variable.woff2') format('woff2');
+        unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+      }
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-weight: 300 700;
+        font-display: swap;
+        src: url('%PUBLIC_URL%/fonts/source-sans-3.woff2') format('woff2');
+        unicode-range: U+20-7E, U+A0, U+A9, U+B0, U+D7, U+E9, U+ED, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2060, U+2212;
       }
       /* The site's cursors (see THE CURSOR in src/styles/App.css). */
       :root {
