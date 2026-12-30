@@ -1,18 +1,19 @@
-/* GOING TO ANOTHER PAGE. The page that is left disperses like ink on wet
-   paper and the next page comes up through the paper, while my name glides
-   between the intro and the corner and changes size on the way. The links
-   stay where they are. All of it takes 0.6s.
+/* GOING TO ANOTHER PAGE. A drop of water lands in the middle of the screen
+   and runs out to the corners with the edge of a watercolor, and the next
+   page comes up behind that edge, while my name glides between the intro and
+   the corner and changes size on the way. The links stay where they are. All
+   of it takes 0.8s.
 
    The browser takes a picture of each page and changes one into the other,
-   a view transition. From the bottom up there are the two pictures, the
-   wash, which src/components/pageChange.js draws on a canvas, and then the
-   links and my name. That script also puts `washing` on <html> and sets the
-   --wash times and the spot the wash starts from. It is in the head of every
-   page with the rule that turns view transitions on (scripts/page-change.js).
-   If the script stops, the two pages fade into each other over 0.2s. A
-   browser with no view transitions just opens the next page, and so does
-   everyone who asked for less motion. scripts/build-research.js puts this
-   whole file in each article too. */
+   a view transition. From the bottom up there are the old picture, the new
+   one, cut to a circle that grows, the wash, which hides the cut and which
+   src/components/pageChange.js draws on a canvas, and then the links and my
+   name. That script also moves the cut and puts `washing` on <html>. It is
+   in the head of every page with the rule that turns view transitions on
+   (scripts/page-change.js). If the script stops, the two pages fade into
+   each other over 0.2s. A browser with no view transitions just opens the
+   next page, and so does everyone who asked for less motion.
+   scripts/build-research.js puts this whole file in each article too. */
 @media (prefers-reduced-motion: no-preference) {
     ::view-transition-old(root),
     ::view-transition-new(root) {
@@ -45,39 +46,34 @@
         view-transition-name: wash;
     }
 
-    /* The old page spreads a little from the click as the wash runs over
-       the page, and the new one takes its place behind the paper. The two
-       change over by opacity, since Safari never shows a page that was
-       hidden with visibility here. Nothing is blurred, because a blur as
-       large as the screen makes a laptop skip frames. */
-    .washing::view-transition-old(root) {
-        transform-origin: var(--wash-x) var(--wash-y);
+    /* Nothing fades here. The cut and the wash show the new page. */
+    .washing::view-transition-old(root),
+    .washing::view-transition-new(root) {
         mix-blend-mode: normal;
-        animation:
-            disperse var(--wash-swap) linear both,
-            goes var(--wash-swap) step-end both;
+        animation: none;
     }
 
     .washing::view-transition-new(root) {
-        mix-blend-mode: normal;
-        animation: comes var(--wash-swap) step-end both;
+        clip-path: circle(0);
     }
 
     .washing::view-transition-image-pair(root) {
         isolation: auto;
     }
 
+    /* This animation changes nothing and keeps the time for the script. */
     ::view-transition-group(wash) {
         z-index: 1;
         width: 100%;
         height: 100%;
-        animation: wash var(--wash-end) linear;
+        transform: none;
+        animation: wash 0.82s linear;
     }
 
     ::view-transition-new(wash) {
         width: 100%;
         height: 100%;
-        object-fit: fill;
+        object-fit: cover;
         mix-blend-mode: normal;
         animation: none;
     }
@@ -90,18 +86,31 @@
     /* My name, which grows and shrinks from its top left corner. The larger
        of its two pictures is the one to see, since the smaller one is soft
        when stretched, so on the way to the corner the small one takes over
-       late, and on the way home the large one does early. */
+       late, and on the way home the large one does as soon as the glide
+       starts. My name only waits where it would cross words of the old page,
+       which the wash then clears first: the heading beside the corner on the
+       way home, and the row of links at the top of a phone. */
     :root {
+        --name-wait: 0s;
         --name-swap: 0.22s;
     }
 
+    @media (max-width: 600px) {
+        :root {
+            --name-wait: 0.28s;
+            --name-swap: 0.46s;
+        }
+    }
+
     :root:has(.title) {
-        --name-swap: 0.02s;
+        --name-wait: 0.28s;
+        --name-swap: 0.26s;
     }
 
     ::view-transition-group(name) {
         transform-origin: 0 0;
         animation-duration: 0.48s;
+        animation-delay: var(--name-wait);
         animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1);
     }
 
@@ -116,21 +125,10 @@
     }
 }
 
-/* Changes nothing, and keeps the time for the script. */
 @keyframes wash {
     from,
     to {
         opacity: 1;
-    }
-}
-
-@keyframes disperse {
-    from {
-        transform: scale(1);
-    }
-
-    to {
-        transform: scale(1.015);
     }
 }
 
