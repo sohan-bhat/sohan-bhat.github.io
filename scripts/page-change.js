@@ -14,8 +14,8 @@
 //   once its picture is no longer pointed at, and without the rule every mark
 //   could be seen fading as a page opens, since the browser may draw up the
 //   page before it has the stylesheet.
-// - The function in src/components/pageChange.js that moves the parts of the
-//   new page, made small.
+// - The function in src/components/pageChange.js that finds what two pages
+//   share, made small.
 //
 // scripts/prerender.js puts all four in the pages of the app and
 // scripts/build-research.js in the articles.

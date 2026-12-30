@@ -1,18 +1,18 @@
-/* GOING TO ANOTHER PAGE. The old page fades in a tenth of a second, and the
-   next one comes in part by part from the top of the screen down. My name
-   glides between the intro and the corner and changes size on the way, the
-   links stay where they are, and the orange mark beside them slides to the
-   page being opened. The new page can be read after 0.3s, and everything is
-   still after 0.75s.
+/* GOING TO ANOTHER PAGE. The old page dissolves into the next one in 0.12s,
+   so the screen is never empty, while the next page settles by 12px in one
+   piece. My name glides between the intro and the corner and changes size on
+   the way, the links stay where they are, and the orange mark beside them
+   slides to the page being opened. Everything is still after 0.38s.
 
    The browser takes a picture of each page and changes one into the other,
-   a view transition. The new picture is live and lies under the old one, and
-   src/components/pageChange.js moves the parts in it. That script is in the
-   head of every page with the rule that turns view transitions on
-   (scripts/page-change.js). If the script stops, the old page just fades. A
+   a view transition. The new picture is live and lies under the old one.
+   src/components/pageChange.js picks which way the next page settles, and is in
+   the head of every page with the rule that turns view transitions on
+   (scripts/page-change.js). If the script stops, the pages still dissolve. A
    browser with no view transitions opens the next page at once, and so does
-   everyone who asked for less motion. scripts/build-research.js puts this
-   whole file in each article too. */
+   everyone who asked for less motion. scripts/build-research.js puts this whole
+   file in each article too. */
+
 @media (prefers-reduced-motion: no-preference) {
     /* The new page can be clicked before the change is over. */
     ::view-transition {
@@ -28,31 +28,36 @@
 
     ::view-transition-old(root) {
         z-index: 1;
-        animation: goes 0.1s linear both;
+        animation: goes 0.12s cubic-bezier(0, 0, 0.2, 1) both;
     }
 
-    /* The line beside the years on Projects is in no part, so it fades in
-       here. */
-    :root:active-view-transition .timeline::before {
-        animation: comes 0.3s ease-out 0.15s both;
+    ::view-transition-new(root) {
+        animation: settles 0.32s cubic-bezier(0.23, 1, 0.32, 1) both;
     }
 
-    /* A page the browser is still reading fades in as one part. */
-    .unread :is(main, footer) {
-        animation: comes 0.3s ease-out 0.1s backwards;
-    }
-
-    /* What stays on the screen between two pages. On a phone the row of
-       links starts further right once my name is in front, so the row fades
-       with the page. */
+    /* What stays on the screen between two pages. On a phone the row of links
+       starts further left on the home page, which has no name in front, so
+       there the row counts as another one. */
     .title,
     .toolbar-home {
         view-transition-name: name;
     }
 
-    @media (min-width: 601px) {
-        .toolbar-links {
+    .toolbar-links {
+        view-transition-name: links;
+    }
+
+    @media (max-width: 600px) {
+        .toolbar-row {
             view-transition-name: links;
+        }
+
+        :root:has(.title) .toolbar-row {
+            view-transition-name: home-links;
+        }
+
+        .toolbar-links {
+            view-transition-name: none;
         }
     }
 
@@ -61,23 +66,31 @@
     }
 
     ::view-transition-group(links),
+    ::view-transition-group(home-links),
+    ::view-transition-group(mark) {
+        z-index: 2;
+    }
+
+    /* On a phone my name crosses the row of links, whose ends are covered. */
+    ::view-transition-group(name) {
+        z-index: 3;
+    }
+
     ::view-transition-group(mark),
     ::view-transition-group(name) {
-        z-index: 2;
+        transform-origin: 0 0;
+        animation-duration: 0.34s;
+        animation-timing-function: cubic-bezier(0.32, 0.6, 0.1, 1);
     }
 
     ::view-transition-old(links),
     ::view-transition-new(links) {
-        animation-duration: 0.2s;
+        width: auto;
+        height: auto;
+        animation-duration: 0.12s;
     }
 
-    /* The orange mark. The home page has none, so on the way there it fades,
-       and on the way out it grows from its middle. */
-    ::view-transition-group(mark) {
-        animation-duration: 0.44s;
-        animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
-    }
-
+    /* The orange mark. The home page has none, so there it fades. */
     ::view-transition-old(mark),
     ::view-transition-new(mark) {
         mix-blend-mode: normal;
@@ -85,44 +98,49 @@
     }
 
     ::view-transition-old(mark):only-child {
-        animation: goes 0.1s linear both;
+        animation: goes 0.12s linear both;
     }
 
     ::view-transition-new(mark):only-child {
-        animation: grows 0.3s cubic-bezier(0.23, 1, 0.32, 1) 0.15s both;
+        animation: comes 0.12s linear both;
     }
 
     /* My name, which grows and shrinks from its top left corner. The larger
        of its two pictures is the one to see, since the smaller one is soft
        when stretched, so on the way to the corner the small one takes over
-       late, and on the way home the large one does as soon as the glide
-       starts. That is a little later, because my name crosses the heading of
-       the old page, which has nearly faded by then. */
-    :root {
-        --name-wait: 0s;
-        --name-swap: 0.14s;
-    }
-
-    :root:has(.title) {
-        --name-wait: 0.06s;
-        --name-swap: 0.06s;
-    }
-
-    ::view-transition-group(name) {
-        transform-origin: 0 0;
-        animation-duration: 0.44s;
-        animation-delay: var(--name-wait);
-        animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
-    }
-
+       late, and on the way home the large one does at once. On the way home my
+       name also starts late, once the page beside the corner has left. */
     ::view-transition-old(name),
     ::view-transition-new(name) {
         mix-blend-mode: plus-lighter;
-        animation: goes 0.12s linear var(--name-swap) both;
+        animation: goes 0.1s linear 0.1s both;
     }
 
     ::view-transition-new(name) {
         animation-name: comes;
+    }
+
+    :root:has(.title)::view-transition-old(name),
+    :root:has(.title)::view-transition-new(name) {
+        animation-delay: 0s;
+    }
+
+    :root:has(.title)::view-transition-group(name) {
+        animation-delay: 0.04s;
+    }
+
+    /* On a phone the old row of links leaves first, and the next one waits for
+       my name to pass (--wait). */
+    ::view-transition-old(home-links),
+    ::view-transition-old(links):only-child {
+        mix-blend-mode: normal;
+        animation: goes 0.06s linear both;
+    }
+
+    ::view-transition-new(home-links),
+    ::view-transition-new(links):only-child {
+        mix-blend-mode: normal;
+        animation: comes 0.09s linear var(--wait, 0.03s) both;
     }
 }
 
@@ -146,8 +164,8 @@
     }
 }
 
-@keyframes grows {
+@keyframes settles {
     from {
-        transform: scaleY(0);
+        transform: translateY(var(--page-from, 0));
     }
 }
