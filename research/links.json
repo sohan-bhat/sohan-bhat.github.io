@@ -26,9 +26,9 @@
             "words": "The Lean files on GitHub"
         },
         {
-            "name": "Mathlib pull request, open",
-            "url": "https://github.com/leanprover-community/mathlib4/pull/47746",
-            "words": "Lemma 1(a) as an open pull request to Mathlib, the math library for Lean"
+            "name": "Lemma 1(a) in Mathlib",
+            "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ArithmeticFunction/Misc.html#Nat.odd_card_divisors_iff_isSquare",
+            "words": "Lemma 1(a) in Mathlib, the math library for Lean, added on December 29, 2026"
         },
         {
             "name": "Google DeepMind issue, open",
