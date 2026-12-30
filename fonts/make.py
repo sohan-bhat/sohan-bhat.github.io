@@ -17,6 +17,9 @@ site's own two fonts has any.
 
 The STAT table has to stay. Without it Safari draws every weight as the lightest.
 
+The home page writes σ₀(N) and N in the lemma beside Mathlib, and math.woff2 has
+only those five signs.
+
 Every font is under the SIL Open Font License. Adobe keeps the name Source for
 its own files, and Khan Academy the name KaTeX, so the ones made from those have
 another name inside.
@@ -69,6 +72,22 @@ def cut(source, letters, weights=None, name=None):
     return font
 
 
+def lemma():
+    """KaTeX's upright 0, ( and ) and its leaning σ and N in one font."""
+    font, lean = (
+        cut(KATEX / f'{file}.woff2', [ord(sign) for sign in signs], name='Portfolio Math')
+        for file, signs in {'KaTeX_Main-Regular': '0()', 'KaTeX_Math-Italic': 'σN'}.items()
+    )
+    for sign, glyph in lean.getBestCmap().items():
+        font['glyf'][glyph] = lean['glyf'][glyph]
+        width, side = lean['hmtx'][glyph]
+        # KaTeX leaves this much room after an N, which leans to the right.
+        font['hmtx'][glyph] = (width + (109 if glyph == 'N' else 0), side)
+        for table in font['cmap'].tables:
+            table.cmap[sign] = glyph
+    return font
+
+
 def save(font, file):
     font.save(HERE / file)
     print(f'{file:28} {(HERE / file).stat().st_size:6} bytes')
@@ -78,5 +97,6 @@ LETTERS = letters()
 save(cut(FULL / 'figtree-variable.woff2', LETTERS, (300, 600)), 'figtree.woff2')
 save(cut(FULL / 'figtree-italic-variable.woff2', LETTERS, 300), 'figtree-italic.woff2')
 save(cut(FULL / 'source-sans-3-variable.woff2', LETTERS, (300, 700), 'Portfolio Sans'), 'source-sans-3.woff2')
+save(lemma(), 'math.woff2')
 for font, signs in json.loads((HERE / 'signs.json').read_text()).items():
     save(cut(KATEX / f'{font}.woff2', [ord(sign) for sign in signs], name='Portfolio Math'), f'{font}.woff2')

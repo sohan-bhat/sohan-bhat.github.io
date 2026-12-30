@@ -1,7 +1,7 @@
 /* My work in Mathlib, on a flat block in the darker cream the figures stand
    on, with their corner and no line and no shadow, so the block stands apart
    from the highlights and the lists around it and stays quiet. On the home
-   page the picture starts where the second column of the highlights does. */
+   page the lemma starts where the second column of the highlights does. */
 .mathlib {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -12,86 +12,41 @@
     background: var(--raised);
 }
 
+/* The lemma stands level with what is on its left, the label with the heading
+   and the first line with the line under the heading. The label is a heading
+   that opens a page, as the others here are, at the size of the text. */
 .tally-list .mathlib {
     grid-column: 1 / -1;
+    align-items: baseline;
 }
 
-.mathlib figcaption {
-    margin-bottom: 1.25rem;
-    font-family: var(--font-display);
-    line-height: 1.3;
+.tally-list .lemma strong {
+    min-height: 0;
+    font-size: var(--size-body);
+    text-decoration-thickness: 1.5px;
+}
+
+.lemma p {
+    margin-top: 1.1rem;
+    font-size: var(--size-title);
+    line-height: 1.4;
     text-wrap: balance;
 }
 
-/* The two numbers of the picture, one under the other where the screen is too
-   narrow for both. The first and the last line over a number's divisors are as
-   high as in the other number, so the square is seen to lack the line in the
-   middle. */
-.mathlib-divisors {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1.25rem 1rem;
-    max-width: 26.5rem;
-    font-size: var(--size-small);
-    line-height: 1.35;
-    text-align: center;
-}
-
-.pairs {
-    flex: var(--divisors) 1 calc(var(--divisors) * 1.45em);
-    max-width: calc(var(--divisors) * 2.15rem - 0.75rem);
+/* A formula, in the letters that the paper sets its math in. These are a
+   little larger than the text, so the small letters of both are as tall. */
+.math {
+    font-family: 'Portfolio Math', 'Times New Roman', serif;
+    font-size: 1.13em;
+    line-height: 1;
     white-space: nowrap;
 }
 
-.pairs-row {
-    --rise: 0.95rem;
-    --number: 1.4em;
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.6rem;
-    padding-top: calc(3 * var(--rise) + 0.35rem);
-}
-
-.pairs-row span {
-    position: relative;
-    width: var(--number);
-}
-
-.pairs-row i {
-    position: absolute;
-    inset: auto calc(var(--number) / 2 + var(--line) * (100% - var(--number)) / (var(--divisors) - 1)) 1.65em;
-    height: calc((3 - var(--line)) * var(--rise));
-    border: 1.5px solid #87826f;
-    border-bottom: 0;
-    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-}
-
-.pairs-alone {
-    font-weight: 600;
-}
-
-.pairs-alone small {
-    position: absolute;
-    bottom: 1.85rem;
-    left: 50%;
-    font-size: 0.8125rem;
-    font-weight: var(--weight-body);
-    line-height: 1;
-    transform: translateX(-50%);
-}
-
-.pairs-alone::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 1.65em;
-    height: 1.65em;
-    border: 1.75px solid var(--accent-bright);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
+.math sub {
+    margin-right: 0.07em;
+    font-size: 0.7em;
+    line-height: 0;
+    vertical-align: -0.21em;
 }
 
 .mathlib-head {
@@ -115,33 +70,18 @@
     text-wrap: balance;
 }
 
-/* The theorems: the first one takes the whole left column, with its picture
-   at the foot, and the others stand one under the next on the right. */
+/* The theorems, two in a row. */
 .mathlib-theorems {
     list-style: none;
-    align-items: stretch;
-    row-gap: 1.75rem;
+    align-items: start;
     font-size: var(--size-body);
     line-height: 1.4;
 }
 
-.mathlib-theorems li:first-child {
-    grid-row: 1 / span 3;
-    display: flex;
-    flex-direction: column;
-}
-
-.mathlib-theorems li:not(:first-child) {
-    grid-column: 2;
-}
-
-.mathlib-theorems p {
+/* Even lines are for the sentences only. Safari would cut a link with a mark
+   in two where one line has the room. */
+.mathlib-theorems p:first-child {
     text-wrap: balance;
-}
-
-.mathlib-theorems .mathlib-divisors {
-    margin-top: auto;
-    padding-top: 1.75rem;
 }
 
 .mathlib-names {
@@ -161,10 +101,5 @@
     .mathlib {
         grid-template-columns: minmax(0, 1fr);
         padding: 1.75rem 1.25rem;
-    }
-
-    .mathlib-theorems li:first-child,
-    .mathlib-theorems li:not(:first-child) {
-        grid-area: auto;
     }
 }

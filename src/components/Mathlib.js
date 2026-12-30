@@ -5,49 +5,31 @@ import TextLink from './TextLink';
 import { mathlibRelease } from './Pulls';
 import '../styles/Mathlib.css';
 
-// The divisors of a number in a row, with a line over each two that multiply
-// to the number. The middle one of a square goes with itself, so that one is
-// circled, under the product.
-const Pairs = ({ of: number, word }) => {
-    const divisors = Array.from({ length: number }, (_, i) => i + 1).filter((n) => number % n === 0);
+// The first of the theorems, as the paper states it. The paper says before its
+// lemma what σ₀ is, so that is part of the sentence here. The first N stays on
+// the line of the word before.
+const Lemma = () => {
+    const { words, url } = mathlib.theorems[0].lemma;
     return (
-        <div className="pairs" style={{ '--divisors': divisors.length }}>
-            <div className="pairs-row">
-                {divisors.slice(0, divisors.length / 2).map((n, i) => (
-                    <i key={n} style={{ '--line': i }} />
-                ))}
-                {divisors.map((n) =>
-                    n * n === number ? (
-                        <span key={n} className="pairs-alone">
-                            {n}
-                            <small>
-                                {n} × {n}
-                            </small>
-                        </span>
-                    ) : (
-                        <span key={n}>{n}</span>
-                    )
-                )}
-            </div>
-            {number} has {divisors.length} {word}
+        <div className="lemma">
+            <a href={url}>
+                <strong>{words}</strong>
+            </a>
+            <p>
+                For every positive integer{'\u00a0'}
+                <span className="math">N</span>, the number of divisors{' '}
+                <span className="math">
+                    σ<sub>0</sub>(N)
+                </span>{' '}
+                is odd exactly when <span className="math">N</span> is a square.
+            </p>
         </div>
     );
 };
 
-// The first theorem as a picture, with a number that is not a square beside
-// one that is. The home page is for everyone and says factors, the word from
-// school. The Contributions page says divisors, the word in Lean's names,
-// since a factor there is a part of a product.
-const Divisors = ({ word = 'divisors' }) => (
-    <div className="mathlib-divisors" role="img" aria-label={`12 has 6 ${word}, which make three pairs. 16 has 5 ${word}, which make two pairs and leave out 4, since 4 times 4 is 16.`}>
-        <Pairs of={12} word={word} />
-        <Pairs of={16} word={word} />
-    </div>
-);
-
 // My work in Mathlib has a block of its own on two pages. This is the last of
 // the highlights on the home page (Tally.js), as wide as two of them: what I
-// did, told as the others are, beside the picture.
+// did, told as the others are, beside the lemma of mine that is in there.
 export const MathlibHighlight = () => (
     <li className="mathlib">
         <div>
@@ -65,10 +47,7 @@ export const MathlibHighlight = () => (
                 </Ribbon>
             </span>
         </div>
-        <figure>
-            <figcaption>Only square numbers have an odd number of factors</figcaption>
-            <Divisors word="factors" />
-        </figure>
+        <Lemma />
     </li>
 );
 
@@ -83,8 +62,7 @@ const Name = ({ name }) =>
     ));
 
 // The Contributions page's part on Mathlib: every theorem in plain words,
-// each over its names in Lean, which open Mathlib's docs. The first theorem
-// is on the left with its picture, and the others are on the right. At the
+// each over its names in Lean, which open Mathlib's docs, two in a row. At the
 // end of the heading's row are the commit and, once a stable release of
 // Mathlib carries the theorems, that release.
 export const MathlibTheorems = () => (
@@ -103,7 +81,7 @@ export const MathlibTheorems = () => (
             </span>
         </div>
         <ul className="mathlib mathlib-theorems">
-            {mathlib.theorems.map(({ words, names, lemma }, i) => (
+            {mathlib.theorems.map(({ words, names, lemma }) => (
                 <li key={words}>
                     <p>{words}</p>
                     <p className="mathlib-names">
@@ -118,7 +96,6 @@ export const MathlibTheorems = () => (
                             </TextLink>
                         )}
                     </p>
-                    {i === 0 && <Divisors />}
                 </li>
             ))}
         </ul>
