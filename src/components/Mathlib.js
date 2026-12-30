@@ -90,10 +90,16 @@ const Name = ({ name }) =>
 export const MathlibTheorems = () => (
     <section className="page-group" id="mathlib">
         <div className="mathlib-head">
-            <h2 className="section-title">Mathlib, the math library for Lean</h2>
+            <h2 className="section-title">Mathlib: the math library for Lean</h2>
             <span className="mathlib-proof">
-                <TextLink href={mathlib.commit}>Commit</TextLink>
-                {mathlibRelease && <TextLink href={mathlibRelease.url}>{mathlibRelease.version}</TextLink>}
+                <TextLink className="wavy" href={mathlib.commit}>
+                    Commit
+                </TextLink>
+                {mathlibRelease && (
+                    <TextLink className="wavy" href={mathlibRelease.url}>
+                        {mathlibRelease.version}
+                    </TextLink>
+                )}
             </span>
         </div>
         <ul className="mathlib mathlib-theorems">
@@ -102,11 +108,15 @@ export const MathlibTheorems = () => (
                     <p>{words}</p>
                     <p className="mathlib-names">
                         {names.map(({ name, url }) => (
-                            <TextLink key={name} href={url}>
+                            <TextLink key={name} className="wavy" href={url}>
                                 <Name name={name} />
                             </TextLink>
                         ))}
-                        {lemma && <TextLink href={lemma.url}>{lemma.words}</TextLink>}
+                        {lemma && (
+                            <TextLink className="wavy" href={lemma.url}>
+                                {lemma.words}
+                            </TextLink>
+                        )}
                     </p>
                     {i === 0 && <Divisors />}
                 </li>

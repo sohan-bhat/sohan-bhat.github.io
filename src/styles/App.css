@@ -406,8 +406,9 @@ section {
     fill: currentColor;
 }
 
-/* The links under a project and my email are blue, in the regular face,
-   with a wavy line under the words. The line runs on under a g or a y. */
+/* The links under a project, the links on the theorems in Contributions and
+   my email are blue, in the regular face, with a wavy line under the words.
+   The line runs on under a g or a y. */
 .text-link.wavy {
     font-family: inherit;
     font-weight: inherit;
