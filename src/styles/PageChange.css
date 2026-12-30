@@ -1,134 +1,128 @@
-/* GOING TO ANOTHER PAGE. A drop of water lands in the middle of the screen
-   and runs out to the corners with the edge of a watercolor, and the next
-   page comes up behind that edge, while my name glides between the intro and
-   the corner and changes size on the way. The links stay where they are. All
-   of it takes 0.8s.
+/* GOING TO ANOTHER PAGE. The old page fades in a tenth of a second, and the
+   next one comes in part by part from the top of the screen down. My name
+   glides between the intro and the corner and changes size on the way, the
+   links stay where they are, and the orange mark beside them slides to the
+   page being opened. The new page can be read after 0.3s, and everything is
+   still after 0.75s.
 
    The browser takes a picture of each page and changes one into the other,
-   a view transition. From the bottom up there are the old picture, the new
-   one, cut to a circle that grows, the wash, which hides the cut and which
-   src/components/pageChange.js draws on a canvas, and then the links and my
-   name. That script also moves the cut and puts `washing` on <html>. It is
-   in the head of every page with the rule that turns view transitions on
-   (scripts/page-change.js). If the script stops, the two pages fade into
-   each other over 0.2s. A browser with no view transitions just opens the
-   next page, and so does everyone who asked for less motion.
-   scripts/build-research.js puts this whole file in each article too. */
+   a view transition. The new picture is live and lies under the old one, and
+   src/components/pageChange.js moves the parts in it. That script is in the
+   head of every page with the rule that turns view transitions on
+   (scripts/page-change.js). If the script stops, the old page just fades. A
+   browser with no view transitions opens the next page at once, and so does
+   everyone who asked for less motion. scripts/build-research.js puts this
+   whole file in each article too. */
 @media (prefers-reduced-motion: no-preference) {
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-        animation-duration: 0.2s;
-    }
-
     /* The new page can be clicked before the change is over. */
     ::view-transition {
         pointer-events: none;
     }
 
+    ::view-transition-group(root),
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation: none;
+    }
+
+    ::view-transition-old(root) {
+        z-index: 1;
+        animation: goes 0.1s linear both;
+    }
+
+    /* The line beside the years on Projects is in no part, so it fades in
+       here. */
+    :root:active-view-transition .timeline::before {
+        animation: comes 0.3s ease-out 0.15s both;
+    }
+
+    /* A page the browser is still reading fades in as one part. */
+    .unread :is(main, footer) {
+        animation: comes 0.3s ease-out 0.1s backwards;
+    }
+
+    /* What stays on the screen between two pages. On a phone the row of
+       links starts further right once my name is in front, so the row fades
+       with the page. */
     .title,
     .toolbar-home {
         view-transition-name: name;
     }
 
-    /* On a phone the row of links starts further right once my name is in
-       front, so the row washes away with the page. */
     @media (min-width: 601px) {
         .toolbar-links {
             view-transition-name: links;
         }
     }
 
-    .wash {
-        position: fixed;
-        top: 0;
-        left: 0;
-        pointer-events: none;
-        view-transition-name: wash;
-    }
-
-    /* Nothing fades here. The cut and the wash show the new page. */
-    .washing::view-transition-old(root),
-    .washing::view-transition-new(root) {
-        mix-blend-mode: normal;
-        animation: none;
-    }
-
-    .washing::view-transition-new(root) {
-        clip-path: circle(0);
-    }
-
-    .washing::view-transition-image-pair(root) {
-        isolation: auto;
-    }
-
-    /* This animation changes nothing and keeps the time for the script. */
-    ::view-transition-group(wash) {
-        z-index: 1;
-        width: 100%;
-        height: 100%;
-        transform: none;
-        animation: wash 0.82s linear;
-    }
-
-    ::view-transition-new(wash) {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        mix-blend-mode: normal;
-        animation: none;
+    .toolbar-links a[aria-current]::before {
+        view-transition-name: mark;
     }
 
     ::view-transition-group(links),
+    ::view-transition-group(mark),
     ::view-transition-group(name) {
         z-index: 2;
+    }
+
+    ::view-transition-old(links),
+    ::view-transition-new(links) {
+        animation-duration: 0.2s;
+    }
+
+    /* The orange mark. The home page has none, so on the way there it fades,
+       and on the way out it grows from its middle. */
+    ::view-transition-group(mark) {
+        animation-duration: 0.44s;
+        animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    ::view-transition-old(mark),
+    ::view-transition-new(mark) {
+        mix-blend-mode: normal;
+        animation: none;
+    }
+
+    ::view-transition-old(mark):only-child {
+        animation: goes 0.1s linear both;
+    }
+
+    ::view-transition-new(mark):only-child {
+        animation: grows 0.3s cubic-bezier(0.23, 1, 0.32, 1) 0.15s both;
     }
 
     /* My name, which grows and shrinks from its top left corner. The larger
        of its two pictures is the one to see, since the smaller one is soft
        when stretched, so on the way to the corner the small one takes over
        late, and on the way home the large one does as soon as the glide
-       starts. My name only waits where it would cross words of the old page,
-       which the wash then clears first: the heading beside the corner on the
-       way home, and the row of links at the top of a phone. */
+       starts. That is a little later, because my name crosses the heading of
+       the old page, which has nearly faded by then. */
     :root {
         --name-wait: 0s;
-        --name-swap: 0.22s;
-    }
-
-    @media (max-width: 600px) {
-        :root {
-            --name-wait: 0.28s;
-            --name-swap: 0.46s;
-        }
+        --name-swap: 0.14s;
     }
 
     :root:has(.title) {
-        --name-wait: 0.28s;
-        --name-swap: 0.26s;
+        --name-wait: 0.06s;
+        --name-swap: 0.06s;
     }
 
     ::view-transition-group(name) {
         transform-origin: 0 0;
-        animation-duration: 0.48s;
+        animation-duration: 0.44s;
         animation-delay: var(--name-wait);
-        animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1);
+        animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     ::view-transition-old(name),
     ::view-transition-new(name) {
         mix-blend-mode: plus-lighter;
-        animation: goes 0.13s linear var(--name-swap) both;
+        animation: goes 0.12s linear var(--name-swap) both;
     }
 
     ::view-transition-new(name) {
         animation-name: comes;
-    }
-}
-
-@keyframes wash {
-    from,
-    to {
-        opacity: 1;
     }
 }
 
@@ -149,5 +143,11 @@
 
     to {
         opacity: 1;
+    }
+}
+
+@keyframes grows {
+    from {
+        transform: scaleY(0);
     }
 }

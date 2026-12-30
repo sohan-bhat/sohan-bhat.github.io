@@ -1,15 +1,17 @@
 // What the head of every page holds for the change to another page:
 //
 // - A line that keeps a page from being shown before the browser has read as
-//   far as the id `first-paint`, which is my name on the home page and the
+//   far as the id `first-paint`, which stands after the intro on the home
+//   page, after the summary or the first section of an article, and on the
 //   bar on every other page. A slow phone can show the start of a page
-//   sooner than that, and my name then has nowhere to glide.
+//   sooner than that, and my name then has nowhere to glide. Chrome shows the
+//   page once that element starts, not once the element ends.
 // - The rule that turns view transitions on. It is not with the other styles
 //   in src/styles/PageChange.css because the browser looks for the rule when
 //   it first shows a page, and on a first visit that can be before it has
 //   gone through the stylesheet.
-// - The function in src/components/pageChange.js that draws the change, made
-//   small.
+// - The function in src/components/pageChange.js that moves the parts of the
+//   new page, made small.
 //
 // scripts/prerender.js puts all three in the pages of the app and
 // scripts/build-research.js in the articles.
