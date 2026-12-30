@@ -24,7 +24,10 @@
 
 - [GitHub](https://github.com/sohan-bhat)
 - [Google Scholar](https://scholar.google.com/citations?user=lNri_-cAAAAJ&hl=en): the research articles by Sohan Bhat
-- [OpenAlex](https://openalex.org/A5170457420): the paper on the conjectures of Merca
+- [ORCID](https://orcid.org/0009-0005-4283-2096): the research, software and awards of Sohan Bhat
+- [OpenAlex](https://openalex.org/authors/A5170457420): the paper on the conjectures of Merca
 - [YouTube](https://www.youtube.com/@thesohanbhat)
 - [Hugging Face](https://huggingface.co/sohanbhat)
 - [Devpost](https://devpost.com/sohanrambhat)
+- [X](https://x.com/The_Sohan_Bhat)
+- [Instagram](https://www.instagram.com/thesohanbhat)
