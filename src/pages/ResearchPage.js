@@ -15,9 +15,9 @@ import '../styles/Pages.css';
 // paragraph. The title opens it. The list is
 // built from the Markdown files in research/ by scripts/build-research.js.
 // The button beside the heading opens my profile on Google Scholar, and the
-// links after the button open my records on ORCID and OpenAlex.
+// blue links after the button open my records on ORCID and OpenAlex.
 const Record = ({ href, site }) => (
-    <TextLink href={href} rel="me noreferrer">
+    <TextLink className="wavy" href={href} rel="me noreferrer">
         <span className="visually-hidden">Sohan Bhat on </span>
         {site}
     </TextLink>
