@@ -84,6 +84,105 @@
     opacity: 1;
 }
 
+/* The paper's views and downloads stand beside the proof's ribbon, on the
+   line of the ribbon's words, and under the ribbon on a phone. The gap leaves
+   room for the ribbon to run on to the right. */
+.ribbon-row.with-counts {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem 2rem;
+}
+
+/* The numbers are larger than the words, in one weight and one colour. All
+   digits are equally wide, so a new number moves no word unless the number
+   gets longer. */
+.tally-counts {
+    display: flex;
+    gap: 0.5rem 1.25rem;
+    font-size: var(--size-small);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.tally-number {
+    font-size: var(--size-title);
+    line-height: 1;
+}
+
+.tally-list .tally-counts svg {
+    top: -0.2em;
+    width: 1.125em;
+    margin-right: 0.45em;
+    font-size: 1.0625rem;
+}
+
+@media (max-width: 520px) {
+    .ribbon-row.with-counts {
+        flex-direction: column;
+    }
+
+    .tally-counts {
+        flex-wrap: wrap;
+    }
+}
+
+/* Two columns side by side on a small window have no room for one line, so
+   the numbers stand one over the other there, as tall as the ribbon. */
+@media (min-width: 761px) and (max-width: 999px) {
+    .ribbon-row.with-counts {
+        align-items: center;
+    }
+
+    .tally-counts {
+        flex-direction: column;
+        gap: 0;
+        margin: -1px 0;
+    }
+
+    .tally-list .tally-counts svg {
+        top: -0.06em;
+        font-size: inherit;
+    }
+
+    .tally-number {
+        font-size: inherit;
+    }
+}
+
+/* A digit that changed rolls up into place while the old one rolls out at
+   the top, both cut off at the edges of the line. Each comes back to plain
+   text when the roll is over, and with reduced motion nothing rolls. */
+.tally-digit {
+    position: relative;
+    display: inline-block;
+    clip-path: inset(0);
+}
+
+.tally-digit::before {
+    content: attr(data-old) / '';
+    position: absolute;
+    right: 0;
+    transform: translateY(-100%);
+    animation: digit-goes 300ms var(--ease-out);
+}
+
+.tally-digit > span {
+    display: inline-block;
+    animation: digit-comes 300ms var(--ease-out);
+}
+
+@keyframes digit-goes {
+    from {
+        transform: none;
+    }
+}
+
+@keyframes digit-comes {
+    from {
+        transform: translateY(100%);
+    }
+}
+
 /* Where the proof can be read, in the page's text links. The title and
    these links are as tall as two rows of names, so the ribbons beside each
    other are level. */
@@ -237,9 +336,18 @@
     }
 }
 
-/* On a narrow phone the longest heading still fits on one line. */
+/* On a narrow phone the longest heading still fits on one line, and the
+   paper's numbers stay smaller than the heading. */
 @media (max-width: 389px) {
     .tally-list strong {
         font-size: 6vw;
+    }
+
+    .tally-number {
+        font-size: 5.5vw;
+    }
+
+    .tally-list .tally-counts svg {
+        top: -0.15em;
     }
 }

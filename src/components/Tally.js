@@ -3,6 +3,7 @@ import { team as frc, contests, districtWins } from '../data/awards';
 import { projects, released, team, ownerPicture } from './Pulls';
 import { MathlibHighlight } from './Mathlib';
 import NomineeTag from './NomineeTag';
+import PaperCounts from './PaperCounts';
 import Ribbon from './Ribbon';
 import TextLink from './TextLink';
 import proof from '../data/proof';
@@ -67,10 +68,11 @@ const Tally = () => (
                     <TextLink href={proof.pool}>Lean Pool</TextLink>
                     <TextLink href={proof.source}>Merca’s paper</TextLink>
                 </span>
-                <span className="ribbon-row">
+                <span className="ribbon-row with-counts">
                     <Ribbon color="proof" href={proof.file}>
                         Proved in Lean
                     </Ribbon>
+                    <PaperCounts />
                 </span>
             </li>
             {projects.length > 0 && (
