@@ -23,11 +23,75 @@
     text-wrap: balance;
 }
 
+/* The two numbers of the picture, one under the other where the screen is too
+   narrow for both. The first and the last line over a number's divisors are as
+   high as in the other number, so the square is seen to lack the line in the
+   middle. */
 .mathlib-divisors {
-    display: block;
-    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.25rem 1rem;
     max-width: 26.5rem;
-    height: auto;
+    font-size: var(--size-small);
+    line-height: 1.35;
+    text-align: center;
+}
+
+.pairs {
+    flex: var(--divisors) 1 calc(var(--divisors) * 1.45em);
+    max-width: calc(var(--divisors) * 2.15rem - 0.75rem);
+    white-space: nowrap;
+}
+
+.pairs-row {
+    --rise: 0.95rem;
+    --number: 1.4em;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+    padding-top: calc(3 * var(--rise) + 0.35rem);
+}
+
+.pairs-row span {
+    position: relative;
+    width: var(--number);
+}
+
+.pairs-row i {
+    position: absolute;
+    inset: auto calc(var(--number) / 2 + var(--line) * (100% - var(--number)) / (var(--divisors) - 1)) 1.65em;
+    height: calc((3 - var(--line)) * var(--rise));
+    border: 1.5px solid #87826f;
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.pairs-alone {
+    font-weight: 600;
+}
+
+.pairs-alone small {
+    position: absolute;
+    bottom: 1.85rem;
+    left: 50%;
+    font-size: 0.8125rem;
+    font-weight: var(--weight-body);
+    line-height: 1;
+    transform: translateX(-50%);
+}
+
+.pairs-alone::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.65em;
+    height: 1.65em;
+    border: 1.75px solid var(--accent-bright);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
 }
 
 .mathlib-head {

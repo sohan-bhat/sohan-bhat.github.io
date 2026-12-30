@@ -5,24 +5,49 @@ import TextLink from './TextLink';
 import { mathlibRelease } from './Pulls';
 import '../styles/Mathlib.css';
 
-// My work in Mathlib, on a block of its own on two pages, with the first
-// theorem as a picture. In the picture each number from 1 to 16 has a dot for
-// every divisor, two that multiply to the number side by side, and only a
-// square has a dot left over.
-const Divisors = () => (
-    <img
-        className="mathlib-divisors"
-        src="/imgs/divisors.svg"
-        width="360"
-        height="62"
-        alt="The divisors of each number from 1 to 16 as dots in pairs, where only 1, 4, 9 and 16 have a dot left over"
-        loading="lazy"
-        decoding="async"
-    />
+// The divisors of a number in a row, with a line over each two that multiply
+// to the number. The middle one of a square goes with itself, so that one is
+// circled, under the product.
+const Pairs = ({ of: number, word }) => {
+    const divisors = Array.from({ length: number }, (_, i) => i + 1).filter((n) => number % n === 0);
+    return (
+        <div className="pairs" style={{ '--divisors': divisors.length }}>
+            <div className="pairs-row">
+                {divisors.slice(0, divisors.length / 2).map((n, i) => (
+                    <i key={n} style={{ '--line': i }} />
+                ))}
+                {divisors.map((n) =>
+                    n * n === number ? (
+                        <span key={n} className="pairs-alone">
+                            {n}
+                            <small>
+                                {n} × {n}
+                            </small>
+                        </span>
+                    ) : (
+                        <span key={n}>{n}</span>
+                    )
+                )}
+            </div>
+            {number} has {divisors.length} {word}
+        </div>
+    );
+};
+
+// The first theorem as a picture, with a number that is not a square beside
+// one that is. The home page is for everyone and says factors, the word from
+// school. The Contributions page says divisors, the word in Lean's names,
+// since a factor there is a part of a product.
+const Divisors = ({ word = 'divisors' }) => (
+    <div className="mathlib-divisors" role="img" aria-label={`12 has 6 ${word}, which make three pairs. 16 has 5 ${word}, which make two pairs and leave out 4, since 4 times 4 is 16.`}>
+        <Pairs of={12} word={word} />
+        <Pairs of={16} word={word} />
+    </div>
 );
 
-// The last of the highlights on the home page (Tally.js), as wide as two of
-// them: what I did, told as the others are, beside the picture.
+// My work in Mathlib has a block of its own on two pages. This is the last of
+// the highlights on the home page (Tally.js), as wide as two of them: what I
+// did, told as the others are, beside the picture.
 export const MathlibHighlight = () => (
     <li className="mathlib">
         <div>
@@ -41,8 +66,8 @@ export const MathlibHighlight = () => (
             </span>
         </div>
         <figure>
-            <figcaption>Only squares have an odd number of divisors</figcaption>
-            <Divisors />
+            <figcaption>Only square numbers have an odd number of factors</figcaption>
+            <Divisors word="factors" />
         </figure>
     </li>
 );

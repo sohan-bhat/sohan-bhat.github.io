@@ -15,7 +15,7 @@ const divisors = (name) => ({ name, url: `${DOCS}NumberTheory/ArithmeticFunction
 const products = (name) => ({ name, url: `${DOCS}Algebra/BigOperators/Ring/Finset.html#${name}` });
 
 const theorems = [
-    // public/imgs/divisors.svg shows this one.
+    // components/Mathlib.js draws this one.
     {
         words: 'A nonzero number has an odd number of divisors exactly when that number is a square',
         names: [divisors('Nat.odd_card_divisors_iff_isSquare')],
