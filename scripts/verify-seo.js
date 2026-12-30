@@ -21,6 +21,9 @@ const HOME = 'https://sohanbhat.me/';
 // Google Scholar lets search engines read a profile at this address only.
 const SCHOLAR = 'https://scholar.google.com/citations?user=lNri_-cAAAAJ&hl=en';
 const SCHOLAR_LINK = `href="${SCHOLAR.replace('&', '&amp;')}"`;
+const ORCID = 'https://orcid.org/0009-0005-4283-2096';
+// The rest of my profiles, which every page links to from the footer.
+const PROFILES = ['https://github.com/sohan-bhat', ORCID, 'https://huggingface.co/sohanbhat', 'https://devpost.com/sohanrambhat', 'https://www.youtube.com/@thesohanbhat', 'https://x.com/The_Sohan_Bhat', 'https://www.instagram.com/thesohanbhat'];
 const problems = [];
 const expect = (ok, message) => ok || problems.push(message);
 const text = (s) => s.replace(/<[^>]+>/g, '').trim();
@@ -62,6 +65,10 @@ try {
     expect(person && person.name === NAME, 'a Person named Sohan Bhat in the JSON-LD');
     expect(person && person.sameAs && person.sameAs.length >= 3, 'the Person links to the three profiles');
     expect(person && person.sameAs && person.sameAs.includes(SCHOLAR), 'the Person linked to Google Scholar');
+    for (const profileUrl of PROFILES) {
+        expect(person && person.sameAs && person.sameAs.includes(profileUrl), `the Person linked to ${profileUrl}`);
+        expect(html.includes(`href="${profileUrl}"`), `a link from the home page to ${profileUrl}`);
+    }
     const profile = graph.find((node) => node['@type'] === 'ProfilePage');
     expect(profile, 'a ProfilePage in the JSON-LD');
     expect(profile && Date.parse(profile.dateModified) <= Date.now(), 'the day the profile last changed, not one still to come');
@@ -101,6 +108,7 @@ for (const file of fs.readdirSync(ARTICLES).filter((f) => f.endsWith('.md'))) {
     expect(sitemap.includes(`<loc>${url}</loc>`), `research/${name} in the sitemap`);
     expect(html.includes(`<a href="/research/${name}">`), `a link from the home page to research/${name}`);
     expect(post.includes(SCHOLAR_LINK), `a link to Google Scholar on research/${name}`);
+    expect(post.includes(`href="${ORCID}"`), `a link to ORCID on research/${name}`);
     const pdfFile = path.join(ARTICLES, 'pdf', `${name}.pdf`);
     if (fs.existsSync(pdfFile)) {
         const pdf = fs.readFileSync(pdfFile);
