@@ -1,11 +1,12 @@
 /* GOING TO ANOTHER PAGE. The old page dissolves into the next one in 0.12s,
-   so the screen is never empty, while the next page settles by 12px in one
+   so the screen is never empty, while the next page settles by 16px in one
    piece. My name glides between the intro and the corner and changes size on
    the way, the links stay where they are, the orange mark beside them slides
    to the page being opened, and a heading that opens a page of its own moves to
-   the top of that page. The heading of any other page leaves before the next
-   one comes in, since both stand on the same spot. Everything is still after
-   0.38s.
+   the top of that page. The page, my name, the mark and that heading all move
+   for the same 0.44s on the same curve (--move), so it reads as one motion. The
+   heading of any other page leaves before the next one comes in, since both
+   stand on the same spot.
 
    The browser takes a picture of each page and changes one into the other,
    a view transition. The new picture is live and lies under the old one.
@@ -17,6 +18,10 @@
    this whole file in each article too. */
 
 @media (prefers-reduced-motion: no-preference) {
+    :root {
+        --move: 0.44s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
     /* The new page can be clicked before the change is over. */
     ::view-transition {
         pointer-events: none;
@@ -35,7 +40,7 @@
     }
 
     ::view-transition-new(root) {
-        animation: settles 0.32s cubic-bezier(0.23, 1, 0.32, 1) both;
+        animation: settles var(--move) both;
     }
 
     /* What stays on the screen between two pages. On a phone the row of links
@@ -89,8 +94,8 @@
     ::view-transition-group(name),
     ::view-transition-group(heading) {
         transform-origin: 0 0;
-        animation-duration: 0.34s;
-        animation-timing-function: cubic-bezier(0.32, 0.6, 0.1, 1);
+        animation-duration: 0.44s;
+        animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     ::view-transition-old(links),
@@ -100,7 +105,8 @@
         animation-duration: 0.12s;
     }
 
-    /* The orange mark. The home page has none, so there it fades. */
+    /* The orange mark. The home page has none, so on the way there it fades,
+       and on the way out it grows from its middle. */
     ::view-transition-old(mark),
     ::view-transition-new(mark) {
         mix-blend-mode: normal;
@@ -108,11 +114,11 @@
     }
 
     ::view-transition-old(mark):only-child {
-        animation: goes 0.12s linear both;
+        animation: goes 0.1s linear both;
     }
 
     ::view-transition-new(mark):only-child {
-        animation: comes 0.12s linear both;
+        animation: grows 0.3s cubic-bezier(0.23, 1, 0.32, 1) 0.15s both;
     }
 
     /* My name, which grows and shrinks from its top left corner. The larger
@@ -194,5 +200,11 @@
 @keyframes settles {
     from {
         transform: translateY(var(--page-from, 0));
+    }
+}
+
+@keyframes grows {
+    from {
+        transform: scaleY(0);
     }
 }

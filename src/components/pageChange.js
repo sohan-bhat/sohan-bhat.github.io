@@ -1,6 +1,6 @@
 // Going to another page of the site, the old page dissolves into the next one,
-// so the screen is never empty. The next page settles in one piece, 12px up
-// when it is further along in the order of the links and 12px down when it is
+// so the screen is never empty. The next page settles in one piece, 16px up
+// when it is further along in the order of the links and 16px down when it is
 // further back. What both pages have stays on the screen. My name glides
 // between the intro and the corner, the links stay, the orange mark slides to
 // the page being opened, and a heading that opens a page of its own, such as
@@ -129,8 +129,8 @@ export function pageChange() {
         // is longer where my name crosses the page.
         const forward = path && place(location.pathname) >= place(path);
         const settings = {
-            '--page-from': heading || !path ? '0px' : forward ? '12px' : '-12px',
-            '--wait': [path, location.pathname].includes('/') ? '0.11s' : '0.03s',
+            '--page-from': heading || !path ? '0px' : forward ? '16px' : '-16px',
+            '--wait': [path, location.pathname].includes('/') ? '0.12s' : '0.03s',
         };
         Object.entries(settings).forEach(([name, value]) => root.style.setProperty(name, value));
         viewTransition.finished.then(() => Object.keys(settings).forEach((name) => root.style.removeProperty(name)));
