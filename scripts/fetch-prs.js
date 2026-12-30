@@ -12,6 +12,11 @@
 // are the list's. A merged pull request that a published release holds
 // carries that release: its version, its notes and whether it is a preview.
 //
+// Mathlib merges with a bot, Bors, which puts the work on the main branch as
+// a commit of its own and closes the pull request. GitHub counts that as
+// closed without a merge, so the title the bot writes tells the two apart,
+// and the pull request is kept as merged, with the address of the commit.
+//
 // Star counts move every day, so the file is written once a week for the
 // stars alone, and at once when a pull request or a release changed. With
 // --stars, which a refresh started by hand uses, it is always written.
@@ -23,6 +28,7 @@ const { promisify } = require('util');
 
 const AUTHOR = 'sohan-bhat';
 const TEAM = 'FRC2714';
+const BORS = /^\[Merged by Bors\]\s*-\s*/;
 const OUT = path.resolve(__dirname, '../src/data/open-source.json');
 const before = JSON.parse(fs.readFileSync(OUT, 'utf8'));
 
@@ -47,7 +53,10 @@ const all = (list, work) => Promise.all(list.map(work));
     const found = (await gh([
         'search', 'prs', '--author', AUTHOR, '--limit', '300',
         '--json', 'repository,title,state,url,number,createdAt',
-    ])).filter((pr) => !pr.repository.nameWithOwner.startsWith(`${AUTHOR}/`) && pr.state !== 'closed');
+    ]))
+        .filter((pr) => !pr.repository.nameWithOwner.startsWith(`${AUTHOR}/`))
+        .map((pr) => (BORS.test(pr.title) ? { ...pr, title: pr.title.replace(BORS, ''), state: 'merged', bors: true } : pr))
+        .filter((pr) => pr.state !== 'closed');
 
     const repos = {};
     await all([...new Set(found.map((pr) => pr.repository.nameWithOwner))], async (name) => {
@@ -58,9 +67,18 @@ const all = (list, work) => Promise.all(list.map(work));
     const shown = found.filter((pr) => !repos[pr.repository.nameWithOwner].private);
     const LISTS = /awesome|best-of|developer-portfolios|hackclub\/capitol/i;
     const byStars = (a, b) => Boolean(a.list) - Boolean(b.list) || (b.stars || 0) - (a.stars || 0) || b.opened.localeCompare(a.opened);
+    // The commit Bors made of a pull request ends its first line in the number.
+    const landed = {};
+    const borsCommit = async (repo, number) => {
+        landed[repo] = landed[repo] || gh(['api', `repos/${repo}/commits?author=${AUTHOR}&per_page=100`]);
+        const commit = (await landed[repo]).find((c) => c.commit.message.split('\n')[0].endsWith(`(#${number})`));
+        if (!commit) throw new Error(`${repo} has no commit by ${AUTHOR} for #${number}, which Bors merged. Look for the commit on GitHub, then run the script again.`);
+        return commit;
+    };
     const row = async (pr) => {
         const repo = pr.repository.nameWithOwner;
-        const base = { repo, number: pr.number, title: pr.title, url: pr.url, opened: pr.createdAt.slice(0, 10), owner: repos[repo].owner };
+        const url = pr.bors ? (await borsCommit(repo, pr.number)).html_url : pr.url;
+        const base = { repo, number: pr.number, title: pr.title, url, opened: pr.createdAt.slice(0, 10), owner: repos[repo].owner };
         // An open pull request that a maintainer approved is marked.
         const approved = pr.state === 'open' && (await gh(['pr', 'view', String(pr.number), '-R', repo, '--json', 'reviewDecision'])).reviewDecision === 'APPROVED';
         // `person` marks a repo kept by one person, whose picture is a face.
@@ -95,6 +113,10 @@ const all = (list, work) => Promise.all(list.map(work));
         if (pr.list) return pr;
         if (known.has(pr.url)) return { ...pr, release: known.get(pr.url) };
         const pull = await gh(['api', `repos/${repo}/pulls/${number}`]);
+        if (landed[repo]) {
+            const { sha, commit } = await borsCommit(repo, number);
+            Object.assign(pull, { merged_at: commit.committer.date, merge_commit_sha: sha });
+        }
         releases[repo] = releases[repo] || attempt(['api', `repos/${repo}/releases?per_page=50`]);
         const later = ((await releases[repo]) || [])
             .filter((release) => !release.draft && release.published_at >= pull.merged_at)
