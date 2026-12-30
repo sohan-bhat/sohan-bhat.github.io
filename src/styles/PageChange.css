@@ -123,7 +123,7 @@
     ::view-transition-old(name),
     ::view-transition-new(name) {
         mix-blend-mode: plus-lighter;
-        animation: goes 0.1s linear 0.1s both;
+        animation: goes 0.06s linear 0.12s both;
     }
 
     ::view-transition-new(name) {

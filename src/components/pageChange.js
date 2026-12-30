@@ -130,7 +130,7 @@ export function pageChange() {
         const forward = path && place(location.pathname) >= place(path);
         const settings = {
             '--page-from': heading || !path ? '0px' : forward ? '12px' : '-12px',
-            '--wait': [path, location.pathname].includes('/') ? '0.09s' : '0.03s',
+            '--wait': [path, location.pathname].includes('/') ? '0.11s' : '0.03s',
         };
         Object.entries(settings).forEach(([name, value]) => root.style.setProperty(name, value));
         viewTransition.finished.then(() => Object.keys(settings).forEach((name) => root.style.removeProperty(name)));
