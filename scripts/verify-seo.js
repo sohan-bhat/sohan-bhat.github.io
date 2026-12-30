@@ -194,12 +194,16 @@ for (const file of fs.readdirSync(path.join(BUILD, 'imgs')).filter((f) => f.star
     expect(!found.length, `no camera data in imgs/${file}, found ${found.join()}`);
 }
 
-// Every page names the feed, which scripts/date-pages.js writes on a deploy,
-// so a browser and a search engine can follow the site.
-const FEED = `<link rel="alternate" type="application/atom+xml" title="${NAME}" href="${HOME}feed.xml"`;
+// Every page names the two feeds, which scripts/date-pages.js writes on a
+// deploy. The one of my articles is first, because a feed reader takes that.
+const FEEDS = [
+    ['Research by Sohan Bhat', 'research/feed.xml'],
+    [NAME, 'feed.xml'],
+].map(([title, file]) => `<link rel="alternate" type="application/atom+xml" title="${title}" href="${HOME}${file}"`);
 for (const [, page] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const built = read(fileOf(page.slice(HOME.length)));
-    expect(!built || built.includes(FEED), `a link to the feed on ${page}`);
+    const [articles, all] = FEEDS.map((feed) => (built || '').indexOf(feed));
+    expect(!built || (articles > 0 && articles < all), `links to both feeds on ${page}, the one of my articles first`);
 }
 expect(robots.includes(`Sitemap: ${HOME}feed.xml`), 'the feed in robots.txt');
 

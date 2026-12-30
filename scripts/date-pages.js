@@ -4,9 +4,11 @@
 // A page whose title, description, structured data or main content differs from
 // the live page gets the time of this build, and so does an article with a new
 // PDF. Any other page keeps the date the live sitemap gives, or the one in
-// public/sitemap.xml where the live sitemap has none. The dates go into the sitemap, where Google reads when to crawl a
-// page again, and into feed.xml, an Atom feed with every page of the site,
-// latest change first.
+// public/sitemap.xml where the live sitemap has none. The dates go into the
+// sitemap, where Google reads when to crawl a page again, and into two Atom
+// feeds. feed.xml has every page of the site, latest change first, for search
+// engines. research/feed.xml has the articles only, newest first, for people
+// and for the sites that list articles, which read the feed by themselves.
 //
 // The addresses that changed go to the deploy job, which sends them to the
 // search engines, so a change of looks alone sends nothing.
@@ -56,27 +58,31 @@ const fileOf = (address) => (address === '' || address.endsWith('/') ? `${addres
 const datesIn = (sitemap) =>
     Object.fromEntries([...sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map(([, page, date]) => [page, date]));
 
+const publishedOn = (html) => (html.match(/"datePublished":"([^"]+)"/) || [])[1];
+
 const entry = ({ page, date, html }) => {
     const [, title] = html.match(/<title>([^<]+)<\/title>/);
     const [, summary] = html.match(/<meta name="description" content="([^"]+)"/);
+    // An article came out at midnight in Frisco, where the date is right.
+    const published = publishedOn(html) ? `\n    <published>${publishedOn(html)}T06:00:00Z</published>` : '';
     return `  <entry>
     <title>${title}</title>
     <id>${page}</id>
-    <link rel="alternate" type="text/html" href="${page}"/>
+    <link rel="alternate" type="text/html" href="${page}"/>${published}
     <updated>${date}</updated>
     <summary>${summary}</summary>
   </entry>`;
 };
 
-const feed = (pages) => `<?xml version="1.0" encoding="utf-8"?>
+const feed = (file, pages) => `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Sohan Bhat</title>
-  <id>${SITE}feed.xml</id>
-  <link rel="self" type="application/atom+xml" href="${SITE}feed.xml"/>
+  <id>${SITE}${file}</id>
+  <link rel="self" type="application/atom+xml" href="${SITE}${file}"/>
   <link rel="alternate" type="text/html" href="${SITE}"/>
   <link rel="hub" href="${HUB}"/>
   <icon>${SITE}favicon.ico</icon>
-  <updated>${pages[0].date}</updated>
+  <updated>${pages.map(({ date }) => date).sort().pop()}</updated>
   <author>
     <name>Sohan Bhat</name>
     <uri>${SITE}</uri>
@@ -116,11 +122,18 @@ const run = async () => {
     );
     fs.writeFileSync(sitemapFile, dated);
 
-    const atom = feed([...pages].sort((a, b) => b.date.localeCompare(a.date) || a.page.localeCompare(b.page)));
-    // HTML has names for characters that XML does not know, such as &nbsp;.
-    const unknown = atom.match(/&(?!amp;|lt;|gt;|quot;|apos;|#)[^;\s]*;?/);
-    if (unknown) throw new Error(`feed.xml can't hold ${unknown[0]}. Write the character itself in the page's title or description.`);
-    fs.writeFileSync(path.join(BUILD, 'feed.xml'), atom);
+    const articles = pages.filter(({ html }) => publishedOn(html));
+    const feeds = {
+        'feed.xml': [...pages].sort((a, b) => b.date.localeCompare(a.date) || a.page.localeCompare(b.page)),
+        'research/feed.xml': articles.sort((a, b) => publishedOn(b.html).localeCompare(publishedOn(a.html))),
+    };
+    for (const [file, listed] of Object.entries(feeds)) {
+        const atom = feed(file, listed);
+        // HTML has names for characters that XML does not know, such as &nbsp;.
+        const unknown = atom.match(/&(?!amp;|lt;|gt;|quot;|apos;|#)[^;\s]*;?/);
+        if (unknown) throw new Error(`${file} can't hold ${unknown[0]}. Write the character itself in the page's title or description.`);
+        fs.writeFileSync(path.join(BUILD, file), atom);
+    }
 
     const changed = pages.flatMap((page) => page.changed);
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${JSON.stringify(changed)}\nstamp=${now}\n`);

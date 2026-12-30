@@ -1,6 +1,6 @@
 // Tells search engines which pages changed, so they come back soon. Bing,
 // Yandex and the other IndexNow engines get the addresses. Google takes no
-// addresses, so it gets the feed through its own hub.
+// addresses, so it gets the feeds through its own hub.
 //
 //   node scripts/tell-search.js             after a deploy, the pages in
 //                                           CHANGED, as scripts/date-pages.js
@@ -17,6 +17,7 @@ const SITE = 'https://sohanbhat.me/';
 const HUB = 'https://pubsubhubbub.appspot.com/';
 // The key covers every page under sohanbhat.me. Its file is in public.
 const KEY = 'dc7828849bc47bc7731955a8327a394d';
+const FEEDS = [`${SITE}feed.xml`, `${SITE}research/feed.xml`];
 const DAY = 25 * 3600000;
 
 const post = async (name, address, options) => {
@@ -45,7 +46,7 @@ const afterDeploy = async (pages, stamp) => {
     console.log(pages.join('\n'));
     const sent = await Promise.all([
         indexNow(pages),
-        post('The Google hub', HUB, { body: new URLSearchParams({ 'hub.mode': 'publish', 'hub.url': `${SITE}feed.xml` }) }),
+        post('The Google hub', HUB, { body: new URLSearchParams([['hub.mode', 'publish'], ...FEEDS.map((feed) => ['hub.url', feed])]) }),
     ]);
     if (sent.includes(false)) throw new Error('A search engine turned the message down.');
 };
