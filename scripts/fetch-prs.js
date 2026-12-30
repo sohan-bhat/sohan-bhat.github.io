@@ -20,6 +20,10 @@
 // Star counts move every day, so the file is written once a week for the
 // stars alone, and at once when a pull request or a release changed. With
 // --stars, which a refresh started by hand uses, it is always written.
+//
+// Whenever the file is written, so are the numbers the home page starts with
+// for the paper's views and downloads on Zenodo (src/data/proof.js). A new
+// count alone writes nothing, so a day with new readers makes no commit.
 
 const { execFile, execFileSync } = require('child_process');
 const fs = require('fs');
@@ -30,6 +34,7 @@ const AUTHOR = 'sohan-bhat';
 const TEAM = 'FRC2714';
 const BORS = /^\[Merged by Bors\]\s*-\s*/;
 const OUT = path.resolve(__dirname, '../src/data/open-source.json');
+const PROOF = path.resolve(__dirname, '../src/data/proof.js');
 const before = JSON.parse(fs.readFileSync(OUT, 'utf8'));
 
 // GitHub is read a few requests at a time: each request waits for one of
@@ -158,6 +163,19 @@ const all = (list, work) => Promise.all(list.map(work));
 
     fs.writeFileSync(OUT, `${JSON.stringify(data, null, 4)}\n`);
     console.log(`${data.review.length} in review, ${data.merged.length} merged, ${data.team.reduce((n, r) => n + r.merged, 0)} merged for the team.`);
+
+    // The list of the paper's versions is read and not the record, since Zenodo
+    // counts a read of the record as a view. Without an answer from Zenodo the
+    // saved numbers stay.
+    const { unique_views: views, unique_downloads: downloads } = await fetch('https://zenodo.org/api/records/25513189/versions', { signal: AbortSignal.timeout(20000) })
+        .then((res) => res.json())
+        .then(({ hits }) => hits.hits[0].stats || {})
+        .catch(() => ({}));
+    if (views > 0 && downloads > 0) {
+        const saved = `saved: { views: ${views}, downloads: ${downloads} }`;
+        fs.writeFileSync(PROOF, fs.readFileSync(PROOF, 'utf8').replace(/saved: \{[^}]*\}/, saved));
+        console.log(`The paper has ${views} views and ${downloads} downloads on Zenodo.`);
+    }
 
     // The picture of each owner whose logo the site shows, saved once in
     // public/logos as a 72px PNG under the owner's GitHub id, because the site

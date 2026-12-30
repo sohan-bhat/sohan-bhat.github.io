@@ -47,7 +47,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add src/data/open-source.json public/logos
+          git add src/data/open-source.json src/data/proof.js public/logos
           git -c user.name=sohan-bhat -c user.email=64918912+sohan-bhat@users.noreply.github.com \
             commit -m 'Refresh merged pull requests'
           gh auth setup-git

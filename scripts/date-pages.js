@@ -23,11 +23,12 @@ const HUB = 'https://pubsubhubbub.appspot.com/';
 
 // What Google counts as a change of a page: the main content, the structured
 // data and the links. The bar, the footer, styles, scripts and class names
-// are left out, so a new look of the bar dates no page again.
+// are left out, so a new look of the bar dates no page again. The paper's
+// views and downloads are left out too, since both change with every reader.
 const content = (html) => {
     const [main] = html.match(/<main\b[\s\S]*<\/main>/) || [];
     if (!main) throw new Error('A page has no <main>, so its content cannot be compared. Add one.');
-    const shown = main.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '');
+    const shown = main.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '').replace(/<a class="text-link tally-counts"[\s\S]*?<\/a>/, '');
     return [
         ...(html.match(/<title>[^<]*|<meta name="description" content="[^"]*|<script type="application\/ld\+json">[\s\S]*?<\/script>/g) || []),
         ...(shown.match(/ (?:href|src|alt)="[^"]*"/g) || []),

@@ -14,6 +14,11 @@ const proof = {
     pool: 'https://github.com/LeanPool/lean-pool/tree/main/LeanPool/MercaConjectures',
     // Where Merca first stated the conjectures.
     source: 'https://doi.org/10.3390/axioms11070342',
+    // The paper's page on Zenodo, and the views and downloads that page showed
+    // when scripts/fetch-prs.js last wrote both numbers. The home page starts
+    // with these two and then reads the newest ones (components/PaperCounts.js).
+    record: 'https://zenodo.org/records/25513189',
+    saved: { views: 35, downloads: 16 },
 };
 
 export default proof;
