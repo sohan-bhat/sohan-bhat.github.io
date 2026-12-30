@@ -63,6 +63,7 @@
 
     .footer-icons {
         flex-basis: 100%;
+        gap: 0.55rem;
         margin-left: -4px;
     }
 }
