@@ -136,7 +136,7 @@
 }
 
 .mathlib-theorems p {
-    text-wrap: pretty;
+    text-wrap: balance;
 }
 
 .mathlib-theorems .mathlib-divisors {
