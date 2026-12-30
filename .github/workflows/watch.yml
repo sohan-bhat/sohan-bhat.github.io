@@ -1,0 +1,39 @@
+name: Daily watch
+
+# Tests the live site every day. When a page can't be opened or listed by a
+# search engine, the site is deployed again. A page that was gone counts as
+# new in that deploy, so the search engines get its address again too. When
+# the second test fails as well, GitHub mails me.
+on:
+  schedule:
+    - cron: '41 13 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: watch
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Five minutes, in case a deploy or the network is in the way.
+      - name: Test the live site
+        id: site
+        continue-on-error: true
+        run: node scripts/watch-site.js 5
+      - name: Deploy again and test again
+        if: steps.site.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run deploy.yml
+          sleep 180
+          node scripts/watch-site.js 15
