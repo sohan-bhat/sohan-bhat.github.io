@@ -78,6 +78,13 @@
     --side: #d0a083;
 }
 
+/* A soft plum, unlike the four above. */
+.ribbon-mathlib {
+    --dye: #6a3558;
+    --face: #e8d8dc;
+    --side: #bf9fb2;
+}
+
 /* Nothing won yet, so gray. */
 .ribbon-plain {
     --dye: #5a564b;

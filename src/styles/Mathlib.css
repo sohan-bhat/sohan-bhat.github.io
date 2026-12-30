@@ -1,0 +1,106 @@
+/* My work in Mathlib, on a flat block in the darker cream the figures stand
+   on, with their corner and no line and no shadow, so the block stands apart
+   from the highlights and the lists around it and stays quiet. On the home
+   page the picture starts where the second column of the highlights does. */
+.mathlib {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem;
+    align-items: center;
+    padding: 2.25rem;
+    border-radius: var(--radius);
+    background: var(--raised);
+}
+
+.tally-list .mathlib {
+    grid-column: 1 / -1;
+}
+
+.mathlib figcaption {
+    margin-bottom: 1.25rem;
+    font-family: var(--font-display);
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.mathlib-divisors {
+    display: block;
+    width: 100%;
+    max-width: 26.5rem;
+    height: auto;
+}
+
+.mathlib-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: var(--room-head);
+    font-size: var(--size-small);
+}
+
+.mathlib-proof {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.page .mathlib-head .section-title {
+    margin-bottom: 0;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+/* The theorems: the first one takes the whole left column, with its picture
+   at the foot, and the others stand one under the next on the right. */
+.mathlib-theorems {
+    list-style: none;
+    align-items: stretch;
+    row-gap: 1.75rem;
+    font-size: var(--size-body);
+    line-height: 1.4;
+}
+
+.mathlib-theorems li:first-child {
+    grid-row: 1 / span 3;
+    display: flex;
+    flex-direction: column;
+}
+
+.mathlib-theorems li:not(:first-child) {
+    grid-column: 2;
+}
+
+.mathlib-theorems p {
+    text-wrap: pretty;
+}
+
+.mathlib-theorems .mathlib-divisors {
+    margin-top: auto;
+    padding-top: 1.75rem;
+}
+
+.mathlib-names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    margin-top: 0.5rem;
+    font-size: var(--size-small);
+    font-variant-ligatures: none;
+}
+
+.mathlib-names .text-link {
+    white-space: normal;
+}
+
+@media (max-width: 760px) {
+    .mathlib {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 1.75rem 1.25rem;
+    }
+
+    .mathlib-theorems li:first-child,
+    .mathlib-theorems li:not(:first-child) {
+        grid-area: auto;
+    }
+}

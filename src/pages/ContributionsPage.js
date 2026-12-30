@@ -2,6 +2,7 @@ import React from 'react';
 import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
 import PageHead from '../components/PageHead';
+import { MathlibTheorems } from '../components/Mathlib';
 import { Project, Team, Picture, ownerPicture, projects, waiting, team, released, releasers } from '../components/Pulls';
 import '../styles/Pages.css';
 
@@ -12,12 +13,14 @@ const PSF = 'https://www.python.org/psf/membership/';
 // repo, the way GitHub lists a person's work, by project. At the top is
 // how many fixes stable releases carry, under the logos of the projects that
 // released those fixes, and the membership of the Python Software
-// Foundation under Python's logo. Merged comes first: each project that merged code
+// Foundation under Python's logo. Then comes what I added to Mathlib, which
+// is theorems and not fixes, then Merged: each project that merged code
 // of mine with the pull requests beside it, then the robotics team's
 // repos. In review is every project with one still open, the repos with
 // the most stars at the top. Additions of my own projects to lists are
 // left out.
 const parts = [
+    { id: 'mathlib', label: 'Mathlib' },
     { id: 'merged', label: 'Merged' },
     { id: 'review', label: 'In review' },
 ];
@@ -52,6 +55,7 @@ const ContributionsPage = () => (
                         <span className="proof-words">Contributing Member, Python Software Foundation</span>
                     </a>
                 </div>
+                <MathlibTheorems />
                 <section className="page-group" id="merged">
                     <h2 className="section-title">Merged</h2>
                     <ul className="works">

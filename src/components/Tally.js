@@ -1,13 +1,15 @@
 import React from 'react';
 import { team as frc, contests, districtWins } from '../data/awards';
 import { projects, released, team, ownerPicture } from './Pulls';
+import { MathlibHighlight } from './Mathlib';
 import NomineeTag from './NomineeTag';
 import Ribbon from './Ribbon';
 import TextLink from './TextLink';
 import proof from '../data/proof';
 import '../styles/Tally.css';
 
-// What I have done, under the intro on the home page, two rows of two. Each
+// What I have done, under the intro on the home page: two rows of two, then
+// Mathlib on a block of its own, which is as wide as two (Mathlib.js). Each
 // leads with what happened in plain words, and never starts with a number:
 // the heading, then who it was with, as a small picture and a name, then
 // one ribbon of a few words that says how far it went, in a calm colour of
@@ -127,6 +129,7 @@ const Tally = () => (
                     </span>
                 </a>
             </li>
+            <MathlibHighlight />
         </ul>
     </section>
 );

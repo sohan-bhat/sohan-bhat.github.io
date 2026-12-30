@@ -2,7 +2,7 @@ import React from 'react';
 import '../styles/Ribbon.css';
 
 // A few words on a ribbon, never a sentence and never with an icon.
-// `color` is release, banner, nasa, proof or plain (styles/Ribbon.css).
+// `color` is release, banner, nasa, proof, mathlib or plain (styles/Ribbon.css).
 // With an address the ribbon is a link. `opens` is for a ribbon inside a
 // larger link. Either way the ribbon stands up like a button, and pointed
 // at shows the arrow of the See more buttons (More.js).

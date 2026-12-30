@@ -1,5 +1,6 @@
 /* What I have done, under the intro in a band of its own: two rows of two
-   with no line between them, and one under the other on a phone. Each is a
+   with no line between them, then Mathlib on a block of its own
+   (Mathlib.css), and one under the other on a phone. Each is a
    heading in the headings' face at 24px, and under it who it was with,
    each a small picture and a name, then a ribbon. The second column starts
    where the second column of the projects does. */
@@ -22,7 +23,8 @@
 
 /* A link is only as wide as what is in it, so the empty paper beside a
    heading opens nothing. */
-.tally-list li > a {
+.tally-list li > a,
+.tally-list .mathlib div > a {
     width: fit-content;
     max-width: 100%;
 }
