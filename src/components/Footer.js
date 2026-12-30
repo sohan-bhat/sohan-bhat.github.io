@@ -38,7 +38,7 @@ const Footer = () => (
                 </span>
             </p>
             <div className="footer-links">
-                <EmailLink address="sohanrambhat@gmail.com" className="footer-email text-link" />
+                <EmailLink address="sohanrambhat@gmail.com" className="footer-email text-link wavy" />
                 <a href="/sohan-bhat-cv.pdf" className="footer-cv push quiet">
                     CV
                 </a>
