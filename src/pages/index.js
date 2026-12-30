@@ -43,7 +43,7 @@ export const pages = [
         path: '/contributions/',
         Page: ContributionsPage,
         title: 'Contributions by Sohan Bhat',
-        description: 'Bug fixes and other pull requests by Sohan Bhat on projects such as pipenv, with the repo, what each change does and whether the change is merged.',
+        description: "Theorems Sohan Bhat added to Mathlib, the math library for Lean, and fixes merged into open source projects such as Zed, Spotify's luigi and pipenv.",
     },
     {
         path: '/photos/',
