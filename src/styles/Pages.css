@@ -17,6 +17,18 @@
     margin-bottom: var(--room-head);
 }
 
+/* The links to my records beside the heading of Research, in the size of
+   the words on the button. Where the row is too short for all three, the
+   last two go under the button together. */
+.page-records,
+.page-records-more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
+    font-size: var(--size-small);
+}
+
 .page-group {
     padding: 0;
 }
