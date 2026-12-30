@@ -1,17 +1,20 @@
 /* GOING TO ANOTHER PAGE. The old page dissolves into the next one in 0.12s,
    so the screen is never empty, while the next page settles by 12px in one
    piece. My name glides between the intro and the corner and changes size on
-   the way, the links stay where they are, and the orange mark beside them
-   slides to the page being opened. Everything is still after 0.38s.
+   the way, the links stay where they are, the orange mark beside them slides
+   to the page being opened, and a heading that opens a page of its own moves to
+   the top of that page. The heading of any other page leaves before the next
+   one comes in, since both stand on the same spot. Everything is still after
+   0.38s.
 
    The browser takes a picture of each page and changes one into the other,
    a view transition. The new picture is live and lies under the old one.
-   src/components/pageChange.js picks which way the next page settles, and is in
-   the head of every page with the rule that turns view transitions on
-   (scripts/page-change.js). If the script stops, the pages still dissolve. A
-   browser with no view transitions opens the next page at once, and so does
-   everyone who asked for less motion. scripts/build-research.js puts this whole
-   file in each article too. */
+   src/components/pageChange.js finds the headings, picks which way the next
+   page settles, and is in the head of every page with the rule that turns view
+   transitions on (scripts/page-change.js). If the script stops, the pages still
+   dissolve. A browser with no view transitions opens the next page at once, and
+   so does everyone who asked for less motion. scripts/build-research.js puts
+   this whole file in each article too. */
 
 @media (prefers-reduced-motion: no-preference) {
     /* The new page can be clicked before the change is over. */
@@ -65,6 +68,12 @@
         view-transition-name: mark;
     }
 
+    ::view-transition-group(heading),
+    ::view-transition-group(last-heading),
+    ::view-transition-group(next-heading) {
+        z-index: 1;
+    }
+
     ::view-transition-group(links),
     ::view-transition-group(home-links),
     ::view-transition-group(mark) {
@@ -77,7 +86,8 @@
     }
 
     ::view-transition-group(mark),
-    ::view-transition-group(name) {
+    ::view-transition-group(name),
+    ::view-transition-group(heading) {
         transform-origin: 0 0;
         animation-duration: 0.34s;
         animation-timing-function: cubic-bezier(0.32, 0.6, 0.1, 1);
@@ -109,7 +119,7 @@
        of its two pictures is the one to see, since the smaller one is soft
        when stretched, so on the way to the corner the small one takes over
        late, and on the way home the large one does at once. On the way home my
-       name also starts late, once the page beside the corner has left. */
+       name also starts late, once the heading beside the corner has left. */
     ::view-transition-old(name),
     ::view-transition-new(name) {
         mix-blend-mode: plus-lighter;
@@ -129,14 +139,31 @@
         animation-delay: 0.04s;
     }
 
-    /* On a phone the old row of links leaves first, and the next one waits for
-       my name to pass (--wait). */
+    /* A heading that moves is the one of the new page from the start, at the
+       size of the old one. */
+    ::view-transition-old(heading) {
+        display: none;
+    }
+
+    ::view-transition-new(heading) {
+        mix-blend-mode: normal;
+        animation: none;
+    }
+
+    /* What stands on the same spot on both pages would be hard to read while
+       one dissolves into the other, so the old heading leaves first, and the
+       old row of links on a phone. The next one waits for my name to pass
+       where the change is to or from the home page (--wait). */
+    ::view-transition-old(last-heading),
+    ::view-transition-old(heading):only-child,
     ::view-transition-old(home-links),
     ::view-transition-old(links):only-child {
+        display: block;
         mix-blend-mode: normal;
         animation: goes 0.06s linear both;
     }
 
+    ::view-transition-new(next-heading),
     ::view-transition-new(home-links),
     ::view-transition-new(links):only-child {
         mix-blend-mode: normal;
