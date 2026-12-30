@@ -48,10 +48,11 @@
     gap: 1.5rem;
 }
 
-/* My name, which is the heading of the home page made small. It opens the
-   home page and turns orange when pointed at. The box is as tight around
-   the words as the heading's is, so the two line up as one turns into the
-   other (PageChange.css), and a taller box over it takes the clicks. */
+/* My name, which is the heading of the home page made small, over a black
+   wavy line. It opens the home page, and the words and the line turn orange
+   when pointed at. The box is as tight around the words as the heading's is,
+   so the two line up as one turns into the other (PageChange.css), and a
+   taller box over it takes the clicks. */
 .toolbar-home {
     position: relative;
     flex: none;
@@ -62,7 +63,8 @@
     letter-spacing: -0.02em;
     white-space: nowrap;
     color: var(--ink);
-    text-decoration: none;
+    text-decoration: underline wavy 1.5px;
+    text-underline-offset: 5px;
 }
 
 .toolbar-home::after {
