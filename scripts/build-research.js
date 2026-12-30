@@ -889,7 +889,7 @@ ${math ? `      /* A paper in mathematics. The math is a little larger than the 
     </script>
   </head>
   <body>
-    <nav class="toolbar" id="first-paint" aria-label="Site">
+    <nav class="toolbar" aria-label="Site">
       <div class="container toolbar-inner">
       <a class="toolbar-home" href="/" aria-label="Sohan Bhat, home">Sohan Bhat</a>
       <div class="toolbar-row more-right">
@@ -959,6 +959,15 @@ const asPaper = (html) =>
         // Each numbered part is a section, so the browser can leave the parts
         // out of view undrawn. The math in a paper is thousands of elements.
         .replace(/<h2[\s\S]*?(?=<h2|$)/g, (part) => `<section>\n${part.trim()}\n</section>\n`);
+
+// No page is shown before the browser has read as far as first-paint
+// (scripts/page-change.js). In an article that is the end of the summary, or
+// of the first section of a paper, whose math is long enough to read that a
+// page shown sooner would stop short of the bottom of the screen.
+const opened = (html) => {
+    const end = html.includes('</section>') ? '</section>' : '</div>';
+    return html.replace(end, `${end}\n<span id="first-paint" hidden></span>`);
+};
 
 const posts = fs
     .readdirSync(POSTS)
@@ -1040,7 +1049,7 @@ const posts = fs
             .replace(/<table>/g, '<div class="table"><table>')
             .replace(/<\/table>/g, '</table></div>')
             .replace(/<!-- divisors [^>]*-->/, () => divisorFigure(Number(grid[1]), Number(grid[2])))
-            .replace(/^[\s\S]*$/, (body) => (math.any ? asPaper(body) : body))
+            .replace(/^[\s\S]*$/, (body) => opened(math.any ? asPaper(body) : body))
             .trim()
             .replace(/^/gm, '        ');
 
