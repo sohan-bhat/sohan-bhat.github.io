@@ -2,6 +2,7 @@ import React from 'react';
 import { FaStar } from 'react-icons/fa6';
 import TextLink from './TextLink';
 import data from '../data/open-source.json';
+import mathlib from '../data/mathlib';
 import '../styles/Pulls.css';
 
 // My pull requests to other people's repos, read from GitHub by
@@ -10,7 +11,10 @@ import '../styles/Pulls.css';
 // repos, each with how many of mine it merged. `outside` is the code that
 // other projects merged. A pull request that only adds one of my own
 // projects to a list or a gallery is marked `list` and is not shown, since
-// that is my project and not a fix to someone else's. A pull request that
+// that is my project and not a fix to someone else's. My work in Mathlib has
+// a part of its own on the page (Mathlib.js), so its pull requests are left
+// out here, and `mathlibRelease` is the release that carries that work, once
+// there is one. A pull request that
 // merges moves to the merged ones the next time the script is run.
 export const review = data.review;
 export const merged = data.merged;
@@ -20,7 +24,9 @@ export const team = data.team;
 // listed, and a project's own pull requests oldest first.
 const byStars = (a, b) => b.stars - a.stars || a.repo.localeCompare(b.repo) || a.number - b.number;
 
-export const outside = merged.filter((pull) => !pull.list).sort(byStars);
+const inMathlib = (pull) => pull.repo === mathlib.repo && mathlib.pulls.includes(pull.number);
+export const outside = merged.filter((pull) => !pull.list && !inMathlib(pull)).sort(byStars);
+export const mathlibRelease = (merged.find((pull) => inMathlib(pull) && pull.release && !pull.release.preview) || {}).release;
 export const teamMerged = team.reduce((count, repo) => count + repo.merged, 0);
 
 // A repo owner's picture, a 72px copy of the one GitHub shows, kept in
