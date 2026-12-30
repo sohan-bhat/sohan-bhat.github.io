@@ -22,8 +22,11 @@ jobs:
       contents: write
       actions: write
     steps:
+      # A run can wait for hours in GitHub's queue, so this takes the newest
+      # commit and not the one from when the run was planned.
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -51,6 +54,7 @@ jobs:
           git -c user.name=sohan-bhat -c user.email=64918912+sohan-bhat@users.noreply.github.com \
             commit -m 'Refresh merged pull requests'
           gh auth setup-git
+          git pull --rebase origin main
           git push origin HEAD:main
           gh workflow run deploy.yml
 
