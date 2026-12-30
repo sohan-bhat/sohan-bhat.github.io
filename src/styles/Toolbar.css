@@ -48,12 +48,12 @@
     gap: 1.5rem;
 }
 
-/* My name, which is the heading of the home page made small, over a black
-   wavy line. It opens the home page, and the words and the line turn orange
-   when pointed at. The box is as tight around the words as the heading's is,
-   so the two line up as one turns into the other (PageChange.css), and a
-   taller box over it takes the clicks. Safari only draws the wave when the
-   line is spelled out like this, one property at a time. */
+/* My name, which is the heading of the home page made small, in the blue of
+   the links over a straight line, since in black the words did not look like
+   something to click. It opens the home page, and the words and the line turn
+   orange when pointed at. The box is as tight around the words as the
+   heading's is, so the two line up as one turns into the other
+   (PageChange.css), and a taller box over it takes the clicks. */
 .toolbar-home {
     position: relative;
     flex: none;
@@ -63,11 +63,10 @@
     line-height: 1.05;
     letter-spacing: -0.02em;
     white-space: nowrap;
-    color: var(--ink);
+    color: var(--accent);
     text-decoration-line: underline;
-    text-decoration-style: wavy;
     text-decoration-thickness: 1.5px;
-    text-underline-offset: 5px;
+    text-underline-offset: 4px;
 }
 
 .toolbar-home::after {
