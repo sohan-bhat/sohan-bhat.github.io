@@ -76,6 +76,7 @@ const LINKS = JSON.parse(fs.readFileSync(path.join(POSTS, 'links.json'), 'utf8')
 const MARKS = require('../src/data/marks.json');
 const SITE = 'https://sohanbhat.me';
 const SCHOLAR = 'https://scholar.google.com/citations?user=lNri_-cAAAAJ&hl=en';
+const ORCID = 'https://orcid.org/0009-0005-4283-2096';
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = (s) => s.replace(/\*\*|__|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
@@ -126,6 +127,8 @@ const mark = (url) => {
     const { box, d, size = 1 } = MARKS.find(({ opens }) => new RegExp(opens).test(url));
     return `<svg viewBox="${box}" height="${size}em" aria-hidden="true" focusable="false"><path d="${d}" /></svg>`;
 };
+// The mark of my ORCID record, right after my name as papers have.
+const iD = `<a class="orcid" href="${ORCID}" target="_blank" rel="me noreferrer" title="Sohan Bhat on ORCID" aria-label="Sohan Bhat on ORCID">${mark(ORCID)}</a>`;
 const places = (links) => `<p class="places">
 ${links.map(({ name, url, words }) => `  <a href="${url.replace(/&/g, '&amp;')}" target="_blank" rel="noreferrer" title="${words}">${mark(url)}${name}</a>`).join('\n')}
 </p>`;
@@ -157,7 +160,7 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf, math, 
           url: `${SITE}/research/${name}`,
           datePublished: isoOf(published),
           inLanguage: 'en',
-          author: { '@type': 'Person', '@id': `${SITE}/#person`, name: author, url: `${SITE}/`, sameAs: [SCHOLAR, 'https://github.com/sohan-bhat'] },
+          author: { '@type': 'Person', '@id': `${SITE}/#person`, name: author, url: `${SITE}/`, identifier: ORCID, sameAs: [ORCID, SCHOLAR, 'https://github.com/sohan-bhat'] },
           ...(doi ? { sameAs: `https://doi.org/${doi}` } : {}),
           isPartOf: { '@id': `${SITE}/#website` },
       })}
@@ -361,6 +364,28 @@ ${changeStyles}
         margin: 0;
         font-size: 0.9375rem;
         color: var(--ink-soft);
+      }
+      /* The mark after my name, with room around the mark for a finger. */
+      .byline .orcid {
+        margin: -0.5rem -0.27rem -0.5rem -0.1rem;
+        padding: 0.5rem 0.35rem;
+        color: var(--ink);
+        text-decoration: none;
+        transition: color 150ms ease;
+      }
+      .byline .orcid svg {
+        position: relative;
+        top: -0.08em;
+        vertical-align: middle;
+        fill: currentColor;
+      }
+      .byline .orcid:focus-visible {
+        color: var(--accent-bright);
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .byline .orcid:hover {
+          color: var(--accent-bright);
+        }
       }
       /* The site's quiet push button, from .push in src/styles/App.css. */
       .push {
@@ -909,7 +934,7 @@ ${math ? `      /* A paper in mathematics. The math is a little larger than the 
       <article>
         <h1>${escape(title)}</h1>
         <div class="byline">
-          <p>${escape(author)}, ${escape(published)}</p>${pdf ? `\n          <a class="push" href="/research/${name}.pdf" download>Download PDF</a>` : ''}
+          <p>${escape(author)}${iD}, ${escape(published)}</p>${pdf ? `\n          <a class="push" href="/research/${name}.pdf" download>Download PDF</a>` : ''}
         </div>${links ? `\n${places(links).replace(/^/gm, '        ')}` : ''}
 ${html}
       </article>
