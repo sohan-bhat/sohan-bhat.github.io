@@ -149,9 +149,10 @@
     }
 }
 
-/* The timeline: a line down the left, and on it a dot and the year at the
-   top of each year's projects. The year stays in view while its projects
-   scroll by. */
+/* The timeline: a line down the left, and on it a ring and the year at the
+   top of each year's projects. The ring is 15px wide and the line 1px, 7px
+   in, so the line runs through the middle of the ring. The year stays in
+   view while its projects scroll by. */
 .timeline {
     list-style: none;
     position: relative;
@@ -162,7 +163,7 @@
     position: absolute;
     top: 0.9rem;
     bottom: 0;
-    left: 0.3rem;
+    left: 7px;
     width: 1px;
     background: var(--edge);
 }
@@ -194,13 +195,15 @@
     }
 }
 
+/* The middle of the ring is the middle of the digits, 0.58em down. */
 .year-label::before {
     content: '';
+    box-sizing: border-box;
     position: absolute;
-    top: 0.35em;
+    top: calc(0.58em - 7.5px);
     left: 0;
-    width: 0.65rem;
-    height: 0.65rem;
+    width: 15px;
+    height: 15px;
     border: 2px solid var(--accent-bright);
     border-radius: 50%;
     background: var(--bg);
