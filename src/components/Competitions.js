@@ -1,5 +1,5 @@
 import React from 'react';
-import Card, { useOpenCard } from './Card';
+import Card from './Card';
 import More from './More';
 import CompetitionBlock from './CompetitionBlock';
 import TextLink from './TextLink';
@@ -13,60 +13,53 @@ import competitions from '../data/competitions';
 // slides up when it is pointed at or tapped.
 const idOf = (tile) => tile.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
-const Competitions = () => {
-    const { openId, toggle, close } = useOpenCard();
+const Row = ({ tiles }) => (
+    <ul className="cards robotics-cards">
+        {tiles.map((tile) => (
+            <Card
+                key={tile.title}
+                id={idOf(tile)}
+                image={{
+                    src: tile.src,
+                    srcSet: tile.srcSet,
+                    sizes: '(max-width: 600px) calc(100vw - 3rem), (max-width: 960px) 46vw, 217px',
+                    focus: tile.focus,
+                    alt: tile.alt,
+                }}
+                title={tile.title}
+                about={
+                    <p className="card-links">
+                        <TextLink href={tile.link.href} aria-label={tile.link.name}>
+                            {tile.link.label}
+                        </TextLink>
+                    </p>
+                }
+            />
+        ))}
+    </ul>
+);
 
-    const row = (tiles) => (
-        <ul className="cards robotics-cards">
-            {tiles.map((tile) => (
-                <Card
-                    key={tile.title}
-                    id={idOf(tile)}
-                    image={{
-                        src: tile.src,
-                        srcSet: tile.srcSet,
-                        sizes: '(max-width: 600px) calc(100vw - 3rem), (max-width: 960px) 46vw, 217px',
-                        focus: tile.focus,
-                        alt: tile.alt,
-                    }}
-                    title={tile.title}
-                    about={
-                        <p className="card-links">
-                            <TextLink href={tile.link.href} aria-label={tile.link.name}>
-                                {tile.link.label}
-                            </TextLink>
-                        </p>
-                    }
-                    open={idOf(tile) === openId}
-                    onToggle={() => toggle(idOf(tile))}
-                    onClose={close}
-                />
-            ))}
-        </ul>
-    );
-
-    return (
-        <section className="competitions" id="competitions">
-            <div className="container">
-                <div className="section-head">
-                    <h2 className="section-title">Competitions</h2>
-                    <More href="/competitions/" place="head" rest="competitions">
-                        See more
-                    </More>
-                </div>
-
-                {competitions.map((c) => (
-                    <CompetitionBlock key={c.id} competition={c} compact Heading="h3">
-                        {c.tiles && row(c.tiles)}
-                    </CompetitionBlock>
-                ))}
-
-                <More href="/competitions/" place="foot" rest="competitions">
+const Competitions = () => (
+    <section className="competitions" id="competitions">
+        <div className="container">
+            <div className="section-head">
+                <h2 className="section-title">Competitions</h2>
+                <More href="/competitions/" place="head" rest="competitions">
                     See more
                 </More>
             </div>
-        </section>
-    );
-};
+
+            {competitions.map((c) => (
+                <CompetitionBlock key={c.id} competition={c} compact Heading="h3">
+                    {c.tiles && <Row tiles={c.tiles} />}
+                </CompetitionBlock>
+            ))}
+
+            <More href="/competitions/" place="foot" rest="competitions">
+                See more
+            </More>
+        </div>
+    </section>
+);
 
 export default Competitions;
