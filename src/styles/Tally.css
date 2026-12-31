@@ -215,7 +215,8 @@
     line-height: 1.3;
 }
 
-/* The open source projects are links in the ink of the text with no line. */
+/* The open source projects are links in the ink of the text, and a line is
+   drawn under the one pointed at (LINKS in App.css). */
 .tally-names > a {
     --link: var(--ink);
     text-decoration-line: none;

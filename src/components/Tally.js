@@ -40,10 +40,10 @@ const Name = ({ src, href, children }) => {
     return href ? (
         <a href={href}>
             {picture}
-            {children}
+            <span className="drawn">{children}</span>
         </a>
     ) : (
-        <span className="link">
+        <span>
             {picture}
             {children}
         </span>
@@ -85,7 +85,7 @@ const Tally = () => (
                         ))}
                         {rest > 0 && (
                             <a href="/contributions/">
-                                and {rest} more
+                                <span className="drawn">and {rest} more</span>
                                 <span className="visually-hidden"> open source projects</span>
                             </a>
                         )}

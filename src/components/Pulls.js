@@ -150,9 +150,11 @@ export const Project = ({ project, id }) => (
         src={project.picture}
         head={
             <>
-                <a className="work-name" href={`https://github.com/${project.repo}`} target="_blank" rel="noreferrer">
-                    {project.repo}
-                </a>
+                <span className="work-name">
+                    <a className="wavy" href={`https://github.com/${project.repo}`} target="_blank" rel="noreferrer">
+                        {project.repo}
+                    </a>
+                </span>
                 <Stars count={project.stars} />
             </>
         }
@@ -162,7 +164,7 @@ export const Project = ({ project, id }) => (
             return (
                 <li key={pull.url} className={pull.release ? 'shipped' : undefined}>
                     <span className="work-fix">
-                        <a href={pull.url} target="_blank" rel="noreferrer">
+                        <a className="drawn" href={pull.url} target="_blank" rel="noreferrer">
                             {plain(pull.title)}
                         </a>
                         <span className="work-note">#{pull.number}</span>
@@ -182,7 +184,7 @@ export const Team = () => (
     <Work src={ownerPicture(team[0].owner)} head={<span className="work-name">FRC Team 2714</span>}>
         {team.map((repo) => (
             <li key={repo.repo}>
-                <a href={`https://github.com/${repo.repo}/pulls?q=is%3Apr+author%3Asohan-bhat+is%3Amerged`} target="_blank" rel="noreferrer" aria-label={`My merged pull requests in ${repo.repo}`}>
+                <a className="drawn" href={`https://github.com/${repo.repo}/pulls?q=is%3Apr+author%3Asohan-bhat+is%3Amerged`} target="_blank" rel="noreferrer" aria-label={`My merged pull requests in ${repo.repo}`}>
                     {repo.repo.split('/')[1]}
                 </a>
                 <span className="work-note">{repo.merged} merged</span>
