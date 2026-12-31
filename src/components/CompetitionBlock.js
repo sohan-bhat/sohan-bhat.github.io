@@ -1,5 +1,6 @@
 import React from 'react';
 import NomineeTag from './NomineeTag';
+import Picture from './Picture';
 import Ribbon from './Ribbon';
 import Teammates from './Teammates';
 import TextLink from './TextLink';
@@ -12,31 +13,33 @@ import seasons from '../data/awards';
 // nothing. On the home page (`compact`) the name links to the competition's
 // place on the Competitions page. On the Competitions page `extra` is more
 // rows after the result's own, `media` is a row of videos under the links,
-// and `aside` is a picture in a third column, at the right.
+// and `aside` is a picture in a third column, at the right. The page's
+// `first` block is on the first screen, so its mark is not lazy.
 // Whatever is passed inside the block, tiles or the longer parts, runs
 // under it. The blocks are src/data/competitions.js.
 
 // The seasons with a blue banner, oldest first.
 const banners = seasons.filter((season) => season.banner).sort((a, b) => a.year - b.year);
 
-const Mark = ({ mark }) => {
+const Mark = ({ mark, first }) => {
     if (mark.pictures) {
         return (
             <span className="competition-pair">
                 {mark.pictures.map((picture) => (
-                    <img key={picture.src} {...picture} alt={mark.alt} loading="lazy" decoding="async" />
+                    <Picture key={picture.src} {...picture} alt={mark.alt} loading="lazy" decoding="async" />
                 ))}
             </span>
         );
     }
     return (
-        <img
+        <Picture
             className={mark.tile ? 'competition-tile' : mark.round ? 'competition-round' : 'competition-logo'}
             src={mark.src}
+            sizes="(max-width: 600px) 104px, 120px"
             width={mark.width}
             height={mark.height}
             alt={mark.alt}
-            loading="lazy"
+            loading={first ? 'eager' : 'lazy'}
             decoding="async"
         />
     );
@@ -49,8 +52,9 @@ const Result = ({ result, compact }) => (
             <ul className="competition-banners">
                 {banners.map((season) => (
                     <li key={season.year}>
-                        <img
+                        <Picture
                             src={`/imgs/banner-${season.banner}-560.webp`}
+                            sizes="(max-width: 600px) 52px, 61px"
                             width="560"
                             height="780"
                             alt={`The blue banner for winning the ${season.year} ${season.awards[0].event}`}
@@ -80,7 +84,7 @@ const Rows = ({ rows }) => (
 
 const hasResult = (result) => result.tag || result.text;
 
-const CompetitionBlock = ({ competition: c, compact = false, Heading = 'h2', extra = [], media, aside, children }) => {
+const CompetitionBlock = ({ competition: c, compact = false, first = false, Heading = 'h2', extra = [], media, aside, children }) => {
     const Block = compact ? 'div' : 'section';
     const rows = [...(c.result.rows || []), ...extra];
     return (
@@ -90,7 +94,7 @@ const CompetitionBlock = ({ competition: c, compact = false, Heading = 'h2', ext
             aria-labelledby={compact ? undefined : `${c.id}-name`}
         >
             <div className="competition-mark">
-                <Mark mark={c.mark} />
+                <Mark mark={c.mark} first={first} />
             </div>
             <div className="competition-body">
                 <div className="competition-head">

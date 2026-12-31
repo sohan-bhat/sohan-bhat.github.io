@@ -1,4 +1,5 @@
 import React from 'react';
+import Picture from './Picture';
 import seasons from '../data/awards';
 
 // The robotics awards, inside FRC Team 2714's block on the Competitions
@@ -26,9 +27,10 @@ const Awards = () => (
             <ul className="award-seasons">
                 {seasons.map((season) => (
                     <li className="award-season" key={season.year}>
-                        <img
+                        <Picture
                             className="award-banner"
                             src={`/imgs/banner-${season.banner}-560.webp`}
+                            sizes="(max-width: 700px) 96px, 120px"
                             width="560"
                             height="780"
                             alt={`The blue banner for winning the ${season.year} ${season.awards[0].event}`}
@@ -51,11 +53,11 @@ const Awards = () => (
                 ))}
             </ul>
 
-            <img
+            <Picture
                 className="awards-photo"
                 src="/imgs/robot-rebuilt-540.webp"
                 srcSet="/imgs/robot-rebuilt-540.webp 540w, /imgs/robot-rebuilt-1080.webp 1080w"
-                sizes="(max-width: 700px) calc(100vw - 3rem), 270px"
+                sizes="(max-width: 700px) calc(100vw - 3rem), 268px"
                 width="1080"
                 height="1020"
                 alt="Team 2714’s 2026 robot on the REBUILT field"

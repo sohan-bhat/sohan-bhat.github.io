@@ -4,6 +4,7 @@ import Footer from '../components/Footer';
 import PageHead from '../components/PageHead';
 import CompetitionBlock from '../components/CompetitionBlock';
 import MediaRow from '../components/MediaRow';
+import Picture from '../components/Picture';
 import Builds from '../components/Builds';
 import Awards from '../components/Awards';
 import { CertificateShot } from '../components/Certificates';
@@ -25,10 +26,10 @@ const Certificate = ({ certificate }) => (
         rel="noreferrer"
         aria-label="Open my certificate at full size"
     >
-        <img
+        <Picture
             src={`/imgs/${certificate.image}-540.webp`}
             srcSet={`/imgs/${certificate.image}-540.webp 540w, /imgs/${certificate.image}-1056.webp 1056w`}
-            sizes="(max-width: 700px) calc(100vw - 3rem), 270px"
+            sizes="(max-width: 600px) calc(100vw - 3rem), (max-width: 860px) 350px, 252px"
             width={certificate.width}
             height={certificate.height}
             alt={certificate.alt}
@@ -42,11 +43,11 @@ const Pictures = ({ pictures }) => (
     <ul className="builds">
         {pictures.map((picture) => (
             <li className="build" key={picture.title}>
-                <img
+                <Picture
                     className="build-shot"
                     src={picture.src}
                     srcSet={picture.srcSet}
-                    sizes="(max-width: 600px) calc(100vw - 3rem), (max-width: 1000px) 40vw, 404px"
+                    sizes="(max-width: 600px) calc(100vw - 3rem), (max-width: 1000px) calc(50vw - 122px), 378px"
                     width="560"
                     height="350"
                     alt={picture.alt}
@@ -79,12 +80,13 @@ const CompetitionsPage = () => (
             <div className="container">
                 <PageHead title="Competitions" parts={parts} />
 
-                {competitions.map((c) => {
+                {competitions.map((c, i) => {
                     const d = c.details || {};
                     return (
                         <CompetitionBlock
                             key={c.id}
                             competition={c}
+                            first={i === 0}
                             extra={d.rows}
                             media={d.media && d.media.length > 0 && <MediaRow videos={d.media} />}
                             aside={d.certificate && <Certificate certificate={d.certificate} />}

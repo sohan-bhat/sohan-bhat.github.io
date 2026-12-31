@@ -1,4 +1,5 @@
 import React from 'react';
+import Picture from './Picture';
 import TextLink from './TextLink';
 import builds from '../data/robotics';
 
@@ -7,21 +8,24 @@ import builds from '../data/robotics';
 // its picture, cut to one shape around its `focus`, its title with the link
 // to its code beside it, what I did where there is something to say, and
 // the season. It sits inside FRC Team 2714's
-// block on the Competitions page.
+// block on the Competitions page, where the first two pictures are on the
+// first screen and the very first is the largest thing there, so neither is
+// lazy and the first is loaded ahead of the rest.
 const teams = [...new Set(builds.map((build) => build.team))].sort();
 
-const Build = ({ build }) => (
+const Build = ({ build, first, second }) => (
     <li className="build">
-        <img
+        <Picture
             className="build-shot"
             src={build.src}
             srcSet={build.srcSet}
-            sizes={build.srcSet ? '(max-width: 600px) calc(100vw - 3rem), (max-width: 1000px) 40vw, 404px' : undefined}
+            sizes={build.srcSet ? '(max-width: 600px) calc(100vw - 3rem), (max-width: 1000px) calc(50vw - 122px), 378px' : undefined}
             width={build.photo ? build.size[0] : 560}
             height={build.photo ? build.size[1] : 350}
             style={build.focus ? { objectPosition: build.focus } : undefined}
             alt={build.alt}
-            loading="lazy"
+            loading={first || second ? 'eager' : 'lazy'}
+            fetchPriority={first ? 'high' : undefined}
             decoding="async"
         />
         <div className="show-head">
@@ -40,14 +44,14 @@ const Build = ({ build }) => (
 );
 
 const Builds = () =>
-    teams.map((team) => (
+    teams.map((team, t) => (
         <div className="competition-part" key={team}>
             <h3 className="competition-part-title">Team {team}</h3>
             <ul className="builds">
                 {builds
                     .filter((build) => build.team === team)
-                    .map((build) => (
-                        <Build key={build.title} build={build} />
+                    .map((build, i) => (
+                        <Build key={build.title} build={build} first={t === 0 && i === 0} second={t === 0 && i === 1} />
                     ))}
             </ul>
         </div>

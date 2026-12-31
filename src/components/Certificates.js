@@ -1,4 +1,5 @@
 import React from 'react';
+import Picture from './Picture';
 import TextLink from './TextLink';
 
 // A sheet of paper with a folded corner and two lines of text.
@@ -56,10 +57,10 @@ const Words = ({ certificate: c }) => (
 export const CertificateShot = ({ certificate: c, eager }) => (
     <li className="cert-shot">
         <div className="cert-frame">
-            <img
+            <Picture
                 src={`/imgs/cert-${c.id}-1120.webp`}
                 srcSet={`/imgs/cert-${c.id}-560.webp 560w, /imgs/cert-${c.id}-1120.webp 1120w`}
-                sizes="(max-width: 700px) 120px, 302px"
+                sizes="(max-width: 700px) 120px, 294px"
                 width={c.picture[0]}
                 height={c.picture[1]}
                 alt={`${c.title.replace(/ certificate$/, '')} certificate from ${c.issuer}`}

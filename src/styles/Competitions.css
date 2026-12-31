@@ -148,7 +148,8 @@ section.competition-certificates {
     transform: rotate(-8deg);
 }
 
-.competition-pair img + img {
+.competition-pair img + img,
+.competition-pair picture + picture img {
     transform: rotate(8deg);
 }
 
