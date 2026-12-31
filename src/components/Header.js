@@ -9,7 +9,8 @@ import '../styles/Header.css';
 
 // The intro: the name, one line and the links, then one sentence about what
 // I build over a button for my Google Scholar profile, all beside my photo,
-// which has my town and my school year in one small row above it.
+// which has my town and my school year in one small row above it. A phone
+// shows fewer things (see the 600px part of Header.css).
 //
 // The photo is a button: a click or a tap opens the whole photo in a dialog
 // over the page, with a link to the Photos page, which closes on its cross,
@@ -50,13 +51,6 @@ const Header = () => {
                                 </svg>
                             </span>
                         </span>
-                        {/* On a phone the photo is far above the button, so a
-                            short arrow, drawn the same way, loops down to
-                            point at it. */}
-                        <svg className="arrow cv-arrow" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false">
-                            <path d="M58 4C60 14 56 23 46 25C38 26.5 32 21 36 16C40 11 48 15 45 21C42 27 30 29.5 4 29" />
-                            <path d="M11 23 4 29l7.5 5.5" />
-                        </svg>
                     </span>
                 </div>
             </div>

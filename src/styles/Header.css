@@ -248,22 +248,12 @@ html:has(.photo-dialog[open]) {
     font-size: var(--size-small);
 }
 
-/* The CV button's place in the row, which also holds the arrows that
-   point at it. */
+/* The CV button's place in the row, which also holds the arrow that points
+   at it. */
 .cv-spot {
     position: relative;
     display: inline-flex;
     align-items: center;
-}
-
-/* The phone's arrow is drawn as if by hand: it comes down beside the
-   button, loops once and runs in to the middle of the button's face. It is
-   blue like the button, and shown only on a phone (see below). */
-.cv-arrow {
-    display: none;
-    top: -12px;
-    left: calc(100% + 14px);
-    color: var(--blue);
 }
 
 /* The wide screen's arrow starts beside my photo, 13px short of it, with a
@@ -315,13 +305,13 @@ html:has(.photo-dialog[open]) {
         padding-top: 2rem;
     }
 
-    /* A phone shows the intro as one column with one thing on each row and
-       the same 24px between the rows, so nothing is squeezed beside
-       anything else. The photo, small, stands beside the name and the
-       town. Under them come the line about me and the sentence about what
-       I build, read together, then the links. The pieces
-       of .hero-text are placed one by one, so the photo can stand beside
-       the first of them. */
+    /* A phone shows three things, 28px apart: the small photo beside the
+       name and the town, the sentence about what I build, and one row with
+       the CV button and the email. The line about me, the arrow, the icons
+       and the Google Scholar button are for wider screens, and the icons
+       and Google Scholar also stand in the footer. The pieces of .hero-text
+       are placed one by one, so the photo can stand beside the first of
+       them. */
     .hero-text {
         display: contents;
     }
@@ -331,7 +321,6 @@ html:has(.photo-dialog[open]) {
         grid-template-areas:
             'photo title'
             'photo facts'
-            'sub sub'
             'bio bio'
             'links links';
         grid-template-rows: auto;
@@ -368,43 +357,47 @@ html:has(.photo-dialog[open]) {
         white-space: nowrap;
     }
 
-    /* The line about me and the sentence about what I build are one size
-       here, 17px, since two sizes of the same gray words one under the
-       other read as two different faces. */
-    .subtitle {
-        grid-area: sub;
-        margin: 1.5rem 0 0;
-        font-size: 1.0625rem;
-        text-wrap: wrap;
-        /* A phone leaves the line out, and the sentence about what I
-           build is the one line under the name. */
+    .subtitle,
+    .social-link,
+    .hero-bio .scholar-button {
         display: none;
     }
 
-    .hero-bio p {
-        font-size: 1.0625rem;
+    .hero-bio {
+        margin-top: 1.75rem;
     }
 
-    /* The email has a row to itself, and the icons and the CV button share
-       the next, 26px apart, each icon with 44px to tap. */
+    .hero-bio p {
+        margin-bottom: 0;
+        font-size: 1.0625rem;
+        line-height: 1.5;
+    }
+
     .social-links {
         grid-area: links;
-        gap: 1.1rem 1.625rem;
-        margin-top: 1.5rem;
+        gap: 0 1.5rem;
+        margin-top: 1.75rem;
     }
 
+    .cv-spot {
+        order: -1;
+    }
+
+    /* An unseen margin makes the button and the email 44px tall to tap. */
+    .hero-cv,
     .social-email {
-        flex-basis: 100%;
+        position: relative;
     }
 
-    .social-link::after {
-        inset: -11px;
+    .hero-cv::after,
+    .social-email::after {
+        content: '';
+        position: absolute;
+        inset: -5px;
     }
 
-    /* The row has room past the CV button, so the arrow points at it here
-       too. */
-    .cv-arrow {
-        display: block;
+    .social-email::after {
+        inset: -10px -8px;
     }
 }
 
