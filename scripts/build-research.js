@@ -234,8 +234,8 @@ ${fontFaces}
         --accent-bright: #d4500b;
         --good: #356a3f;
         --bad: #9c3528;
-        --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-        --font-display: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        --font-body: 'Figtree', 'Stand-in Body', Arial, sans-serif;
+        --font-display: 'Source Sans 3', 'Stand-in Display', Arial, sans-serif;
         --weight-body: 300;
         --size-small: 0.9375rem;
         /* The site's motion tokens, from src/styles/App.css. */

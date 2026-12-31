@@ -72,9 +72,10 @@
     /* Two faces. Regular text is Figtree, a light geometric face with open
        round letters, at --weight-body. Whatever is bold, the name, the
        section headings and the item titles, is Source Sans 3. No serif and
-       no monospace. The system font stands in while they load. */
-    --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    --font-display: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+       no monospace. Until they are there, Arial stands in, made as wide as
+       each of the two (public/index.html). */
+    --font-body: 'Figtree', 'Stand-in Body', Arial, sans-serif;
+    --font-display: 'Source Sans 3', 'Stand-in Display', Arial, sans-serif;
     --weight-body: 300;
     /* How tall a capital letter is in each face, as a share of the text's
        size. Small words set beside a title use these to sit at the middle
