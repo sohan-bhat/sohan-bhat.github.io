@@ -22,7 +22,7 @@ const Row = ({ tiles }) => (
                 image={{
                     src: tile.src,
                     srcSet: tile.srcSet,
-                    sizes: '(max-width: 600px) calc(100vw - 3rem), (max-width: 960px) 46vw, 217px',
+                    sizes: '(max-width: 600px) calc(100vw - 3rem), (max-width: 960px) 46vw, 212px',
                     focus: tile.focus,
                     alt: tile.alt,
                 }}

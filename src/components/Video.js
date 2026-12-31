@@ -1,4 +1,5 @@
 import React from 'react';
+import Picture from './Picture';
 
 // A project's picture that plays the project's video in place. At rest it
 // is the same screenshot every project has. A click on the picture, never on
@@ -57,7 +58,7 @@ const VideoFrame = ({ id, title, image, clip, frameClass, shotClass, barClass, e
         data-id={children ? undefined : id}
     >
         <button type="button" className={`${shotClass} video-shot`} aria-label={`Play the ${title} video`}>
-            <img
+            <Picture
                 src={image.src}
                 srcSet={image.srcSet}
                 sizes={image.sizes}

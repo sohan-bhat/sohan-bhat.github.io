@@ -2,6 +2,7 @@ import React from 'react';
 import Toolbar from '../components/Toolbar';
 import Footer from '../components/Footer';
 import PageHead, { Tabs } from '../components/PageHead';
+import Picture from '../components/Picture';
 import VideoFrame from '../components/Video';
 import { picture, clip, ProjectLine, ProjectLinks, ProjectProof } from '../components/ProjectParts';
 import projects from '../data/projects';
@@ -60,7 +61,7 @@ const ProjectsPage = () => (
                                                         eager={first}
                                                     />
                                                 ) : (
-                                                    <img
+                                                    <Picture
                                                         className="tile-shot"
                                                         src={image.src}
                                                         srcSet={image.srcSet}

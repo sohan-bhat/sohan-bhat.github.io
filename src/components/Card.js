@@ -1,4 +1,5 @@
 import React from 'react';
+import Picture from './Picture';
 import VideoFrame from './Video';
 
 // A tile on the home page: a picture with its title under it. `about` is
@@ -25,7 +26,7 @@ const Card = ({ id, image, title, about, note, video }) =>
         <li className="card">
             <div className="card-frame">
                 <button type="button" className="card-shot" aria-expanded="false" aria-controls={`about-${id}`} aria-label={`About ${title}`}>
-                    <img
+                    <Picture
                         src={image.src}
                         srcSet={image.srcSet}
                         sizes={image.srcSet ? image.sizes : undefined}
