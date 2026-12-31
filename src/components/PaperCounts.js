@@ -9,9 +9,7 @@ import proof from '../data/proof';
 const Count = ({ icon: Icon, count, children }) => (
     <span>
         <Icon aria-hidden="true" />
-        <span className="tally-count">
-            <span className="tally-number">{count.toLocaleString('en-US')}</span> {children}
-        </span>
+        <span className="tally-number">{count.toLocaleString('en-US')}</span> {children}
     </span>
 );
 

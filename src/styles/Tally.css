@@ -83,24 +83,17 @@
     gap: 1.25rem 2rem;
 }
 
-/* The numbers are larger than the words, in one weight and one colour. All
-   digits are equally wide, so a new number moves no word unless the number
-   gets longer. */
+/* The numbers are larger than the words, in one weight and one colour, which
+   is the ink of the text, with no line under them. All digits are equally
+   wide, so a new number moves no word unless the number gets longer. */
 .tally-counts {
+    --link: var(--ink);
     display: flex;
     gap: 0.5rem 1.25rem;
     font-size: var(--size-small);
     font-variant-numeric: tabular-nums;
     line-height: 1.2;
-}
-
-/* The line under a number and its word is an edge, which stays in place
-   while a digit rolls. The browser draws no underline under a digit that
-   rolls. */
-.tally-count {
-    display: inline-block;
-    margin-bottom: -1px;
-    border-bottom: 1px solid;
+    text-decoration-line: none;
 }
 
 .tally-number {
@@ -134,8 +127,8 @@
 
     .tally-counts {
         flex-direction: column;
-        gap: 4px;
-        margin: -3px 0;
+        gap: 0;
+        margin: -1px 0;
     }
 
     .tally-list .tally-counts svg {
@@ -231,9 +224,9 @@
     object-fit: contain;
 }
 
-/* Pointed at, a heading and its line turn orange. The contest's tag is a
-   picture and cannot change colour, so its black edge turns orange and grows
-   to 3px. */
+/* Pointed at, whatever is in the ink of the text turns orange, a heading's
+   line too. The contest's tag is a picture and cannot change colour, so its
+   black edge turns orange and grows to 3px. */
 .tally-list .nominee-tag {
     border-radius: 4px;
     transition: box-shadow var(--fade) ease;
@@ -247,6 +240,10 @@
     color: var(--accent-bright);
 }
 
+.tally-counts:focus-visible {
+    --link: var(--accent-bright);
+}
+
 .tally-list a:focus-visible .nominee-tag {
     box-shadow: 0 0 0 2px var(--accent-bright);
 }
@@ -258,6 +255,10 @@
 @media (hover: hover) and (pointer: fine) {
     .tally-list a:hover strong {
         color: var(--accent-bright);
+    }
+
+    .tally-counts:hover {
+        --link: var(--accent-bright);
     }
 
     .tally-list a:hover .nominee-tag {
