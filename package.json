@@ -17,7 +17,7 @@
     "start": "react-scripts start",
     "prebuild": "node scripts/fetch-fonts.js && node scripts/build-research.js && node scripts/list-media.js",
     "build": "react-scripts build",
-    "postbuild": "node scripts/prerender.js && node scripts/verify-seo.js",
+    "postbuild": "node scripts/prerender.js && node scripts/finish-pages.js && node scripts/verify-seo.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "homepage": "https://sohanbhat.me",

@@ -47,8 +47,8 @@ const rules = '<script type="speculationrules">';
 for (const piece of [emptyRoot, rules]) {
     if (!built.includes(piece)) throw new Error(`prerender: ${piece} not found in build/index.html`);
 }
-// What draws the change to another page goes ahead of the stylesheet, which
-// its script would have to wait for otherwise.
+// What draws the change to another page goes ahead of everything else that a
+// page fetches or runs (scripts/page-change.js).
 const template = built.replace(rules, () => pageChange + rules);
 
 // Swaps one piece of the home page's head for a page's own, and fails the

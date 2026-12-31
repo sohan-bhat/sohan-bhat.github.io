@@ -6,18 +6,12 @@
 //   bar on every other page. A slow phone can show the start of a page
 //   sooner than that, and my name then has nowhere to glide. Chrome shows the
 //   page once that element starts, not once the element ends.
-// - The rule that turns view transitions on. It is not with the other styles
-//   in src/styles/PageChange.css because the browser looks for the rule when
-//   it first shows a page, and on a first visit that can be before it has
-//   gone through the stylesheet.
-// - A rule that hides the play marks on the project pictures. A mark fades
-//   once its picture is no longer pointed at, and without the rule every mark
-//   could be seen fading as a page opens, since the browser may draw up the
-//   page before it has the stylesheet.
+// - The rule that turns view transitions on. The rest of the styles are in
+//   src/styles/PageChange.css.
 // - The function in src/behaviors/pageChange.js that finds what two pages
 //   share, made small.
 //
-// scripts/prerender.js puts all four in the pages of the app and
+// scripts/prerender.js puts all three in the pages of the app and
 // scripts/build-research.js in the articles.
 
 const fs = require('fs');
@@ -29,6 +23,6 @@ const { minify_sync: minify } = require(require.resolve('terser', fromReactScrip
 
 const source = fs.readFileSync(path.join(__dirname, '../src/behaviors/pageChange.js'), 'utf8');
 const { code } = minify(`${source.replace('export function', 'function')}\npageChange();`, { toplevel: true });
-const styles = '.video-play{opacity:0}@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}';
+const styles = '@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}';
 
 module.exports = `<link rel="expect" href="#first-paint" blocking="render"><style>${styles}</style><script>${code}</script>`;
