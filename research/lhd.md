@@ -113,3 +113,5 @@ Comparable signals are already used in [AutoTrainer](https://doi.org/10.1109/ICS
 ## Code and data
 
 The code, every saved run, and every table of this study are available in [the repo](https://github.com/sohan-bhat/lhd).
+
+<p class="caption">MIT license</p>

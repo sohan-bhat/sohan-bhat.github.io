@@ -56,6 +56,17 @@ const OUT = path.join(PUBLIC, 'research');
 // Addresses a PDF had before, by the name of its article. Google Scholar
 // still links to lhd-paper.pdf, so the PDF is served at each of them too.
 const OLD_PDFS = { lhd: ['lhd-paper.pdf', 'articles/lhd.pdf'] };
+// The code an article is about, for its structured data, by the name of the
+// article.
+const CODE = {
+    lhd: {
+        '@type': 'SoftwareSourceCode',
+        name: 'LHD',
+        codeRepository: 'https://github.com/sohan-bhat/lhd',
+        programmingLanguage: 'Python',
+        license: 'https://opensource.org/license/mit',
+    },
+};
 const LIST = path.join(ROOT, 'src', 'data', 'research.json');
 // An article's preview on the Research page, by the name of its file,
 // for an article whose first paragraph is too long to be one.
@@ -167,6 +178,7 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf, math, 
           inLanguage: 'en',
           author: { '@type': 'Person', '@id': `${SITE}/#person`, name: author, url: `${SITE}/`, identifier: ORCID, sameAs: [ORCID, SCHOLAR, 'https://github.com/sohan-bhat'] },
           ...(doi ? { sameAs: `https://doi.org/${doi}` } : {}),
+          ...(CODE[name] ? { about: CODE[name] } : {}),
           isPartOf: { '@id': `${SITE}/#website` },
       })}
     </script>
