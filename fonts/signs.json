@@ -1,7 +1,7 @@
 {
-    "KaTeX_Main-Regular": "()+,./0123456789:<=>\\abcdefghilmnoprstuw{} \u00a0\u200b\u2026\u2205\u2208\u2212\u2216\u2223\u2261\u2264\u2265\u22c5\ue020",
-    "KaTeX_Math-Italic": "BMNSUWXYabekmnpqrstuvwxy\u03b2\u03c3",
-    "KaTeX_AMS-Regular": "N",
+    "KaTeX_Main-Regular": " ()+,./0123456789:<=>BDHJT\\abcdefghilmnoprstuwx{}\u00a0\u0394\u200b\u2026\u2032\u2205\u2208\u2212\u2216\u2223\u2261\u2264\u2265\u2299\u22c5\ue020",
+    "KaTeX_Math-Italic": "ABEGJKMNPRSTUVWXYabeghikmnpqrstuvwxyz\u03b1\u03b2\u03b8\u03c3\u03c7",
+    "KaTeX_AMS-Regular": "N\u2272",
     "KaTeX_Size1-Regular": "()",
     "KaTeX_Size2-Regular": "\u22c3",
     "KaTeX_Size4-Regular": "{"

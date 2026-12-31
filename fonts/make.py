@@ -9,8 +9,8 @@ unicode-range in public/index.html and the weights in the styles. The two went
 from 49 KB to 25 KB. A page with any other letter gets the full file as well,
 which public/index.html names too.
 
-The formulas in research/merca.md are drawn in KaTeX's fonts, and each is cut to
-the signs that the article has, listed in signs.json, from 86 KB to 13 KB. A new
+The formulas in the articles are drawn in KaTeX's fonts, and each is cut to the
+signs that the articles have, listed in signs.json, from 86 KB to 15 KB. A new
 formula with another sign gets the full file, so add the sign to signs.json and
 run this again. Hints, which only Windows reads, are left out, and neither of the
 site's own two fonts has any.
