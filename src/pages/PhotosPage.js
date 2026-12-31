@@ -33,7 +33,7 @@ const PhotosPage = () => (
                                                 sizes="(max-width: 600px) 92vw, 456px"
                                                 {...(photo === photos[0] ? { fetchPriority: 'high' } : { loading: 'lazy' })}
                                             />
-                                            <span className="photo-words">{words(photo.alt)}</span>
+                                            <span className="photo-words link">{words(photo.alt)}</span>
                                         </a>
                                     </li>
                                 ))}

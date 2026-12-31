@@ -346,7 +346,6 @@
 
 .photo-wall a {
     display: block;
-    color: var(--ink-soft);
     text-decoration: none;
 }
 
@@ -364,17 +363,6 @@
     display: block;
     margin-top: 0.8rem;
     font-size: var(--size-small);
-    transition: color var(--fade) ease;
-}
-
-.photo-wall a:focus-visible .photo-words {
-    color: var(--accent-bright);
-}
-
-@media (hover: hover) {
-    .photo-wall a:hover .photo-words {
-        color: var(--accent-bright);
-    }
 }
 
 /* One photo's page: the photo as large as the window has room for under the
