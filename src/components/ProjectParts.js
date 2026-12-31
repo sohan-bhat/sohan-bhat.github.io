@@ -42,7 +42,7 @@ export const ProjectLine = ({ project, className }) => (
 export const ProjectLinks = ({ project, className }) => (
     <p className={className}>
         {project.links.map((link) => (
-            <TextLink key={link.label} className="wavy" href={link.url} title={link.title} aria-label={`${project.title} ${link.title || link.label}`}>
+            <TextLink key={link.label} className="regular" href={link.url} title={link.title} aria-label={`${project.title} ${link.title || link.label}`}>
                 {link.label}
             </TextLink>
         ))}

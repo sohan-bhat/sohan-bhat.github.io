@@ -21,6 +21,7 @@
     line-height: 1.2;
     white-space: nowrap;
     color: var(--words);
+    text-decoration: none;
     transition: color var(--fade) ease;
 }
 

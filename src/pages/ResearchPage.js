@@ -17,7 +17,7 @@ import '../styles/Pages.css';
 // The button beside the heading opens my profile on Google Scholar, and the
 // blue links after the button open my records on ORCID and OpenAlex.
 const Record = ({ href, site }) => (
-    <TextLink className="wavy" href={href} rel="me noreferrer">
+    <TextLink className="regular" href={href} rel="me noreferrer">
         <span className="visually-hidden">Sohan Bhat on </span>
         {site}
     </TextLink>

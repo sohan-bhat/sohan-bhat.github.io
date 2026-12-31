@@ -12,9 +12,9 @@ const Lemma = () => {
     const { words, url } = mathlib.theorems[0].lemma;
     return (
         <div className="lemma">
-            <a href={url}>
-                <strong>{words}</strong>
-            </a>
+            <strong>
+                <a href={url}>{words}</a>
+            </strong>
             <p>
                 For every positive integer{'\u00a0'}
                 <span className="math">N</span>, the number of divisors{' '}
@@ -70,11 +70,11 @@ export const MathlibTheorems = () => (
         <div className="mathlib-head">
             <h2 className="section-title">Mathlib: the math library for Lean</h2>
             <span className="mathlib-proof">
-                <TextLink className="wavy" href={mathlib.commit}>
+                <TextLink className="regular" href={mathlib.commit}>
                     Commit
                 </TextLink>
                 {mathlibRelease && (
-                    <TextLink className="wavy" href={mathlibRelease.url}>
+                    <TextLink className="regular" href={mathlibRelease.url}>
                         {mathlibRelease.version}
                     </TextLink>
                 )}
@@ -86,12 +86,12 @@ export const MathlibTheorems = () => (
                     <p>{words}</p>
                     <p className="mathlib-names">
                         {names.map(({ name, url }) => (
-                            <TextLink key={name} className="wavy" href={url}>
+                            <TextLink key={name} className="regular" href={url}>
                                 <Name name={name} />
                             </TextLink>
                         ))}
                         {lemma && (
-                            <TextLink className="wavy" href={lemma.url}>
+                            <TextLink className="regular" href={lemma.url}>
                                 {lemma.words}
                             </TextLink>
                         )}

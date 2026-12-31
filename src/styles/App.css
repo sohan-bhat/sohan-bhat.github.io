@@ -9,10 +9,10 @@
    - Projects and Robotics share one card (Cards.css), so every picture has
      the same shape, edge and corner, and sits a little dimmed until its
      card is pointed at.
-   - Blue (--accent) is for push buttons, the links inside an article's
-     sentences, the links under a project and my email. Orange
-     (--accent-bright) is for the lines drawn in an article's figure, the
-     line beside a certificate and whatever turns orange when pointed at.
+   - Blue (--accent) is for push buttons and for words that open something.
+     Orange (--accent-bright) is for the lines drawn in an article's figure,
+     the line beside a certificate and the headings and icons that turn
+     orange when pointed at.
      The same blue (--blue) fills the push button (.push), a retro button
      with a hard shadow that presses in on a click. One is filled: the CV
      in the intro, the place to look. Whatever else opens more of my work
@@ -27,17 +27,15 @@
      heading onto the robot's photo. They are drawn, never typed, and
      nothing reads them out.
    - Badges (Badge.css) go under projects and nowhere else. Any other place
-     to visit is a text link.
+     to visit is a link in words.
    - One shadow, --shadow-hard, for the portrait. No soft shadows anywhere.
      One corner radius, --radius.
    - No all-caps headings, and no italics except in quotes.
-   - Three kinds of link. Push buttons. Text links (TextLink.js), which
-     are the mark of the place a link opens and then the words, with no
-     line. The ones under a project, the two beside the Research heading
-     and my email are blue over a wavy line, and my name in the corner is
-     blue over a straight one. Titles that open a page, over a thin soft
-     line, or a solid black one under the headings of the highlights.
-     Titles, text links and icons turn orange when pointed at.
+   - Two kinds of link. Push buttons, and words, which are blue over one
+     thin straight line everywhere (see LINKS below) and turn a stronger
+     blue when pointed at. The mark of the place a link opens may stand in
+     front (TextLink.js). The headings of the home page have no line, and
+     turn orange when pointed at, as icons do.
    - Motion is small and calm (see MOTION below): colours fade, and whatever
      is pressed gives a little and springs back a hair past where it rests.
      One change is larger: going to another page, the old page dissolves
@@ -57,12 +55,13 @@
     /* 5.7:1 on --bg. */
     --ink-soft: #615d52;
     --line: #dbd5c3;
-    /* --accent is the link blue, 7.4:1 on --bg. --accent-bright is a burnt
-       orange, 3.7:1 on --bg, which is enough for large bold words and for
-       anything drawn: a title that is pointed at, an icon that is pointed
-       at, and the lines in the articles' figures and beside
-       certificates. */
+    /* --accent is the link blue, 7.4:1 on --bg, and --accent-lit the
+       stronger blue of a link that is pointed at, 4.8:1. --accent-bright is
+       a burnt orange, 3.7:1 on --bg, which is enough for large bold words
+       and for anything drawn: a heading or an icon that is pointed at, and
+       the lines in the articles' figures and beside certificates. */
     --accent: #0048a6;
+    --accent-lit: #0057ff;
     --accent-bright: #d4500b;
     /* The link blue again, for the push buttons, and a darker blue for
        their edge and shadow. */
@@ -359,42 +358,46 @@ section {
     vertical-align: calc(var(--size-title) * var(--cap-display) / 2 - 1em * var(--cap-body) / 2);
 }
 
-/* Titles that open a page: the Research heading on the home page, which
-   has no View all link beside it, an article's title, a competition's name
-   on the home page, and a
-   repo on the Contributions page. They keep the ink
-   and carry a thin, soft underline that steps round the tails of letters.
-   Pointed at, the words and the line turn orange, and nothing moves. */
-.section-title a,
-.article-title a,
-.show-title a,
-.competition-name a,
-.pull-repo {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-color: rgb(0 0 0 / 0.3);
+/* LINKS. Words that open something are blue over one thin straight line, and
+   pointed at, both turn a stronger blue. The line stands a little apart from
+   the words, clear of the tail of a g or a y. Every link is drawn so unless
+   its own styles say otherwise, as the buttons, the icons and the links around
+   the pages do. In a link that is more than words, such as a photo over its
+   name, the words carry the class `link`. */
+a {
+    --link: var(--accent);
+}
+
+a,
+.link {
+    color: var(--link);
+    text-decoration-line: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    text-decoration-skip-ink: none;
+    text-underline-offset: 0.3em;
     transition:
         color var(--fade) ease,
-        text-decoration-color var(--fade) ease,
         opacity var(--fade) ease;
 }
 
-/* A text link is the mark of the place the link opens and then the words,
-   in the headings' face at a medium weight. The mark says that the words
-   open something, so no line runs under the words. A mark is about as tall
-   as the text and stands at the middle of the words. */
+a:focus-visible {
+    --link: var(--accent-lit);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    a:hover {
+        --link: var(--accent-lit);
+    }
+}
+
+/* A small link is the mark of the place the link opens and then the words, in
+   the headings' face at a medium weight. A mark is about as tall as the text
+   and stands at the middle of the words, and the line runs under the words
+   only. */
 .text-link {
     font-family: var(--font-display);
     font-weight: 500;
-    color: var(--ink);
-    text-decoration: none;
     white-space: nowrap;
-    transition:
-        color var(--fade) ease,
-        text-decoration-color var(--fade) ease,
-        opacity var(--fade) ease;
 }
 
 .text-link svg {
@@ -406,40 +409,27 @@ section {
 }
 
 /* The links under a project, the links on the theorems in Contributions, my
-   records beside the Research heading and my email are blue, in the regular
-   face, with a wavy line under the words. The line runs on under a g or a
-   y. */
-.text-link.wavy {
+   records beside the Research heading and my email are in the regular face. */
+.text-link.regular {
     font-family: inherit;
     font-weight: inherit;
-    color: var(--accent);
-    text-decoration-line: underline;
-    text-decoration-style: wavy;
-    text-decoration-color: rgb(0 72 166 / 0.5);
-    text-decoration-thickness: 1px;
-    text-decoration-skip-ink: none;
-    text-underline-offset: 5px;
 }
 
-.section-title a:focus-visible,
-.article-title a:focus-visible,
-.show-title a:focus-visible,
-.competition-name a:focus-visible,
-.pull-repo:focus-visible,
-.text-link:focus-visible {
+/* The Research heading on the home page, which has no See more button beside
+   it, opens the Research page. It looks like the other headings, and turns
+   orange when pointed at. */
+.section-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.section-title a:focus-visible {
     color: var(--accent-bright);
-    text-decoration-color: currentColor;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .section-title a:hover,
-    .article-title a:hover,
-    .show-title a:hover,
-    .competition-name a:hover,
-    .pull-repo:hover,
-    .text-link:hover {
+    .section-title a:hover {
         color: var(--accent-bright);
-        text-decoration-color: currentColor;
     }
 }
 
@@ -471,20 +461,12 @@ section {
     transition: color var(--fade) ease;
 }
 
-.toolbar-home,
-.toolbar-links a {
-    transition:
-        color var(--fade) ease,
-        opacity var(--fade) ease;
-}
-
 .toolbar-home:active,
 .toolbar-links a:active,
 .section-title a:active,
 .article-title a:active,
 .show-title a:active,
 .competition-name a:active,
-.pull-repo:active,
 .text-link:active {
     opacity: 0.6;
 }

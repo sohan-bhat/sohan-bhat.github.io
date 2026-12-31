@@ -136,24 +136,11 @@ button.card-shot:focus-visible {
     align-items: center;
     gap: 0.3rem 0.6rem;
     font-size: var(--size-small);
-    color: var(--ink-soft);
-    text-decoration: none;
-    transition: color var(--fade) ease;
 }
 
 .proof-honor .nominee-tag svg {
     width: auto;
     height: 1.625rem;
-}
-
-.proof-honor a:focus-visible {
-    color: var(--accent-bright);
-}
-
-@media (hover: hover) {
-    .proof-honor a:hover {
-        color: var(--accent-bright);
-    }
 }
 
 /* A section's heading with its button at the far end of the same row, the
