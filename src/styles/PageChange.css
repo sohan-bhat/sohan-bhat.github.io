@@ -1,31 +1,27 @@
-/* GOING TO ANOTHER PAGE. One fast scroll: the old page runs off the top of
-   the screen with the next one right behind it, or off the bottom when the
-   next page is further back in the order of the links. It starts quick and
-   comes to rest softly, as a page does after a flick of the finger. The links
-   stay where they are, the orange mark beside them slides to the page being
-   opened, and my name glides between the intro and the corner and changes
-   size on the way. Everything stops together after 0.44s.
+/* GOING TO ANOTHER PAGE. The next page is there at once and settles the last
+   12px into its place, from the top of the screen down. Nothing fades. The
+   links stay where they are, the orange mark beside them slides to the page
+   being opened, and my name glides between the intro and the corner and
+   changes size on the way. All of it comes to rest together after 0.44s.
 
-   The browser moves pictures of the two pages, a view transition, and
-   src/behaviors/pageChange.js says which way, as --way. That script is in the
-   head of every page with the rule that turns view transitions on
-   (scripts/page-change.js). A browser with no view transitions opens the next
-   page at once, and so does everyone who asked for less motion.
-   scripts/build-research.js puts this whole file in each article too.
+   src/behaviors/pageChange.js moves the page. What glides from one page to the
+   next is a picture that the browser lays over both, a view transition, and
+   that is styled here. The script is in the head of every page with the rule
+   that turns view transitions on (scripts/page-change.js). A browser with no
+   view transitions opens the next page at once, and so does everyone who asked
+   for less motion. scripts/build-research.js puts this whole file in each
+   article too.
 
-   Only opacity and transform change, because the graphics chip can do those
-   without the page being drawn again on every frame. */
+   Only transform changes, because the graphics chip can do that without the
+   page being drawn again on every frame. */
 @media (prefers-reduced-motion: no-preference) {
-    /* The new page can be clicked before the change is over. */
-    ::view-transition {
-        pointer-events: none;
+    /* The page is no picture, so it can be clicked before the change is over. */
+    :root {
+        view-transition-name: none;
     }
 
-    ::view-transition-group(root),
-    ::view-transition-old(*),
-    ::view-transition-new(*) {
-        mix-blend-mode: normal;
-        animation: none;
+    ::view-transition {
+        pointer-events: none;
     }
 
     ::view-transition-group(*) {
@@ -33,30 +29,16 @@
         animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
-    /* The two pages, one right behind the other. */
-    ::view-transition-old(root) {
-        animation: leaves 0.44s cubic-bezier(0.32, 0.72, 0, 1) both;
+    /* Each is shown as the next page has it, and one that is only on the page
+       being left is gone with that page. */
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        mix-blend-mode: normal;
+        animation: none;
     }
 
-    ::view-transition-new(root) {
-        animation: arrives 0.44s cubic-bezier(0.32, 0.72, 0, 1) both;
-    }
-
-    /* What stays on the screen while the pages run past under it: the links,
-       the bar on a screen with no room for the links beside the page, the
-       orange mark and my name. Each is shown as the next page has it. One
-       that is on only one of the two screens fades in its place. */
-    .toolbar,
-    .toolbar-row {
-        view-transition-name: none;
-    }
-
-    .toolbar-links {
-        view-transition-name: links;
-    }
-
-    .toolbar-links a[aria-current]::before {
-        view-transition-name: var(--mark, mark);
+    ::view-transition-old(*) {
+        display: none;
     }
 
     .title,
@@ -64,119 +46,75 @@
         view-transition-name: name;
     }
 
-    @media (max-width: 1279px) {
-        .toolbar {
-            view-transition-name: bar;
-        }
+    .toolbar-links a[aria-current]::before {
+        view-transition-name: mark;
     }
 
-    /* On a phone the links go with the row that slides sideways and with its
-       chevrons. The row starts further to the right where my name stands in
-       front of it, so it slides over, together with my name. */
+    /* On a phone the row of links starts further to the right where my name
+       stands in front of it, so the row slides over, together with my name.
+       On a wider screen the links are in the same place on every page. */
     @media (max-width: 600px) {
         .toolbar-row {
             view-transition-name: links;
         }
-
-        .toolbar-links {
-            view-transition-name: none;
-        }
-
-        ::view-transition-group(links) {
-            animation-duration: calc(0.44s - var(--name-wait));
-            animation-delay: var(--name-wait);
-        }
-    }
-
-    ::view-transition-group(links),
-    ::view-transition-group(mark) {
-        z-index: 1;
     }
 
     ::view-transition-new(links) {
         width: auto;
     }
 
-    ::view-transition-old(bar),
-    ::view-transition-old(links),
-    ::view-transition-old(mark) {
-        display: none;
-    }
-
-    ::view-transition-old(*):only-child {
-        display: block;
-        animation: goes 0.1s linear both;
-    }
-
-    ::view-transition-new(*):only-child {
-        animation: comes 0.15s linear both;
-    }
-
     /* The home page has no orange mark, so on the way there it shrinks to its
        middle, and on the way out it grows from there. */
     ::view-transition-old(mark):only-child {
+        display: block;
         animation: grows 0.2s cubic-bezier(0.23, 1, 0.32, 1) reverse both;
     }
 
     ::view-transition-new(mark):only-child {
-        animation: grows 0.3s cubic-bezier(0.23, 1, 0.32, 1) 0.14s both;
+        animation: grows 0.3s cubic-bezier(0.23, 1, 0.32, 1) both;
     }
 
-    /* My name glides over the intro, which runs past under it. So on the way
-       to the corner my name is quick to get out of the way, and on the way
-       home it waits until the intro is nearly there. My name has two pictures,
-       a large one and a small one, and the small one is soft when stretched,
-       so the large one is shown for as much of the way as it can be. */
-    :root {
-        --name-wait: 0s;
-        --name-swap: 0.1s;
-        --name-ease: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    :root:has(.title) {
-        --name-wait: 0.16s;
-        --name-swap: 0.16s;
-        --name-ease: cubic-bezier(0.32, 0.72, 0, 1);
-    }
-
+    /* My name sets off fast, to be out of the way of the next heading. It has
+       a large and a small picture, and the small one is soft when stretched.
+       So on the way to the corner the large one is shown until my name is
+       nearly there, and on the way home all the while. On the way to the
+       corner my name has the page's colour behind it too, so it uncovers what
+       it passes, the next heading or a phone's links, and no words mix. */
     ::view-transition-group(name) {
-        z-index: 2;
+        z-index: 1;
         transform-origin: 0 0;
-        animation-duration: calc(0.44s - var(--name-wait));
-        animation-delay: var(--name-wait);
-        animation-timing-function: var(--name-ease);
+        animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    ::view-transition-old(name),
-    ::view-transition-new(name) {
-        mix-blend-mode: plus-lighter;
-        animation: goes 0.08s linear var(--name-swap) both;
+    :root:not(:has(.title))::view-transition-group(name) {
+        background: var(--bg);
     }
 
-    ::view-transition-new(name) {
-        animation-name: comes;
+    :root:not(:has(.title))::view-transition-old(name) {
+        display: block;
+        animation: hides 0.1s step-end both;
     }
-}
 
-@keyframes leaves {
-    to {
-        transform: translateY(calc(var(--way, 1) * -100%));
+    :root:not(:has(.title))::view-transition-new(name) {
+        animation: shows 0.1s step-end both;
     }
-}
 
-@keyframes arrives {
-    from {
-        transform: translateY(calc(var(--way, 1) * 100%));
+    :root:not(:has(.title))::view-transition-old(name):only-child {
+        display: none;
+    }
+
+    :root:not(:has(.title))::view-transition-new(name):only-child {
+        animation: none;
     }
 }
 
-@keyframes goes {
+@keyframes hides {
     to {
         opacity: 0;
     }
 }
 
-@keyframes comes {
+@keyframes shows {
     from {
         opacity: 0;
     }

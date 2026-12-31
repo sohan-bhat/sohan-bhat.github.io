@@ -41,10 +41,10 @@
      black, the headings over a thin line, and turn orange as icons do.
    - Motion is small and calm (see MOTION below): colours fade, and whatever
      is pressed gives a little and springs back a hair past where it rests.
-     One change is larger: going to another page is one fast scroll from
-     the old page to the next, while my name glides between the intro and
-     the corner and the orange mark slides to the link of that page
-     (PageChange.css).
+     On the way to another page nothing fades: that page is there at once
+     and settles the last 12px into its place, while my name glides
+     between the intro and the corner and the orange mark slides to the
+     link of the page (PageChange.css).
 
    A cream theme: a page of pale cream, #f4f0e2 from Color Hunt's light
    palettes, which is warm without leaning orange, black ink, the link
