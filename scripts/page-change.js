@@ -8,8 +8,8 @@
 //   page once that element starts, not once the element ends.
 // - The rule that turns view transitions on. The rest of the styles are in
 //   src/styles/PageChange.css.
-// - The function in src/behaviors/pageChange.js that finds what two pages
-//   share, made small.
+// - The function in src/behaviors/pageChange.js that brings the parts of the
+//   next page in, made small.
 //
 // scripts/prerender.js puts all three in the pages of the app and
 // scripts/build-research.js in the articles.

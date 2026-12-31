@@ -1,27 +1,21 @@
-/* GOING TO ANOTHER PAGE. The old page dissolves into the next one in 0.12s,
-   so the screen is never empty, while the next page settles by 16px in one
-   piece. My name glides between the intro and the corner and changes size on
-   the way, the links stay where they are, the orange mark beside them slides
-   to the page being opened, and a heading that opens a page of its own moves to
-   the top of that page. The page, my name, the mark and that heading all move
-   for the same 0.44s on the same curve (--move), so it reads as one motion. The
-   heading of any other page leaves before the next one comes in, since both
-   stand on the same spot.
+/* GOING TO ANOTHER PAGE. The old page fades in a tenth of a second, and
+   halfway through that the next one starts to come in part by part, from the
+   top of the screen down. My name glides between the intro and the corner and
+   changes size on the way, the links stay where they are, and the orange mark
+   beside them slides to the page being opened. The next page can be read after
+   0.2s, and all of it comes to rest with the mark after 0.44s.
 
-   The browser takes a picture of each page and changes one into the other,
-   a view transition. The new picture is live and lies under the old one.
-   src/behaviors/pageChange.js finds the headings, picks which way the next
-   page settles, and is in the head of every page with the rule that turns view
-   transitions on (scripts/page-change.js). If the script stops, the pages still
-   dissolve. A browser with no view transitions opens the next page at once, and
-   so does everyone who asked for less motion. scripts/build-research.js puts
-   this whole file in each article too. */
+   The browser lays a picture of the old page over the next one, a view
+   transition, and src/behaviors/pageChange.js moves the parts of the next
+   page under it. That script is in the head of every page with the rule that
+   turns view transitions on (scripts/page-change.js). If the script stops,
+   the old page just fades. A browser with no view transitions opens the next
+   page at once, and so does everyone who asked for less motion.
+   scripts/build-research.js puts this whole file in each article too.
 
+   Only opacity and transform change, because the graphics chip can do those
+   without the page being drawn again on every frame. */
 @media (prefers-reduced-motion: no-preference) {
-    :root {
-        --move: 0.44s cubic-bezier(0.32, 0.72, 0, 1);
-    }
-
     /* The new page can be clicked before the change is over. */
     ::view-transition {
         pointer-events: none;
@@ -36,77 +30,33 @@
 
     ::view-transition-old(root) {
         z-index: 1;
-        animation: goes 0.12s cubic-bezier(0, 0, 0.2, 1) both;
+        animation: goes 0.1s linear both;
     }
 
-    ::view-transition-new(root) {
-        animation: settles var(--move) both;
-    }
-
-    /* What stays on the screen between two pages. On a phone the row of links
-       starts further left on the home page, which has no name in front, so
-       there the row counts as another one. */
+    /* What moves from one page to the next. The links are the same words in
+       the same place on both pages, so they look still as the old page fades
+       and need nothing here, and they can be clicked all the while. */
     .title,
     .toolbar-home {
         view-transition-name: name;
-    }
-
-    .toolbar-links {
-        view-transition-name: links;
-    }
-
-    @media (max-width: 600px) {
-        .toolbar-row {
-            view-transition-name: links;
-        }
-
-        :root:has(.title) .toolbar-row {
-            view-transition-name: home-links;
-        }
-
-        .toolbar-links {
-            view-transition-name: none;
-        }
     }
 
     .toolbar-links a[aria-current]::before {
         view-transition-name: mark;
     }
 
-    ::view-transition-group(heading),
-    ::view-transition-group(last-heading),
-    ::view-transition-group(next-heading) {
-        z-index: 1;
-    }
-
-    ::view-transition-group(links),
-    ::view-transition-group(home-links),
-    ::view-transition-group(mark) {
-        z-index: 2;
-    }
-
-    /* On a phone my name crosses the row of links, whose ends are covered. */
-    ::view-transition-group(name) {
-        z-index: 3;
-    }
-
     ::view-transition-group(mark),
-    ::view-transition-group(name),
-    ::view-transition-group(heading) {
-        transform-origin: 0 0;
-        animation-duration: 0.44s;
-        animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
-    }
-
-    ::view-transition-old(links),
-    ::view-transition-new(links) {
-        width: auto;
-        height: auto;
-        animation-duration: 0.12s;
+    ::view-transition-group(name) {
+        z-index: 2;
     }
 
     /* The orange mark. The home page has none, so on the way there it fades,
        and on the way out it grows from its middle. */
+    ::view-transition-group(mark) {
+        animation-duration: 0.44s;
+        animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
     ::view-transition-old(mark),
     ::view-transition-new(mark) {
         mix-blend-mode: normal;
@@ -118,62 +68,40 @@
     }
 
     ::view-transition-new(mark):only-child {
-        animation: grows 0.3s cubic-bezier(0.23, 1, 0.32, 1) 0.15s both;
+        animation: grows 0.3s cubic-bezier(0.23, 1, 0.32, 1) 0.14s both;
     }
 
     /* My name, which grows and shrinks from its top left corner. The larger
        of its two pictures is the one to see, since the smaller one is soft
        when stretched, so on the way to the corner the small one takes over
-       late, and on the way home the large one does at once. On the way home my
-       name also starts late, once the heading beside the corner has left. */
+       late, and on the way home the large one does as soon as the glide
+       starts. That is a little later, because my name crosses the heading of
+       the old page, which has nearly faded by then. */
+    :root {
+        --name-wait: 0s;
+        --name-swap: 0.12s;
+    }
+
+    :root:has(.title) {
+        --name-wait: 0.06s;
+        --name-swap: 0.06s;
+    }
+
+    ::view-transition-group(name) {
+        transform-origin: 0 0;
+        animation-duration: calc(0.44s - var(--name-wait));
+        animation-delay: var(--name-wait);
+        animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
     ::view-transition-old(name),
     ::view-transition-new(name) {
         mix-blend-mode: plus-lighter;
-        animation: goes 0.06s linear 0.12s both;
+        animation: goes 0.08s linear var(--name-swap) both;
     }
 
     ::view-transition-new(name) {
         animation-name: comes;
-    }
-
-    :root:has(.title)::view-transition-old(name),
-    :root:has(.title)::view-transition-new(name) {
-        animation-delay: 0s;
-    }
-
-    :root:has(.title)::view-transition-group(name) {
-        animation-delay: 0.04s;
-    }
-
-    /* A heading that moves is the one of the new page from the start, at the
-       size of the old one. */
-    ::view-transition-old(heading) {
-        display: none;
-    }
-
-    ::view-transition-new(heading) {
-        mix-blend-mode: normal;
-        animation: none;
-    }
-
-    /* What stands on the same spot on both pages would be hard to read while
-       one dissolves into the other, so the old heading leaves first, and the
-       old row of links on a phone. The next one waits for my name to pass
-       where the change is to or from the home page (--wait). */
-    ::view-transition-old(last-heading),
-    ::view-transition-old(heading):only-child,
-    ::view-transition-old(home-links),
-    ::view-transition-old(links):only-child {
-        display: block;
-        mix-blend-mode: normal;
-        animation: goes 0.06s linear both;
-    }
-
-    ::view-transition-new(next-heading),
-    ::view-transition-new(home-links),
-    ::view-transition-new(links):only-child {
-        mix-blend-mode: normal;
-        animation: comes 0.09s linear var(--wait, 0.03s) both;
     }
 }
 
@@ -194,12 +122,6 @@
 
     to {
         opacity: 1;
-    }
-}
-
-@keyframes settles {
-    from {
-        transform: translateY(var(--page-from, 0));
     }
 }
 

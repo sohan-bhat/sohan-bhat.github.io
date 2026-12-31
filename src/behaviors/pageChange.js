@@ -1,38 +1,51 @@
-// Going to another page of the site, the old page dissolves into the next one,
-// so the screen is never empty. The next page settles in one piece, 16px up
-// when it is further along in the order of the links and 16px down when it is
-// further back. What both pages have stays on the screen. My name glides
-// between the intro and the corner, the links stay, the orange mark slides to
-// the page being opened, and a heading that opens a page of its own, such as
-// Projects beside "View all projects", moves to the top of that page.
+// Going to another page of the site, the old page fades and the next one
+// comes in part by part, from the top of the screen down. Each part slides
+// 12px into place as it appears. It comes up from below when the next page is
+// further along in the order of the links, and down from above when that page
+// is further back. My name and the orange mark beside the links are handled in
+// src/styles/PageChange.css.
 //
-// The browser takes a picture of each page and changes one into the other, a
-// view transition. How long each picture takes is in src/styles/PageChange.css,
-// and this script finds what the two pages share. A browser with no view
-// transitions, and a visitor who asked for less motion, simply gets the next
-// page.
+// Every part has an animation that starts with the change and ends with it,
+// and waits for its turn inside that. The browser then draws each part once,
+// moves the drawings on the graphics chip, and gives all of them up in one
+// frame when nothing moves any more. With animations that end one by one, it
+// drew the page again each time one ended, and the rest stuttered.
+//
+// The browser lays a picture of the old page over the next one, a view
+// transition. It would make a picture of the next page too, but that one has
+// to be put together again on every frame and nothing in it can be clicked,
+// so the next page is shown as it is. A browser with no view transitions, and
+// a visitor who asked for less motion, simply gets the next page.
 //
 // scripts/page-change.js puts this function in the head of every page, since
-// the two pages are matched before the next one is first shown, so it is plain
+// the parts have to be hidden before the page is first shown, so it is plain
 // browser JavaScript and imports nothing.
 export function pageChange() {
-    const root = document.documentElement;
-    const pageHeading = () => document.querySelector('h1:not(.title)');
-    const wordsOf = (box) => box.textContent.replace(/\s+/g, ' ').trim();
-    const isOnScreen = (box) => {
-        const { top, bottom, height } = box.getBoundingClientRect();
-        return height > 0 && bottom > 0 && top < innerHeight;
-    };
-
-    // Where the words of a heading start and how tall they are. A heading on
-    // two lines has no such place, since the words would break somewhere else
-    // at another size and jump.
-    const lineOf = (heading) => {
-        const range = document.createRange();
-        range.selectNodeContents(heading);
-        const [first, ...others] = range.getClientRects();
-        return first && others.every(({ top }) => top < first.bottom) ? first : null;
-    };
+    // The parts on the screen. A list, a section, or a box that takes up two
+    // thirds of the screen is more than one part, so what is in it comes in
+    // instead, and so does a line drawn beside it. A box with a colour or words
+    // of its own stays whole, because those would show too early. My name is
+    // left out, since it glides. `met` holds the boxes from an earlier look,
+    // and those that were off the screen then, so that nothing comes in twice
+    // and nothing is hidden again when the page scrolls.
+    const partsOf = (boxes, met) =>
+        [...boxes].flatMap((box) => {
+            const before = met.get(box);
+            if (before === 'part') return [];
+            const { display, backgroundColor } = getComputedStyle(box);
+            if (display === 'contents') return partsOf(box.children, met);
+            const { top, bottom, height } = box.getBoundingClientRect();
+            if (!height || box.matches('.title')) return [];
+            const isOff = bottom < 0 || top > innerHeight;
+            const large = height > innerHeight * 0.66 || box.matches('main, article, section, .container, ul, ol') || box.querySelector('.title');
+            const whole = backgroundColor !== 'rgba(0, 0, 0, 0)' || [...box.childNodes].some((node) => node.nodeType === 3 && node.data.trim());
+            const isPart = isOff || !large || whole || !box.children.length;
+            const part = { box, top: Math.max(0, top) };
+            met.set(box, isPart ? 'part' : 'more than one');
+            if (isPart) return isOff ? [] : [part];
+            const lines = before ? [] : ['::before', '::after'].filter((line) => !['none', 'normal', ''].includes(getComputedStyle(box, line).content));
+            return [...lines.map((line) => ({ ...part, line })), ...partsOf(box.children, met)];
+        });
 
     // Where a page stands in the order of the links. The home page is first,
     // a page with no link is last, and a page inside another comes after it.
@@ -42,36 +55,30 @@ export function pageChange() {
         return path === '/' ? -1 : (at < 0 ? links.length : at) + path.length / 100;
     };
 
-    // Names headings for the change. My name and the links have a name from the
-    // stylesheet, except where the page is scrolled past them, or they would fly
-    // in from above the screen. All of this is undone after the change, because
-    // the browser may keep the page for Back.
-    const share = ({ finished }, headings) => {
-        const boxes = [...document.querySelectorAll('.title, .toolbar-home, .toolbar-row, .toolbar-links')].filter((box) => !isOnScreen(box));
+    // What stays out of the change. This is undone after it, because the
+    // browser may keep the page for Back.
+    const leaveOut = (boxes, { finished }) => {
         boxes.forEach((box) => box.style.setProperty('view-transition-name', 'none'));
-        for (const [name, heading] of Object.entries(headings)) {
-            if (!heading || !isOnScreen(heading)) continue;
-            heading.style.setProperty('view-transition-name', name);
-            boxes.push(heading);
-        }
         finished.then(() => boxes.forEach((box) => box.style.removeProperty('view-transition-name')));
     };
 
-    // What the old page tells the next one: its path, the words of the heading
-    // it shares and where they were. With storage blocked the next page learns
-    // nothing, and the pages only dissolve.
-    const tell = (page) => {
-        try {
-            sessionStorage.setItem('last-page', JSON.stringify(page));
-        } catch {
-            // The pages only dissolve.
-        }
-    };
-    const told = () => {
-        try {
-            return JSON.parse(sessionStorage.getItem('last-page')) || {};
-        } catch {
-            return {};
+    // My name, where the page is scrolled past it. It would fly in from above
+    // the screen.
+    const nameOffScreen = () =>
+        [...document.querySelectorAll('.title, .toolbar-home')].filter((name) => {
+            const { top, bottom } = name.getBoundingClientRect();
+            return bottom <= 0 || top >= innerHeight;
+        });
+
+    // The browser would change the width and the height of my name's box on
+    // every frame, which is slow. Its scale gives the same picture.
+    const glide = () => {
+        for (const { effect } of document.getAnimations()) {
+            if (effect.pseudoElement !== '::view-transition-group(name)') continue;
+            const [from, to] = effect.getKeyframes();
+            if (!from.width || !to.width) continue;
+            const scale = [parseFloat(from.width) / parseFloat(to.width), parseFloat(from.height) / parseFloat(to.height)];
+            effect.setKeyframes([{ transform: `${from.transform} scale(${scale})`, easing: from.easing }, { transform: to.transform }]);
         }
     };
 
@@ -83,78 +90,105 @@ export function pageChange() {
         document.head.append(Object.assign(hold, { rel: 'expect', href: location.hash, blocking: 'render' }));
     }
 
-    // Leaving a page. The heading that may move is the one that was clicked, or
-    // the one beside the button that was clicked, or else the heading of the
-    // page, which on the way back returns to where it came from.
-    let clicked = null;
-    const remember = ({ target }) => {
-        clicked = target.closest('main a');
-    };
-    addEventListener('click', remember, true);
-    addEventListener('pageswap', ({ viewTransition, activation }) => {
-        const link = activation && activation.entry.url !== clicked?.href ? null : clicked;
-        const heading = link?.closest('h2') || link?.closest('.section-head')?.querySelector('h2') || pageHeading();
-        const line = heading && isOnScreen(heading) && lineOf(heading);
-        tell({ path: location.pathname, words: line && wordsOf(heading), line });
-        if (viewTransition) share(viewTransition, { 'last-heading': pageHeading(), heading });
+    // The page being left is in the change, and the one being opened is not,
+    // apart from my name and the orange mark.
+    const page = document.documentElement;
+    addEventListener('pageswap', ({ viewTransition }) => {
+        page.style.removeProperty('view-transition-name');
+        if (viewTransition) leaveOut(nameOffScreen(), viewTransition);
     });
 
     let shown = false;
     addEventListener('pagereveal', ({ viewTransition }) => {
-        const again = shown;
+        const kept = shown;
         shown = true;
         if (!viewTransition) return;
-        const { path, words, line: old } = told();
+        const { from, navigationType } = window.navigation?.activation ?? {};
+        const before = from?.url || document.referrer;
+        const here = location.pathname;
+        const last = before ? new URL(before).pathname : here;
 
-        // The page starts at the spot right away, so that the picture of the
-        // page is not taken at the top. Back and forward open a page where the
-        // visitor left off instead. Safari does not say how a page was opened,
-        // but one kept from before has been shown already. The sections of an
-        // article that are off the screen are left undrawn, and the scroll draws
-        // the one with the spot only if the browser has measured the page first.
-        const back = again || window.navigation?.activation?.navigationType === 'traverse';
+        // Back and forward open a page where the visitor left off. Safari does
+        // not say how a page was opened, but one kept from before has been
+        // shown already.
+        const back = kept || navigationType === 'traverse';
+
+        // The page starts at the spot right away, since the browser would scroll
+        // there after the parts are picked. The sections of an article that are
+        // off the screen are left undrawn, at a height that is only a guess, so
+        // the ones down to the spot are drawn first, or the page would jump a
+        // moment later.
         const spot = !back && document.getElementById(location.hash.slice(1));
         if (spot) {
-            spot.getBoundingClientRect();
+            for (const section of document.querySelectorAll('section')) {
+                if (section.compareDocumentPosition(spot) & Node.DOCUMENT_POSITION_PRECEDING) break;
+                section.style.contentVisibility = 'visible';
+            }
             spot.scrollIntoView({ behavior: 'instant' });
         }
 
-        // A heading that is further than a quarter of the screen from where it
-        // was would cross too much of the page, so it stays behind.
-        const isNear = (line) => line && Math.abs(line.top - old.top) < innerHeight / 4;
-        const heading = [...document.querySelectorAll('main h1, main h2')].find((box) => wordsOf(box) === words && isNear(lineOf(box)));
-        share(viewTransition, heading ? { heading } : { 'next-heading': pageHeading() });
+        // The browser scrolls to a spot, or to where a page was left, once more
+        // while the page loads, and would land up to 12px off if the parts were
+        // still sliding, so there the parts only fade in.
+        const slide = back || spot ? 0 : place(here) < place(last) ? -12 : 12;
 
-        // Which way the page settles, and how long the next heading waits, which
-        // is longer where my name crosses the page.
-        const forward = path && place(location.pathname) >= place(path);
-        const settings = {
-            '--page-from': heading || !path ? '0px' : forward ? '16px' : '-16px',
-            '--wait': [path, location.pathname].includes('/') ? '0.12s' : '0.03s',
-        };
-        Object.entries(settings).forEach(([name, value]) => root.style.setProperty(name, value));
-        viewTransition.finished.then(() => Object.keys(settings).forEach((name) => root.style.removeProperty(name)));
+        // In milliseconds. The change takes as long as the orange mark takes to
+        // slide (PageChange.css). The old page is gone after 100. The top of the
+        // screen sets off after 50 and the bottom 80 later, and a part can be
+        // read 160 after it sets off. Whatever starts within a fifth of the
+        // screen sets off together, so a row is one piece and a heading stays
+        // with what is under it. The curve is quick at the end too, since words
+        // that creep over half a pixel shimmer.
+        const length = 440;
+        const easing = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)';
 
-        // The browser would change the width and the height of a box on every
-        // frame, which is slow. A scale gives the same picture. For the heading
-        // it starts with the words exactly over the old ones.
-        const glide = () => {
-            for (const { effect } of document.getAnimations()) {
-                const shared = effect.pseudoElement?.match(/^::view-transition-group\((name|heading)\)$/)?.[1];
-                const [start, end] = shared ? effect.getKeyframes() : [];
-                if (!start?.height || !end.height) continue;
-                let transform = `${start.transform} scale(${parseFloat(start.height) / parseFloat(end.height)})`;
-                if (shared === 'heading') {
-                    const box = heading.getBoundingClientRect();
-                    const line = lineOf(heading);
-                    const scale = old.height / line.height;
-                    const x = old.left - box.left - scale * (line.left - box.left);
-                    const y = old.top - box.top - scale * (line.top - box.top);
-                    transform = `translate(${x}px, ${y}px) ${end.transform} scale(${scale})`;
-                }
-                effect.setKeyframes([{ transform, easing: start.easing }, { transform: end.transform }]);
+        // To and from the home page my name glides, and what lies in its way
+        // lets it pass first. That is the heading of the next page, or on a
+        // phone the row of links and my photo.
+        const onPhone = innerWidth <= 600;
+        const glides = here === '/' || last === '/';
+        const inTheWay = onPhone ? '.toolbar-row, .hero-photo-button' : 'h1';
+        const enter = (parts, y, since = 0, startTime) => {
+            let row = -Infinity;
+            for (const { box, top, line } of parts.sort((a, b) => a.top - b.top)) {
+                if (top > row + innerHeight / 5) row = top;
+                const letsPass = glides && (box.matches(inTheWay) || box.querySelector(inTheWay));
+                const wait = Math.max(since, 50 + (80 * row) / innerHeight + (letsPass ? 65 : 0));
+                const hidden = { opacity: 0, transform: line ? 'none' : `translateY(${y}px)` };
+                const steps = [
+                    hidden,
+                    { ...hidden, offset: wait / length, easing },
+                    { opacity: 1, offset: Math.min(1, (wait + 160) / length) },
+                    { opacity: 1, transform: 'none' },
+                ];
+                const animation = box.animate(steps, { duration: length, pseudoElement: line });
+                if (since) animation.startTime = startTime;
             }
         };
-        viewTransition.ready.then(glide, () => {});
+
+        // On a phone my name sits in front of the row of links on every page
+        // but the home page, so the row has moved and fades in where it is now.
+        const met = new WeakMap();
+        const partsOfPage = () => partsOf(document.querySelectorAll('main, footer'), met);
+        const parts = partsOfPage();
+        const row = onPhone && glides ? partsOf(document.querySelectorAll('.toolbar-row'), met) : [];
+        leaveOut([page, ...nameOffScreen()], viewTransition);
+        enter(parts, slide);
+        enter(row, 0);
+
+        // On a slow line the page is shown before the browser has read down to
+        // the bottom of the screen. What it reads later joins in on the way.
+        const join = (startTime) => {
+            const since = document.timeline.currentTime - startTime;
+            if (since >= length) return;
+            enter(partsOfPage(), slide, since, startTime);
+            if (document.readyState === 'loading') requestAnimationFrame(() => join(startTime));
+        };
+        const isReading = document.readyState === 'loading';
+        const start = () => {
+            glide();
+            if (isReading) join(document.timeline.currentTime);
+        };
+        viewTransition.ready.then(start, () => {});
     });
 }
