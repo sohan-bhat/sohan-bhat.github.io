@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import EmailLink from './EmailLink';
 import Profiles from './Profiles';
 
@@ -10,21 +10,8 @@ const CopyrightMark = () => (
     </svg>
 );
 
-// This year. The page is built ahead of time, so the year in its HTML is
-// the year of the build; once the page loads, today's year replaces it.
-const Year = () => {
-    const year = useRef(null);
-    useEffect(() => {
-        year.current.textContent = new Date().getFullYear();
-    }, []);
-    return (
-        <span ref={year} suppressHydrationWarning>
-            {new Date().getFullYear()}
-        </span>
-    );
-};
-
-// The copyright line, then the ways to reach me: the email, the CV as a
+// The copyright line, whose year the browser keeps right between builds
+// (src/behaviors/year.js), then the ways to reach me: the email, the CV as a
 // quiet push button, and the icons.
 const Footer = () => (
     <footer className="footer">
@@ -33,7 +20,7 @@ const Footer = () => (
                 <CopyrightMark />
                 <span>
                     <span className="visually-hidden">Copyright </span>
-                    <Year /> Sohan Bhat
+                    <span className="footer-year">{new Date().getFullYear()}</span> Sohan Bhat
                 </span>
             </p>
             <div className="footer-links">
