@@ -10,7 +10,7 @@
 
    The browser takes a picture of each page and changes one into the other,
    a view transition. The new picture is live and lies under the old one.
-   src/components/pageChange.js finds the headings, picks which way the next
+   src/behaviors/pageChange.js finds the headings, picks which way the next
    page settles, and is in the head of every page with the rule that turns view
    transitions on (scripts/page-change.js). If the script stops, the pages still
    dissolve. A browser with no view transitions opens the next page at once, and

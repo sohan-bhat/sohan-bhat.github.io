@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { watchBar } from './bar';
+import { watchBar } from '../behaviors/bar';
 
 // The way around the site, on every page: one link to each of the four
 // pages, and my name first, back to the home page. The home page has my name
@@ -8,7 +8,7 @@ import { watchBar } from './bar';
 // the page the name is in the top left corner and the links are a column in
 // that room, which stays in place while the page scrolls. On a narrower
 // screen it is a bar across the top, which comes back when the page is
-// scrolled up (see bar.js). Other pages are not shown before the browser has
+// scrolled up (see src/behaviors/bar.js). Other pages are not shown before the browser has
 // read the bar, which is what the id is for (scripts/page-change.js).
 //
 // On a phone the links are one row at a size easy to read, and the row

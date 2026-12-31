@@ -47,7 +47,7 @@ const italics = faces.filter((face) => face.includes('Figtree')).map((face) => f
 const fontFaces = [...faces, ...italics].join('').trimEnd();
 const barStyles = src('styles/Toolbar.css');
 const changeStyles = src('styles/PageChange.css');
-const watchBar = src('components/bar.js').replace(/^\/\/.*\n/gm, '').replace('export function', 'function');
+const watchBar = src('behaviors/bar.js').replace(/^\/\/.*\n/gm, '').replace('export function', 'function');
 
 const ROOT = path.resolve(__dirname, '..');
 const POSTS = path.join(ROOT, 'research');

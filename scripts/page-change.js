@@ -14,7 +14,7 @@
 //   once its picture is no longer pointed at, and without the rule every mark
 //   could be seen fading as a page opens, since the browser may draw up the
 //   page before it has the stylesheet.
-// - The function in src/components/pageChange.js that finds what two pages
+// - The function in src/behaviors/pageChange.js that finds what two pages
 //   share, made small.
 //
 // scripts/prerender.js puts all four in the pages of the app and
@@ -27,7 +27,7 @@ const path = require('path');
 const fromReactScripts = { paths: [path.dirname(require.resolve('react-scripts/package.json'))] };
 const { minify_sync: minify } = require(require.resolve('terser', fromReactScripts));
 
-const source = fs.readFileSync(path.join(__dirname, '../src/components/pageChange.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../src/behaviors/pageChange.js'), 'utf8');
 const { code } = minify(`${source.replace('export function', 'function')}\npageChange();`, { toplevel: true });
 const styles = '.video-play{opacity:0}@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}';
 
