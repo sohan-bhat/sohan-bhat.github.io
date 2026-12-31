@@ -1,8 +1,8 @@
-// Going to another page of the site, the old page fades and the next one
-// comes in part by part, from the top of the screen down. Each part slides
-// 16px into place as it appears. It comes up from below when the next page is
-// further along in the order of the links, and down from above when that page
-// is further back. My name and the orange mark beside the links are handled in
+// Going to another page of the site sweeps sideways, as if the pages stood in
+// a row in the order of the links. To a page further along, the old page fades
+// off to the left and the parts of the next one slide in from the right. To a
+// page further back all of it goes the other way, also with the Back button.
+// My name and the orange mark beside the links are handled in
 // src/styles/PageChange.css.
 //
 // Every part has an animation that starts with the change and ends with it,
@@ -55,10 +55,10 @@ export function pageChange() {
         return path === '/' ? -1 : (at < 0 ? links.length : at) + path.length / 100;
     };
 
-    // What stays out of the change. This is undone after it, because the
-    // browser may keep the page for Back.
-    const leaveOut = (boxes, { finished }) => {
-        boxes.forEach((box) => box.style.setProperty('view-transition-name', 'none'));
+    // Names for the change, where `none` keeps a box out of it. This is undone
+    // after it, because the browser may keep the page for Back.
+    const call = (boxes, name, { finished }) => {
+        boxes.forEach((box) => box.style.setProperty('view-transition-name', name));
         finished.then(() => boxes.forEach((box) => box.style.removeProperty('view-transition-name')));
     };
 
@@ -91,11 +91,15 @@ export function pageChange() {
     }
 
     // The page being left is in the change, and the one being opened is not,
-    // apart from my name and the orange mark.
+    // apart from my name and the orange mark. The links have a picture of their
+    // own on the page being left, or they would sweep away with that page. Where
+    // they are a column, the bar they belong to has no height and no picture.
     const page = document.documentElement;
     addEventListener('pageswap', ({ viewTransition }) => {
         page.style.removeProperty('view-transition-name');
-        if (viewTransition) leaveOut(nameOffScreen(), viewTransition);
+        if (!viewTransition) return;
+        call(document.querySelectorAll(innerWidth < 1280 ? '.toolbar' : '.toolbar-links'), 'links', viewTransition);
+        call(nameOffScreen(), 'none', viewTransition);
     });
 
     let shown = false;
@@ -127,10 +131,15 @@ export function pageChange() {
             spot.scrollIntoView({ behavior: 'instant' });
         }
 
-        // The browser scrolls to a spot, or to where a page was left, once more
-        // while the page loads, and would land up to 16px off if the parts were
-        // still sliding, so there the parts only fade in.
-        const slide = back || spot ? 0 : place(here) < place(last) ? -16 : 16;
+        // How far to the side the parts of the page set off, in px. There is no
+        // more room than the space to the left of the page, and beside that the
+        // column of links on a wide screen, so nothing is cut off or runs into
+        // the links on the way.
+        const onPhone = innerWidth <= 600;
+        const bar = document.querySelector('.toolbar-inner');
+        const column = innerWidth < 1280 ? 0 : document.querySelector('.toolbar-links').getBoundingClientRect().right + 12;
+        const room = bar.getBoundingClientRect().left + parseFloat(getComputedStyle(bar).paddingLeft) - column;
+        const slide = Math.min(48, room) * (place(here) < place(last) ? -1 : 1);
 
         // In milliseconds. The old page is gone after 60. The top of the screen
         // sets off at 50, and the bottom 40 later, so that all of it reads as
@@ -148,18 +157,17 @@ export function pageChange() {
         // To and from the home page my name glides, and what lies in its way
         // lets it pass first. That is the heading of the next page, or on a
         // phone the row of links and my photo.
-        const onPhone = innerWidth <= 600;
         const glides = here === '/' || last === '/';
         const inTheWay = onPhone ? '.toolbar-row, .hero-photo-button' : 'h1';
         const passing = here === '/' ? 40 : 15;
-        const enter = (parts, y, since = 0, startTime) => {
+        const enter = (parts, x, since = 0, startTime) => {
             let row = -Infinity;
             for (const { box, top, line } of parts.sort((a, b) => a.top - b.top)) {
                 if (top > row + innerHeight / 5) row = top;
                 const letsPass = glides && (box.matches(inTheWay) || box.querySelector(inTheWay));
                 const wait = Math.max(since, first + (40 * row) / innerHeight + (letsPass ? passing : 0));
                 const at = (time) => Math.min(1, time / length);
-                const away = { transform: line ? 'none' : `translateY(${y}px)` };
+                const away = { transform: `translateX(${x}px)` };
                 const steps = [
                     { opacity: 0, ...away },
                     { opacity: 0, offset: at(wait), easing: showing },
@@ -179,7 +187,7 @@ export function pageChange() {
         const partsOfPage = () => partsOf(document.querySelectorAll('main, footer'), met);
         const parts = partsOfPage();
         const row = onPhone && glides ? partsOf(document.querySelectorAll('.toolbar-row'), met) : [];
-        leaveOut([page, ...nameOffScreen()], viewTransition);
+        call([page, ...nameOffScreen()], 'none', viewTransition);
         enter(parts, slide);
         enter(row, 0);
 
@@ -194,6 +202,8 @@ export function pageChange() {
         const isReading = document.readyState === 'loading';
         const start = () => {
             glide();
+            // The old page goes the same way at the same pace while it fades.
+            page.animate([{ transform: 'none' }, { transform: `translateX(${slide / -2}px)` }], { duration: 60, pseudoElement: '::view-transition-old(root)' });
             if (isReading) join(document.timeline.currentTime);
         };
         viewTransition.ready.then(start, () => {});
