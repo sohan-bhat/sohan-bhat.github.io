@@ -4,7 +4,6 @@ import More from './More';
 import CompetitionBlock from './CompetitionBlock';
 import TextLink from './TextLink';
 import competitions from '../data/competitions';
-import '../styles/Competitions.css';
 
 // Competitions on the home page: the heading with its See more link to the
 // Competitions page, then one block for each competition, the same blocks

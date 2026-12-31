@@ -3,7 +3,6 @@ import { FaStar } from 'react-icons/fa6';
 import TextLink from './TextLink';
 import data from '../data/open-source.json';
 import mathlib from '../data/mathlib';
-import '../styles/Pulls.css';
 
 // My pull requests to other people's repos, read from GitHub by
 // scripts/fetch-prs.js into src/data/open-source.json. `review` is the ones

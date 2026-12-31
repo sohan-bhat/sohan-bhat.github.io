@@ -7,8 +7,6 @@ import TextLink from '../components/TextLink';
 import { ORCID, OPENALEX } from '../components/Profiles';
 import PostDate from '../components/PostDate';
 import articles from '../data/research.json';
-import '../styles/Cards.css';
-import '../styles/Pages.css';
 
 // The Research page: every article, newest first, with its title, the
 // date it was published straight after the title, and its opening

@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import '../styles/PageHead.css';
 
 // The top of every page but the home page: the page's name on the left and
 // its tabs, where it has any, on the right. Projects passes its own tabs,

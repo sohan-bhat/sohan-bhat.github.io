@@ -4,7 +4,6 @@ import Footer from '../components/Footer';
 import PageHead from '../components/PageHead';
 import Photo from '../components/Photo';
 import photos from '../data/photos';
-import '../styles/Pages.css';
 
 // The Photos page: every photo of me the site has, in two columns, each in
 // its own shape with a few words under it. A photo opens its own page. The

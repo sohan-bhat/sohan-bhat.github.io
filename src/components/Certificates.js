@@ -1,6 +1,5 @@
 import React from 'react';
 import TextLink from './TextLink';
-import '../styles/Certificates.css';
 
 // A sheet of paper with a folded corner and two lines of text.
 const PdfIcon = () => (

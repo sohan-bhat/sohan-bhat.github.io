@@ -1,5 +1,4 @@
 import React from 'react';
-import '../styles/Badge.css';
 
 // A badge for a place that lists a project: the place's own mark in an ink
 // square, then the place's name. Each mark is the outline the place itself

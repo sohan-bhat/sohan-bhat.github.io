@@ -1,6 +1,5 @@
 import React from 'react';
 import { SCHOLAR } from './Profiles';
-import '../styles/ScholarButton.css';
 
 // A white button that opens my profile on Google Scholar, with the mark
 // Google Scholar uses now in its own four blues. The words before the name

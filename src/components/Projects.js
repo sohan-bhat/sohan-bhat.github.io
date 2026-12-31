@@ -3,7 +3,6 @@ import Card, { useOpenCard } from './Card';
 import More from './More';
 import { split, picture, clip, ProjectLine, ProjectLinks, ProjectProof } from './ProjectParts';
 import projects from '../data/projects';
-import '../styles/Projects.css';
 
 // Projects on the home page: the best ones as large tiles, all one size,
 // showing a picture, a name and the one line about the project; the links

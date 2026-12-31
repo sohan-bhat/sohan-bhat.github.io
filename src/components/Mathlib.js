@@ -3,7 +3,6 @@ import mathlib from '../data/mathlib';
 import Ribbon from './Ribbon';
 import TextLink from './TextLink';
 import { mathlibRelease } from './Pulls';
-import '../styles/Mathlib.css';
 
 // The first of the theorems, as the paper states it. The paper says before its
 // lemma what σ₀ is, so that is part of the sentence here. The first N stays on

@@ -5,7 +5,6 @@ import PageHead from '../components/PageHead';
 import Photo from '../components/Photo';
 import TextLink from '../components/TextLink';
 import photos from '../data/photos';
-import '../styles/Pages.css';
 
 // One photo on a page of its own, as large as the window has room for, with
 // the others beside it, or under it where there is no room beside. Image

@@ -7,7 +7,6 @@ import PaperCounts from './PaperCounts';
 import Ribbon from './Ribbon';
 import TextLink from './TextLink';
 import proof from '../data/proof';
-import '../styles/Tally.css';
 
 // What I have done, under the intro on the home page: two rows of two, then
 // Mathlib on a block of its own, which is as wide as two (Mathlib.js). Each

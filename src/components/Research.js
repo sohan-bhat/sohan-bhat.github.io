@@ -4,7 +4,6 @@ import tiles from '../data/article-tiles';
 import PostDate from './PostDate';
 import Ribbon from './Ribbon';
 import TextLink from './TextLink';
-import '../styles/Research.css';
 
 // Research on the home page: a tile for each article, on the same two
 // columns as the projects above. A tile is the article's own figure, the

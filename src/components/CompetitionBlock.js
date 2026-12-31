@@ -4,7 +4,6 @@ import Ribbon from './Ribbon';
 import Teammates from './Teammates';
 import TextLink from './TextLink';
 import seasons from '../data/awards';
-import '../styles/Competitions.css';
 
 // One competition, the same on the home page and the Competitions page, so
 // every competition reads the same way: its mark on the left, then its

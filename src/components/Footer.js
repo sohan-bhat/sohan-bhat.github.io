@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import EmailLink from './EmailLink';
 import Profiles from './Profiles';
-import '../styles/Footer.css';
 
 // The copyright mark, drawn: a C in a ring.
 const CopyrightMark = () => (

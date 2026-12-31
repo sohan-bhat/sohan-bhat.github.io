@@ -9,9 +9,6 @@ import Awards from '../components/Awards';
 import { CertificateShot } from '../components/Certificates';
 import competitions from '../data/competitions';
 import certificates from '../data/certificates';
-import '../styles/Pages.css';
-import '../styles/Awards.css';
-import '../styles/Competitions.css';
 
 // The Competitions page: a tab to each part, then one block for each competition in the order of src/data/competitions.js, then every
 // certificate, newest first, as a compact gallery of pictures with each

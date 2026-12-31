@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import '../styles/Video.css';
 
 // A project's picture that plays the project's video in place. At rest it
 // is the same screenshot every project has. A click on the picture, never on

@@ -1,6 +1,5 @@
 import React from 'react';
 import seasons from '../data/awards';
-import '../styles/Awards.css';
 
 // The robotics awards, inside FRC Team 2714's block on the Competitions
 // page: the team's awards season by season, newest first. A season is its

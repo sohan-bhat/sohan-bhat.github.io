@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import VideoFrame from './Video';
-import '../styles/Cards.css';
 
 // A tile on the home page: a picture with its title under it. `about` is
 // what else there is to say, a line of text or the links; it slides up over

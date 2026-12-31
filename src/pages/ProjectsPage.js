@@ -5,8 +5,6 @@ import PageHead, { Tabs } from '../components/PageHead';
 import VideoFrame from '../components/Video';
 import { picture, clip, ProjectLine, ProjectLinks, ProjectProof } from '../components/ProjectParts';
 import projects from '../data/projects';
-import '../styles/Cards.css';
-import '../styles/Pages.css';
 
 // The Projects page: every project on a timeline, newest first, each year
 // down a line on the left with its projects beside it. A project is its

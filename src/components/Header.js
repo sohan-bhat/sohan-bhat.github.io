@@ -5,7 +5,6 @@ import ScholarButton from './ScholarButton';
 import Photo from './Photo';
 import TextLink from './TextLink';
 import photos from '../data/photos';
-import '../styles/Header.css';
 
 // The intro: the name, one line and the links, then one sentence about what
 // I build over a button for my Google Scholar profile, all beside my photo,

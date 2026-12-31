@@ -1,5 +1,4 @@
 import React from 'react';
-import '../styles/Cards.css';
 
 // The people something was built with, each as @name, linked to the person's
 // own page, read as "@A and @B" or "@A, @B and @C".

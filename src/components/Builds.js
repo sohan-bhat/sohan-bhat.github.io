@@ -1,8 +1,6 @@
 import React from 'react';
 import TextLink from './TextLink';
 import builds from '../data/robotics';
-import '../styles/Cards.css';
-import '../styles/Pages.css';
 
 // Everything I built for the robotics teams and the robots, team by team,
 // so a team is named once and not under every picture, two across. Each is

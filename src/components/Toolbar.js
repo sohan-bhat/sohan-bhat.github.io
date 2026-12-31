@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { watchBar } from './bar';
-import '../styles/Toolbar.css';
 
 // The way around the site, on every page: one link to each of the four
 // pages, and my name first, back to the home page. The home page has my name

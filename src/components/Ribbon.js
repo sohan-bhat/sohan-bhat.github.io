@@ -1,5 +1,4 @@
 import React from 'react';
-import '../styles/Ribbon.css';
 
 // A few words on a ribbon, never a sentence and never with an icon.
 // `color` is release, banner, nasa, proof, mathlib or plain (styles/Ribbon.css).

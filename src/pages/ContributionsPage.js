@@ -4,7 +4,6 @@ import Footer from '../components/Footer';
 import PageHead from '../components/PageHead';
 import { MathlibTheorems } from '../components/Mathlib';
 import { Project, Team, Picture, ownerPicture, projects, waiting, team, released, releasers } from '../components/Pulls';
-import '../styles/Pages.css';
 
 // What the foundation says about its kinds of member.
 const PSF = 'https://www.python.org/psf/membership/';
