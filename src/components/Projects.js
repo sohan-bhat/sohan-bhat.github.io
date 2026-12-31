@@ -1,7 +1,7 @@
 import React from 'react';
 import Card from './Card';
 import More from './More';
-import { split, picture, clip, ProjectLine, ProjectLinks, ProjectProof } from './ProjectParts';
+import { split, picture, clip, ProjectName, ProjectLine, ProjectLinks, ProjectProof } from './ProjectParts';
 import projects from '../data/projects';
 
 // Projects on the home page: the best ones as large tiles, all one size,
@@ -28,6 +28,7 @@ const Projects = () => (
                         id={p.id}
                         image={picture(p, '(max-width: 600px) calc(100vw - 3rem), (max-width: 1000px) 48vw, 456px')}
                         title={p.title}
+                        name={<ProjectName project={p} />}
                         video={clip(p)}
                         note={
                             <>

@@ -39,15 +39,33 @@ export const ProjectLine = ({ project, className }) => (
     </p>
 );
 
-export const ProjectLinks = ({ project, className }) => (
-    <p className={className}>
-        {project.links.map((link) => (
-            <TextLink key={link.label} className="regular" href={link.url} title={link.title} aria-label={`${project.title} ${link.title || link.label}`}>
-                {link.label}
-            </TextLink>
-        ))}
-    </p>
-);
+// A project's name, which opens the project's site if there is one.
+export const ProjectName = ({ project }) => {
+    const site = project.links.find(({ label }) => label === 'Site');
+    return site ? (
+        <a className="wavy" href={site.url} target="_blank" rel="noreferrer">
+            {project.title}
+        </a>
+    ) : (
+        project.title
+    );
+};
+
+// The other places to see a project, such as its code and its video.
+export const ProjectLinks = ({ project, className }) => {
+    const links = project.links.filter(({ label }) => label !== 'Site');
+    return (
+        links.length > 0 && (
+            <p className={className}>
+                {links.map((link) => (
+                    <TextLink key={link.label} className="regular" href={link.url} title={link.title} aria-label={`${project.title} ${link.title || link.label}`}>
+                        {link.label}
+                    </TextLink>
+                ))}
+            </p>
+        )
+    );
+};
 
 // Where other people list a project, or what a contest named it, under the
 // title, shown without pointing at the project. A place that lists the
@@ -59,7 +77,7 @@ export const ProjectProof = ({ project }) => {
         return (
             <p className="proof proof-honor">
                 <a href={honor.url}>
-                    <NomineeTag /> <span>{honor.name}</span>
+                    <NomineeTag /> <span className="wavy">{honor.name}</span>
                 </a>
             </p>
         );

@@ -8,18 +8,19 @@ import VideoFrame from './Video';
 // keyboard's focus, and on a touch screen a tap on the picture opens and
 // closes it (src/behaviors/tiles.js).
 //
-// `note` is a small line under the title that always shows.
+// `name` is the title as it is shown, where that is more than words, such as a
+// link. `note` is a small line under the title that always shows.
 //
 // A tile with a `video` plays it in place of the picture when the picture
 // is clicked (see Video.js). Its strip slides up the same way and holds the
 // same line and links, with the video's controls beside them once it plays.
-const Card = ({ id, image, title, about, note, video }) =>
+const Card = ({ id, image, title, name = title, about, note, video }) =>
     video ? (
         <li className="card">
             <VideoFrame id={id} title={title} image={image} clip={video} frameClass="card-frame" shotClass="card-shot" barClass="card-about" hint="open">
                 {about}
             </VideoFrame>
-            <h3 className="card-title">{title}</h3>
+            <h3 className="card-title">{name}</h3>
             {note}
         </li>
     ) : (
@@ -50,7 +51,7 @@ const Card = ({ id, image, title, about, note, video }) =>
                     {about}
                 </div>
             </div>
-            <h3 className="card-title">{title}</h3>
+            <h3 className="card-title">{name}</h3>
             {note}
         </li>
     );

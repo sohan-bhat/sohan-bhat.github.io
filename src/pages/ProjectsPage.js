@@ -4,15 +4,15 @@ import Footer from '../components/Footer';
 import PageHead, { Tabs } from '../components/PageHead';
 import Picture from '../components/Picture';
 import VideoFrame from '../components/Video';
-import { picture, clip, ProjectLine, ProjectLinks, ProjectProof } from '../components/ProjectParts';
+import { picture, clip, ProjectName, ProjectLine, ProjectLinks, ProjectProof } from '../components/ProjectParts';
 import projects from '../data/projects';
 
 // The Projects page: every project on a timeline, newest first, each year
 // down a line on the left with its projects beside it. A project is its
-// picture, its name, its one line and its links. A project with a video
-// plays it in place of the picture when the picture is clicked. The tabs beside the
-// heading list one kind of project at a time (src/behaviors/tabs.js), which is
-// what `data-kinds` on a tile is for.
+// picture, its name, which opens its site, its one line and its links. A
+// project with a video plays it in place of the picture when the picture is
+// clicked. The tabs beside the heading list one kind of project at a time
+// (src/behaviors/tabs.js), which is what `data-kinds` on a tile is for.
 const sorted = [...projects].sort((a, b) => b.date.localeCompare(a.date));
 
 // A group with no project in it gets no tab.
@@ -75,7 +75,9 @@ const ProjectsPage = () => (
                                                     />
                                                 )}
                                                 <div className="tile-body">
-                                                    <h3 className="tile-title">{p.title}</h3>
+                                                    <h3 className="tile-title">
+                                                        <ProjectName project={p} />
+                                                    </h3>
                                                     <ProjectLine project={p} className="show-line" />
                                                     <ProjectLinks project={p} className="tile-links" />
                                                     <ProjectProof project={p} />
