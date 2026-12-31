@@ -230,6 +230,7 @@ ${fontFaces}
         --line: #dbd5c3;
         --edge: #afa995;
         --accent: #0048a6;
+        --accent-lit: #0057ff;
         --accent-bright: #d4500b;
         --good: #356a3f;
         --bad: #9c3528;
@@ -310,17 +311,31 @@ ${fontFaces}
         margin: 0 auto;
         padding: 0 1.5rem;
       }
+      /* The site's links, from LINKS in src/styles/App.css. */
+      a {
+        --link: var(--accent);
+        color: var(--link);
+        text-decoration-line: underline;
+        text-decoration-thickness: 1px;
+        text-decoration-skip-ink: none;
+        text-underline-offset: 0.3em;
+        transition:
+          color var(--fade) ease,
+          opacity var(--fade) ease;
+      }
+      a:focus-visible {
+        --link: var(--accent-lit);
+      }
+      @media (hover: hover) and (pointer: fine) {
+        a:hover {
+          --link: var(--accent-lit);
+        }
+      }
 ${barStyles}
 ${changeStyles}
-      /* The site's motion, from MOTION in src/styles/App.css: colours fade,
-         whatever is pressed gives a little and springs back a hair past
-         where it rests, and a pressed text link dims. */
-      .toolbar-home,
-      .toolbar-links a {
-        transition:
-          color 150ms ease,
-          opacity 150ms ease;
-      }
+      /* The site's motion, from MOTION in src/styles/App.css: whatever is
+         pressed gives a little and springs back a hair past where it rests,
+         and a pressed text link dims. */
       .toolbar-home:active,
       .toolbar-links a:active {
         opacity: 0.6;
@@ -363,23 +378,12 @@ ${changeStyles}
       .byline .orcid {
         margin: -0.5rem -0.27rem -0.5rem -0.1rem;
         padding: 0.5rem 0.35rem;
-        color: var(--ink);
-        text-decoration: none;
-        transition: color 150ms ease;
       }
       .byline .orcid svg {
         position: relative;
         top: -0.08em;
         vertical-align: middle;
         fill: currentColor;
-      }
-      .byline .orcid:focus-visible {
-        color: var(--accent-bright);
-      }
-      @media (hover: hover) and (pointer: fine) {
-        .byline .orcid:hover {
-          color: var(--accent-bright);
-        }
       }
       /* The site's quiet push button, from .push in src/styles/App.css. */
       .push {
@@ -432,16 +436,12 @@ ${changeStyles}
         margin: -1.4rem 0 2.5rem;
         font-size: 1.0625rem;
       }
-      /* The mark of each place and then the words, with no line, as text
-         links are on the rest of the site. Blue is kept for the links
-         inside the article's sentences. */
+      /* The mark of each place and then the words, as small links are on the
+         rest of the site. */
       .byline + .places a {
         font-family: var(--font-display);
         font-weight: 500;
-        color: var(--ink);
-        text-decoration: none;
         white-space: nowrap;
-        transition: color 150ms ease, opacity 150ms ease;
       }
       .byline + .places svg {
         position: relative;
@@ -449,14 +449,6 @@ ${changeStyles}
         margin-right: 0.38em;
         vertical-align: middle;
         fill: currentColor;
-      }
-      .byline + .places a:focus-visible {
-        color: var(--accent-bright);
-      }
-      @media (hover: hover) and (pointer: fine) {
-        .byline + .places a:hover {
-          color: var(--accent-bright);
-        }
       }
       .byline + .places a:active {
         opacity: 0.6;
@@ -480,17 +472,6 @@ ${changeStyles}
       }
       article li + li {
         margin-top: 0.4rem;
-      }
-      article a {
-        color: var(--accent);
-        text-decoration: underline wavy;
-        text-decoration-color: rgb(0 72 166 / 0.5);
-        text-decoration-thickness: 1px;
-        text-underline-offset: 5px;
-        transition: text-decoration-color 150ms ease;
-      }
-      article a:hover {
-        text-decoration-color: var(--accent);
       }
       article img {
         display: block;
@@ -673,12 +654,6 @@ ${math ? `      /* A paper in mathematics. The math is a little larger than the 
       }
       article .equation .qed {
         margin-top: 1.1em;
-      }
-      /* A link inside the paper is a plain line, not a wave, since a proof
-         has many. */
-      article a[href^='#'] {
-        text-decoration-style: solid;
-        text-underline-offset: 3px;
       }
       /* The smallest examples, in even columns that stay close together. */
       .table table {
