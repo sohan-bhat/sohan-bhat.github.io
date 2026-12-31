@@ -75,12 +75,16 @@ const PaperCounts = () => {
         >
             <span>
                 <FaEye aria-hidden="true" />
-                <span className="tally-number"><Digits now={now.views} before={before.views} /></span> views
+                <span className="tally-count">
+                    <span className="tally-number"><Digits now={now.views} before={before.views} /></span> views
+                </span>
             </span>
             <span className="visually-hidden"> and </span>
             <span>
                 <FaDownload aria-hidden="true" />
-                <span className="tally-number"><Digits now={now.downloads} before={before.downloads} /></span> downloads
+                <span className="tally-count">
+                    <span className="tally-number"><Digits now={now.downloads} before={before.downloads} /></span> downloads
+                </span>
             </span>
             <span className="visually-hidden"> on Zenodo</span>
         </a>

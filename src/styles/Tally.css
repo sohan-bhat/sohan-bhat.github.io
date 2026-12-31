@@ -85,6 +85,15 @@
     line-height: 1.2;
 }
 
+/* The line under a number and its word is an edge, which stays in place
+   while a digit rolls. The browser draws no underline under a digit that
+   rolls. */
+.tally-count {
+    display: inline-block;
+    margin-bottom: -1px;
+    border-bottom: 1px solid;
+}
+
 .tally-number {
     font-size: var(--size-title);
     line-height: 1;
@@ -116,8 +125,8 @@
 
     .tally-counts {
         flex-direction: column;
-        gap: 0;
-        margin: -1px 0;
+        gap: 4px;
+        margin: -3px 0;
     }
 
     .tally-list .tally-counts svg {
