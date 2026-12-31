@@ -99,7 +99,13 @@ const CompetitionBlock = ({ competition: c, compact = false, first = false, Head
             <div className="competition-body">
                 <div className="competition-head">
                     <Heading className="competition-name" id={compact ? undefined : `${c.id}-name`}>
-                        {compact ? <a href={`/competitions/#${c.id}`}>{c.name}</a> : c.name}
+                        {compact ? (
+                            <a className="wavy" href={`/competitions/#${c.id}`}>
+                                {c.name}
+                            </a>
+                        ) : (
+                            c.name
+                        )}
                     </Heading>
                     {c.when && <span className="competition-when">{c.when}</span>}
                     {c.role && <p className="section-role">{c.role}</p>}

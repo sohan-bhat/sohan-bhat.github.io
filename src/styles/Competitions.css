@@ -34,8 +34,6 @@ section.competition-certificates {
     margin: 0;
 }
 
-/* A name on the home page is a link to its place on the Competitions
-   page, with the underline of a title that opens a page (App.css). */
 /* The name's row: the name, a few gray words beside it, and my role after
    a drawn slash, the same as a heading's role (.section-role in
    Cards.css). */

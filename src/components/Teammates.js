@@ -6,7 +6,7 @@ const Teammates = ({ people }) =>
     people.map((person, i) => (
         <React.Fragment key={person.name}>
             {i > 0 && (i === people.length - 1 ? ' and ' : ', ')}
-            <a className="card-person text-link" href={person.url} target="_blank" rel="noreferrer">
+            <a className="card-person wavy" href={person.url} target="_blank" rel="noreferrer">
                 @{person.name}
             </a>
         </React.Fragment>

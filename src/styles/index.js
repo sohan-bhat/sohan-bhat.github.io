@@ -3,6 +3,7 @@
 // page needs into the page itself.
 import './Picture.css';
 import './Toolbar.css';
+import './Wavy.css';
 import './ScholarButton.css';
 import './Header.css';
 import './Pulls.css';

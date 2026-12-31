@@ -17,7 +17,9 @@ const Article = ({ post, tile }) => (
         {tile && <img className="article-figure" src={tile.figure} width="480" height="300" alt={tile.alt} loading="lazy" decoding="async" />}
         {/* The link reaches over the figure too (styles/Research.css). */}
         <h3 className="article-title">
-            <a href={post.url}>{post.title}</a>
+            <a className="wavy" href={post.url}>
+                {post.title}
+            </a>
             <PostDate date={post.date} />
         </h3>
         {tile && (

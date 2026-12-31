@@ -33,7 +33,9 @@ const PhotosPage = () => (
                                                 sizes="(max-width: 600px) calc(100vw - 3rem), (max-width: 1000px) 45vw, 454px"
                                                 {...(i > 0 ? { loading: 'lazy', decoding: 'async' } : { fetchPriority: photo === photos[0] ? 'high' : undefined })}
                                             />
-                                            <span className="photo-words link">{words(photo.alt)}</span>
+                                            <span className="photo-words">
+                                                <span className="wavy">{words(photo.alt)}</span>
+                                            </span>
                                         </a>
                                     </li>
                                 ))}

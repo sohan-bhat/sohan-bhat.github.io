@@ -9,7 +9,8 @@
    - Projects and Robotics share one card (Cards.css), so every picture has
      the same shape, edge and corner, and sits a little dimmed until its
      card is pointed at.
-   - Blue (--accent) is for push buttons and for words that open something.
+   - Blue (--accent) is for push buttons, for small links with a mark in
+     front and for the squiggle under a name that opens something.
      Orange (--accent-bright) is for the lines drawn in an article's figure,
      the line beside a certificate and the headings and icons that turn
      orange when pointed at.
@@ -31,18 +32,19 @@
    - One shadow, --shadow-hard, for the portrait. No soft shadows anywhere.
      One corner radius, --radius.
    - No all-caps headings, and no italics except in quotes.
-   - Two kinds of link. Push buttons, and words, which are blue over one
-     thin straight line everywhere (see LINKS below) and turn a stronger
-     blue when pointed at. The mark of the place a link opens may stand in
-     front (TextLink.js). The headings of the home page that open a page
-     are black over the same thin line, and turn orange when pointed at, as
-     icons do.
+   - Push buttons, and four looks for words that open something. Names and
+     titles are black over a calm blue squiggle (Wavy.css). Small links with
+     the mark of the place in front are blue over one thin straight line
+     (see LINKS below), as my name in the corner is. In a list of many, words
+     are plain black and get a thin line when pointed at. All three turn a
+     stronger blue when pointed at. The highlights of the home page are
+     black, the headings over a thin line, and turn orange as icons do.
    - Motion is small and calm (see MOTION below): colours fade, and whatever
      is pressed gives a little and springs back a hair past where it rests.
-     One change is larger: going to another page, the old page fades and
-     the next one comes in part by part from the top down, while my name
-     glides between the intro and the corner and the orange mark slides to
-     the link of that page (PageChange.css).
+     One change is larger: going to another page is one fast scroll from
+     the old page to the next, while my name glides between the intro and
+     the corner and the orange mark slides to the link of that page
+     (PageChange.css).
 
    A cream theme: a page of pale cream, #f4f0e2 from Color Hunt's light
    palettes, which is warm without leaning orange, black ink, the link
@@ -361,18 +363,13 @@ section {
     vertical-align: calc(var(--size-title) * var(--cap-display) / 2 - 1em * var(--cap-body) / 2);
 }
 
-/* LINKS. Words that open something are blue over one thin straight line, and
-   pointed at, both turn a stronger blue. The line stands a little apart from
-   the words, clear of the tail of a g or a y. Every link is drawn so unless
-   its own styles say otherwise, as the buttons, the icons and the links around
-   the pages do. In a link that is more than words, such as a photo over its
-   name, the words carry the class `link`. */
+/* LINKS. A small link is blue over one thin straight line, and pointed at,
+   both turn a stronger blue. The line stands a little apart from the words,
+   clear of the tail of a g or a y. Every link is drawn so unless its own
+   styles say otherwise, as the names and titles (Wavy.css), the buttons, the
+   icons and the links around the pages do. */
 a {
     --link: var(--accent);
-}
-
-a,
-.link {
     color: var(--link);
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
@@ -393,8 +390,8 @@ a:focus-visible {
     }
 }
 
-/* A small link is the mark of the place the link opens and then the words, in
-   the headings' face at a medium weight. A mark is about as tall as the text
+/* It is the mark of the place the link opens and then the words, in the
+   headings' face at a medium weight. A mark is about as tall as the text
    and stands at the middle of the words, and the line runs under the words
    only. */
 .text-link {
@@ -411,11 +408,57 @@ a:focus-visible {
     fill: currentColor;
 }
 
-/* The links under a project, the links on the theorems in Contributions, my
-   records beside the Research heading and my email are in the regular face. */
+/* The links under a project, the links on the theorems in Contributions and my
+   records beside the Research heading are in the regular face. */
 .text-link.regular {
     font-family: inherit;
     font-weight: inherit;
+}
+
+/* In a list of many, such as the open source projects and my fixes in each,
+   a link is plain ink. Pointed at, a thin line is drawn under the words from
+   left to right, and on along the next line where the words wrap. */
+a.drawn {
+    --link: var(--ink);
+    text-decoration-line: none;
+}
+
+.drawn {
+    margin-bottom: -0.05em;
+    padding-bottom: 0.05em;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition:
+        color var(--fade) ease,
+        opacity var(--fade) ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .drawn {
+        transition:
+            color var(--fade) ease,
+            opacity var(--fade) ease,
+            background-size 0.25s var(--ease-out);
+    }
+}
+
+a.drawn:focus-visible,
+a:focus-visible > .drawn {
+    background-size: 100% 1px;
+}
+
+a.drawn:focus-visible {
+    --link: var(--accent-lit);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    a.drawn:hover,
+    a:hover > .drawn {
+        background-size: 100% 1px;
+    }
+
+    a.drawn:hover {
+        --link: var(--accent-lit);
+    }
 }
 
 /* The Research heading on the home page, which has no See more button beside
@@ -466,9 +509,6 @@ a:focus-visible {
 .toolbar-home:active,
 .toolbar-links a:active,
 .section-title a:active,
-.article-title a:active,
-.show-title a:active,
-.competition-name a:active,
 .text-link:active {
     opacity: 0.6;
 }

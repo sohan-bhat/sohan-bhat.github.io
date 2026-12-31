@@ -124,8 +124,7 @@ button.card-shot:focus-visible {
 
 /* Where other people list a project: a row of badges under the line (see
    Badge.css). A contest's honor is the contest's tag at the badges' height
-   with the contest's name beside it, small and gray, orange when pointed
-   at. */
+   with the contest's name beside it. */
 .proof {
     margin-top: 0.9rem;
 }
@@ -136,6 +135,7 @@ button.card-shot:focus-visible {
     align-items: center;
     gap: 0.3rem 0.6rem;
     font-size: var(--size-small);
+    text-decoration-line: none;
 }
 
 .proof-honor .nominee-tag svg {
@@ -276,11 +276,11 @@ button.card-shot:focus-visible {
     }
 }
 
-/* A person a project was built with, as @name, in the face and the weight
-   of the sentence around the name. */
-.text-link.card-person {
-    font-family: inherit;
+/* A person a project was built with, as @name, a little heavier than the
+   sentence around the name. */
+.card-person {
     font-weight: 400;
+    white-space: nowrap;
 }
 
 .card-links {

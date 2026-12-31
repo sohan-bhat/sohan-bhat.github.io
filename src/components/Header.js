@@ -23,7 +23,7 @@ const Header = () => (
                 <p className="subtitle">Passionate about teaching machines to think.</p>
 
                 <div className="social-links">
-                    <EmailLink address="sohanrambhat@gmail.com" className="social-email text-link regular" />
+                    <EmailLink address="sohanrambhat@gmail.com" className="social-email" />
                     <Profiles className="social-link" />
                     <span className="cv-spot">
                         <a className="hero-cv push" href="/sohan-bhat-cv.pdf" target="_blank" rel="noreferrer">

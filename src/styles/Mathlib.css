@@ -21,6 +21,7 @@
 }
 
 .tally-list .lemma strong {
+    display: block;
     min-height: 0;
     font-size: var(--size-body);
 }

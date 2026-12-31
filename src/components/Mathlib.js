@@ -12,7 +12,9 @@ const Lemma = () => {
     return (
         <div className="lemma">
             <strong>
-                <a href={url}>{words}</a>
+                <a className="wavy" href={url}>
+                    {words}
+                </a>
             </strong>
             <p>
                 For every positive integer{'\u00a0'}

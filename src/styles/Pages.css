@@ -314,7 +314,7 @@
 
 /* The Photos page: the photos in two columns of the same height, each
    photo in its own shape with the portrait's edge and hard shadow, over a
-   few words. A photo opens its own page. The words turn orange when it is
+   few words. A photo opens its own page. The words turn a stronger blue when it is
    pointed at, and a press pushes it down onto its shadow, as with the
    portrait. Phones have one column. */
 .photo {
