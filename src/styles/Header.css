@@ -182,13 +182,14 @@ html:has(.photo-dialog[open]) {
    the intro. The words are the size and gray of the line under the name. */
 .hero-bio {
     grid-area: bio;
-    margin-top: 1.5rem;
+    margin-top: 0.5rem;
 }
 
 .hero-bio p {
     max-width: 34rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 0.9rem;
     font-size: var(--size-body);
+    line-height: 1.45;
     color: var(--ink-soft);
 }
 
@@ -201,15 +202,16 @@ html:has(.photo-dialog[open]) {
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.02em;
-    margin-bottom: 1rem;
+    margin-bottom: 0.35rem;
 }
 
 .subtitle {
     font-size: var(--size-body);
+    line-height: 1.45;
     color: var(--ink-soft);
     max-width: 34rem;
     text-wrap: balance;
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.1rem;
 }
 
 /* The email, the three icons and the CV button: everything centred on one
