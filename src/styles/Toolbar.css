@@ -36,12 +36,6 @@
     box-shadow: 0 1px 0 var(--edge);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .toolbar {
-        transition: top 200ms var(--ease-out);
-    }
-}
-
 .toolbar-inner {
     display: flex;
     align-items: center;

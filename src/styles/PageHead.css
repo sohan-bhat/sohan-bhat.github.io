@@ -235,9 +235,3 @@
         top: calc(-2.5rem + var(--bar));
     }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-    .page-head.stays {
-        transition: top 200ms var(--ease-out);
-    }
-}

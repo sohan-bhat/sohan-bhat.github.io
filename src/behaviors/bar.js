@@ -16,10 +16,24 @@ export function watchBar() {
     let led = null;
     let clicked = 0;
 
+    // The bar, and the head that floats under it, are put in their new place
+    // at once and slide there from the old one. So the page is laid out once,
+    // and not on every frame of the slide.
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const topOf = (box) => box.getBoundingClientRect().top;
+    let slides = [];
     const show = (back) => {
         if (back === root.classList.contains('bar-back')) return;
+        const boxes = [...document.querySelectorAll('.toolbar, .page-head.stays')];
+        const from = boxes.map(topOf);
+        slides.forEach((slide) => slide.cancel());
         root.classList.toggle('bar-back', back);
         window.dispatchEvent(new Event('bar'));
+        if (calm.matches) return;
+        const far = boxes.map((box, i) => from[i] - topOf(box));
+        slides = boxes.flatMap((box, i) =>
+            far[i] ? box.animate({ transform: [`translateY(${far[i]}px)`, 'none'] }, { duration: 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }) : []
+        );
     };
     const read = () => {
         const y = window.scrollY;
