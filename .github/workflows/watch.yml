@@ -37,3 +37,19 @@ jobs:
           gh workflow run deploy.yml
           sleep 180
           node scripts/watch-site.js 15
+
+  # The sites of my projects and competitions come from other repos, and my
+  # profiles stand on other hosts, so a deploy of this repo repairs none of
+  # these. When a fault lasts for five minutes, this job only fails, and the
+  # page that GitHub's mail links to says what is wrong and where to repair it.
+  related:
+    name: My other sites and profiles
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test my other sites and profiles
+        run: node scripts/watch-site.js --related 5
