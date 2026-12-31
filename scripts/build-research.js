@@ -230,7 +230,7 @@ ${fontFaces}
         --line: #dbd5c3;
         --edge: #afa995;
         --accent: #0048a6;
-        --accent-lit: #0057ff;
+        --accent-lit: #0053ff;
         --accent-bright: #d4500b;
         --good: #356a3f;
         --bad: #9c3528;

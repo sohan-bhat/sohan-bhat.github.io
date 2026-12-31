@@ -56,12 +56,13 @@
     --ink-soft: #615d52;
     --line: #dbd5c3;
     /* --accent is the link blue, 7.4:1 on --bg, and --accent-lit the
-       stronger blue of a link that is pointed at, 4.8:1. --accent-bright is
-       a burnt orange, 3.7:1 on --bg, which is enough for large bold words
-       and for anything drawn: a heading or an icon that is pointed at, and
-       the lines in the articles' figures and beside certificates. */
+       stronger blue of a link that is pointed at, 5:1 on --bg and 4.5:1 on
+       --raised. --accent-bright is a burnt orange, 3.7:1 on --bg, which is
+       enough for large bold words and for anything drawn: a heading or an
+       icon that is pointed at, and the lines in the articles' figures and
+       beside certificates. */
     --accent: #0048a6;
-    --accent-lit: #0057ff;
+    --accent-lit: #0053ff;
     --accent-bright: #d4500b;
     /* The link blue again, for the push buttons, and a darker blue for
        their edge and shadow. */
