@@ -5,57 +5,21 @@ import React, { useEffect, useRef, useState } from 'react';
 // which list one kind of project. A page in several parts passes `parts`,
 // each an id and a label, and gets one tab to each part. That head stays at
 // the top of the screen while the page scrolls, on a paper card that shows
-// only then, and the tab of the part being read is marked. More than seven
-// tabs do not fit beside the name, so then the tabs go in a row under the
-// name on every screen, and the tabs alone stay.
+// only then (src/behaviors/head.js), and the tab of the part being read is
+// marked. More than seven tabs do not fit beside the name, so then the tabs go
+// in a row under the name on every screen, and the tabs alone stay.
 const BESIDE = 7;
 
-const PageHead = ({ title, parts, children }) => {
-    const start = useRef(null);
-    const many = Boolean(parts) && parts.length > BESIDE;
-    const [floating, setFloating] = useState(false);
-
-    // The head floats once its place in the page is above the place it
-    // stops at, its `top` in PageHead.css, which is another number on
-    // narrow screens and lower while the site's bar is back above it.
-    useEffect(() => {
-        if (!parts) return undefined;
-        const narrow = window.matchMedia('(max-width: 940px)');
-        const wide = window.matchMedia('(min-width: 1280px)');
-        const root = document.documentElement;
-        let seen;
-        const watch = () => {
-            if (seen) seen.disconnect();
-            const rem = parseFloat(getComputedStyle(root).fontSize);
-            const bar = !wide.matches && root.classList.contains('bar-back') ? document.querySelector('.toolbar').offsetHeight : 0;
-            const top = (narrow.matches ? -2.5 : many ? -3 : 0.75) * rem + bar;
-            seen = new IntersectionObserver(([entry]) => setFloating(!entry.isIntersecting && entry.boundingClientRect.top < top), {
-                rootMargin: `${-top}px 0px 0px 0px`,
-            });
-            seen.observe(start.current);
-        };
-        watch();
-        narrow.addEventListener('change', watch);
-        wide.addEventListener('change', watch);
-        window.addEventListener('bar', watch);
-        return () => {
-            seen.disconnect();
-            narrow.removeEventListener('change', watch);
-            wide.removeEventListener('change', watch);
-            window.removeEventListener('bar', watch);
-        };
-    }, [parts, many]);
-
-    return (
-        <>
-            {parts && <div ref={start} />}
-            <header className={`page-head${parts ? ' stays' : ''}${many ? ' many' : ''}${floating ? ' floating' : ''}`}>
-                <h1 className="section-title">{title}</h1>
-                {parts ? <Parts parts={parts} /> : children}
-            </header>
-        </>
-    );
-};
+const PageHead = ({ title, parts, children }) => (
+    <>
+        {/* Marks the head's place in the page once the head has left it. */}
+        {parts && <div />}
+        <header className={`page-head${parts ? ' stays' : ''}${parts && parts.length > BESIDE ? ' many' : ''}`}>
+            <h1 className="section-title">{title}</h1>
+            {parts ? <Parts parts={parts} /> : children}
+        </header>
+    </>
+);
 
 const Parts = ({ parts }) => {
     const [current, setCurrent] = useState(parts[0].id);
