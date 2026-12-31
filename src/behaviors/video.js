@@ -50,3 +50,274 @@ const SILENT = 'm10.8 6.2 3.4 3.6m0-3.6-3.4 3.6';
 const LOUD = 'M10.6 5.9a3 3 0 0 1 0 4.2M12.4 4a5.7 5.7 0 0 1 0 8';
 const SHRINK = 'M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5';
 const GROW = 'M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10';
+
+// Makes the player of a frame, and gives back what a click on the picture does,
+// which is to play the video or to pause it. `sizes` watches how tall the strip
+// is (see the end of this file).
+const player = (frame, sizes) => {
+    const { dataset, style } = frame;
+    const name = `the ${dataset.title} video`;
+    const quiet = Boolean(dataset.muted);
+    const shot = frame.querySelector('.video-shot');
+    const mark = frame.querySelector('.video-mark svg');
+    const triangle = mark.innerHTML;
+    const enterFull = frame.requestFullscreen || frame.webkitRequestFullscreen;
+
+    // On the home page the strip is there from the start, with the links in it.
+    // Elsewhere it comes and goes with the video.
+    const atRest = frame.querySelector('.video-bar');
+    const bar = atRest || document.createElement('div');
+    if (!atRest) {
+        bar.className = `${dataset.bar} video-bar`;
+        bar.id = `about-${dataset.id}`;
+    }
+
+    const parts = document.createElement('div');
+    parts.innerHTML = CONTROLS;
+    const [scrub, controls] = parts.children;
+    const [time, sound, full] = controls.children;
+    const now = new Text();
+    const total = new Text();
+    time.prepend(now);
+    time.lastChild.append(total);
+    full.remove();
+
+    let video = null;
+    let length = Number(dataset.seconds);
+    let second = 0;
+    let waiting = false;
+    let overBar = bar.matches(':hover');
+    let timer;
+    let next;
+
+    // Each name is written whole, since scripts/finish-pages.js looks in the
+    // scripts for the names whose styles a page needs.
+    const is = (state, on) => frame.classList.toggle(state, on);
+
+    const label = (box, words, shape) => {
+        box.setAttribute('aria-label', words);
+        if (shape) box.querySelector('path:last-child').setAttribute('d', shape);
+    };
+    const labelSound = (off) => label(sound, off ? `Turn on ${name}'s sound` : `Mute ${name}`, off ? SILENT : LOUD);
+    const labelFull = (on) => label(full, on ? 'Leave full screen' : `Watch ${name} full screen`, on ? SHRINK : GROW);
+
+    const wait = (on) => {
+        if (on !== waiting) mark.innerHTML = on ? WAIT : triangle;
+        waiting = on;
+    };
+
+    const writeTime = () => {
+        now.data = clock(second);
+        total.data = clock(length);
+        scrub.setAttribute('aria-valuemax', Math.round(length));
+        scrub.setAttribute('aria-valuenow', second);
+        scrub.setAttribute('aria-valuetext', `${now.data} of ${total.data}`);
+    };
+
+    // Moves the seek line to where the video is, and writes the time again when
+    // the second has changed.
+    const place = () => {
+        const { currentTime, duration } = video;
+        if (duration) style.setProperty('--at', currentTime / duration);
+        if (second === Math.floor(currentTime)) return;
+        second = Math.floor(currentTime);
+        writeTime();
+    };
+
+    // While the video plays, the seek line follows it on every frame.
+    const follow = () => {
+        place();
+        next = requestAnimationFrame(follow);
+    };
+
+    // A video scrolled off the screen pauses.
+    const seen = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting && !inFull() && video) video.pause();
+    });
+
+    // Shows the strip, and sets it to go away once the pointer has been still
+    // for a while, unless the video is paused or the pointer is on the strip.
+    const wake = () => {
+        is('is-awake', true);
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            if (!video || video.paused) return;
+            if (overBar) wake();
+            else is('is-awake', false);
+        }, IDLE);
+    };
+
+    const seek = (seconds) => {
+        if (!video.duration) return;
+        video.currentTime = Math.min(Math.max(seconds, 0), video.duration - 0.05);
+        place();
+        wake();
+    };
+
+    const drag = (event) => {
+        const { left, width } = scrub.getBoundingClientRect();
+        seek(((event.clientX - left) / width) * video.duration);
+    };
+
+    const mute = () => {
+        video.muted = !video.muted;
+    };
+
+    // Full screen takes the whole frame, so the strip and its controls come
+    // along. A phone that can only put the video itself full screen does that,
+    // with its own controls.
+    const fullscreen = () => {
+        if (inFull()) leaveFull();
+        else if (enterFull) Promise.resolve(enterFull.call(frame)).catch(() => {});
+        else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    };
+
+    const keys = {
+        ArrowRight: () => seek(video.currentTime + 5),
+        ArrowLeft: () => seek(video.currentTime - 5),
+        f: fullscreen,
+        m: mute,
+    };
+
+    // The strip has another height with the controls in it, so it is measured
+    // again when they come and go. `sizes` answers once for whatever it starts
+    // to watch.
+    const measure = () =>
+        [bar, frame].forEach((box) => {
+            sizes.unobserve(box);
+            if (bar.isConnected) sizes.observe(box);
+        });
+
+    const halt = () => {
+        is('is-playing', false);
+        label(shot, `Play ${name}`);
+        cancelAnimationFrame(next);
+        seen.disconnect();
+    };
+
+    // At the end, or if the file cannot be played, the picture comes back.
+    const stop = () => {
+        if (inFull() === frame) leaveFull();
+        if (current === video) current = null;
+        halt();
+        wait(false);
+        frame.classList.remove('is-started', 'is-shown', 'is-awake', 'is-full');
+        labelFull(false);
+        [video, scrub, controls].forEach((part) => part.remove());
+        if (!atRest) {
+            bar.remove();
+            overBar = false;
+        }
+        video = null;
+        second = 0;
+        writeTime();
+        style.removeProperty('--at');
+        measure();
+    };
+
+    // What the video tells of itself. These events do not bubble, so the frame
+    // listens for them on their way down.
+    const heard = {
+        loadedmetadata: () => {
+            length = video.duration;
+            writeTime();
+            if (!full.isConnected && (enterFull || video.webkitEnterFullscreen)) controls.append(full);
+        },
+        play: () => {
+            is('is-playing', true);
+            label(shot, `Pause ${name}`);
+            follow();
+            seen.observe(frame);
+            wake();
+        },
+        playing: () => {
+            is('is-shown', true);
+            wait(false);
+        },
+        waiting: () => wait(true),
+        pause: () => {
+            halt();
+            is('is-awake', true);
+        },
+        volumechange: () => labelSound(video.muted),
+        ended: stop,
+        error: stop,
+    };
+    Object.keys(heard).forEach((type) => frame.addEventListener(type, (event) => event.target === video && heard[type](), true));
+
+    // What the visitor does counts only while the video is in the frame.
+    const on = (box, types, act) => types.split(' ').forEach((type) => box.addEventListener(type, (event) => video && act(event)));
+
+    on(scrub, 'pointerdown', (event) => {
+        scrub.setPointerCapture(event.pointerId);
+        drag(event);
+    });
+    on(scrub, 'pointermove', (event) => scrub.hasPointerCapture(event.pointerId) && drag(event));
+    on(sound, 'click', mute);
+    on(full, 'click', fullscreen);
+    on(frame, 'pointerdown pointermove focusin', wake);
+    on(frame, 'pointerleave', (event) => {
+        if (event.pointerType !== 'mouse' || frame.matches('.is-full')) return;
+        clearTimeout(timer);
+        is('is-awake', false);
+    });
+    on(frame, 'keydown', (event) => {
+        const act = keys[event.key];
+        if (!act || event.metaKey || event.ctrlKey || event.altKey || event.target.closest('a')) return;
+        event.preventDefault();
+        act();
+        wake();
+    });
+    // A small picture's video pauses when full screen is left.
+    on(document, 'fullscreenchange webkitfullscreenchange', () => {
+        const filled = inFull() === frame;
+        is('is-full', filled);
+        labelFull(filled);
+        if (!filled && frame.offsetWidth < SMALL) video.pause();
+    });
+    bar.addEventListener('pointerenter', () => {
+        overBar = true;
+    });
+    bar.addEventListener('pointerleave', () => {
+        overBar = false;
+    });
+
+    label(scrub, `Seek in ${name}`);
+    labelSound(quiet);
+    labelFull(false);
+    writeTime();
+
+    const start = (inPlace) => {
+        video = document.createElement('video');
+        video.src = dataset.video;
+        video.preload = 'auto';
+        video.muted = quiet;
+        video.playsInline = inPlace;
+        shot.querySelector('.video-play').before(video);
+        bar.prepend(scrub);
+        bar.append(controls);
+        if (!atRest) frame.append(bar);
+        is('is-started', true);
+        labelSound(quiet);
+        wait(true);
+        measure();
+    };
+
+    // The video is added to the page and told to play inside the click itself,
+    // which is what lets it play with sound. A small picture's video opens full
+    // screen: an iPhone does that by itself for a video not marked to play in
+    // place, and other phones are asked to here, inside the same click.
+    return () => {
+        const small = !video && frame.offsetWidth < SMALL;
+        if (!video) start(!small);
+        if (video.paused) {
+            if (current && current !== video) current.pause();
+            current = video;
+            video.play().catch(() => {});
+            if (small && enterFull && !inFull()) fullscreen();
+        } else {
+            video.pause();
+        }
+        wake();
+    };
+};
