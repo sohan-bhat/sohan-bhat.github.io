@@ -1,7 +1,7 @@
-/* GOING TO ANOTHER PAGE. The old page fades off to one side in 0.06s, and the
-   parts of the next one slide in from the other. My name glides between the
-   intro and the corner and changes size on the way, the links stay where they
-   are, and the orange mark beside them slides to the page being opened.
+/* GOING TO ANOTHER PAGE. The old page fades in 0.06s, and the next one comes
+   in part by part, from the top of the screen down. My name glides between
+   the intro and the corner and changes size on the way, the links stay where
+   they are, and the orange mark beside them slides to the page being opened.
    The next page can be read after 0.2s, and all of it is at rest after 0.42s.
 
    The browser lays a picture of the old page over the next one, a view
@@ -32,18 +32,9 @@
         animation: goes 0.06s linear both;
     }
 
-    /* The links are the same words in the same place on both pages, so they
-       look still as their old picture fades, and the ones under that picture
-       can be clicked all the while. */
-    ::view-transition-group(links) {
-        z-index: 1;
-    }
-
-    ::view-transition-old(links):only-child {
-        animation: goes 0.06s linear both;
-    }
-
-    /* What moves from one page to the next. */
+    /* What moves from one page to the next. The links are the same words in
+       the same place on both pages, so they look still as the old page fades
+       and need nothing here, and they can be clicked all the while. */
     .title,
     .toolbar-home {
         view-transition-name: name;
