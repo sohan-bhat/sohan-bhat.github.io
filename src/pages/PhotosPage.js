@@ -7,7 +7,8 @@ import photos from '../data/photos';
 
 // The Photos page: every photo of me the site has, in two columns, each in
 // its own shape with a few words under it. A photo opens its own page. The
-// one link here is in the home page's photo, opened larger.
+// one link here is in the home page's photo, opened larger. The first photo
+// in each column is on the first screen of a laptop, so neither is lazy.
 const words = (alt) => {
     const rest = alt.replace('Sohan Bhat ', '');
     return rest[0].toUpperCase() + rest.slice(1);
@@ -24,13 +25,13 @@ const PhotosPage = () => (
                         <ul key={side}>
                             {photos
                                 .filter((photo, i) => i % 2 === side)
-                                .map((photo) => (
+                                .map((photo, i) => (
                                     <li key={photo.name}>
                                         <a href={`/photos/${photo.name}/`}>
                                             <Photo
                                                 photo={photo}
-                                                sizes="(max-width: 600px) 92vw, 456px"
-                                                {...(photo === photos[0] ? { fetchPriority: 'high' } : { loading: 'lazy' })}
+                                                sizes="(max-width: 600px) calc(100vw - 3rem), (max-width: 1000px) 45vw, 454px"
+                                                {...(i > 0 ? { loading: 'lazy', decoding: 'async' } : { fetchPriority: photo === photos[0] ? 'high' : undefined })}
                                             />
                                             <span className="photo-words link">{words(photo.alt)}</span>
                                         </a>

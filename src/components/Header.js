@@ -3,6 +3,7 @@ import EmailLink from './EmailLink';
 import Profiles from './Profiles';
 import ScholarButton from './ScholarButton';
 import Photo from './Photo';
+import Picture from './Picture';
 import TextLink from './TextLink';
 import photos from '../data/photos';
 
@@ -64,11 +65,12 @@ const Header = () => (
             >
                 {/* The smallest two are for phones, which show the photo at
                     76px. Image search reads the widest one, in src. */}
-                <img
+                <Picture
+                    full
                     className="hero-photo"
                     src="/imgs/sohan-bhat-portrait-1200.webp"
                     srcSet={[160, 240, 320, 600, 1200].map((w) => `/imgs/sohan-bhat-portrait-${w}.webp ${w}w`).join(', ')}
-                    sizes="(max-width: 600px) 76px, 270px"
+                    sizes="(max-width: 600px) 74px, 268px"
                     width="230"
                     height="230"
                     fetchPriority="high"

@@ -1,4 +1,5 @@
 import React from 'react';
+import Picture from './Picture';
 
 // One photo from src/data/photos.js. `sizes` says how wide the page shows
 // it, so the browser gets a picture no larger than it needs. `src` is the
@@ -6,7 +7,7 @@ import React from 'react';
 const Photo = ({ photo, sizes, ...rest }) => {
     const { file, widths, size, alt } = photo;
     return (
-        <img
+        <Picture
             className="photo"
             src={`/imgs/${file}-${widths[widths.length - 1]}.webp`}
             srcSet={widths.map((w) => `/imgs/${file}-${w}.webp ${w}w`).join(', ')}
