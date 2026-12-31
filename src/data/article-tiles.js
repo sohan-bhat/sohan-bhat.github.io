@@ -6,6 +6,16 @@ import proof from './proof';
 // the colour named (see components/Ribbon.js), and `links` are the files
 // behind the article. Keyed by the name of its file in research/.
 const tiles = {
+    wdj0547: {
+        figure: '/imgs/research-wdj0547.svg',
+        alt: 'The brightness of a star over two orbits, which rises and falls once every 105 minutes',
+        result: 'White dwarf binary identified',
+        color: 'banner',
+        links: [
+            { label: 'PDF', url: '/research/wdj0547.pdf' },
+            { label: 'Data and code', url: 'https://zenodo.org/records/25838928/files/wdj0547-data-and-code.zip' },
+        ],
+    },
     merca: {
         figure: '/imgs/research-merca.svg',
         alt: 'A table of divisor counts with the multiples of 4 shaded, where the two columns that hold nothing else are outlined',

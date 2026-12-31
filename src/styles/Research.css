@@ -54,6 +54,44 @@
     font-size: var(--size-body);
 }
 
+/* The newest of an odd number of articles has a row of its own, with the
+   figure on the first column and the words beside the figure on the second. */
+@media (min-width: 601px) {
+    .article:first-child:nth-last-child(odd) {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 1fr repeat(3, auto) 1fr;
+        column-gap: 2.25rem;
+    }
+
+    .article:first-child:nth-last-child(odd) > * {
+        grid-column: 2;
+    }
+
+    .article:first-child:nth-last-child(odd) > .article-figure {
+        grid-area: 1 / 1 / -1;
+    }
+
+    .article:first-child:nth-last-child(odd) > .article-title {
+        grid-row: 2;
+        margin-top: 0;
+    }
+
+    .article:first-child:nth-last-child(odd) > .article-result {
+        grid-row: 3;
+    }
+
+    .article:first-child:nth-last-child(odd) > .article-links {
+        grid-row: 4;
+    }
+
+    .article:first-child:nth-last-child(odd) > .article-title a::after {
+        right: auto;
+        width: calc(50% - 1.125rem);
+    }
+}
+
 @media (max-width: 600px) {
     .article-list {
         grid-template-columns: minmax(0, 1fr);
