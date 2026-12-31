@@ -1,0 +1,11 @@
+/* A <picture> offers one photo in two formats and draws nothing itself, so
+   its img takes its place in the page as if it stood alone. The <source>
+   has to be hidden with it, since a browser draws one as an empty box, and
+   in a row or a grid that box would take a place of its own. */
+picture {
+    display: contents;
+}
+
+picture source {
+    display: none;
+}

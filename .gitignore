@@ -39,3 +39,7 @@ yarn-error.log*
 # the videos in public/arc, listed by scripts/list-media.js before each
 # build and start
 /src/data/media.json
+
+# the AVIF copies of the pictures, listed by scripts/list-pictures.js before
+# each build and start
+/src/data/pictures.json
