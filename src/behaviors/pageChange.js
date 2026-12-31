@@ -29,8 +29,8 @@ export function pageChange() {
     // the page for Back.
     const leaveOut = ({ finished }) => {
         const gone = [...document.querySelectorAll('.title, .toolbar, .toolbar-home, .toolbar-row, .toolbar-links')].filter((box) => {
-            const { top, bottom } = box.getBoundingClientRect();
-            return bottom <= 0 || top >= innerHeight;
+            const { top, bottom, height } = box.getBoundingClientRect();
+            return height > 0 && (bottom <= 0 || top >= innerHeight);
         });
         const names = ['view-transition-name', '--mark'];
         gone.forEach((box) => names.forEach((name) => box.style.setProperty(name, 'none')));
