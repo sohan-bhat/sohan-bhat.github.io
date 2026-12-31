@@ -1,4 +1,21 @@
 {
+    "wdj0547": [
+        {
+            "name": "Zenodo preprint",
+            "url": "https://doi.org/10.5281/zenodo.25838928",
+            "words": "The preprint on Zenodo, doi 10.5281/zenodo.25838928"
+        },
+        {
+            "name": "Data and code",
+            "url": "https://zenodo.org/records/25838928/files/wdj0547-data-and-code.zip",
+            "words": "The light curves, results and code on Zenodo, one ZIP file"
+        },
+        {
+            "name": "Google Scholar",
+            "url": "https://scholar.google.com/citations?user=lNri_-cAAAAJ&hl=en",
+            "words": "Sohan Bhat on Google Scholar"
+        }
+    ],
     "merca": [
         {
             "name": "Palomar registry",
