@@ -49,7 +49,7 @@ const faces = head.match(/^ *@font-face \{[\s\S]*?\}\n/gm);
 const italics = faces.filter((face) => face.includes('Figtree')).map((face) => face.replace(/figtree/g, 'figtree-italic').replace('font-display', 'font-style: italic;\n        font-display'));
 const fontFaces = [...faces, ...italics].join('').trimEnd();
 const barStyles = src('styles/Toolbar.css');
-const wavyStyles = src('styles/Wavy.css');
+const linedStyles = src('styles/Lined.css');
 const changeStyles = src('styles/PageChange.css');
 const [watchBar, slideRow, fetchAhead] = ['bar', 'row', 'ahead'].map((file) => src(`behaviors/${file}.js`).replace(/^\/\/.*\n/gm, '').replace('export function', 'function').trim());
 
@@ -316,7 +316,7 @@ ${fontFaces}
         padding: 0 1.5rem;
       }
       /* The site's links, from LINKS in src/styles/App.css. The ones inside the
-         text are over a squiggle (src/styles/Wavy.css). */
+         text are over a squiggle (src/styles/Lined.css). */
       a {
         --link: var(--accent);
         color: var(--link);
@@ -337,7 +337,7 @@ ${fontFaces}
         }
       }
 ${barStyles}
-${wavyStyles}
+${linedStyles}
 ${changeStyles}
       /* The site's motion, from MOTION in src/styles/App.css: whatever is
          pressed gives a little and springs back a hair past where it rests,
@@ -980,7 +980,7 @@ const posts = fs
             .replace(/<\/table>/g, '</table></div>')
             .replace(/<!-- divisors [^>]*-->/, () => divisorFigure(Number(grid[1]), Number(grid[2])))
             .replace(/^[\s\S]*$/, (body) => opened(math.any ? asPaper(body) : body))
-            .replace(/<a href=/g, '<a class="wavy" href=')
+            .replace(/<a href=/g, '<a class="lined" href=')
             .trim()
             .replace(/^/gm, '        ');
 

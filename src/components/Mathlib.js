@@ -12,7 +12,7 @@ const Lemma = () => {
     return (
         <div className="lemma">
             <strong>
-                <a className="wavy" href={url}>
+                <a className="lined" href={url}>
                     {words}
                 </a>
             </strong>

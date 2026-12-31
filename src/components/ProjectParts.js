@@ -43,7 +43,7 @@ export const ProjectLine = ({ project, className }) => (
 export const ProjectName = ({ project }) => {
     const site = project.links.find(({ label }) => label === 'Site');
     return site ? (
-        <a className="wavy" href={site.url} target="_blank" rel="noreferrer">
+        <a className="lined" href={site.url} target="_blank" rel="noreferrer">
             {project.title}
         </a>
     ) : (
@@ -77,7 +77,7 @@ export const ProjectProof = ({ project }) => {
         return (
             <p className="proof proof-honor">
                 <a href={honor.url}>
-                    <NomineeTag /> <span className="wavy">{honor.name}</span>
+                    <NomineeTag /> <span className="lined">{honor.name}</span>
                 </a>
             </p>
         );

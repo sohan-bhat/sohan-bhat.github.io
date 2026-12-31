@@ -10,7 +10,7 @@
      the same shape, edge and corner, and sits a little dimmed until its
      card is pointed at.
    - Blue (--accent) is for push buttons, for small links with a mark in
-     front and for the squiggle under a name that opens something.
+     front and for the line under a name that opens something.
      Orange (--accent-bright) is for the lines drawn in an article's figure,
      the line beside a certificate and the headings and icons that turn
      orange when pointed at.
@@ -33,8 +33,8 @@
      One corner radius, --radius.
    - No all-caps headings, and no italics except in quotes.
    - Push buttons, and four looks for words that open something. Names and
-     titles are black over a calm blue squiggle (Wavy.css). Small links with
-     the mark of the place in front are blue over one thin straight line
+     titles are black over one thin straight blue line (Lined.css). Small
+     links with the mark of the place in front are blue over the same line
      (see LINKS below), as my name in the corner is. In a list of many, words
      are plain black and get a thin line when pointed at. All three turn a
      stronger blue when pointed at. The highlights of the home page are
@@ -366,7 +366,7 @@ section {
 /* LINKS. A small link is blue over one thin straight line, and pointed at,
    both turn a stronger blue. The line stands a little apart from the words,
    clear of the tail of a g or a y. Every link is drawn so unless its own
-   styles say otherwise, as the names and titles (Wavy.css), the buttons, the
+   styles say otherwise, as the names and titles (Lined.css), the buttons, the
    icons and the links around the pages do. */
 a {
     --link: var(--accent);

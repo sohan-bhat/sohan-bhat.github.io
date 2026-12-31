@@ -100,7 +100,7 @@ const CompetitionBlock = ({ competition: c, compact = false, first = false, Head
                 <div className="competition-head">
                     <Heading className="competition-name" id={compact ? undefined : `${c.id}-name`}>
                         {compact ? (
-                            <a className="wavy" href={`/competitions/#${c.id}`}>
+                            <a className="lined" href={`/competitions/#${c.id}`}>
                                 {c.name}
                             </a>
                         ) : (

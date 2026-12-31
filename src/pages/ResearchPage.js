@@ -39,7 +39,7 @@ const ResearchPage = () => (
                     {articles.map((post) => (
                         <li className="post" key={post.name}>
                             <h2 className="show-title">
-                                <a className="wavy" href={post.url}>
+                                <a className="lined" href={post.url}>
                                     {post.title}
                                 </a>
                                 <PostDate date={post.date} />

@@ -151,7 +151,7 @@ export const Project = ({ project, id }) => (
         head={
             <>
                 <span className="work-name">
-                    <a className="wavy" href={`https://github.com/${project.repo}`} target="_blank" rel="noreferrer">
+                    <a className="lined" href={`https://github.com/${project.repo}`} target="_blank" rel="noreferrer">
                         {project.repo}
                     </a>
                 </span>
