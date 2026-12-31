@@ -231,6 +231,12 @@ button.card-shot:focus-visible {
     margin-right: 3px;
 }
 
+/* A drawing of its own, so the arrow can step without the browser drawing
+   the button and its shadow again each time. */
+.more {
+    will-change: filter;
+}
+
 .more-arrow {
     flex: none;
     transition: transform var(--settle) var(--spring);
