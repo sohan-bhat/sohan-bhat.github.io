@@ -39,12 +39,12 @@
     object-fit: cover;
     border-radius: var(--radius);
     border: 1px solid var(--edge);
-    box-shadow: var(--shadow-hard);
 }
 
 /* The photo is a button that opens it larger (see .photo-dialog below). It
    looks as it did, and a press pushes it down onto its shadow, as the CV
-   button goes down. */
+   button goes down. The shadow is the button's and stays, so only the photo
+   moves. */
 .hero-photo-button {
     grid-area: photo;
     display: block;
@@ -52,25 +52,21 @@
     border: 0;
     border-radius: var(--radius);
     background: none;
+    box-shadow: var(--shadow-hard);
     cursor: var(--cursor-zoom, zoom-in);
 }
 
 .hero-photo-button:active .hero-photo {
-    box-shadow: none;
     transform: translate(var(--shadow-offset), var(--shadow-offset));
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .hero-photo {
-        transition:
-            transform var(--settle) var(--spring),
-            box-shadow var(--settle) var(--spring);
+        transition: transform var(--settle) var(--spring);
     }
 
     .hero-photo-button:active .hero-photo {
-        transition:
-            transform calc(var(--settle) * 0.67) var(--spring),
-            box-shadow var(--press) var(--ease-out);
+        transition: transform var(--press) var(--ease-out);
     }
 }
 

@@ -244,16 +244,10 @@ ${fontFaces}
         --size-small: 0.9375rem;
         /* The site's motion tokens, from src/styles/App.css. */
         --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-        --spring: var(--ease-out);
-        --settle: 200ms;
+        --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        --settle: 300ms;
         --fade: 150ms;
-        --press: 100ms;
-      }
-      @supports (transition-timing-function: linear(0, 1)) {
-        :root {
-          --spring: linear(0, 0.026 2%, 0.118 4.5%, 0.255 7%, 0.45 10%, 0.651 13%, 0.833 16%, 0.984 19%, 1.11 22.5%, 1.181 26%, 1.205 29.9%, 1.185 34%, 1.125 39%, 1.057 44%, 0.994 50%, 0.965 55%, 0.958 59.7%, 0.967 66%, 0.989 74%, 1.009 89.6%, 1);
-          --settle: 450ms;
-        }
+        --press: 120ms;
       }
       * {
         margin: 0;
@@ -402,7 +396,7 @@ ${changeStyles}
         border: 1px solid var(--edge);
         border-radius: var(--radius);
         background: var(--bg);
-        box-shadow: var(--push) var(--push) 0 var(--edge);
+        filter: drop-shadow(var(--push) var(--push) 0 var(--edge));
         color: var(--accent);
         font-family: var(--font-display);
         font-size: var(--size-small);
@@ -416,7 +410,7 @@ ${changeStyles}
         background: var(--raised);
       }
       .push:active {
-        box-shadow: none;
+        filter: drop-shadow(0 0 0 var(--edge));
         transform: translate(var(--push), var(--push));
       }
       @media (prefers-reduced-motion: no-preference) {
@@ -424,13 +418,13 @@ ${changeStyles}
           transition:
             background-color var(--fade) ease,
             transform var(--settle) var(--spring),
-            box-shadow var(--settle) var(--spring);
+            filter var(--settle) var(--spring);
         }
         .push:active {
           transition:
             background-color var(--fade) ease,
-            transform calc(var(--settle) * 0.67) var(--spring),
-            box-shadow var(--press) var(--ease-out);
+            transform var(--press) var(--ease-out),
+            filter var(--press) var(--ease-out);
         }
       }
       /* The places the work can be found, closer to the byline than to the

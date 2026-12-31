@@ -349,13 +349,19 @@
     text-decoration: none;
 }
 
-.photo-wall .photo,
+/* On the wall the shadow stays with the <picture>, so only the photo moves
+   when pressed. */
+.photo-wall picture {
+    display: block;
+    border-radius: var(--radius);
+}
+
+.photo-wall picture,
 .photo-large .photo {
     box-shadow: var(--shadow-hard);
 }
 
 .photo-wall a:active .photo {
-    box-shadow: none;
     transform: translate(var(--shadow-offset), var(--shadow-offset));
 }
 
@@ -429,15 +435,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .photo-wall .photo {
-        transition:
-            transform var(--settle) var(--spring),
-            box-shadow var(--settle) var(--spring);
+        transition: transform var(--settle) var(--spring);
     }
 
     .photo-wall a:active .photo {
-        transition:
-            transform calc(var(--settle) * 0.67) var(--spring),
-            box-shadow var(--press) var(--ease-out);
+        transition: transform var(--press) var(--ease-out);
     }
 }
 
