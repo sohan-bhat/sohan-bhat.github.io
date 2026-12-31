@@ -6,11 +6,13 @@
 // covers the part it opens.
 //
 // scripts/build-research.js copies this function into each article as it
-// is written here, so it is plain browser JavaScript and imports nothing.
+// is written here, so it imports nothing.
 export function watchBar() {
     const root = document.documentElement;
-    let last = window.scrollY;
-    let turn = last;
+    // Not read from the page yet, because the browser would have to lay the
+    // whole page out first. The first scroll sets both.
+    let last = 0;
+    let turn = 0;
     let led = null;
     let clicked = 0;
 
@@ -48,11 +50,4 @@ export function watchBar() {
     window.addEventListener('scroll', read, { passive: true });
     document.addEventListener('scrollend', ended);
     document.addEventListener('click', lead);
-    return () => {
-        clearTimeout(led);
-        window.removeEventListener('scroll', read);
-        document.removeEventListener('scrollend', ended);
-        document.removeEventListener('click', lead);
-        root.classList.remove('bar-back');
-    };
 }

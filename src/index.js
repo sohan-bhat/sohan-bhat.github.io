@@ -4,11 +4,7 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 
 const container = document.getElementById('root');
-const app = (
-  <React.StrictMode>
-    <App path={window.location.pathname} />
-  </React.StrictMode>
-);
+const app = <App path={window.location.pathname} />;
 
 // Production builds are prerendered (scripts/prerender.js), so React attaches
 // to the existing markup. The dev server starts from an empty root.

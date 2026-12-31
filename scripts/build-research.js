@@ -47,7 +47,7 @@ const italics = faces.filter((face) => face.includes('Figtree')).map((face) => f
 const fontFaces = [...faces, ...italics].join('').trimEnd();
 const barStyles = src('styles/Toolbar.css');
 const changeStyles = src('styles/PageChange.css');
-const watchBar = src('behaviors/bar.js').replace(/^\/\/.*\n/gm, '').replace('export function', 'function');
+const [watchBar, slideRow] = ['bar', 'row'].map((file) => src(`behaviors/${file}.js`).replace(/^\/\/.*\n/gm, '').replace('export function', 'function').trim());
 
 const ROOT = path.resolve(__dirname, '..');
 const POSTS = path.join(ROOT, 'research');
@@ -875,29 +875,9 @@ ${math ? `      /* A paper in mathematics. The math is a little larger than the 
     </nav>
     <script>
       ${watchBar}
+      ${slideRow}
       watchBar();
-      // The phone's row of links: a chevron shows at a side while links
-      // are off the screen there, and a tap on one slides the row.
-      (function () {
-        var row = document.querySelector('.toolbar-row');
-        var links = row.querySelector('.toolbar-links');
-        function read() {
-          var end = links.scrollWidth - links.clientWidth;
-          row.classList.toggle('more-left', links.scrollLeft > 8);
-          row.classList.toggle('more-right', links.scrollLeft < end - 8);
-        }
-        function slide(direction) {
-          return function () {
-            var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            links.scrollBy({ left: direction * links.clientWidth * 0.6, behavior: smooth ? 'smooth' : 'auto' });
-          };
-        }
-        row.querySelector('.toolbar-more.left').addEventListener('click', slide(-1));
-        row.querySelector('.toolbar-more.right').addEventListener('click', slide(1));
-        links.addEventListener('scroll', read, { passive: true });
-        window.addEventListener('resize', read);
-        read();
-      })();
+      slideRow();
     </script>
     <main>
       <article>
