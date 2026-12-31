@@ -6,6 +6,7 @@ import { openPhoto } from './photo';
 import { openMail } from './email';
 import { countReads } from './counts';
 import { setYear } from './year';
+import { moveSkeletons } from './skeleton';
 import tiles from './tiles';
 import videos from './video';
 
@@ -22,4 +23,5 @@ export default function start() {
     videos();
     countReads();
     setYear();
+    moveSkeletons();
 }
