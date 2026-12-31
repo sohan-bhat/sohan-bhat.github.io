@@ -1,8 +1,10 @@
 /* GOING TO ANOTHER PAGE. The old page fades in 0.06s, and the next one comes
-   in part by part, from the top of the screen down. My name glides between
-   the intro and the corner and changes size on the way, the links stay where
-   they are, and the orange mark beside them slides to the page being opened.
-   The next page can be read after 0.2s, and all of it is at rest after 0.42s.
+   in part by part, creeps at first, speeds up and lands all at once. The
+   orange mark beside the links slides to the page being opened at the same
+   pace. My name glides between the intro and the corner and changes size on
+   the way, quicker than the rest, since it crosses the heading of the next
+   page. The links stay where they are. The next page can be read after 0.2s,
+   and all of it is at rest after 0.8s.
 
    The browser lays a picture of the old page over the next one, a view
    transition, and src/behaviors/pageChange.js moves the parts of the next
@@ -52,8 +54,8 @@
     /* The orange mark. The home page has none, so on the way there it fades,
        and on the way out it grows from its middle. */
     ::view-transition-group(mark) {
-        animation-duration: 0.3s;
-        animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+        animation-duration: 0.8s;
+        animation-timing-function: cubic-bezier(0.56, 0, 0.84, 0);
     }
 
     ::view-transition-old(mark),
@@ -67,7 +69,7 @@
     }
 
     ::view-transition-new(mark):only-child {
-        animation: grows 0.2s cubic-bezier(0.23, 1, 0.32, 1) 0.1s both;
+        animation: grows 0.8s cubic-bezier(0.56, 0, 0.84, 0) both;
     }
 
     /* My name, which grows and shrinks from its top left corner. The larger

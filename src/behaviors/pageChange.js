@@ -1,6 +1,7 @@
 // Going to another page of the site, the old page fades and the next one
-// comes in part by part, from the top of the screen down. Each part slides
-// 16px into place as it appears. It comes up from below when the next page is
+// comes in part by part, from the top of the screen down. Each part appears
+// 32px from its place, creeps at first, speeds up exponentially and lands
+// together with all the others. It comes up from below when the next page is
 // further along in the order of the links, and down from above when that page
 // is further back. My name and the orange mark beside the links are handled in
 // src/styles/PageChange.css.
@@ -128,22 +129,24 @@ export function pageChange() {
         }
 
         // The browser scrolls to a spot, or to where a page was left, once more
-        // while the page loads, and would land up to 16px off if the parts were
-        // still sliding, so there the parts only fade in.
-        const slide = back || spot ? 0 : place(here) < place(last) ? -16 : 16;
+        // while the page loads, and would land up to 32px off if the parts were
+        // still sliding, so there the parts only fade in. No page has less than
+        // 39px between the bar and its first words, so nothing runs into the bar.
+        const slide = back || spot ? 0 : place(here) < place(last) ? -32 : 32;
 
         // In milliseconds. The old page is gone after 60. The top of the screen
         // sets off at 50, and the bottom 40 later, so that all of it reads as
         // one page coming in. To and from the home page my name crosses the
-        // screen first, so there the parts set off at 90 and 75. A part shows
-        // quickly and then slides the rest of the way for 280. Whatever starts
+        // screen first, so there the parts set off at 90 and 75. Whatever starts
         // within a fifth of the screen sets off together, so a row is one piece
-        // and a heading stays with what is under it. The slide keeps some speed
-        // to the end, since words that creep over half a pixel shimmer.
-        const length = 420;
+        // and a heading stays with what is under it. A part shows within 170
+        // and slides until the end. The curve of the slide is e to the power of
+        // 6t, so half the time is gone after 5 percent of the way. The orange
+        // mark has the same curve and length in src/styles/PageChange.css.
+        const length = 800;
         const first = here === '/' ? 90 : last === '/' ? 75 : 50;
         const showing = 'cubic-bezier(0.23, 1, 0.32, 1)';
-        const sliding = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        const sliding = 'cubic-bezier(0.56, 0, 0.84, 0)';
 
         // To and from the home page my name glides, and what lies in its way
         // lets it pass first. That is the heading of the next page, or on a
@@ -165,7 +168,6 @@ export function pageChange() {
                     { opacity: 0, offset: at(wait), easing: showing },
                     { ...away, offset: at(wait), easing: sliding },
                     { opacity: 1, offset: at(wait + 170) },
-                    { transform: 'none', offset: at(wait + 280) },
                     { opacity: 1, transform: 'none' },
                 ];
                 const animation = box.animate(steps, { duration: length, pseudoElement: line });
@@ -194,6 +196,19 @@ export function pageChange() {
         const isReading = document.readyState === 'loading';
         const start = () => {
             glide();
+            // On the way home my name glides to a spot as far from its place as
+            // the page still is, and comes in with the page. Straight in its
+            // place, it would lie over the line below for half a second.
+            if (here === '/' && slide) {
+                page.animate(
+                    [
+                        { translate: 'none', easing: 'cubic-bezier(0.32, 0.72, 0, 1)' },
+                        { translate: `0 ${slide}px`, offset: 300 / length, easing: 'cubic-bezier(0.36, 0.05, 0.78, 0)' },
+                        { translate: 'none' },
+                    ],
+                    { duration: length, pseudoElement: '::view-transition-group(name)' }
+                );
+            }
             if (isReading) join(document.timeline.currentTime);
         };
         viewTransition.ready.then(start, () => {});
