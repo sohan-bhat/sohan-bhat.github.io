@@ -41,18 +41,7 @@
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.2;
-    /* A straight line in the ink that breaks round the tails of letters,
-       so the heading reads as a link: flat, not blue and not wavy. Safari
-       draws no line when these are written as one. */
-    text-decoration-line: underline;
-    text-decoration-color: var(--ink);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-    text-decoration-skip-ink: auto;
-    transition:
-        color var(--fade) ease,
-        text-decoration-color var(--fade) ease,
-        text-decoration-thickness var(--fade) ease;
+    transition: color var(--fade) ease;
 }
 
 .tally-list .nominee-tag svg {
@@ -232,10 +221,8 @@
     object-fit: contain;
 }
 
-/* Pointed at, a heading turns orange, and its line with it, which also
-   grows to 3px. The
-   contest's tag is a picture and cannot change colour, so its black edge
-   turns orange and grows to 3px. */
+/* Pointed at, a heading turns orange. The contest's tag is a picture and
+   cannot change colour, so its black edge turns orange and grows to 3px. */
 .tally-list .nominee-tag {
     border-radius: 4px;
     transition: box-shadow var(--fade) ease;
@@ -247,8 +234,6 @@
 
 .tally-list a:focus-visible strong {
     color: var(--accent-bright);
-    text-decoration-color: var(--accent-bright);
-    text-decoration-thickness: 3px;
 }
 
 .tally-list a:focus-visible .nominee-tag {
@@ -262,8 +247,6 @@
 @media (hover: hover) and (pointer: fine) {
     .tally-list a:hover strong {
         color: var(--accent-bright);
-        text-decoration-color: var(--accent-bright);
-        text-decoration-thickness: 3px;
     }
 
     .tally-list a:hover .nominee-tag {
