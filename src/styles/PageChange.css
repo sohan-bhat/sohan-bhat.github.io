@@ -2,7 +2,7 @@
    in part by part, from the top of the screen down. My name glides between
    the intro and the corner and changes size on the way, the links stay where
    they are, and the orange mark beside them slides to the page being opened.
-   The next page can be read after 0.2s, and all of it is at rest after 0.48s.
+   The next page can be read after 0.2s, and all of it is at rest after 0.42s.
 
    The browser lays a picture of the old page over the next one, a view
    transition, and src/behaviors/pageChange.js moves the parts of the next
