@@ -150,8 +150,8 @@ const citation = ({ name, title, author, published, doi }) => {
 // of the place, as src/components/TextLink.js draws the links on the rest of
 // the site. My profile on Google Scholar is one of the places.
 const mark = (url) => {
-    const { box, d, size = 1 } = MARKS.find(({ opens }) => new RegExp(opens).test(url));
-    return `<svg viewBox="${box}" height="${size}em" aria-hidden="true" focusable="false"><path d="${d}" /></svg>`;
+    const { box, d, color, size = 1 } = MARKS.find(({ opens }) => new RegExp(opens).test(url));
+    return `<svg viewBox="${box}" height="${size}em" aria-hidden="true" focusable="false"><path${color ? ` fill="${color}"` : ''} d="${d}" /></svg>`;
 };
 // The mark of my ORCID record, right after my name as papers have.
 const iD = `<a class="orcid" href="${ORCID}" target="_blank" rel="me noreferrer" title="Sohan Bhat on ORCID" aria-label="Sohan Bhat on ORCID">${mark(ORCID)}</a>`;
