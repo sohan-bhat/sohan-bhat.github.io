@@ -8,26 +8,23 @@ import { mathlibRelease } from './Pulls';
 // The first of the theorems, as the paper states it. The paper says before its
 // lemma what σ₀ is, so that is part of the sentence here. The first N stays on
 // the line of the word before.
-const Lemma = () => {
-    const { words, url } = mathlib.theorems[0].lemma;
-    return (
-        <div className="lemma">
-            <strong>
-                <a className="lined" href={url}>
-                    {words}
-                </a>
-            </strong>
-            <p>
-                For every positive integer{'\u00a0'}
-                <span className="math">N</span>, the number of divisors{' '}
-                <span className="math">
-                    σ<sub>0</sub>(N)
-                </span>{' '}
-                is odd exactly when <span className="math">N</span> is a square.
-            </p>
-        </div>
-    );
-};
+const Lemma = () => (
+    <div className="lemma">
+        <strong>
+            <a className="lined" href={mathlib.theorems[0].lemma.url}>
+                Lemma 1(a)
+            </a>
+        </strong>
+        <p>
+            For every positive integer{'\u00a0'}
+            <span className="math">N</span>, the number of divisors{' '}
+            <span className="math">
+                σ<sub>0</sub>(N)
+            </span>{' '}
+            is odd exactly when <span className="math">N</span> is a square.
+        </p>
+    </div>
+);
 
 // My work in Mathlib has a block of its own on two pages. This is the last of
 // the highlights on the home page (Tally.js), as wide as two of them: what I
