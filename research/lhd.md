@@ -19,12 +19,12 @@ The four stages of LHD are recording, calibration, detection, and diagnosis. Dur
 | Signal | Definition | Fault indicated by the signal |
 |---|---|---|
 | Weight change | Movement of the weights of a layer relative to their size | A layer whose weights are never updated |
-| Gradient norm | Size of the gradient of a layer for one batch | A layer with a gradient close to zero |
+| Gradient norm | Size of the gradient of a layer, averaged over all batches of the epoch | A layer with a gradient close to zero |
 | Weight norm | Overall size of the weights of a layer | Weights far larger than in healthy runs |
 | Dead-unit fraction | Share of units with an output of zero for every probe input | Units with zero output that were active earlier |
 | Always-dead fraction | Share of units that were dead at every measurement | Units with zero output since before training |
 
-During calibration, a healthy range is measured for every signal, layer, and epoch on 20 healthy runs of the same network. The range is bounded by the lowest and the highest value across those runs and is then widened, so that a detection is not raised by ordinary noise. The lower bound is multiplied by 0.5, and the upper bound is multiplied by 1.5 and raised by 0.05. A lower bound above zero is therefore still above zero after widening, so a weight change of exactly zero is always outside the healthy range. Because calibration is performed on healthy runs only, no faulty run is needed for the setup.
+During calibration, a healthy range is measured for every signal, layer, and epoch on 20 healthy runs of the same network. The range is bounded by the lowest and the highest value across those runs and is then widened, so that a detection is not raised by ordinary noise. The lower bound is multiplied by 0.5, and the upper bound is multiplied by 1.5 and raised by 0.05. For the always-dead fraction, only the upper bound is widened, by 0.05. A lower bound above zero is therefore still above zero after widening, so a weight change of exactly zero is always outside the healthy range. Because calibration is performed on healthy runs only, no faulty run is needed for the setup.
 
 A detection is raised when a signal is outside the healthy range for three consecutive epochs. The run is then terminated, and the layer is reported together with a probable cause. The cause is determined from the pattern of the signals at the detection, and the patterns are checked in the order of the table below.
 
@@ -97,7 +97,7 @@ The detection rate was similar across all three networks, with 97.7% on the full
 | Dead-unit fault on 25% of the units | 90 | 90 |
 | Dead-unit fault on 10% of the units | 90 | 79 |
 
-Every frozen-layer fault and every dead-unit fault on 25% or 50% of the units in a layer was detected with LHD. For dead-unit faults overall, 259 of 270 runs, or 96%, were detected with LHD, with 6 false positives. With the default rule of SageMaker Debugger, 40% of the same faults were detected, with 22 false positives. Dead units are also present in healthy networks at rates that are very different between layers, so no single threshold is correct for every layer.
+Every frozen-layer fault and every dead-unit fault on 25% or 50% of the units in a layer was detected with LHD. For dead-unit faults overall, 259 of 270 runs, or 96%, were detected with LHD, with 6 false positives. With the default dead-unit rule of SageMaker Debugger, 53% of the same faults were detected, with 22 false positives. Dead units are also present in healthy networks at rates that are very different between layers, so no single threshold is correct for every layer.
 
 The second row of the first table is restricted to the faults with the largest effect on the final model. In 223 of the 470 faulty runs, the accuracy loss was under half a point, which is too small to observe in the accuracy curve. In 105 runs the accuracy loss was 2 points or more, and all 105 of those runs were detected with LHD, against 94 with the four-signal variant and 60 with the accuracy baseline. Of those 105 runs, 95 were CNN runs and 10 were runs of the fully connected network.
 
@@ -113,7 +113,7 @@ Third, there were 6 false positives with LHD on the 150 healthy runs, one fewer 
 
 Fourth, the advantage on real bugs is small. The bugs were collected in three searches, and of the 253 bugs from the first search, where every post was read, 244 were detected with LHD and 243 with the accuracy baseline. The healthy ranges for the real bugs were calibrated on runs of the fixed program, which do not exist for an unsolved bug, and LHD also raised a detection on 39 of 51 other programs in which the bug did not lower the final score. I added the always-dead fraction after examining the false negatives of the four-signal variant, and every unit in a dead-unit fault was disabled before training, which is the case that this signal was designed for. The gain from the fifth signal may therefore be smaller on other bugs. For example, none of the 5 runs in which half of the units in the dense layer of the CNN were disabled at epoch 6 was detected with either variant.
 
-Fifth, no fault was injected into the training data, so label errors and similar data faults are still untested.
+Fifth, no fault was injected into the training data, so label errors and similar data faults are still untested outside the 546 real bugs.
 
 ## Related work
 
