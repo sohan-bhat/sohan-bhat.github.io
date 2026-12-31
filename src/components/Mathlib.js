@@ -1,6 +1,7 @@
 import React from 'react';
 import mathlib from '../data/mathlib';
 import Ribbon from './Ribbon';
+import TallyHeading from './TallyHeading';
 import TextLink from './TextLink';
 import { mathlibRelease } from './Pulls';
 
@@ -35,7 +36,7 @@ export const MathlibHighlight = () => (
     <li className="mathlib">
         <div>
             <a href="/contributions/#mathlib">
-                <strong>Mathlib contributor</strong>
+                <TallyHeading>Mathlib contributor</TallyHeading>
             </a>
             <span className="tally-title">Math library of the Lean proof assistant</span>
             <span className="tally-links">

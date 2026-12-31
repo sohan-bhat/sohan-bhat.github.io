@@ -43,7 +43,9 @@ const Research = () => (
     <section className="research" id="research">
         <div className="container">
             <h2 className="section-title">
-                <a href="/research/">Research</a>
+                <a href="/research/">
+                    <span className="lined heading">Research</span>
+                </a>
             </h2>
             <ul className="article-list">
                 {articles.map((post) => (

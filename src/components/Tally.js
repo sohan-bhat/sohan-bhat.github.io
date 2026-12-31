@@ -5,6 +5,7 @@ import { MathlibHighlight } from './Mathlib';
 import NomineeTag from './NomineeTag';
 import PaperCounts from './PaperCounts';
 import Ribbon from './Ribbon';
+import TallyHeading from './TallyHeading';
 import TextLink from './TextLink';
 import proof from '../data/proof';
 
@@ -55,7 +56,7 @@ const Tally = () => (
         <ul className="container tally-list">
             <li>
                 <a href={proof.code} target="_blank" rel="noreferrer">
-                    <strong>{proof.name}</strong>
+                    <TallyHeading>{proof.name}</TallyHeading>
                 </a>
                 {/* The paper's own title, word for word. */}
                 <span className="tally-title">Four conjectures of Merca on the number of divisors modulo 4</span>
@@ -75,7 +76,7 @@ const Tally = () => (
             {projects.length > 0 && (
                 <li>
                     <a href="/contributions/#merged">
-                        <strong>Open-source contributor</strong>
+                        <TallyHeading>Open-source contributor</TallyHeading>
                     </a>
                     <span className="tally-names">
                         {named.map((project) => (
@@ -101,7 +102,7 @@ const Tally = () => (
             )}
             <li>
                 <a href="/competitions/#frc-team-2714">
-                    <strong>Lead robotics programmer</strong>
+                    <TallyHeading>Lead robotics programmer</TallyHeading>
                     <span className="tally-names">
                         <Name src={ownerPicture(team[0].owner)}>{frc.name}</Name>
                     </span>

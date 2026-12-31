@@ -41,15 +41,6 @@
     transition: color var(--fade) ease;
 }
 
-/* A heading that opens a page stands over the thin line of a link, in the
-   heading's own ink. */
-.tally-list a > strong {
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-decoration-skip-ink: none;
-    text-underline-offset: 0.3em;
-}
-
 .tally-list .nominee-tag svg {
     display: block;
     width: auto;
