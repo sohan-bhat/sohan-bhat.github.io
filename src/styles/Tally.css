@@ -143,7 +143,8 @@
 
 /* A digit that changed rolls up into place while the old one rolls out at
    the top, both cut off at the edges of the line. Each comes back to plain
-   text when the roll is over, and with reduced motion nothing rolls. */
+   text when the roll is over. On a phone and with reduced motion nothing
+   rolls. */
 .tally-digit {
     position: relative;
     display: inline-block;
