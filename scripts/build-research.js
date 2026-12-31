@@ -25,8 +25,10 @@
 // dollar signs (scripts/article-math.js). Each lemma, theorem or conjecture is
 // a quote that starts with a ### heading and is set in a card, ∎ ends a
 // proof, and `[1] ` starts an entry of the references. A line
-// `<!-- divisors p=3 rows=8 -->` draws scripts/divisor-figure.js. The
-// Research page previews a post with its line in research/synopses.json,
+// `<!-- divisors p=3 rows=8 -->` draws scripts/divisor-figure.js. A line
+// `<!-- star power -->` draws a figure of scripts/star-figures.js, and the
+// paragraph after that line is its caption. `Table 1. ` starts the line over a
+// table and `Note. ` the line under one. The Research page previews a post with its line in research/synopses.json,
 // or with its opening paragraph when it has none.
 
 const fs = require('fs');
@@ -35,6 +37,7 @@ const { marked } = require('marked');
 const { figure, script } = require('./article-figure');
 const { takeMath, copyStyles } = require('./article-math');
 const { divisorFigure } = require('./divisor-figure');
+const star = require('./star-figures');
 
 // The site's bar and the change to another page are the site's own in each
 // article: the same styles and the same functions, read from src.
@@ -99,6 +102,9 @@ const SCHOLAR = 'https://scholar.google.com/citations?user=lNri_-cAAAAJ&hl=en';
 const ORCID = 'https://orcid.org/0009-0005-4283-2096';
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// A title as a page shows it, with a minus sign between two numbers, as in the
+// name of a star.
+const shown = (title) => escape(title).replace(/(\d)-(\d)/g, '$1−$2');
 const plain = (s) => s.replace(/\*\*|__|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 
 // The value on the line after a `### Label` heading, and the post without
@@ -153,7 +159,7 @@ const places = (links) => `<p class="places">
 ${links.map(({ name, url, words }) => `  <a href="${url.replace(/&/g, '&amp;')}" target="_blank" rel="noreferrer" title="${words}">${mark(url)}<span class="lined">${name}</span></a>`).join('\n')}
 </p>`;
 
-const page = ({ name, title, author, published, summary, html, tabs, pdf, math, links, doi }) => `<!DOCTYPE html>
+const page = ({ name, title, author, published, summary, html, tabs, pdf, math, stars, share, links, doi }) => `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -180,6 +186,7 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf, math, 
           url: `${SITE}/research/${name}`,
           datePublished: isoOf(published),
           inLanguage: 'en',
+          ...(share ? { image: `${SITE}${share}` } : {}),
           author: { '@type': 'Person', '@id': `${SITE}/#person`, name: author, url: `${SITE}/`, identifier: ORCID, sameAs: [ORCID, SCHOLAR, 'https://github.com/sohan-bhat'] },
           ...(doi ? { sameAs: `https://doi.org/${doi}` } : {}),
           ...(CODE[name] ? { about: CODE[name] } : {}),
@@ -190,7 +197,7 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf, math, 
     <meta property="og:url" content="${SITE}/research/${name}" />
     <meta property="og:title" content="${escape(title)}" />
     <meta property="og:description" content="${escape(summary)}" />
-    <meta property="og:image" content="${SITE}/og-image.jpg" />
+    <meta property="og:image" content="${SITE}${share || '/og-image.jpg'}" />
     <meta property="og:site_name" content="Sohan Bhat" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@The_Sohan_Bhat" />
@@ -685,7 +692,7 @@ ${math ? `      /* A paper in mathematics. The math is a little larger than the 
       .grid col.in {
         border: 2px solid var(--accent-bright);
       }
-` : ''}      /* The figure: a tab for each run, two charts, and what was reported. */
+` : ''}${stars ? star.styles : ''}      /* The figure: a tab for each run, two charts, and what was reported. */
       .demo {
         margin-top: 1.75rem;
       }
@@ -853,7 +860,7 @@ ${ahead}
     </script>
     <main>
       <article>
-        <h1>${escape(title)}</h1>
+        <h1>${shown(title).replace('−', '−<wbr>')}</h1>
         <div class="byline">
           <p>${escape(author)}${iD}, ${escape(published)}</p>${pdf ? `\n          <a class="push" href="/research/${name}.pdf" download>Download PDF</a>` : ''}
         </div>${links ? `\n${places(links).replace(/^/gm, '        ')}` : ''}
@@ -928,6 +935,15 @@ const posts = fs
             for (const old of OLD_PDFS[name] || []) fs.copyFileSync(source, path.join(PUBLIC, old));
         }
 
+        // The picture an app shows beside a link to the article, when the
+        // article has one of its own.
+        const card = path.join(POSTS, 'share', `${name}.jpg`);
+        const share = fs.existsSync(card);
+        if (share) {
+            fs.mkdirSync(path.join(OUT, 'share'), { recursive: true });
+            fs.copyFileSync(card, path.join(OUT, 'share', `${name}.jpg`));
+        }
+
         // The still figure gives way to the runs in the post's data file.
         const data = path.join(POSTS, 'data', `${name}.json`);
         const still = /<!-- figure -->\s*<a id="([^"]+)"><\/a>[\s\S]*?<!-- \/figure -->/;
@@ -943,6 +959,7 @@ const posts = fs
         // The math comes out before the Markdown is read and goes back in last.
         const math = takeMath(text);
         if (math.any) copyStyles(path.join(OUT, 'katex'));
+        const stars = /<!-- star \w+ -->/.test(math.text);
         const grid = math.text.match(/<!-- divisors p=(\d+) rows=(\d+) -->/);
 
         const html = marked
@@ -963,6 +980,9 @@ const posts = fs
             })
             // The line under a figure is its caption.
             .replace(/<p>(Figure \d+\.)/g, '<p class="caption">$1')
+            .replace(/<p>Table (\d+)\. /g, '<p class="caption" id="table-$1">Table $1. ')
+            .replace(/<p>Note\. /g, '<p class="caption">Note. ')
+            .replace(/<!-- star (\w+) -->\s*<p class="caption">Figure \d+\. ([\s\S]*?)<\/p>/g, (_, drawing, caption) => star.drawings[drawing](JSON.parse(fs.readFileSync(data, 'utf8')), caption))
             // A column with a cell of words and no number is marked, so it
             // is set from the left and wraps.
             .replace(/<table>[\s\S]*?<\/table>/g, wordColumns)
@@ -987,6 +1007,8 @@ const posts = fs
             tabs: tabs || Boolean(grid),
             pdf,
             math: math.any,
+            stars,
+            share: share && `/research/share/${name}.jpg`,
             links: LINKS[name],
             doi: (LINKS[name] || []).map(({ url }) => url.split('https://doi.org/')[1]).find(Boolean),
         });
@@ -994,7 +1016,7 @@ const posts = fs
         fs.writeFileSync(path.join(dir, 'index.html'), built);
         // In the lists a title never leaves a last word of a letter or two,
         // such as the 4 of "modulo 4", alone on a line.
-        const listed = title.replace(/ (\S{1,2})$/, '\u00a0$1');
+        const listed = title.replace(/ (\S{1,2})$/, '\u00a0$1').replace(/(\d)-(\d)/g, '$1−$2');
         return { name, title: listed, published, date: isoOf(published), url: `/research/${name}`, opening: first };
     })
     // Newest first.
