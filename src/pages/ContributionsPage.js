@@ -52,7 +52,7 @@ const ContributionsPage = () => (
                         <span className="proof-logos">
                             <Picture src={ownerPicture(1525981)} />
                         </span>
-                        <span className="proof-words">Contributing Member, Python Software Foundation</span>
+                        <span className="proof-words link">Contributing Member, Python Software Foundation</span>
                     </a>
                 </div>
                 <MathlibTheorems />
