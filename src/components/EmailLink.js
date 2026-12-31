@@ -4,7 +4,7 @@ import React from 'react';
 // a computer the link opens Gmail's compose page in a new tab, and on a phone
 // a click opens the Gmail app instead (src/behaviors/email.js).
 const EmailLink = ({ address, className }) => (
-    <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${address}`} target="_blank" rel="noreferrer" className={`${className} wavy`}>
+    <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${address}`} target="_blank" rel="noreferrer" className={`${className} email`}>
         {address}
     </a>
 );
