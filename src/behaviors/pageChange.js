@@ -132,15 +132,15 @@ export function pageChange() {
         // still sliding, so there the parts only fade in.
         const slide = back || spot ? 0 : place(here) < place(last) ? -16 : 16;
 
-        // In milliseconds. The old page is gone after 100. The top of the screen
-        // sets off at 90, or at 150 on the way home, where my name crosses the
-        // old page first, and the bottom 180 later. A part shows quickly and
-        // then slides the rest of the way for 440. Whatever starts within a
+        // In milliseconds. The old page is gone after 60. The top of the screen
+        // sets off at 50, or at 90 on the way home, where my name crosses the
+        // old page first, and the bottom 110 later. A part shows quickly and
+        // then slides the rest of the way for 280. Whatever starts within a
         // fifth of the screen sets off together, so a row is one piece and a
         // heading stays with what is under it. The slide keeps some speed to
         // the end, since words that creep over half a pixel shimmer.
-        const length = 770;
-        const first = here === '/' ? 150 : 90;
+        const length = 480;
+        const first = here === '/' ? 90 : 50;
         const showing = 'cubic-bezier(0.23, 1, 0.32, 1)';
         const sliding = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)';
 
@@ -155,15 +155,15 @@ export function pageChange() {
             for (const { box, top, line } of parts.sort((a, b) => a.top - b.top)) {
                 if (top > row + innerHeight / 5) row = top;
                 const letsPass = glides && (box.matches(inTheWay) || box.querySelector(inTheWay));
-                const wait = Math.max(since, first + (180 * row) / innerHeight + (letsPass ? 40 : 0));
+                const wait = Math.max(since, first + (110 * row) / innerHeight + (letsPass ? 40 : 0));
                 const at = (time) => Math.min(1, time / length);
                 const away = { transform: line ? 'none' : `translateY(${y}px)` };
                 const steps = [
                     { opacity: 0, ...away },
                     { opacity: 0, offset: at(wait), easing: showing },
                     { ...away, offset: at(wait), easing: sliding },
-                    { opacity: 1, offset: at(wait + 264) },
-                    { transform: 'none', offset: at(wait + 440) },
+                    { opacity: 1, offset: at(wait + 170) },
+                    { transform: 'none', offset: at(wait + 280) },
                     { opacity: 1, transform: 'none' },
                 ];
                 const animation = box.animate(steps, { duration: length, pseudoElement: line });

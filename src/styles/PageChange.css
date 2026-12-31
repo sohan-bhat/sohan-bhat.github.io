@@ -1,9 +1,8 @@
-/* GOING TO ANOTHER PAGE. The old page fades in a tenth of a second, and the
-   next one comes in part by part, from the top of the screen down. My name
-   glides between the intro and the corner and changes size on the way, the
-   links stay where they are, and the orange mark beside them slides to the
-   page being opened. The next page can be read after 0.3s, and all of it is
-   at rest after 0.77s.
+/* GOING TO ANOTHER PAGE. The old page fades in 0.06s, and the next one comes
+   in part by part, from the top of the screen down. My name glides between
+   the intro and the corner and changes size on the way, the links stay where
+   they are, and the orange mark beside them slides to the page being opened.
+   The next page can be read after 0.2s, and all of it is at rest after 0.48s.
 
    The browser lays a picture of the old page over the next one, a view
    transition, and src/behaviors/pageChange.js moves the parts of the next
@@ -30,7 +29,7 @@
 
     ::view-transition-old(root) {
         z-index: 1;
-        animation: goes 0.1s linear both;
+        animation: goes 0.06s linear both;
     }
 
     /* What moves from one page to the next. The links are the same words in
@@ -53,7 +52,7 @@
     /* The orange mark. The home page has none, so on the way there it fades,
        and on the way out it grows from its middle. */
     ::view-transition-group(mark) {
-        animation-duration: 0.44s;
+        animation-duration: 0.3s;
         animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
@@ -64,11 +63,11 @@
     }
 
     ::view-transition-old(mark):only-child {
-        animation: goes 0.1s linear both;
+        animation: goes 0.06s linear both;
     }
 
     ::view-transition-new(mark):only-child {
-        animation: grows 0.3s cubic-bezier(0.23, 1, 0.32, 1) 0.14s both;
+        animation: grows 0.2s cubic-bezier(0.23, 1, 0.32, 1) 0.1s both;
     }
 
     /* My name, which grows and shrinks from its top left corner. The larger
@@ -80,17 +79,17 @@
        then. */
     :root {
         --name-wait: 0s;
-        --name-swap: 0.18s;
+        --name-swap: 0.12s;
     }
 
     :root:has(.title) {
-        --name-wait: 0.06s;
-        --name-swap: 0.06s;
+        --name-wait: 0.04s;
+        --name-swap: 0.04s;
     }
 
     ::view-transition-group(name) {
         transform-origin: 0 0;
-        animation-duration: calc(0.44s - var(--name-wait));
+        animation-duration: calc(0.3s - var(--name-wait));
         animation-delay: var(--name-wait);
         animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
     }
@@ -98,7 +97,7 @@
     ::view-transition-old(name),
     ::view-transition-new(name) {
         mix-blend-mode: plus-lighter;
-        animation: goes 0.08s linear var(--name-swap) both;
+        animation: goes 0.05s linear var(--name-swap) both;
     }
 
     ::view-transition-new(name) {
