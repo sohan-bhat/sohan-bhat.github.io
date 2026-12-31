@@ -36,7 +36,7 @@ const rest = projects.length - named.length;
 // A small picture and a name. With an address the pair is a link of its own.
 // Without one the pair is part of the larger link around it.
 const Name = ({ src, href, children }) => {
-    const picture = <img src={src} width="18" height="18" alt="" decoding="async" />;
+    const picture = <img src={src} width="18" height="18" alt="" fetchPriority="low" decoding="async" />;
     return href ? (
         <a href={href}>
             {picture}
@@ -114,7 +114,7 @@ const Tally = () => (
                 <a href="/competitions/#nasa-space-apps">
                     <strong>
                         <NomineeTag />
-                        <img className="tally-logo" {...SPACE_APPS} alt="NASA International Space Apps Challenge" decoding="async" />
+                        <img className="tally-logo" {...SPACE_APPS} alt="NASA International Space Apps Challenge" fetchPriority="low" decoding="async" />
                     </strong>
                     <span className="tally-names">
                         <Name src={ownerPicture(NASA)}>
