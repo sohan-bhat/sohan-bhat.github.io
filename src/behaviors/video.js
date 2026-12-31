@@ -321,3 +321,51 @@ const player = (frame, sizes) => {
         wake();
     };
 };
+
+export default function videos() {
+    const frames = document.querySelectorAll('.video-frame');
+    if (!frames.length) return;
+
+    // The play mark stands in the middle of what the strip leaves of the
+    // picture, so the frame is told how tall the strip is. Before the video has
+    // started the height goes in --bar, and --bar is then left as it was, so the
+    // mark stays where it is while the video loads. After that the height goes
+    // in --lift, which the mark takes only once it has faded out. All of the
+    // frames are read before any is written to, so the page is laid out once.
+    const sizes = new ResizeObserver((entries) => {
+        const read = entries.map(({ target }) => {
+            const frame = target.closest('.video-frame');
+            const strip = frame.querySelector('.video-bar').offsetHeight;
+            return [frame, strip, frame.offsetHeight - strip < 64];
+        });
+        read.forEach(([frame, strip, tight]) => {
+            if (frame.matches('.is-started')) {
+                frame.style.setProperty('--lift', tight ? '0px' : `${strip}px`);
+            } else {
+                frame.style.setProperty('--bar', `${strip}px`);
+                frame.dataset.tight = tight;
+            }
+        });
+    });
+
+    frames.forEach((frame) => {
+        const strip = frame.querySelector('.video-bar');
+        if (strip) [strip, frame].forEach((box) => sizes.observe(box));
+
+        // On a touch screen the first tap on a tile of the home page opens its
+        // strip, as on every other tile, and the second plays. The player is
+        // made when it is first needed.
+        let pointer = '';
+        let toggle = null;
+        frame.addEventListener('pointerdown', (event) => {
+            pointer = event.pointerType;
+        });
+        frame.querySelector('.video-shot').addEventListener('click', () => {
+            const opens = pointer === 'touch' && frame.matches('.card:not(.is-open) > :not(.is-started)');
+            pointer = '';
+            if (!opens && !toggle) toggle = player(frame, sizes);
+            if (opens) toggleTile(frame.parentNode);
+            else toggle();
+        });
+    });
+}
