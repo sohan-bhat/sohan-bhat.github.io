@@ -1,9 +1,9 @@
-// Going to another page of the site, the old page fades and the next one
-// comes in part by part, from the top of the screen down. Each part appears
-// 32px from its place, creeps at first, speeds up exponentially and lands
-// together with all the others. It comes up from below when the next page is
-// further along in the order of the links, and down from above when that page
-// is further back. My name and the orange mark beside the links are handled in
+// Going to another page of the site is one movement over both pages. The page
+// being left holds still at first, creeps, and speeds up until it rushes off.
+// At that moment the next page takes over at the same speed, part by part, and
+// slows down into place. All of it moves up when the next page is further along
+// in the order of the links, and down when that page is further back. My name
+// and the orange mark beside the links are handled in
 // src/styles/PageChange.css.
 //
 // Every part has an animation that starts with the change and ends with it,
@@ -56,10 +56,10 @@ export function pageChange() {
         return path === '/' ? -1 : (at < 0 ? links.length : at) + path.length / 100;
     };
 
-    // What stays out of the change. This is undone after it, because the
-    // browser may keep the page for Back.
-    const leaveOut = (boxes, { finished }) => {
-        boxes.forEach((box) => box.style.setProperty('view-transition-name', 'none'));
+    // Names for the change, where `none` keeps a box out of it. This is undone
+    // after it, because the browser may keep the page for Back.
+    const call = (boxes, name, { finished }) => {
+        boxes.forEach((box) => box.style.setProperty('view-transition-name', name));
         finished.then(() => boxes.forEach((box) => box.style.removeProperty('view-transition-name')));
     };
 
@@ -92,11 +92,15 @@ export function pageChange() {
     }
 
     // The page being left is in the change, and the one being opened is not,
-    // apart from my name and the orange mark.
+    // apart from my name and the orange mark. The links have a picture of their
+    // own on the page being left, or they would move off with that page. Where
+    // they are a column, the bar they belong to has no height and no picture.
     const page = document.documentElement;
     addEventListener('pageswap', ({ viewTransition }) => {
         page.style.removeProperty('view-transition-name');
-        if (viewTransition) leaveOut(nameOffScreen(), viewTransition);
+        if (!viewTransition) return;
+        call(document.querySelectorAll(innerWidth < 1280 ? '.toolbar' : '.toolbar-links'), 'links', viewTransition);
+        call(nameOffScreen(), 'none', viewTransition);
     });
 
     let shown = false;
@@ -128,87 +132,102 @@ export function pageChange() {
             spot.scrollIntoView({ behavior: 'instant' });
         }
 
-        // The browser scrolls to a spot, or to where a page was left, once more
-        // while the page loads, and would land up to 32px off if the parts were
-        // still sliding, so there the parts only fade in. No page has less than
-        // 39px between the bar and its first words, so nothing runs into the bar.
-        const slide = back || spot ? 0 : place(here) < place(last) ? -32 : 32;
+        // In px. The page being left goes 96, and the parts of the next one set
+        // off as far from their places on the other side.
+        const way = place(here) < place(last) ? -1 : 1;
+        const slide = 96 * way;
+        page.style.setProperty('--away', `${-slide}px`);
+        viewTransition.finished.then(() => page.style.removeProperty('--away'));
 
-        // In milliseconds. The old page is gone after 60. The top of the screen
-        // sets off at 50, and the bottom 40 later, so that all of it reads as
-        // one page coming in. To and from the home page my name crosses the
-        // screen first, so there the parts set off at 90 and 75. Whatever starts
-        // within a fifth of the screen sets off together, so a row is one piece
-        // and a heading stays with what is under it. A part shows within 170
-        // and slides until the end. The curve of the slide is e to the power of
-        // 6t, so half the time is gone after 5 percent of the way. The orange
-        // mark has the same curve and length in src/styles/PageChange.css.
+        // In milliseconds. The page being left speeds up until 410, and over its
+        // last 60 the next page takes its place, both rushing the same way, so
+        // the screen is never empty and nothing jumps. The curve of the first
+        // is 2 to the power of 10t, which has gone 3px after half its time, and
+        // the curve of the second is the third power, so both go more than half
+        // a pixel per millisecond where they meet. src/styles/PageChange.css
+        // has the same times and moves the page being left, since Safari does
+        // not move that picture for a script.
         const length = 800;
-        const first = here === '/' ? 90 : last === '/' ? 75 : 50;
-        const showing = 'cubic-bezier(0.23, 1, 0.32, 1)';
-        const sliding = 'cubic-bezier(0.56, 0, 0.84, 0)';
+        const coming = 350;
+        const showing = 60;
+        const slowingDown = 'cubic-bezier(0.33, 1, 0.68, 1)';
 
-        // To and from the home page my name glides, and what lies in its way
-        // lets it pass first. That is the heading of the next page, or on a
-        // phone the row of links and my photo.
-        const onPhone = innerWidth <= 600;
-        const glides = here === '/' || last === '/';
-        const inTheWay = onPhone ? '.toolbar-row, .hero-photo-button' : 'h1';
-        const passing = here === '/' ? 40 : 15;
-        const enter = (parts, y, since = 0, startTime) => {
-            let row = -Infinity;
-            for (const { box, top, line } of parts.sort((a, b) => a.top - b.top)) {
-                if (top > row + innerHeight / 5) row = top;
-                const letsPass = glides && (box.matches(inTheWay) || box.querySelector(inTheWay));
-                const wait = Math.max(since, first + (40 * row) / innerHeight + (letsPass ? passing : 0));
+        // The part furthest from where the page comes to rest has up to a third
+        // more to go. All parts land together, so they close up on the way.
+        const entered = [];
+        const enter = (parts, from, { wait = coming, since = 0, startTime } = {}) => {
+            for (const { box, top, line } of parts) {
                 const at = (time) => Math.min(1, time / length);
-                const away = { transform: line ? 'none' : `translateY(${y}px)` };
-                const steps = [
-                    { opacity: 0, ...away },
-                    { opacity: 0, offset: at(wait), easing: showing },
-                    { ...away, offset: at(wait), easing: sliding },
-                    { opacity: 1, offset: at(wait + 170) },
-                    { opacity: 1, transform: 'none' },
-                ];
-                const animation = box.animate(steps, { duration: length, pseudoElement: line });
+                const begin = Math.max(since, wait);
+                const far = Math.min(1, top / innerHeight);
+                const steps = (y) => {
+                    const away = { transform: line || !y ? 'none' : `translateY(${y * (1 + (y > 0 ? far : 1 - far) / 3)}px)` };
+                    return [
+                        { opacity: 0, ...away },
+                        { opacity: 0, offset: at(begin) },
+                        { ...away, offset: at(begin), easing: slowingDown },
+                        { opacity: 1, offset: at(begin + showing) },
+                        { opacity: 1, transform: 'none' },
+                    ];
+                };
+                const animation = box.animate(steps(from), { duration: length, pseudoElement: line });
                 if (since) animation.startTime = startTime;
+                entered.push((y) => animation.effect.setKeyframes(steps(y)));
             }
         };
 
+        // The browser scrolls to a spot, or to where a page was left, again and
+        // again while the page loads and once more after that, and would land
+        // off by as much as the parts are from their places. So there the parts
+        // stay in place, hidden, and are moved away when the page has been
+        // loaded for a while. Chrome gives up on scrolling once a script has
+        // scrolled, so the page goes a pixel up and back first, still unseen.
+        // On a slow line the parts only appear.
+        const isSettled = () => {
+            const { loadEventEnd } = performance.getEntriesByType('navigation')[0] ?? {};
+            return loadEventEnd > 0 && performance.now() - loadEventEnd > 100;
+        };
+        const setOff = () => {
+            if (!isSettled()) return;
+            scrollBy({ top: -1, behavior: 'instant' });
+            scrollBy({ top: 1, behavior: 'instant' });
+            entered.forEach((moveAway) => moveAway(slide));
+        };
+        const stays = (spot || (back && !kept)) && !isSettled();
+
         // On a phone my name sits in front of the row of links on every page
         // but the home page, so the row has moved and fades in where it is now.
+        // On the way home my name glides over the start of the row, which waits.
         const met = new WeakMap();
+        const onPhone = innerWidth <= 600;
+        const glides = here === '/' || last === '/';
         const partsOfPage = () => partsOf(document.querySelectorAll('main, footer'), met);
         const parts = partsOfPage();
         const row = onPhone && glides ? partsOf(document.querySelectorAll('.toolbar-row'), met) : [];
-        leaveOut([page, ...nameOffScreen()], viewTransition);
-        enter(parts, slide);
-        enter(row, 0);
+        call([page, ...nameOffScreen()], 'none', viewTransition);
+        enter(parts, stays ? 0 : slide);
+        enter(row, 0, { wait: here === '/' ? 500 : coming });
 
         // On a slow line the page is shown before the browser has read down to
         // the bottom of the screen. What it reads later joins in on the way.
         const join = (startTime) => {
             const since = document.timeline.currentTime - startTime;
             if (since >= length) return;
-            enter(partsOfPage(), slide, since, startTime);
+            enter(partsOfPage(), stays ? 0 : slide, { since, startTime });
             if (document.readyState === 'loading') requestAnimationFrame(() => join(startTime));
         };
         const isReading = document.readyState === 'loading';
+
+        // Nobody can see the next page yet, so nothing on it can be clicked.
+        const covered = document.querySelectorAll('main, footer');
+        const cover = (events) => covered.forEach((box) => box.style.setProperty('pointer-events', events));
+        cover('none');
+        viewTransition.finished.then(() => cover(''));
+        setTimeout(() => cover(''), coming);
+
         const start = () => {
             glide();
-            // On the way home my name glides to a spot as far from its place as
-            // the page still is, and comes in with the page. Straight in its
-            // place, it would lie over the line below for half a second.
-            if (here === '/' && slide) {
-                page.animate(
-                    [
-                        { translate: 'none', easing: 'cubic-bezier(0.32, 0.72, 0, 1)' },
-                        { translate: `0 ${slide}px`, offset: 300 / length, easing: 'cubic-bezier(0.36, 0.05, 0.78, 0)' },
-                        { translate: 'none' },
-                    ],
-                    { duration: length, pseudoElement: '::view-transition-group(name)' }
-                );
-            }
+            if (stays) setTimeout(setOff, coming - 60);
             if (isReading) join(document.timeline.currentTime);
         };
         viewTransition.ready.then(start, () => {});

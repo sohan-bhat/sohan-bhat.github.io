@@ -1,18 +1,18 @@
-/* GOING TO ANOTHER PAGE. The old page fades in 0.06s, and the next one comes
-   in part by part, creeps at first, speeds up and lands all at once. The
+/* GOING TO ANOTHER PAGE. The page being left holds still, creeps, speeds up
+   and is gone after 0.41s. The next one takes over from 0.35s at the same
+   speed and slows down into place, and all of it is at rest after 0.8s. The
    orange mark beside the links slides to the page being opened at the same
-   pace. My name glides between the intro and the corner and changes size on
-   the way, quicker than the rest, since it crosses the heading of the next
-   page. The links stay where they are. The next page can be read after 0.2s,
-   and all of it is at rest after 0.8s.
+   pace, slow at both ends and fastest where the pages meet. My name glides
+   between the intro and the corner and changes size on the way. The links
+   stay where they are.
 
    The browser lays a picture of the old page over the next one, a view
-   transition, and src/behaviors/pageChange.js moves the parts of the next
-   page under it. That script is in the head of every page with the rule that
-   turns view transitions on (scripts/page-change.js). If the script stops,
-   the old page just fades. A browser with no view transitions opens the next
-   page at once, and so does everyone who asked for less motion.
-   scripts/build-research.js puts this whole file in each article too.
+   transition, and src/behaviors/pageChange.js moves that picture and the parts
+   of the next page under it. That script is in the head of every page with the
+   rule that turns view transitions on (scripts/page-change.js). A browser with
+   no view transitions opens the next page at once, and so does everyone who
+   asked for less motion. scripts/build-research.js puts this whole file in
+   each article too.
 
    Only opacity and transform change, because the graphics chip can do those
    without the page being drawn again on every frame. */
@@ -29,14 +29,29 @@
         animation: none;
     }
 
+    /* The page being left has gone 3px after 0.2s and 96px after 0.41s. The
+       picture stays until the end, unseen, or the change would be over while
+       the next page is still on the way. */
     ::view-transition-old(root) {
         z-index: 1;
-        animation: goes 0.06s linear both;
+        animation:
+            leaves 0.8s cubic-bezier(0.7, 0, 0.84, 0) both,
+            goes 0.06s linear 0.35s both;
     }
 
-    /* What moves from one page to the next. The links are the same words in
-       the same place on both pages, so they look still as the old page fades
-       and need nothing here, and they can be clicked all the while. */
+    /* The links are the same words in the same place on both pages, so they
+       look still as their old picture fades, and the ones under that picture
+       can be clicked all the while. */
+    ::view-transition-group(links) {
+        z-index: 1;
+    }
+
+    ::view-transition-old(links):only-child {
+        mix-blend-mode: normal;
+        animation: goes 0.06s linear 0.35s both;
+    }
+
+    /* What moves from one page to the next. */
     .title,
     .toolbar-home {
         view-transition-name: name;
@@ -55,7 +70,7 @@
        and on the way out it grows from its middle. */
     ::view-transition-group(mark) {
         animation-duration: 0.8s;
-        animation-timing-function: cubic-bezier(0.56, 0, 0.84, 0);
+        animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
     }
 
     ::view-transition-old(mark),
@@ -65,35 +80,47 @@
     }
 
     ::view-transition-old(mark):only-child {
-        animation: goes 0.06s linear both;
+        animation: goes 0.06s linear 0.35s both;
     }
 
     ::view-transition-new(mark):only-child {
-        animation: grows 0.8s cubic-bezier(0.56, 0, 0.84, 0) both;
+        animation: grows 0.45s cubic-bezier(0.33, 1, 0.68, 1) 0.35s both;
     }
 
     /* My name, which grows and shrinks from its top left corner. The larger
        of its two pictures is the one to see, since the smaller one is soft
        when stretched. So on the way to the corner the small one takes over
        once the two are nearly the same size, and on the way home the large
-       one does as soon as the glide starts. That is a little later, because
-       my name crosses the heading of the old page, which has nearly faded by
-       then. */
+       one does as soon as the glide starts. To the corner my name creeps
+       and speeds up with the page being left, so the line under it never
+       catches up, and it is there before the next heading is. On a phone it
+       sets off later, when the row of links in its way is about to go. On
+       the way home it waits until the old heading is going. */
     :root {
-        --name-wait: 0s;
-        --name-swap: 0.12s;
+        --name-wait: 0.05s;
+        --name-takes: 0.5s;
+        --name-swap: 0.45s;
+    }
+
+    @media (max-width: 600px) {
+        :root {
+            --name-wait: 0.1s;
+            --name-takes: 0.55s;
+            --name-swap: 0.52s;
+        }
     }
 
     :root:has(.title) {
-        --name-wait: 0.04s;
-        --name-swap: 0.04s;
+        --name-wait: 0.26s;
+        --name-takes: 0.54s;
+        --name-swap: 0.28s;
     }
 
     ::view-transition-group(name) {
         transform-origin: 0 0;
-        animation-duration: calc(0.3s - var(--name-wait));
+        animation-duration: var(--name-takes);
         animation-delay: var(--name-wait);
-        animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+        animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
     }
 
     ::view-transition-old(name),
@@ -104,6 +131,18 @@
 
     ::view-transition-new(name) {
         animation-name: comes;
+    }
+}
+
+/* 51.25% of 0.8s is 0.41s. The script sets --away, up or down. */
+@keyframes leaves {
+    from {
+        transform: none;
+    }
+
+    51.25%,
+    to {
+        transform: translateY(var(--away, 0));
     }
 }
 
