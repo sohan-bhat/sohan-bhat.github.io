@@ -74,7 +74,7 @@ a.lined,
         transition:
             color var(--fade) ease,
             opacity var(--fade) ease,
-            --frame 320ms linear;
+            --frame 160ms linear;
     }
 }
 
