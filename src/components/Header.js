@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import EmailLink from './EmailLink';
 import Profiles from './Profiles';
 import ScholarButton from './ScholarButton';
@@ -13,11 +13,8 @@ import photos from '../data/photos';
 //
 // The photo is a button: a click or a tap opens the whole photo in a dialog
 // over the page, with a link to the Photos page, which closes on its cross,
-// on Escape, or on a click outside the photo.
-const Header = () => {
-    const dialog = useRef(null);
-
-    return (
+// on Escape, or on a click outside the photo (src/behaviors/photo.js).
+const Header = () => (
     <header className="header" id="intro">
         <div className="container hero-layout">
             <div className="hero-text">
@@ -64,7 +61,6 @@ const Header = () => {
                 className="hero-photo-button"
                 aria-label="Open my photo larger"
                 aria-haspopup="dialog"
-                onClick={() => dialog.current.showModal()}
             >
                 {/* The smallest two are for phones, which show the photo at
                     76px. Image search reads the widest one, in src. */}
@@ -95,18 +91,12 @@ const Header = () => {
                 read the whole intro (scripts/page-change.js). On a phone the
                 photo and the sentence stand above the links, and a page shown
                 sooner would push the links down. */}
-            <dialog
-                ref={dialog}
-                id="first-paint"
-                className="photo-dialog"
-                aria-label="Photo of Sohan Bhat"
-                onClick={(event) => event.target === dialog.current && dialog.current.close()}
-            >
+            <dialog id="first-paint" className="photo-dialog" aria-label="Photo of Sohan Bhat">
                 <Photo photo={photos[0]} sizes="(max-width: 600px) 92vw, 560px" loading="lazy" decoding="async" />
                 <TextLink className="photo-more" href="/photos/">
                     More photos
                 </TextLink>
-                <button type="button" className="photo-close" aria-label="Close" onClick={() => dialog.current.close()}>
+                <button type="button" className="photo-close" aria-label="Close">
                     <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                         <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
                     </svg>
@@ -114,7 +104,6 @@ const Header = () => {
             </dialog>
         </div>
     </header>
-    );
-};
+);
 
 export default Header;
