@@ -58,9 +58,13 @@
     letter-spacing: -0.02em;
     white-space: nowrap;
     color: var(--accent);
-    text-decoration-line: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 4px;
+}
+
+/* My name is larger than any other link, so its line is a little thicker. */
+.toolbar-home > .lined {
+    /* A line of 1.5px, #0048a6 to #0053ff. */
+    --bend: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='1536' viewBox='0 0 24 3072' fill='none' stroke-width='3'%3E%3Cpath d='M-12 3066.5q6 0 12 0t12 0 12 0 12 0' stroke='%230048a6'/%3E%3Cpath d='M-12 2938.5q6 -.03 12 0t12 0 12 0 12 0' stroke='%230048a6'/%3E%3Cpath d='M-12 2810.5q6 -.11 12 0t12 0 12 0 12 0' stroke='%230048a8'/%3E%3Cpath d='M-12 2682.5q6 -.25 12 0t12 0 12 0 12 0' stroke='%230048aa'/%3E%3Cpath d='M-12 2554.5q6 -.44 12 0t12 0 12 0 12 0' stroke='%230049ac'/%3E%3Cpath d='M-12 2426.5q6 -.67 12 0t12 0 12 0 12 0' stroke='%230049b0'/%3E%3Cpath d='M-12 2298.5q6 -.95 12 0t12 0 12 0 12 0' stroke='%23004ab4'/%3E%3Cpath d='M-12 2170.5q6 -1.27 12 0t12 0 12 0 12 0' stroke='%23004ab9'/%3E%3Cpath d='M-12 2042.5q6 -1.62 12 0t12 0 12 0 12 0' stroke='%23004bbe'/%3E%3Cpath d='M-12 1914.5q6 -2 12 0t12 0 12 0 12 0' stroke='%23004cc4'/%3E%3Cpath d='M-12 1786.5q6 -2.39 12 0t12 0 12 0 12 0' stroke='%23004cc9'/%3E%3Cpath d='M-12 1658.5q6 -2.8 12 0t12 0 12 0 12 0' stroke='%23004dcf'/%3E%3Cpath d='M-12 1530.5q6 -3.2 12 0t12 0 12 0 12 0' stroke='%23004ed6'/%3E%3Cpath d='M-12 1402.5q6 -3.61 12 0t12 0 12 0 12 0' stroke='%23004fdc'/%3E%3Cpath d='M-12 1274.5q6 -4 12 0t12 0 12 0 12 0' stroke='%23004fe1'/%3E%3Cpath d='M-12 1146.5q6 -4.38 12 0t12 0 12 0 12 0' stroke='%230050e7'/%3E%3Cpath d='M-12 1018.5q6 -4.73 12 0t12 0 12 0 12 0' stroke='%230051ec'/%3E%3Cpath d='M-12 890.5q6 -5.05 12 0t12 0 12 0 12 0' stroke='%230051f1'/%3E%3Cpath d='M-12 762.5q6 -5.33 12 0t12 0 12 0 12 0' stroke='%230052f5'/%3E%3Cpath d='M-12 634.5q6 -5.56 12 0t12 0 12 0 12 0' stroke='%230052f9'/%3E%3Cpath d='M-12 506.5q6 -5.75 12 0t12 0 12 0 12 0' stroke='%230053fb'/%3E%3Cpath d='M-12 378.5q6 -5.89 12 0t12 0 12 0 12 0' stroke='%230053fd'/%3E%3Cpath d='M-12 250.5q6 -5.97 12 0t12 0 12 0 12 0' stroke='%230053ff'/%3E%3Cpath d='M-12 122.5q6 -6 12 0t12 0 12 0 12 0' stroke='%230053ff'/%3E%3C/svg%3E");
+    --up: 2px;
 }
 
 .toolbar-home::after {

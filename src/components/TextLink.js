@@ -19,7 +19,7 @@ const TextLink = ({ href, className, children, ...rest }) => {
             <svg viewBox={box} height={`${size}em`} aria-hidden="true" focusable="false">
                 <path d={d} />
             </svg>
-            {children}
+            <span className="lined">{children}</span>
         </a>
     );
 };

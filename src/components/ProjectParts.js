@@ -77,7 +77,10 @@ export const ProjectProof = ({ project }) => {
         return (
             <p className="proof proof-honor">
                 <a href={honor.url}>
-                    <NomineeTag /> <span className="lined">{honor.name}</span>
+                    <NomineeTag />{' '}
+                    <span>
+                        <span className="lined ink">{honor.name}</span>
+                    </span>
                 </a>
             </p>
         );

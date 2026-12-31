@@ -39,6 +39,8 @@
      are plain black and get a thin line when pointed at. All three turn a
      stronger blue when pointed at. The highlights of the home page are
      black, the headings over a thin line, and turn orange as icons do.
+     Every line that is there at rest bends into a calm wave when its words
+     are pointed at.
    - Motion is small and calm (see MOTION below): colours fade, and whatever
      is pressed gives a little and springs back a hair past where it rests.
      One change is larger: going to another page brings the next one in
@@ -354,17 +356,14 @@ section {
 }
 
 /* LINKS. A small link is blue over one thin straight line, and pointed at,
-   both turn a stronger blue. The line stands a little apart from the words,
-   clear of the tail of a g or a y. Every link is drawn so unless its own
-   styles say otherwise, as the names and titles (Lined.css), the buttons, the
-   icons and the links around the pages do. */
+   both turn a stronger blue and the line bends into a wave (Lined.css). The
+   line stands a little apart from the words, clear of the tail of a g or a y.
+   My email address looks like one, so blue is enough and no line runs under
+   it. */
 a {
     --link: var(--accent);
     color: var(--link);
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-decoration-skip-ink: none;
-    text-underline-offset: 0.3em;
+    text-decoration: none;
     transition:
         color var(--fade) ease,
         opacity var(--fade) ease;
@@ -410,12 +409,6 @@ a:focus-visible {
    left to right, and on along the next line where the words wrap. */
 a.drawn {
     --link: var(--ink);
-    text-decoration-line: none;
-}
-
-/* My email address looks like one, so blue is enough and no line runs under. */
-.email {
-    text-decoration-line: none;
 }
 
 .drawn {
@@ -457,8 +450,8 @@ a.drawn:focus-visible {
 }
 
 /* The Research heading on the home page, which has no See more button beside
-   it, opens the Research page. It keeps the ink of the other headings over a
-   link's thin line, and both turn orange when pointed at. */
+   it, opens the Research page. It keeps the ink of the other headings, and
+   turns orange when pointed at. */
 .section-title a {
     color: inherit;
 }
@@ -471,6 +464,13 @@ a.drawn:focus-visible {
     .section-title a:hover {
         color: var(--accent-bright);
     }
+}
+
+/* The line under a heading of the home page has the heading's own ink and
+   turns orange with it. */
+.lined.heading {
+    /* A line of 1px, #000000 to #d4500b. */
+    --bend: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='1536' viewBox='0 0 24 3072' fill='none' stroke-width='2'%3E%3Cpath d='M-12 3067q6 0 12 0t12 0 12 0 12 0' stroke='%23000000'/%3E%3Cpath d='M-12 2939q6 -.03 12 0t12 0 12 0 12 0' stroke='%23010000'/%3E%3Cpath d='M-12 2811q6 -.11 12 0t12 0 12 0 12 0' stroke='%23040100'/%3E%3Cpath d='M-12 2683q6 -.25 12 0t12 0 12 0 12 0' stroke='%23090300'/%3E%3Cpath d='M-12 2555q6 -.44 12 0t12 0 12 0 12 0' stroke='%230f0601'/%3E%3Cpath d='M-12 2427q6 -.67 12 0t12 0 12 0 12 0' stroke='%23180901'/%3E%3Cpath d='M-12 2299q6 -.95 12 0t12 0 12 0 12 0' stroke='%23220d02'/%3E%3Cpath d='M-12 2171q6 -1.27 12 0t12 0 12 0 12 0' stroke='%232d1102'/%3E%3Cpath d='M-12 2043q6 -1.62 12 0t12 0 12 0 12 0' stroke='%23391603'/%3E%3Cpath d='M-12 1915q6 -2 12 0t12 0 12 0 12 0' stroke='%23471b04'/%3E%3Cpath d='M-12 1787q6 -2.39 12 0t12 0 12 0 12 0' stroke='%23542004'/%3E%3Cpath d='M-12 1659q6 -2.8 12 0t12 0 12 0 12 0' stroke='%23632505'/%3E%3Cpath d='M-12 1531q6 -3.2 12 0t12 0 12 0 12 0' stroke='%23712b06'/%3E%3Cpath d='M-12 1403q6 -3.61 12 0t12 0 12 0 12 0' stroke='%23803007'/%3E%3Cpath d='M-12 1275q6 -4 12 0t12 0 12 0 12 0' stroke='%238d3507'/%3E%3Cpath d='M-12 1147q6 -4.38 12 0t12 0 12 0 12 0' stroke='%239b3a08'/%3E%3Cpath d='M-12 1019q6 -4.73 12 0t12 0 12 0 12 0' stroke='%23a73f09'/%3E%3Cpath d='M-12 891q6 -5.05 12 0t12 0 12 0 12 0' stroke='%23b24309'/%3E%3Cpath d='M-12 763q6 -5.33 12 0t12 0 12 0 12 0' stroke='%23bc470a'/%3E%3Cpath d='M-12 635q6 -5.56 12 0t12 0 12 0 12 0' stroke='%23c54a0a'/%3E%3Cpath d='M-12 507q6 -5.75 12 0t12 0 12 0 12 0' stroke='%23cb4d0b'/%3E%3Cpath d='M-12 379q6 -5.89 12 0t12 0 12 0 12 0' stroke='%23d04f0b'/%3E%3Cpath d='M-12 251q6 -5.97 12 0t12 0 12 0 12 0' stroke='%23d3500b'/%3E%3Cpath d='M-12 123q6 -6 12 0t12 0 12 0 12 0' stroke='%23d4500b'/%3E%3C/svg%3E");
 }
 
 /* MOTION. Small and calm, by the rules design engineers publish for

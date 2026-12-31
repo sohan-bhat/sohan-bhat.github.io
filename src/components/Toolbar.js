@@ -39,7 +39,7 @@ const Toolbar = ({ current }) => (
         <div className="container toolbar-inner">
             {current && (
                 <a className="toolbar-home" href="/" aria-label="Sohan Bhat, home">
-                    Sohan Bhat
+                    <span className="lined">Sohan Bhat</span>
                 </a>
             )}
             <div className="toolbar-row more-right">

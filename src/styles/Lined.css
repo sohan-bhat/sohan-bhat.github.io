@@ -1,28 +1,94 @@
-/* A NAME OR A TITLE THAT OPENS SOMETHING is black over one thin straight blue
-   line, and pointed at, both turn a stronger blue. scripts/build-research.js
-   puts this whole file in each article too, for the links inside its text.
-   Safari draws no line at all for the short form, text-decoration. */
+/* A THIN LINE UNDER WORDS that open something. Pointed at, the line bends into
+   a calm wave of the same thickness and turns the stronger colour, and goes
+   back the same way. Names and titles are black over a blue line, small links
+   are blue over the same one, and the headings of the home page have a line in
+   their own ink. scripts/build-research.js puts this whole file in each
+   article too.
+
+   The line is a picture, drawn by scripts/draw-lines.js: a column of 24
+   frames, each 64px tall, from straight at the bottom to a full wave at the
+   top. --frame says which one shows. It is registered as a whole number, so a
+   line that turns back halfway still passes only through whole frames. A
+   browser that cannot register it goes from line to wave at once. Nothing else
+   on the page moves or is measured, and words that wrap have a line under
+   each row. */
+@property --frame {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+}
+
 .lined {
+    --frame: 0;
+    /* A line of 1px, #0048a6 to #0053ff. */
+    --bend: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='1536' viewBox='0 0 24 3072' fill='none' stroke-width='2'%3E%3Cpath d='M-12 3067q6 0 12 0t12 0 12 0 12 0' stroke='%230048a6'/%3E%3Cpath d='M-12 2939q6 -.03 12 0t12 0 12 0 12 0' stroke='%230048a6'/%3E%3Cpath d='M-12 2811q6 -.11 12 0t12 0 12 0 12 0' stroke='%230048a8'/%3E%3Cpath d='M-12 2683q6 -.25 12 0t12 0 12 0 12 0' stroke='%230048aa'/%3E%3Cpath d='M-12 2555q6 -.44 12 0t12 0 12 0 12 0' stroke='%230049ac'/%3E%3Cpath d='M-12 2427q6 -.67 12 0t12 0 12 0 12 0' stroke='%230049b0'/%3E%3Cpath d='M-12 2299q6 -.95 12 0t12 0 12 0 12 0' stroke='%23004ab4'/%3E%3Cpath d='M-12 2171q6 -1.27 12 0t12 0 12 0 12 0' stroke='%23004ab9'/%3E%3Cpath d='M-12 2043q6 -1.62 12 0t12 0 12 0 12 0' stroke='%23004bbe'/%3E%3Cpath d='M-12 1915q6 -2 12 0t12 0 12 0 12 0' stroke='%23004cc4'/%3E%3Cpath d='M-12 1787q6 -2.39 12 0t12 0 12 0 12 0' stroke='%23004cc9'/%3E%3Cpath d='M-12 1659q6 -2.8 12 0t12 0 12 0 12 0' stroke='%23004dcf'/%3E%3Cpath d='M-12 1531q6 -3.2 12 0t12 0 12 0 12 0' stroke='%23004ed6'/%3E%3Cpath d='M-12 1403q6 -3.61 12 0t12 0 12 0 12 0' stroke='%23004fdc'/%3E%3Cpath d='M-12 1275q6 -4 12 0t12 0 12 0 12 0' stroke='%23004fe1'/%3E%3Cpath d='M-12 1147q6 -4.38 12 0t12 0 12 0 12 0' stroke='%230050e7'/%3E%3Cpath d='M-12 1019q6 -4.73 12 0t12 0 12 0 12 0' stroke='%230051ec'/%3E%3Cpath d='M-12 891q6 -5.05 12 0t12 0 12 0 12 0' stroke='%230051f1'/%3E%3Cpath d='M-12 763q6 -5.33 12 0t12 0 12 0 12 0' stroke='%230052f5'/%3E%3Cpath d='M-12 635q6 -5.56 12 0t12 0 12 0 12 0' stroke='%230052f9'/%3E%3Cpath d='M-12 507q6 -5.75 12 0t12 0 12 0 12 0' stroke='%230053fb'/%3E%3Cpath d='M-12 379q6 -5.89 12 0t12 0 12 0 12 0' stroke='%230053fd'/%3E%3Cpath d='M-12 251q6 -5.97 12 0t12 0 12 0 12 0' stroke='%230053ff'/%3E%3Cpath d='M-12 123q6 -6 12 0t12 0 12 0 12 0' stroke='%230053ff'/%3E%3C/svg%3E");
+    /* How far the line stands above the bottom of its box. */
+    --up: 0px;
+    /* The line stands about 0.3em under the letters. How much is added to the
+       letters' own box for that goes by the face and the size, and is always
+       in whole pixels, which keep the straight line sharp. */
+    padding-bottom: 3px;
+    background: var(--bend) 0 calc(100% - var(--up) + var(--frame) * 64px) / 12px 1536px repeat-x;
+}
+
+/* Safari moves a whole number through fractions, which would show the line
+   between two frames. */
+@supports (width: round(1px, 1px)) {
+    .lined {
+        background-position: 0 calc(100% - var(--up) + round(var(--frame), 1) * 64px);
+    }
+}
+
+.lined.ink,
+.text-link.regular > .lined {
+    padding-bottom: 4px;
+}
+
+.text-link > .lined {
+    padding-bottom: 2px;
+}
+
+h2 > .lined,
+h3 > .lined,
+strong > .lined,
+.work-name > .lined,
+.proof-words > .lined,
+.toolbar-home > .lined,
+.places .lined {
+    padding-bottom: 1px;
+}
+
+.lined.heading {
+    padding-bottom: 0;
+}
+
+/* A name or a title. */
+a.lined,
+.lined.ink {
     --link: var(--ink);
     color: var(--link);
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-decoration-color: var(--accent);
-    text-decoration-skip-ink: none;
-    text-underline-offset: 0.3em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .lined {
+        transition:
+            color var(--fade) ease,
+            opacity var(--fade) ease,
+            --frame 320ms linear;
+    }
 }
 
 a.lined:focus-visible,
 a:focus-visible .lined {
     --link: var(--accent-lit);
-    text-decoration-color: var(--accent-lit);
+    --frame: 23;
 }
 
 @media (hover: hover) and (pointer: fine) {
     a.lined:hover,
     a:hover .lined {
         --link: var(--accent-lit);
-        text-decoration-color: var(--accent-lit);
+        --frame: 23;
     }
 }
 
