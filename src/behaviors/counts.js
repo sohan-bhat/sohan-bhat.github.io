@@ -29,41 +29,20 @@ const remembered = () => {
     }
 };
 
-// The digits that changed roll to the new ones. On a phone the numbers are on
-// the first screen, where half digits in the middle of a roll look broken, so
-// there the new number simply takes the place of the old one.
-const STILL = '(max-width: 600px), (prefers-reduced-motion: reduce)';
-const digitsOf = (now, before) => {
-    const digits = asText(now);
-    const old = asText(before).padStart(digits.length);
-    return [...digits].map((digit, i) => {
-        if (digit === old[i]) return digit;
-        const rolling = document.createElement('span');
-        const next = document.createElement('span');
-        rolling.className = 'tally-digit';
-        rolling.dataset.old = old[i];
-        next.textContent = digit;
-        rolling.append(next);
-        return rolling;
-    });
-};
-
 export function countReads() {
     const link = document.querySelector('.tally-counts');
     if (!link) return;
     const versions = `https://zenodo.org/api/records/${link.href.split('/').pop()}/versions`;
     const [views, downloads] = [...link.querySelectorAll('.tally-number')].map((box) => ({ box, shown: Number(box.textContent.replace(/\D/g, '')) }));
-    const settle = () => [views, downloads].forEach(({ box, shown }) => (box.textContent = asText(shown)));
-
-    const last = remembered();
-    [views, downloads].forEach((count, i) => (count.shown = Math.max(count.shown, last[i] || 0)));
-    settle();
-
     const show = (count, read) => {
         if (!(read > count.shown)) return;
-        count.box.replaceChildren(...digitsOf(read, count.shown));
+        count.box.textContent = asText(read);
         count.shown = read;
     };
+    const last = remembered();
+    show(views, last[0]);
+    show(downloads, last[1]);
+
     const read = async () => {
         if (document.readyState !== 'complete' || document.visibilityState !== 'visible') return;
         try {
@@ -72,12 +51,10 @@ export function countReads() {
             show(views, stats.unique_views);
             show(downloads, stats.unique_downloads);
             remember([stats.unique_views, stats.unique_downloads]);
-            if (window.matchMedia(STILL).matches) settle();
         } catch {
             // No answer from Zenodo, so the numbers on the page stay.
         }
     };
-    link.addEventListener('animationend', settle);
     window.addEventListener('load', read);
     document.addEventListener('visibilitychange', read);
     read();

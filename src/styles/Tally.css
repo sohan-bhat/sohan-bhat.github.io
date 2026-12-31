@@ -141,41 +141,6 @@
     }
 }
 
-/* A digit that changed rolls up into place while the old one rolls out at
-   the top, both cut off at the edges of the line. Each comes back to plain
-   text when the roll is over. On a phone and with reduced motion nothing
-   rolls. */
-.tally-digit {
-    position: relative;
-    display: inline-block;
-    clip-path: inset(0);
-}
-
-.tally-digit::before {
-    content: attr(data-old) / '';
-    position: absolute;
-    right: 0;
-    transform: translateY(-100%);
-    animation: digit-goes 300ms var(--ease-out);
-}
-
-.tally-digit > span {
-    display: inline-block;
-    animation: digit-comes 300ms var(--ease-out);
-}
-
-@keyframes digit-goes {
-    from {
-        transform: none;
-    }
-}
-
-@keyframes digit-comes {
-    from {
-        transform: translateY(100%);
-    }
-}
-
 /* Where the proof can be read, in the page's text links. The title and
    these links are as tall as two rows of names, so the ribbons beside each
    other are level. */
