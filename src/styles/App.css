@@ -186,16 +186,15 @@ html[data-skeleton] img:not([data-loaded]) {
 }
 
 /* The page never moves sideways: no rubber-banding or swipe gestures on a
-   horizontal trackpad swipe, and nothing can widen it. Both rules are on both
-   boxes, since a phone still makes room for what the body alone would clip,
-   as the next page does while it slides in. */
+   horizontal trackpad swipe, and nothing can widen it. Only the projects
+   track scrolls sideways. */
 html,
 body {
-    overflow-x: clip;
     overscroll-behavior-x: none;
 }
 
 body {
+    overflow-x: clip;
     font-family: var(--font-body);
     font-size: var(--size-body);
     font-weight: var(--weight-body);
