@@ -51,7 +51,7 @@
 /* My name, which is the heading of the home page made small, in the blue of
    the links over a straight line, since in black the words did not look like
    something to click. It opens the home page, and the words and the line turn
-   orange when pointed at. The box is as tight around the words as the
+   a stronger blue when pointed at. The box is as tight around the words as the
    heading's is, so the two line up as one turns into the other
    (PageChange.css), and a taller box over it takes the clicks. */
 .toolbar-home {
@@ -76,12 +76,12 @@
 }
 
 .toolbar-home:focus-visible {
-    color: var(--accent-bright);
+    color: var(--accent-lit);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .toolbar-home:hover {
-        color: var(--accent-bright);
+        color: var(--accent-lit);
     }
 }
 
