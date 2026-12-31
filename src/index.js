@@ -1,15 +1,11 @@
 import './styles';
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App';
+import start from './behaviors';
 
-const container = document.getElementById('root');
-const app = <App path={window.location.pathname} />;
-
-// Production builds are prerendered (scripts/prerender.js), so React attaches
-// to the existing markup. The dev server starts from an empty root.
-if (container.hasChildNodes()) {
-  ReactDOM.hydrateRoot(container, app);
-} else {
-  ReactDOM.createRoot(container).render(app);
-}
+// What the browser runs. The pages are finished HTML, written by React when
+// the site is built (scripts/prerender.js), so a visitor gets no React and only
+// the few scripts that make parts of a page respond.
+//
+// The dev server has no such HTML, so there React writes the page in the
+// browser first.
+if (process.env.NODE_ENV === 'production') start();
+else import('./render').then(({ default: render }) => render()).then(start);

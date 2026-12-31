@@ -1,7 +1,8 @@
 // Renders every page of the app (src/pages/index.js) to static HTML after
 // `react-scripts build`, so each address has its own file and a page appears
-// as soon as the HTML arrives instead of after the JavaScript runs. React
-// then hydrates the existing markup (see src/index.js).
+// as soon as the HTML arrives. That HTML is the whole page. React runs here and
+// never in a visitor's browser, which gets only the few small scripts in
+// src/behaviors.
 
 const fs = require('fs');
 const path = require('path');
@@ -35,7 +36,7 @@ Module._extensions['.js'] = (module, filename) => {
 Module._extensions['.css'] = () => {};
 
 const React = require('react');
-const { renderToString } = require('react-dom/server');
+const { renderToStaticMarkup } = require('react-dom/server');
 const App = require(path.join(SRC, 'App.js')).default;
 const { pages } = require(path.join(SRC, 'pages/index.js'));
 const pageChange = require('./page-change');
@@ -88,7 +89,7 @@ const aboutPhotos = ({ title, description, photos }, url) => ({
 // which describes the home page. A page made of photos has its own in place
 // of it, and its first photo as the preview of a shared link.
 for (const page of pages) {
-    const markup = renderToString(React.createElement(App, { path: page.path }));
+    const markup = renderToStaticMarkup(React.createElement(App, { path: page.path }));
     let html = template.replace(emptyRoot, () => `<div id="root">${markup}</div>`);
     if (page.path !== '/') {
         const url = `${SITE}${page.path}`;
@@ -113,5 +114,4 @@ for (const page of pages) {
     const file = path.join(path.dirname(BUILD_HTML), page.path, 'index.html');
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, html);
-    console.log(`Prerendered ${(markup.length / 1024).toFixed(1)} kB of HTML into build${page.path}index.html.`);
 }
