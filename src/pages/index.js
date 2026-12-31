@@ -31,7 +31,7 @@ export const pages = [
         path: '/research/',
         Page: ResearchPage,
         title: 'Research by Sohan Bhat',
-        description: 'Research by Sohan Bhat in number theory and machine learning, with a paper that settles four conjectures of Merca and a detector for silent training failures.',
+        description: 'Research by Sohan Bhat in astronomy, number theory and machine learning, on a white dwarf binary, four conjectures of Merca and silent training failures.',
     },
     {
         path: '/competitions/',
