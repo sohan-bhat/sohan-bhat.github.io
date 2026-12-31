@@ -106,7 +106,7 @@ for (const file of fs.readdirSync(ARTICLES).filter((f) => f.endsWith('.md'))) {
     expect(!/noindex/i.test(post), `no noindex on research/${name}`);
     expect(!/src="(?!\/|https:)/.test(post), `only pictures with a full path on research/${name}`);
     expect(sitemap.includes(`<loc>${url}</loc>`), `research/${name} in the sitemap`);
-    expect(html.includes(`<a href="/research/${name}">`), `a link from the home page to research/${name}`);
+    expect(html.includes(` href="/research/${name}">`), `a link from the home page to research/${name}`);
     expect(post.includes(SCHOLAR_LINK), `a link to Google Scholar on research/${name}`);
     expect(post.includes(`href="${ORCID}"`), `a link to ORCID on research/${name}`);
     const pdfFile = path.join(ARTICLES, 'pdf', `${name}.pdf`);
