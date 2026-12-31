@@ -7,6 +7,7 @@ import { openMail } from './email';
 import { countReads } from './counts';
 import { setYear } from './year';
 import { moveSkeletons } from './skeleton';
+import { fetchAhead } from './ahead';
 import tiles from './tiles';
 import videos from './video';
 
@@ -24,4 +25,5 @@ export default function start() {
     countReads();
     setYear();
     moveSkeletons();
+    fetchAhead();
 }

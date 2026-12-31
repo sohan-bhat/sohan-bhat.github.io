@@ -40,14 +40,17 @@ const { divisorFigure } = require('./divisor-figure');
 // article: the same styles and the same functions, read from src.
 const src = (file) => fs.readFileSync(path.join(__dirname, '..', 'src', file), 'utf8');
 const pageChange = require('./page-change');
-// The fonts are the ones public/index.html names. Figtree has an italic too,
-// which only the articles use.
-const faces = fs.readFileSync(path.join(__dirname, '../public/index.html'), 'utf8').replace(/%PUBLIC_URL%/g, '').match(/^ *@font-face \{[\s\S]*?\}\n/gm);
+// The fonts are the ones public/index.html names, and so are the pages that a
+// browser may build ahead of a click. Figtree has an italic too, which only
+// the articles use.
+const head = fs.readFileSync(path.join(__dirname, '../public/index.html'), 'utf8').replace(/%PUBLIC_URL%/g, '');
+const ahead = head.match(/^ *<script type="speculationrules">[\s\S]*?<\/script>/m)[0];
+const faces = head.match(/^ *@font-face \{[\s\S]*?\}\n/gm);
 const italics = faces.filter((face) => face.includes('Figtree')).map((face) => face.replace(/figtree/g, 'figtree-italic').replace('font-display', 'font-style: italic;\n        font-display'));
 const fontFaces = [...faces, ...italics].join('').trimEnd();
 const barStyles = src('styles/Toolbar.css');
 const changeStyles = src('styles/PageChange.css');
-const [watchBar, slideRow] = ['bar', 'row'].map((file) => src(`behaviors/${file}.js`).replace(/^\/\/.*\n/gm, '').replace('export function', 'function').trim());
+const [watchBar, slideRow, fetchAhead] = ['bar', 'row', 'ahead'].map((file) => src(`behaviors/${file}.js`).replace(/^\/\/.*\n/gm, '').replace('export function', 'function').trim());
 
 const ROOT = path.resolve(__dirname, '..');
 const POSTS = path.join(ROOT, 'research');
@@ -828,34 +831,7 @@ ${math ? `      /* A paper in mathematics. The math is a little larger than the 
         }
       }
     </style>
-    <!-- Loads one of the site's own pages ahead when a link to it is about
-         to be followed (pointed at for a moment, or pressed), so the page
-         is there at once and the change to it starts without a wait. A
-         browser without speculation rules skips this. The project sites
-         and the PDFs are left out. -->
-    <script type="speculationrules">
-      {
-        "prerender": [
-          {
-            "where": {
-              "and": [
-                {
-                  "or": [
-                    { "href_matches": "/" },
-                    { "href_matches": "/projects/" },
-                    { "href_matches": "/research/*" },
-                    { "href_matches": "/competitions/" },
-                    { "href_matches": "/contributions/" }
-                  ]
-                },
-                { "not": { "href_matches": "/*.pdf" } }
-              ]
-            },
-            "eagerness": "moderate"
-          }
-        ]
-      }
-    </script>
+${ahead}
   </head>
   <body>
     <nav class="toolbar" aria-label="Site">
@@ -876,8 +852,10 @@ ${math ? `      /* A paper in mathematics. The math is a little larger than the 
     <script>
       ${watchBar}
       ${slideRow}
+      ${fetchAhead}
       watchBar();
       slideRow();
+      fetchAhead();
     </script>
     <main>
       <article>

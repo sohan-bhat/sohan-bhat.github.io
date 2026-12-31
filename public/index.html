@@ -352,44 +352,33 @@
         d.addEventListener('error', shown, true);
       })();
     </script>
-    <!-- Gets one of the site's own pages ahead of a click. Pointed at for a
-         moment, a link's page is only fetched, which costs the page being
-         looked at nothing, so the hover animations stay smooth. Pressed,
-         the page is built in the background, so the change to it starts
-         without a wait. Building on hover made the browser draw a whole
-         second page while the hover animation was still playing. A browser
-         without speculation rules skips this. The project sites and the
-         PDFs are left out. -->
+    <!-- Builds one of the site's own pages in the background when a link to
+         it is about to be followed (pointed at for a moment, or pressed),
+         so the page is there at once and the change to it starts without a
+         wait. Every page is small enough for a browser to do this without
+         missing a frame of the hover animation. A browser without
+         speculation rules skips this and has src/behaviors/ahead.js. The
+         project sites and the PDFs are left out. -->
     <script type="speculationrules">
       {
-        "prefetch": [
-          {
-            "where": {
-              "or": [
-                { "href_matches": "/" },
-                { "href_matches": "/projects/" },
-                { "href_matches": "/research/*" },
-                { "href_matches": "/competitions/" },
-                { "href_matches": "/contributions/" },
-                { "href_matches": "/photos/*" }
-              ]
-            },
-            "eagerness": "moderate"
-          }
-        ],
         "prerender": [
           {
             "where": {
-              "or": [
-                { "href_matches": "/" },
-                { "href_matches": "/projects/" },
-                { "href_matches": "/research/*" },
-                { "href_matches": "/competitions/" },
-                { "href_matches": "/contributions/" },
-                { "href_matches": "/photos/*" }
+              "and": [
+                {
+                  "or": [
+                    { "href_matches": "/" },
+                    { "href_matches": "/projects/" },
+                    { "href_matches": "/research/*" },
+                    { "href_matches": "/competitions/" },
+                    { "href_matches": "/contributions/" },
+                    { "href_matches": "/photos/*" }
+                  ]
+                },
+                { "not": { "href_matches": "/*.pdf" } }
               ]
             },
-            "eagerness": "conservative"
+            "eagerness": "moderate"
           }
         ]
       }
