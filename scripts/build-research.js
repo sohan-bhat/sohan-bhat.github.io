@@ -150,7 +150,7 @@ const mark = (url) => {
 // The mark of my ORCID record, right after my name as papers have.
 const iD = `<a class="orcid" href="${ORCID}" target="_blank" rel="me noreferrer" title="Sohan Bhat on ORCID" aria-label="Sohan Bhat on ORCID">${mark(ORCID)}</a>`;
 const places = (links) => `<p class="places">
-${links.map(({ name, url, words }) => `  <a href="${url.replace(/&/g, '&amp;')}" target="_blank" rel="noreferrer" title="${words}">${mark(url)}${name}</a>`).join('\n')}
+${links.map(({ name, url, words }) => `  <a href="${url.replace(/&/g, '&amp;')}" target="_blank" rel="noreferrer" title="${words}">${mark(url)}<span class="lined">${name}</span></a>`).join('\n')}
 </p>`;
 
 const page = ({ name, title, author, published, summary, html, tabs, pdf, math, links, doi }) => `<!DOCTYPE html>
@@ -309,15 +309,12 @@ ${fontFaces}
         margin: 0 auto;
         padding: 0 1.5rem;
       }
-      /* The site's links, from LINKS in src/styles/App.css. The ones inside the
-         text are over a squiggle (src/styles/Lined.css). */
+      /* The site's links, from LINKS in src/styles/App.css. The line under
+         words is in src/styles/Lined.css. */
       a {
         --link: var(--accent);
         color: var(--link);
-        text-decoration-line: underline;
-        text-decoration-thickness: 1px;
-        text-decoration-skip-ink: none;
-        text-underline-offset: 0.3em;
+        text-decoration: none;
         transition:
           color var(--fade) ease,
           opacity var(--fade) ease;
@@ -833,7 +830,7 @@ ${ahead}
   <body>
     <nav class="toolbar" aria-label="Site">
       <div class="container toolbar-inner">
-      <a class="toolbar-home" href="/" aria-label="Sohan Bhat, home">Sohan Bhat</a>
+      <a class="toolbar-home" href="/" aria-label="Sohan Bhat, home"><span class="lined">Sohan Bhat</span></a>
       <div class="toolbar-row more-right">
       <div class="toolbar-links">
         <a href="/projects/">Projects</a>
