@@ -34,8 +34,9 @@
    - Two kinds of link. Push buttons, and words, which are blue over one
      thin straight line everywhere (see LINKS below) and turn a stronger
      blue when pointed at. The mark of the place a link opens may stand in
-     front (TextLink.js). The headings of the home page have no line, and
-     turn orange when pointed at, as icons do.
+     front (TextLink.js). The headings of the home page that open a page
+     are black over the same thin line, and turn orange when pointed at, as
+     icons do.
    - Motion is small and calm (see MOTION below): colours fade, and whatever
      is pressed gives a little and springs back a hair past where it rests.
      One change is larger: going to another page, the old page dissolves
@@ -417,11 +418,10 @@ a:focus-visible {
 }
 
 /* The Research heading on the home page, which has no See more button beside
-   it, opens the Research page. It looks like the other headings, and turns
-   orange when pointed at. */
+   it, opens the Research page. It keeps the ink of the other headings over a
+   link's thin line, and both turn orange when pointed at. */
 .section-title a {
     color: inherit;
-    text-decoration: none;
 }
 
 .section-title a:focus-visible {
