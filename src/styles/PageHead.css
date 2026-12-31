@@ -108,7 +108,7 @@
         scroll-behavior: smooth;
     }
 
-    .page-tab-mark {
+    .moved .page-tab-mark {
         transition: transform 280ms var(--ease-out);
     }
 

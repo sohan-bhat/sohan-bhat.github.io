@@ -1,6 +1,7 @@
 import { watchBar } from './bar';
 import { slideRow } from './row';
 import { floatHead } from './head';
+import { openTabs } from './tabs';
 import { openPhoto } from './photo';
 import { openMail } from './email';
 import { countReads } from './counts';
@@ -12,6 +13,7 @@ export default function start() {
     watchBar();
     slideRow();
     floatHead();
+    openTabs();
     openPhoto();
     openMail();
     countReads();
