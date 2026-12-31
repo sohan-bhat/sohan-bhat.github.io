@@ -18,7 +18,7 @@ const proof = {
     // when scripts/fetch-prs.js last wrote both numbers. The home page starts
     // with these two and then reads the newest ones (components/PaperCounts.js).
     record: 'https://zenodo.org/records/25513189',
-    saved: { views: 35, downloads: 16 },
+    saved: { views: 37, downloads: 16 },
 };
 
 export default proof;
