@@ -14,9 +14,8 @@ import '../styles/Tally.css';
 // leads with what happened in plain words, and never starts with a number:
 // the heading, then who it was with, as a small picture and a name, then
 // one ribbon of a few words that says how far it went, in a calm colour of
-// its own. The contest's heading is the contest's own tag. A heading of
-// words has a straight black line under the words, and pointed at, a heading
-// turns orange and the tag gets an orange edge.
+// its own. The contest's heading is the contest's own tag. Pointed at, a
+// heading turns orange and the tag gets an orange edge.
 //
 // The proof comes first, at the top left where people look first, since the
 // proof is the rarest thing here.
@@ -35,18 +34,17 @@ const ordered = [projects[0], ...projects.filter((p) => p.repo === SPOTIFY), ...
 const named = ordered.slice(0, 5);
 const rest = projects.length - named.length;
 
-// A small picture and a name. With an address the pair is a link of its
-// own, and the line that draws in on hover runs under the picture and the
-// name.
+// A small picture and a name. With an address the pair is a link of its own.
+// Without one the pair is part of the larger link around it.
 const Name = ({ src, href, children }) => {
     const picture = <img src={src} width="18" height="18" alt="" decoding="async" />;
     return href ? (
-        <a className="tally-line" href={href}>
+        <a href={href}>
             {picture}
             {children}
         </a>
     ) : (
-        <span>
+        <span className="link">
             {picture}
             {children}
         </span>
@@ -87,7 +85,7 @@ const Tally = () => (
                             </Name>
                         ))}
                         {rest > 0 && (
-                            <a className="tally-line" href="/contributions/">
+                            <a href="/contributions/">
                                 and {rest} more
                                 <span className="visually-hidden"> open source projects</span>
                             </a>

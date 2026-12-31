@@ -13,8 +13,8 @@
 }
 
 /* The lemma stands level with what is on its left, the label with the heading
-   and the first line with the line under the heading. The label is a heading
-   that opens a page, as the others here are, at the size of the text. */
+   and the first line with the line under the heading. The label is as large
+   as the text, and opens the lemma in my paper. */
 .tally-list .mathlib {
     grid-column: 1 / -1;
     align-items: baseline;
@@ -23,7 +23,6 @@
 .tally-list .lemma strong {
     min-height: 0;
     font-size: var(--size-body);
-    text-decoration-thickness: 1.5px;
 }
 
 .lemma p {
