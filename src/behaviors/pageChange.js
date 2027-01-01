@@ -181,17 +181,14 @@ export function pageChange() {
         // loaded for a while. Chrome gives up on scrolling once a script has
         // scrolled, so the page goes a pixel up and back first, still unseen.
         // On a slow line the parts only appear.
-        const isSettled = () => {
-            const { loadEventEnd } = performance.getEntriesByType('navigation')[0] ?? {};
-            return loadEventEnd > 0 && performance.now() - loadEventEnd > 100;
-        };
+        const stays = spot || (back && !kept);
         const setOff = () => {
-            if (!isSettled()) return;
+            const { loadEventEnd } = performance.getEntriesByType('navigation')[0] ?? {};
+            if (!loadEventEnd || performance.now() - loadEventEnd < 100) return;
             scrollBy({ top: -1, behavior: 'instant' });
             scrollBy({ top: 1, behavior: 'instant' });
             entered.forEach((moveAway) => moveAway(slide));
         };
-        const stays = (spot || (back && !kept)) && !isSettled();
 
         // On a phone my name sits in front of the row of links on every page
         // but the home page, so the row has moved and fades in where it is now.
