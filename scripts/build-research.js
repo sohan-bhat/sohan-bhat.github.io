@@ -116,9 +116,11 @@ const take = (text, label) => {
 };
 
 // A post's Published line as a date. A line with only a month and a year
-// counts as the first of that month.
-const hasDay = (published) => /\d,? \d{4}$/.test(published);
-const dateOf = (published) => new Date(`${hasDay(published) ? '' : '1 '}${published} UTC`);
+// counts as the first of that month, and a later ", updated December 2026" is
+// shown on the page but is no part of the date.
+const firstDate = (published) => published.split(', updated ')[0];
+const hasDay = (published) => /\d,? \d{4}$/.test(firstDate(published));
+const dateOf = (published) => new Date(`${hasDay(published) ? '' : '1 '}${firstDate(published)} UTC`);
 // The same for structured data: 2026-11-25, or 2026-11 for a month alone.
 const isoOf = (published) => dateOf(published).toISOString().slice(0, hasDay(published) ? 10 : 7);
 
