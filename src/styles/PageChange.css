@@ -1,6 +1,6 @@
 /* GOING TO ANOTHER PAGE. The page being left holds still, creeps, speeds up
-   and is gone after 0.4s. The next one takes over from 0.35s at the same
-   speed and slows down into place, and all of it is at rest after 0.65s. The
+   and is gone after 0.32s. The next one takes over from 0.27s at the same
+   speed and slows down into place, and all of it is at rest after 0.57s. The
    orange mark beside the links slides to the page being opened at the same
    pace, slow at both ends and fastest where the pages meet. My name glides
    between the intro and the corner and changes size on the way. The links
@@ -13,6 +13,9 @@
    no view transitions opens the next page at once, and so does everyone who
    asked for less motion. scripts/build-research.js puts this whole file in
    each article too.
+
+   A delay below zero starts a movement that far in. The first 0.08s of a slow
+   start move nothing by a whole pixel and only feel like waiting.
 
    Only opacity and transform change, because the graphics chip can do those
    without the page being drawn again on every frame. */
@@ -29,14 +32,14 @@
         animation: none;
     }
 
-    /* The page being left has gone 1px after 0.2s and 40px after 0.4s. The
+    /* The page being left has gone 1px after 0.12s and 40px after 0.32s. The
        picture stays until the end, unseen, or the change would be over while
        the next page is still on the way. */
     ::view-transition-old(root) {
         z-index: 1;
         animation:
-            leaves 0.65s cubic-bezier(0.7, 0, 0.84, 0) both,
-            goes 0.05s linear 0.35s both;
+            leaves 0.65s cubic-bezier(0.7, 0, 0.84, 0) -0.08s both,
+            goes 0.05s linear 0.27s both;
     }
 
     /* The links are the same words in the same place on both pages, so they
@@ -48,7 +51,7 @@
 
     ::view-transition-old(links):only-child {
         mix-blend-mode: normal;
-        animation: goes 0.05s linear 0.35s both;
+        animation: goes 0.05s linear 0.27s both;
     }
 
     /* What moves from one page to the next. */
@@ -70,6 +73,7 @@
        and on the way out it grows from its middle. */
     ::view-transition-group(mark) {
         animation-duration: 0.65s;
+        animation-delay: -0.08s;
         animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
     }
 
@@ -80,11 +84,11 @@
     }
 
     ::view-transition-old(mark):only-child {
-        animation: goes 0.05s linear 0.35s both;
+        animation: goes 0.05s linear 0.27s both;
     }
 
     ::view-transition-new(mark):only-child {
-        animation: grows 0.3s cubic-bezier(0.33, 1, 0.68, 1) 0.35s both;
+        animation: grows 0.3s cubic-bezier(0.33, 1, 0.68, 1) 0.27s both;
     }
 
     /* My name, which grows and shrinks from its top left corner. The larger
@@ -97,23 +101,23 @@
        sets off later, when the row of links in its way is about to go. On
        the way home it waits until the old heading is going. */
     :root {
-        --name-wait: 0.03s;
+        --name-wait: -0.05s;
         --name-takes: 0.45s;
-        --name-swap: 0.39s;
+        --name-swap: 0.31s;
     }
 
     @media (max-width: 600px) {
         :root {
-            --name-wait: 0.16s;
+            --name-wait: 0.08s;
             --name-takes: 0.45s;
-            --name-swap: 0.5s;
+            --name-swap: 0.42s;
         }
     }
 
     :root:has(.title) {
-        --name-wait: 0.27s;
+        --name-wait: 0.19s;
         --name-takes: 0.38s;
-        --name-swap: 0.29s;
+        --name-swap: 0.21s;
     }
 
     ::view-transition-group(name) {
@@ -134,7 +138,7 @@
     }
 }
 
-/* 61.5% of 0.65s is 0.4s. The script sets --away, up or down. */
+/* 61.5% of 0.65s is 0.4s, which is 0.32s after the start. The script sets --away, up or down. */
 @keyframes leaves {
     from {
         transform: none;

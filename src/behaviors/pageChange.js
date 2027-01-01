@@ -139,16 +139,16 @@ export function pageChange() {
         page.style.setProperty('--away', `${-slide}px`);
         viewTransition.finished.then(() => page.style.removeProperty('--away'));
 
-        // In milliseconds. The page being left speeds up until 400, and over its
+        // In milliseconds. The page being left speeds up until 320, and over its
         // last 50 the next page takes its place, both moving the same way, so
         // the screen is never empty and nothing jumps. The curve of the first
-        // is 2 to the power of 10t, which has gone 1px after half its time, and
+        // is 2 to the power of 10t, which has gone 1px after 120, and
         // the curve of the second is the third power, so they are equally fast
         // where they meet. src/styles/PageChange.css has the same times and
         // moves the page being left, since Safari does not move that picture
         // for a script.
-        const length = 650;
-        const coming = 350;
+        const length = 570;
+        const coming = 270;
         const showing = 50;
         const slowingDown = 'cubic-bezier(0.33, 1, 0.68, 1)';
 
@@ -204,7 +204,7 @@ export function pageChange() {
         const row = onPhone && glides ? partsOf(document.querySelectorAll('.toolbar-row'), met) : [];
         call([page, ...nameOffScreen()], 'none', viewTransition);
         enter(parts, stays ? 0 : slide);
-        enter(row, 0, { wait: here === '/' ? 470 : coming });
+        enter(row, 0, { wait: here === '/' ? 390 : coming });
 
         // On a slow line the page is shown before the browser has read down to
         // the bottom of the screen. What it reads later joins in on the way.
