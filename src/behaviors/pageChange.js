@@ -132,36 +132,34 @@ export function pageChange() {
             spot.scrollIntoView({ behavior: 'instant' });
         }
 
-        // In px. The page being left goes 96, and the parts of the next one set
-        // off as far from their places on the other side.
+        // In px, and short, since a screen that travels far makes people dizzy.
+        // The page being left goes as far as the parts of the next one come.
         const way = place(here) < place(last) ? -1 : 1;
-        const slide = 96 * way;
+        const slide = 40 * way;
         page.style.setProperty('--away', `${-slide}px`);
         viewTransition.finished.then(() => page.style.removeProperty('--away'));
 
-        // In milliseconds. The page being left speeds up until 410, and over its
-        // last 60 the next page takes its place, both rushing the same way, so
+        // In milliseconds. The page being left speeds up until 400, and over its
+        // last 50 the next page takes its place, both moving the same way, so
         // the screen is never empty and nothing jumps. The curve of the first
-        // is 2 to the power of 10t, which has gone 3px after half its time, and
-        // the curve of the second is the third power, so both go more than half
-        // a pixel per millisecond where they meet. src/styles/PageChange.css
-        // has the same times and moves the page being left, since Safari does
-        // not move that picture for a script.
-        const length = 800;
+        // is 2 to the power of 10t, which has gone 1px after half its time, and
+        // the curve of the second is the third power, so they are equally fast
+        // where they meet. src/styles/PageChange.css has the same times and
+        // moves the page being left, since Safari does not move that picture
+        // for a script.
+        const length = 650;
         const coming = 350;
-        const showing = 60;
+        const showing = 50;
         const slowingDown = 'cubic-bezier(0.33, 1, 0.68, 1)';
 
-        // The part furthest from where the page comes to rest has up to a third
-        // more to go. All parts land together, so they close up on the way.
+        // All parts go equally far and land together, so the page is one piece.
         const entered = [];
         const enter = (parts, from, { wait = coming, since = 0, startTime } = {}) => {
-            for (const { box, top, line } of parts) {
+            for (const { box, line } of parts) {
                 const at = (time) => Math.min(1, time / length);
                 const begin = Math.max(since, wait);
-                const far = Math.min(1, top / innerHeight);
                 const steps = (y) => {
-                    const away = { transform: line || !y ? 'none' : `translateY(${y * (1 + (y > 0 ? far : 1 - far) / 3)}px)` };
+                    const away = { transform: line || !y ? 'none' : `translateY(${y}px)` };
                     return [
                         { opacity: 0, ...away },
                         { opacity: 0, offset: at(begin) },
@@ -206,7 +204,7 @@ export function pageChange() {
         const row = onPhone && glides ? partsOf(document.querySelectorAll('.toolbar-row'), met) : [];
         call([page, ...nameOffScreen()], 'none', viewTransition);
         enter(parts, stays ? 0 : slide);
-        enter(row, 0, { wait: here === '/' ? 500 : coming });
+        enter(row, 0, { wait: here === '/' ? 470 : coming });
 
         // On a slow line the page is shown before the browser has read down to
         // the bottom of the screen. What it reads later joins in on the way.

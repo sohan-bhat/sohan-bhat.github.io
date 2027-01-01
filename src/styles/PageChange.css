@@ -1,6 +1,6 @@
 /* GOING TO ANOTHER PAGE. The page being left holds still, creeps, speeds up
-   and is gone after 0.41s. The next one takes over from 0.35s at the same
-   speed and slows down into place, and all of it is at rest after 0.8s. The
+   and is gone after 0.4s. The next one takes over from 0.35s at the same
+   speed and slows down into place, and all of it is at rest after 0.65s. The
    orange mark beside the links slides to the page being opened at the same
    pace, slow at both ends and fastest where the pages meet. My name glides
    between the intro and the corner and changes size on the way. The links
@@ -29,14 +29,14 @@
         animation: none;
     }
 
-    /* The page being left has gone 3px after 0.2s and 96px after 0.41s. The
+    /* The page being left has gone 1px after 0.2s and 40px after 0.4s. The
        picture stays until the end, unseen, or the change would be over while
        the next page is still on the way. */
     ::view-transition-old(root) {
         z-index: 1;
         animation:
-            leaves 0.8s cubic-bezier(0.7, 0, 0.84, 0) both,
-            goes 0.06s linear 0.35s both;
+            leaves 0.65s cubic-bezier(0.7, 0, 0.84, 0) both,
+            goes 0.05s linear 0.35s both;
     }
 
     /* The links are the same words in the same place on both pages, so they
@@ -48,7 +48,7 @@
 
     ::view-transition-old(links):only-child {
         mix-blend-mode: normal;
-        animation: goes 0.06s linear 0.35s both;
+        animation: goes 0.05s linear 0.35s both;
     }
 
     /* What moves from one page to the next. */
@@ -69,7 +69,7 @@
     /* The orange mark. The home page has none, so on the way there it fades,
        and on the way out it grows from its middle. */
     ::view-transition-group(mark) {
-        animation-duration: 0.8s;
+        animation-duration: 0.65s;
         animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
     }
 
@@ -80,11 +80,11 @@
     }
 
     ::view-transition-old(mark):only-child {
-        animation: goes 0.06s linear 0.35s both;
+        animation: goes 0.05s linear 0.35s both;
     }
 
     ::view-transition-new(mark):only-child {
-        animation: grows 0.45s cubic-bezier(0.33, 1, 0.68, 1) 0.35s both;
+        animation: grows 0.3s cubic-bezier(0.33, 1, 0.68, 1) 0.35s both;
     }
 
     /* My name, which grows and shrinks from its top left corner. The larger
@@ -93,27 +93,27 @@
        once the two are nearly the same size, and on the way home the large
        one does as soon as the glide starts. To the corner my name creeps
        and speeds up with the page being left, so the line under it never
-       catches up, and it is there before the next heading is. On a phone it
+       catches up, and it is out of the way of the next heading. On a phone it
        sets off later, when the row of links in its way is about to go. On
        the way home it waits until the old heading is going. */
     :root {
-        --name-wait: 0.05s;
-        --name-takes: 0.5s;
-        --name-swap: 0.45s;
+        --name-wait: 0.03s;
+        --name-takes: 0.45s;
+        --name-swap: 0.39s;
     }
 
     @media (max-width: 600px) {
         :root {
-            --name-wait: 0.1s;
-            --name-takes: 0.55s;
-            --name-swap: 0.52s;
+            --name-wait: 0.16s;
+            --name-takes: 0.45s;
+            --name-swap: 0.5s;
         }
     }
 
     :root:has(.title) {
-        --name-wait: 0.26s;
-        --name-takes: 0.54s;
-        --name-swap: 0.28s;
+        --name-wait: 0.27s;
+        --name-takes: 0.38s;
+        --name-swap: 0.29s;
     }
 
     ::view-transition-group(name) {
@@ -134,13 +134,13 @@
     }
 }
 
-/* 51.25% of 0.8s is 0.41s. The script sets --away, up or down. */
+/* 61.5% of 0.65s is 0.4s. The script sets --away, up or down. */
 @keyframes leaves {
     from {
         transform: none;
     }
 
-    51.25%,
+    61.5%,
     to {
         transform: translateY(var(--away, 0));
     }
