@@ -112,7 +112,7 @@ const Tally = () => (
                 </a>
             </li>
             <li>
-                <a href="/competitions/#nasa-space-apps">
+                <a href={contest.nominated} target="_blank" rel="noreferrer">
                     <strong>
                         <NomineeTag />
                         <img className="tally-logo" {...SPACE_APPS} alt="NASA International Space Apps Challenge" fetchPriority="low" decoding="async" />
@@ -122,12 +122,12 @@ const Tally = () => (
                             {contest.name} Challenge {contest.year}
                         </Name>
                     </span>
-                    <span className="ribbon-row">
-                        <Ribbon color="nasa" opens>
-                            {contest.top} {contest.of}
-                        </Ribbon>
-                    </span>
                 </a>
+                <span className="ribbon-row">
+                    <Ribbon color="nasa" href="/competitions/#nasa-space-apps">
+                        {contest.top} {contest.of}
+                    </Ribbon>
+                </span>
             </li>
             <MathlibHighlight />
         </ul>

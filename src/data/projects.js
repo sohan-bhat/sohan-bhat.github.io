@@ -1,3 +1,4 @@
+import { contests } from './awards';
 import { manas, shiven } from './people';
 
 // `best: N` makes a project one of the large cards on the home page, in that
@@ -133,7 +134,7 @@ const projects = [
         team: [manas, shiven],
         stack: ['Astro', 'React', 'Python'],
         links: [{ label: 'Site', url: 'https://sayhullo.netlify.app/' }],
-        honor: { name: 'NASA Space Apps 2026', url: '/competitions/#nasa-space-apps' },
+        honor: { name: 'NASA Space Apps 2026', url: contests[0].nominated },
         image: 'hullo',
         icon: '/imgs/icons/hullo.svg',
         alt: 'Hullo’s site, “NASA left hardware across the solar system,” beside the Earth rising over the Moon.',

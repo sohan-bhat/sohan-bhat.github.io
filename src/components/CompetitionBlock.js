@@ -45,9 +45,13 @@ const Mark = ({ mark, first }) => {
     );
 };
 
-const Result = ({ result, compact }) => (
+const Result = ({ result, page, compact }) => (
     <div className="competition-result">
-        {result.tag === 'nominee' && <NomineeTag />}
+        {result.tag === 'nominee' && (
+            <a href={result.proof} target="_blank" rel="noreferrer">
+                <NomineeTag />
+            </a>
+        )}
         {compact && result.banners && (
             <ul className="competition-banners">
                 {banners.map((season) => (
@@ -65,7 +69,11 @@ const Result = ({ result, compact }) => (
                 ))}
             </ul>
         )}
-        {result.text && <Ribbon color={result.ribbon}>{result.text}</Ribbon>}
+        {result.text && (
+            <Ribbon color={result.ribbon} href={compact && result.opens ? page : undefined}>
+                {result.text}
+            </Ribbon>
+        )}
     </div>
 );
 
@@ -87,6 +95,7 @@ const hasResult = (result) => result.tag || result.text;
 const CompetitionBlock = ({ competition: c, compact = false, first = false, Heading = 'h2', extra = [], media, aside, children }) => {
     const Block = compact ? 'div' : 'section';
     const rows = [...(c.result.rows || []), ...extra];
+    const page = `/competitions/#${c.id}`;
     return (
         <Block
             className={`competition${compact ? ' compact' : ''}${aside ? ' has-aside' : ''}`}
@@ -100,7 +109,7 @@ const CompetitionBlock = ({ competition: c, compact = false, first = false, Head
                 <div className="competition-head">
                     <Heading className="competition-name" id={compact ? undefined : `${c.id}-name`}>
                         {compact ? (
-                            <a className="lined" href={`/competitions/#${c.id}`}>
+                            <a className="lined" href={page}>
                                 {c.name}
                             </a>
                         ) : (
@@ -115,7 +124,7 @@ const CompetitionBlock = ({ competition: c, compact = false, first = false, Head
                         With <Teammates people={c.team} />
                     </p>
                 )}
-                {hasResult(c.result) && <Result result={c.result} compact={compact} />}
+                {hasResult(c.result) && <Result result={c.result} page={page} compact={compact} />}
                 {rows.length > 0 && <Rows rows={rows} />}
                 {c.links.length > 0 && (
                     <p className="competition-links">

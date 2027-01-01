@@ -42,7 +42,8 @@ export const districtWins = seasons
 // entry went, as the place (`top`) and out of how many (`of`). The counts are the contest's own, read on 2026-12-07: 2,128
 // teams on spaceappschallenge.org/2026/awards/global-nominees/ of 33,741
 // teams on spaceappschallenge.org/2026/find-a-team/, which is 6.3%.
-// `certificate` is the picture of my certificate,
+// `nominated` is the contest's own page of the team, which every Global
+// Nominee tag opens as proof. `certificate` is the picture of my certificate,
 // public/imgs/<image>-540.webp and -1056.webp.
 export const contests = [
     {
@@ -52,6 +53,7 @@ export const contests = [
         top: 'Top 7%',
         of: 'of 33,000+ teams',
         challenge: 'Abandoned but not Forgotten',
+        nominated: 'https://www.spaceappschallenge.org/2026/find-a-team/heritage-coyotes/?tab=members',
         certificate: {
             image: 'nasa-space-apps-2026',
             width: 1056,

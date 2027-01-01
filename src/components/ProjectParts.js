@@ -76,7 +76,7 @@ export const ProjectProof = ({ project }) => {
     if (honor) {
         return (
             <p className="proof proof-honor">
-                <a href={honor.url}>
+                <a href={honor.url} target="_blank" rel="noreferrer">
                     <NomineeTag />{' '}
                     <span>
                         <span className="lined ink">{honor.name}</span>

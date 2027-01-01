@@ -23,8 +23,10 @@ import { manas, shiven } from './people';
 // - `team` lists the people an entry was built with (people.js), credited
 //   under the name. Left out where nobody is named.
 // - `result` is what came of it. `tag: 'nominee'` shows NASA's Global
-//   Nominee tag, `text` is a few words on a ribbon, `ribbon` is the
-//   ribbon's colour where something was won (components/Ribbon.js),
+//   Nominee tag, which opens `proof`, `text` is a few words on a ribbon,
+//   `ribbon` is the ribbon's colour where something was won
+//   (components/Ribbon.js), `opens: true` makes the ribbon on the home page
+//   a link to the competition's place on the Competitions page,
 //   `banners: true` shows the team's blue winner banners on the home page,
 //   and `rows` are wins, each with a gray note at the row's end. `{}`
 //   where there is no result yet.
@@ -92,7 +94,7 @@ const competitions = [
         },
         role: '',
         team: [manas, shiven],
-        result: { tag: 'nominee', text: `${nasa.top} ${nasa.of}`, ribbon: 'nasa' },
+        result: { tag: 'nominee', proof: nasa.nominated, text: `${nasa.top} ${nasa.of}`, ribbon: 'nasa', opens: true },
         links: [
             {
                 label: nasa.entry.name,
