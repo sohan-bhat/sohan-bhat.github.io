@@ -109,9 +109,6 @@ const KNOWN = ['orcid.org', 'openalex.org'];
 // prints the fault and does not fail. Delete the entry after the repair.
 const WAITING = ['https://vacantcourt.com/'];
 
-// Every project site under this address links to the home page, except these.
-const UNLINKED = [`${SITE}agent-ctx/`];
-
 // A tag inside a comment or a script counts for no crawler.
 const markup = (text) => text.replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>/gi, '');
 
@@ -169,7 +166,8 @@ const testSite = async (site) => {
         // keeps crawlers away from the whole host.
         [robots.status === 200 && isBlocked(rules, new URL(url)), `is blocked by ${robots.url}`],
         [robots.status === 429 || robots.status >= 500, `is closed to crawlers while ${robots.url} returns ${robots.status}`],
-        [site.startsWith(SITE) && !UNLINKED.includes(site) && !tags(page, 'a').some(({ href }) => [SITE, SITE.slice(0, -1)].includes(href)), `has no link to ${SITE}`],
+        // Every project site under this address links to the home page.
+        [site.startsWith(SITE) && !tags(page, 'a').some(({ href }) => [SITE, SITE.slice(0, -1)].includes(href)), `has no link to ${SITE}`],
     ].filter(([isWrong]) => isWrong).map(([, fault]) => `${site} ${fault}`);
 };
 
