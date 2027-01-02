@@ -138,7 +138,8 @@
     }
 }
 
-/* 61.5% of 0.65s is 0.4s, which is 0.32s after the start. The script sets --away, up or down. */
+/* 61.5% of 0.65s is 0.4s, which is 0.32s after the start. The script sets
+   --away, which is up or down, or to one side on a phone. */
 @keyframes leaves {
     from {
         transform: none;
@@ -146,7 +147,7 @@
 
     61.5%,
     to {
-        transform: translateY(var(--away, 0));
+        transform: var(--away, none);
     }
 }
 

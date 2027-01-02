@@ -2,9 +2,10 @@
 // being left holds still at first, creeps, and speeds up until it rushes off.
 // At that moment the next page takes over at the same speed, part by part, and
 // slows down into place. All of it moves up when the next page is further along
-// in the order of the links, and down when that page is further back. My name
-// and the orange mark beside the links are handled in
-// src/styles/PageChange.css.
+// in the order of the links, and down when that page is further back. On a phone
+// it moves to the left and to the right instead, as if the pages stood in a row
+// like the links above them. My name and the orange mark beside the links are
+// handled in src/styles/PageChange.css.
 //
 // Every part has an animation that starts with the change and ends with it,
 // and waits for its turn inside that. The browser then draws each part once,
@@ -134,9 +135,12 @@ export function pageChange() {
 
         // In px, and short, since a screen that travels far makes people dizzy.
         // The page being left goes as far as the parts of the next one come.
+        // A phone held on its side is still a phone.
         const way = place(here) < place(last) ? -1 : 1;
         const slide = 40 * way;
-        page.style.setProperty('--away', `${-slide}px`);
+        const sideways = matchMedia('(max-width: 600px), (max-height: 500px) and (pointer: coarse)').matches;
+        const moved = (by) => (sideways ? `translateX(${by}px)` : `translateY(${by}px)`);
+        page.style.setProperty('--away', moved(-slide));
         viewTransition.finished.then(() => page.style.removeProperty('--away'));
 
         // In milliseconds. The page being left speeds up until 320, and over its
@@ -158,8 +162,8 @@ export function pageChange() {
             for (const { box, line } of parts) {
                 const at = (time) => Math.min(1, time / length);
                 const begin = Math.max(since, wait);
-                const steps = (y) => {
-                    const away = { transform: line || !y ? 'none' : `translateY(${y}px)` };
+                const steps = (by) => {
+                    const away = { transform: !by || (line && !sideways) ? 'none' : moved(by) };
                     return [
                         { opacity: 0, ...away },
                         { opacity: 0, offset: at(begin) },
@@ -170,7 +174,7 @@ export function pageChange() {
                 };
                 const animation = box.animate(steps(from), { duration: length, pseudoElement: line });
                 if (since) animation.startTime = startTime;
-                entered.push((y) => animation.effect.setKeyframes(steps(y)));
+                entered.push((by) => animation.effect.setKeyframes(steps(by)));
             }
         };
 
