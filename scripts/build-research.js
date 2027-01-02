@@ -266,6 +266,10 @@ ${fontFaces}
       html {
         cursor: var(--cursor, auto);
       }
+      html,
+      body {
+        overflow-x: clip;
+      }
       a,
       button,
       summary,
