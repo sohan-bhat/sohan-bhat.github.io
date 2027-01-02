@@ -19,7 +19,8 @@
 // caption, which is what GitHub shows. When research/data/<name>.json
 // exists, the page shows the runs in that file in its place, one per tab,
 // drawn by scripts/article-figure.js. Nothing in a post is bold. A row of
-// links under the byline has each place in research/links.json.
+// links under the byline has each place in research/links.json, where a place
+// with the same PDF names the file in `pdf`, and the button downloads that one.
 //
 // A paper in mathematics, as research/merca.md is, writes its math between
 // dollar signs (scripts/article-math.js). Each lemma, theorem or conjecture is
@@ -161,7 +162,7 @@ const places = (links) => `<p class="places">
 ${links.map(({ name, url, words }) => `  <a href="${url.replace(/&/g, '&amp;')}" target="_blank" rel="noreferrer" title="${words}">${mark(url)}<span class="lined">${name}</span></a>`).join('\n')}
 </p>`;
 
-const page = ({ name, title, author, published, summary, html, tabs, pdf, math, stars, share, links, doi }) => `<!DOCTYPE html>
+const page = ({ name, title, author, published, summary, html, tabs, pdf, math, stars, share, links, doi, download }) => `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -175,7 +176,7 @@ const page = ({ name, title, author, published, summary, html, tabs, pdf, math, 
     <meta name="color-scheme" content="light" />
     <title>${escape(title)}</title>
     <meta name="description" content="${escape(summary)}" />
-    <link rel="canonical" href="${SITE}/research/${name}" />
+    <link rel="canonical" href="${SITE}/research/${name}" />${pdf ? `\n    <link rel="alternate" type="application/pdf" href="/research/${name}.pdf" />` : ''}
     <link rel="alternate" type="application/atom+xml" title="Research by Sohan Bhat" href="${SITE}/research/feed.xml" />
     <link rel="alternate" type="application/atom+xml" title="Sohan Bhat" href="${SITE}/feed.xml" />
     <meta name="author" content="${escape(author)}" />${pdf ? citation({ name, title, author, published, doi }) : ''}
@@ -868,7 +869,7 @@ ${ahead}
       <article>
         <h1>${shown(title).replace('−', '−<wbr>')}</h1>
         <div class="byline">
-          <p>${escape(author)}${iD}, ${escape(published)}</p>${pdf ? `\n          <a class="push" href="/research/${name}.pdf" download>Download PDF</a>` : ''}
+          <p>${escape(author)}${iD}, ${escape(published)}</p>${pdf ? `\n          <a class="push" href="${download}" download>Download PDF</a>` : ''}
         </div>${links ? `\n${places(links).replace(/^/gm, '        ')}` : ''}
 ${html}
       </article>
@@ -1017,6 +1018,8 @@ const posts = fs
             share: share && `/research/share/${name}.jpg`,
             links: LINKS[name],
             doi: (LINKS[name] || []).map(({ url }) => url.split('https://doi.org/')[1]).find(Boolean),
+            // Zenodo counts the downloads of its copy, which is the same file.
+            download: (LINKS[name] || []).map((link) => link.pdf).find(Boolean) || `/research/${name}.pdf`,
         });
         fs.writeFileSync(path.join(OUT, `${name}.html`), built);
         fs.writeFileSync(path.join(dir, 'index.html'), built);

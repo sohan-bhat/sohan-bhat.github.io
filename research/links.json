@@ -3,7 +3,8 @@
         {
             "name": "Zenodo preprint",
             "url": "https://doi.org/10.5281/zenodo.25838928",
-            "words": "The preprint on Zenodo, doi 10.5281/zenodo.25838928"
+            "words": "The preprint on Zenodo, doi 10.5281/zenodo.25838928",
+            "pdf": "https://zenodo.org/records/25838928/files/note.pdf"
         },
         {
             "name": "Data and code",
@@ -30,7 +31,8 @@
         {
             "name": "Zenodo preprint",
             "url": "https://doi.org/10.5281/zenodo.25513189",
-            "words": "The preprint on Zenodo, doi 10.5281/zenodo.25513189"
+            "words": "The preprint on Zenodo, doi 10.5281/zenodo.25513189",
+            "pdf": "https://zenodo.org/records/25513189/files/merca-proof.pdf"
         },
         {
             "name": "Google Scholar",
@@ -54,6 +56,12 @@
         }
     ],
     "lhd": [
+        {
+            "name": "Zenodo report",
+            "url": "https://doi.org/10.5281/zenodo.25887706",
+            "words": "The report on Zenodo, doi 10.5281/zenodo.25887706",
+            "pdf": "https://zenodo.org/records/25887706/files/lhd-article.pdf"
+        },
         {
             "name": "Google Scholar",
             "url": "https://scholar.google.com/citations?user=lNri_-cAAAAJ&hl=en",
