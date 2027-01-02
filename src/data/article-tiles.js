@@ -14,6 +14,7 @@ const tiles = {
         links: [
             { label: 'PDF', url: '/research/wdj0547.pdf' },
             { label: 'Data and code', url: 'https://zenodo.org/records/25838928/files/wdj0547-data-and-code.zip' },
+            { label: 'Zenodo', url: 'https://doi.org/10.5281/zenodo.25838928' },
         ],
     },
     merca: {
@@ -24,6 +25,7 @@ const tiles = {
         links: [
             { label: 'PDF', url: '/research/merca.pdf' },
             { label: 'Lean proof', url: proof.code },
+            { label: 'Zenodo', url: proof.preprint },
         ],
     },
     lhd: {
@@ -34,6 +36,7 @@ const tiles = {
         links: [
             { label: 'PDF', url: '/research/lhd.pdf' },
             { label: 'Code', url: 'https://github.com/sohan-bhat/lhd' },
+            { label: 'Zenodo', url: 'https://doi.org/10.5281/zenodo.25887706' },
         ],
     },
 };

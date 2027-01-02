@@ -9,8 +9,9 @@
 - [Contributions](https://sohanbhat.me/contributions/): the six theorems on divisors, odd products and even products in Mathlib, then every merged and open pull request to open source projects, by project
 - [Competitions](https://sohanbhat.me/competitions/): FRC Team 2714 with the code written for Team 2714 and Team 2728 and the team's awards, NASA Space Apps, NASA Dream with Us with the numbers for the Meridian 26 cargo airplane, the Presidential SI Challenge with EOLwall, the Frisco Cup and every certificate
 - [Research](https://sohanbhat.me/research/): LHD, an MIT licensed library that finds silent training failures in neural networks, a paper that settles four conjectures of Merca on the number of divisors, and a paper on the white dwarf WDJ0547
-- [WDJ054714.35-392253.21, a Hot White Dwarf with an Irradiated Companion in a 105 Minute Orbit](https://sohanbhat.me/research/wdj0547): the full paper with every figure, table and reference, the PDF, and the data and code on Zenodo
-- [Four conjectures of Merca on the number of divisors modulo 4](https://sohanbhat.me/research/merca): the full paper with every proof, the Lean files and the PDF
+- [WDJ054714.35-392253.21, a Hot White Dwarf with an Irradiated Companion in a 105 Minute Orbit](https://sohanbhat.me/research/wdj0547): the full paper with every figure, table and reference, the PDF, and the data and code on Zenodo at https://doi.org/10.5281/zenodo.25838928
+- [Four conjectures of Merca on the number of divisors modulo 4](https://sohanbhat.me/research/merca): the full paper with every proof, the Lean files and the PDF, on Zenodo at https://doi.org/10.5281/zenodo.25513189
+- [LHD: Early Detection of Silent Training Failures in Neural Networks](https://sohanbhat.me/research/lhd): the full report with every table, the PDF and the code, on Zenodo at https://doi.org/10.5281/zenodo.25887706
 - [Photos](https://sohanbhat.me/photos/): six photos of Sohan Bhat, each with a page of its own
 - [Feed](https://sohanbhat.me/feed.xml): every page above, latest change first
 
