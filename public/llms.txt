@@ -28,6 +28,7 @@
 - [Google Scholar](https://scholar.google.com/citations?user=lNri_-cAAAAJ&hl=en): the research articles by Sohan Bhat
 - [ORCID](https://orcid.org/0009-0005-4283-2096): the research, software and awards of Sohan Bhat
 - [OpenAlex](https://openalex.org/authors/A5170457420): the paper on the conjectures of Merca
+- [Academia](https://independent.academia.edu/SohanBhat1): the three research articles by Sohan Bhat
 - [YouTube](https://www.youtube.com/@thesohanbhat)
 - [Hugging Face](https://huggingface.co/sohanbhat)
 - [Devpost](https://devpost.com/sohanrambhat)

@@ -23,7 +23,7 @@ const SCHOLAR = 'https://scholar.google.com/citations?user=lNri_-cAAAAJ&hl=en';
 const SCHOLAR_LINK = `href="${SCHOLAR.replace('&', '&amp;')}"`;
 const ORCID = 'https://orcid.org/0009-0005-4283-2096';
 // The rest of my profiles, which every page links to from the footer.
-const PROFILES = ['https://github.com/sohan-bhat', ORCID, 'https://huggingface.co/sohanbhat', 'https://devpost.com/sohanrambhat', 'https://www.youtube.com/@thesohanbhat', 'https://x.com/The_Sohan_Bhat', 'https://www.instagram.com/thesohanbhat'];
+const PROFILES = ['https://github.com/sohan-bhat', ORCID, 'https://independent.academia.edu/SohanBhat1', 'https://huggingface.co/sohanbhat', 'https://devpost.com/sohanrambhat', 'https://www.youtube.com/@thesohanbhat', 'https://x.com/The_Sohan_Bhat', 'https://www.instagram.com/thesohanbhat'];
 const problems = [];
 const expect = (ok, message) => ok || problems.push(message);
 const text = (s) => s.replace(/<[^>]+>/g, '').trim();

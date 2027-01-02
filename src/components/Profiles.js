@@ -1,6 +1,6 @@
 import React from 'react';
 import { FaGithub, FaGoogleScholar, FaInstagram, FaOrcid, FaXTwitter, FaYoutube } from 'react-icons/fa6';
-import { SiDevpost, SiHuggingface } from 'react-icons/si';
+import { SiAcademia, SiDevpost, SiHuggingface } from 'react-icons/si';
 import marks from '../data/marks.json';
 
 // My profiles on other sites, one icon each. The footer has all of them, so
@@ -22,6 +22,7 @@ const PROFILES = [
     { site: 'GitHub', url: 'https://github.com/sohan-bhat', Icon: FaGithub, intro: true },
     { site: 'Google Scholar', url: SCHOLAR, Icon: FaGoogleScholar },
     { site: 'ORCID', url: ORCID, Icon: FaOrcid, color: GREEN },
+    { site: 'Academia', url: 'https://independent.academia.edu/SohanBhat1', Icon: SiAcademia },
     { site: 'Hugging Face', url: 'https://huggingface.co/sohanbhat', Icon: SiHuggingface },
     { site: 'Devpost', url: 'https://devpost.com/sohanrambhat', Icon: SiDevpost },
     { site: 'YouTube', url: 'https://www.youtube.com/@thesohanbhat', Icon: FaYoutube },
